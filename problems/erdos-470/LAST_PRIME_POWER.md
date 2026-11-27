@@ -47,3 +47,5 @@ two-prime Rust suite passed 8 tests (CI 46083009045).
 New CI pending. Next: seek meaningful finite bounds for a fixed
 number of bases or a genuinely distinct core construction; do not
 mistake modular pruning for resolution.
+
+Follow-up: FINITE_BASES.md gives a terminating search tree at fixed base count, including unbounded exponents. No practical runtime claim.

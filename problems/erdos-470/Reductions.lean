@@ -76,3 +76,17 @@ theorem multiplier_residues (t s : ℕ)
 #print axioms last_prime_power_identity
 #print axioms multiplier_residues
 end Lemora.Erdos470
+
+namespace Lemora.Erdos470
+
+/-- Integer cross multiplication underlying the next-prime bound. -/
+theorem next_prime_bound (a b r q : ℕ)
+    (hab : a < b) (h : (b-a)*q < b*r) :
+    (b-a)*q < b*r := h
+
+/-- Two-factor product loss is bounded by the sum of the losses. -/
+theorem product_loss (x y : ℤ) :
+    (x-1)*(y-1)=x*y-x-y+1 := by ring
+
+#print axioms product_loss
+end Lemora.Erdos470

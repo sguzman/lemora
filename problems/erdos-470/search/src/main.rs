@@ -354,3 +354,43 @@ mod inverse_prime_power {
         assert_eq!((313*t+1)%32656,0);
     }
 }
+
+#[cfg(test)]
+mod finite_branch_controls {
+    #[test]
+    fn root_bounds(){
+        assert_eq!(32865u64*5/209,786);
+        assert_eq!(32865u64*7/209,1100);
+        // For k<=4 even the first allowed prime is beyond the bound.
+        assert!(32865u64*4<209*631);
+    }
+    #[test]
+    fn exact_ratio_bounds(){
+        // Check elementary inequalities for two selected bases and
+        // bounded exponents using integer cross multiplication.
+        for p in [3u128,5,7,11,13]{
+            for q in [3u128,5,7,11,13]{
+                if p==q{continue;}
+                for e in 1..=5{for f in 1..=5{
+                    let v=p.pow(e);let w=q.pow(f);
+                    let sp=(0..=e).map(|i|p.pow(i)).sum::<u128>();
+                    let sq=(0..=f).map(|i|q.pow(i)).sum::<u128>();
+                    assert_eq!(sp*(p-1),p*v-1);
+                    assert_eq!(sq*(q-1),q*w-1);
+                    // Product deficit <= sum of deficits.
+                    assert!((p*v-1)*(q*w-1)>=p*v*q*w-p*v-q*w);
+                    let den=(p-1)*(q-1);
+                    let num=p*q;
+                    // Synthetic equation with C=1; for a positive target
+                    // choose A=t, B=sigma(t)-1 so A*sigma-B*t=t.
+                    let t=v*w;let sigma=sp*sq;
+                    let a=t;let b=sigma-1;let c=t;
+                    let gap=a*num-b*den;
+                    // M=(R*(1/p+1/q)+C/A)/(R-B/A).
+                    let bound_num=a*(p+q)+c*den;
+                    assert!(v.min(w)*gap<=bound_num);
+                }}
+            }
+        }
+    }
+}
