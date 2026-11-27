@@ -26,3 +26,6 @@ Run 46071690109: weighted Rust verifier passed; Lean job failed at setup because
 Run 46071916727: integer-region Rust verifier succeeded; Lean still running when inspected. [Continuous convex-hull certificate](CONVEX.md) derived; explicit C5 control touching equality, three Rust tests and scalar Bernstein lemma written. CI pending. No new extremal theorem or novelty claim.
 
 [Exact segment test](SEGMENTS.md) derived; Petersen witness example passes discriminant despite failing old coefficient test. Two Rust tests and scalar Lean lemma committed, CI pending. No new graph theorem claimed.
+
+CI 46072021997: 18 Rust tests passed and all three scalar Lean lemmas passed, standard axioms [propext, Classical.choice, Quot.sound]. CI 46072149862 Rust completed success; Lean still pending at checkpoint. Pinned Formal Conjectures declaration at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 inspected; rounding and threshold match the default declaration.
+[Scaled diagonal-budget hull certificate](SCALING.md) derived and two-dimensional Petersen example found, three Rust tests and Lean scalar lemma pending CI. No novelty claim.

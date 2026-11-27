@@ -72,3 +72,15 @@ theorem segment_deficit (u v e a b : ℝ)
 
 #print axioms segment_deficit
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- Elementary weighted Young inequality in denominator-free form.
+    Summing this over pairs with a diagonal budget gives a hull certificate. -/
+theorem scaled_pair (a b p q e : ℝ)
+    (he : 0 ≤ e) :
+    2*p*q*e*a*b ≤ e*(q^2*a^2 + p^2*b^2) := by
+  have h := mul_nonneg he (sq_nonneg (q*a-p*b))
+  nlinarith only [h]
+
+#print axioms scaled_pair
+end Lemora.Erdos128
