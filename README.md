@@ -18,7 +18,7 @@ nom develop -c lemora setup
 Browse needs only the pinned 3.6 MB catalogue; live briefs need no local catalogue or Lean. The old .workspace/oma checkout is left untouched and no longer used. Downloads are individually hash-checked, with retry and partial-file resume where the server supports it. Completed files are reused.
 
 The last command downloads the pinned Mathlib cache and may require several GB of disk
-space and a reliable connection. Re-running it reuses the local cache. No global
+space and a reliable connection. For an unreliable connection, run `nom develop -c lemora deps` first: each manifest-pinned dependency is fetched shallowly over HTTP/1.1, stopping after a failed fetch instead of repeatedly cloning full history. Re-running reuses completed dependencies and the existing Mathlib cache. Git cannot resume the incomplete pack itself. Do not delete `.workspace` or the Mathlib cache. Then run `nom develop -c lemora setup`. No global
 installer, npm, GitHub login, or problem lease is needed for this phase.
 Nix supplies elan; elan downloads the exact Lean/Lake release declared by the
 pinned Formal Conjectures checkout into .workspace/elan. This is deliberately
