@@ -47,3 +47,5 @@ Mixed-witness variable-total certificate derived; exploratory JS covers 14/29 in
 Adaptive mixed-witness longest-edge subdivision closes 9/15 residual initial cells in exploratory JS, leaves 6 parent cells with 28 unresolved subcells. Rust independent reproduction pending. See REFINEMENT.md. No complete family proof.
 
 **Prior-art closure:** Razborov 2022 Corollary 3.7 proves the full Petersen blow-up family by the five-star averaging argument in PRIOR_ART.md. Our family proofs are reproductions of consequences of a stronger published theorem. Retire Petersen-specific residual-cell search as a novelty target. Manuscripts relabelled; Lean averaging lemma and updated paper CI pending.
+
+Clebsch screening: primary structural regimes reviewed, five matching partitions yield continuous sufficient certificate. Explicit unequal example outside two major bounds, negative control; 500/500 exploratory positive vectors pass, sparse search has failures. No full weighted theorem or originality claim. See CLEBSCH.md. Rust and Lean CI pending.

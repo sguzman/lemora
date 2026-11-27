@@ -13,6 +13,8 @@ mod two_exceptions;
 mod three_exceptions;
 #[cfg(test)]
 mod heavy_patterns;
+#[cfg(test)]
+mod clebsch;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]

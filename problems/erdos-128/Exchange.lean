@@ -328,3 +328,15 @@ theorem petersen_star_average (n s0 s1 s2 s3 s4 : ℝ)
 
 #print axioms petersen_star_average
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- Uniformly scaling a heavy matching side to half the total mass. -/
+theorem matching_side_cost (s q t n : ℝ)
+    (hq : 25*q ≤ 2*s^2) (h : 2*t*s = n) :
+    50*t^2*q ≤ n^2 := by
+  have h1 := mul_nonneg (sq_nonneg t) (sub_nonneg.mpr hq)
+  have h2 := congrArg (fun x : ℝ => x^2) h
+  nlinarith only [h1, h2]
+
+#print axioms matching_side_cost
+end Lemora.Erdos128
