@@ -1,6 +1,6 @@
 # Erdős 1052 — unitary perfect numbers
 
-2026-11-27. Activation audit; not yet the active campaign.
+2026-11-27. Active mathematical screening.
 Exact target from FormalConjectures/ErdosProblems/1052.lean at
 9097e2f90e66d2f6244209cb1c07f7120d17ec53:
 
@@ -60,4 +60,4 @@ settle finiteness or infinitude.
 3. Investigate structural constraints on source cycles, prime-power
    exponents, and 2-adic balance; assess a distinct analytic or
    constructive route with explicit objectives and budgets.
-No full solution. Activate after #470(i) final manuscript check.
+No full solution. Activated after successful #470(i) final manuscript check; next exact product/valuation verifier.
