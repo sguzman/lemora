@@ -5,7 +5,6 @@ root="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run from the Lemora 
 config="$root/config/upstream.json"
 [[ -f "$config" && -f "$root/scripts/lemora.sh" ]] || die "run from the Lemora checkout, not an upstream checkout"
 work="$root/.workspace"
-oma="$work/oma"
 fc="$work/formal-conjectures"
 export ELAN_HOME="$work/elan"
 # Resolve Nix's elan shims before any user-managed Lean installation.
@@ -13,7 +12,53 @@ export PATH="$(dirname "$(command -v elan)"):$PATH"
 export OMA_FC="$fc"
 export OMA_SITE="$(jq -er .site "$config")"
 oma_rev="$(jq -er .oma.commit "$config")"
+oma="$work/oma-lite/$oma_rev"
+manifest="$root/config/oma-lite.json"
+[[ "$(jq -er .revision "$manifest")" == "$oma_rev" ]] || die "OMA manifest revision mismatch"
 fc_rev() { jq -er '.meta.upstreamCommit' "$oma/data/catalog.json"; }
+retry() {
+  local attempt
+  for attempt in 1 2 3 4; do
+    if "$@"; then return 0; fi
+    printf 'lemora: attempt %s/4 failed: %s\n' "$attempt" "$1" >&2
+    if [[ "$attempt" != 4 ]]; then sleep "$((attempt * 3))"; fi
+  done
+  return 1
+}
+fetch_oma() {
+  local rel="$1" dest="$oma/$1" hash url part attempt rc
+  hash="$(jq -er --arg p "$rel" '.files[$p]' "$manifest")"
+  url="https://raw.githubusercontent.com/GuillaumeBAUD-coder/open-math-agents/$oma_rev/$rel"
+  mkdir -p "$(dirname "$dest")"
+  if [[ -f "$dest" && "$(git hash-object "$dest")" == "$hash" ]]; then return; fi
+  part="$dest.part"
+  printf 'lemora: fetching %s (verified blob)\n' "$rel" >&2
+  for attempt in 1 2 3 4; do
+    if [[ -f "$part" && "$(git hash-object "$part")" == "$hash" ]]; then
+      mv -f "$part" "$dest"; return
+    fi
+    rc=0
+    curl --http1.1 --fail --location --show-error --progress-bar --connect-timeout 30 --speed-time 60 --speed-limit 1 --continue-at - --output "$part" "$url" || rc=$?
+    if [[ -f "$part" && "$(git hash-object "$part")" == "$hash" ]]; then
+      mv -f "$part" "$dest"; return
+    fi
+    if [[ "$rc" == 33 || "$rc" == 0 || "$rc" == 22 ]]; then
+      # A server may reject Range requests, or the completed file may have a wrong hash.
+      # Restart this one file only, not the rest of the workspace.
+      rm -f -- "$part"
+    fi
+    printf 'lemora: file not yet verified (%s/4): %s\n' "$attempt" "$rel" >&2
+    if [[ "$attempt" != 4 ]]; then sleep "$((attempt * 3))"; fi
+  done
+  die "download failed: $rel; rerun to reuse completed files"
+}
+browse() { fetch_oma data/catalog.json; }
+checker_files() {
+  local rel
+  for rel in data/placeholders.json tools/check.sh tools/lint.py tools/oma_audit.lean; do
+    fetch_oma "$rel"
+  done
+}
 checkout_pin() {
   local dest="$1" url="$2" rev="$3"
   [[ "$rev" =~ ^[0-9a-f]{40}$ ]] || die "invalid commit pin: $rev"
@@ -27,33 +72,40 @@ checkout_pin() {
     return
   fi
   [[ -z "$(git -C "$dest" status --porcelain)" ]] || die "checkout has changes: $dest"
-  git -C "$dest" fetch --depth=1 --filter=blob:none origin "$rev"
+  if ! git -C "$dest" cat-file -e "$rev^{commit}" 2>/dev/null; then
+    retry git -C "$dest" -c http.version=HTTP/1.1 fetch --depth=1 origin "$rev"
+  fi
   git -C "$dest" checkout --detach "$rev"
 }
 require_prepared() {
   [[ -f "$oma/data/catalog.json" && -f "$fc/lean-toolchain" ]] || die "run lemora prepare first"
-  [[ "$(git -C "$oma" rev-parse HEAD)" == "$oma_rev" ]] || die "OMA revision mismatch"
+  [[ "$(git hash-object "$oma/data/catalog.json")" == "$(jq -er '.files["data/catalog.json"]' "$manifest")" ]] || die "OMA catalogue hash mismatch"
   [[ "$(git -C "$fc" rev-parse HEAD)" == "$(fc_rev)" ]] || die "Formal Conjectures revision mismatch"
 }
 prepare() {
   mkdir -p "$work"
-  checkout_pin "$oma" "$(jq -er .oma.url "$config")" "$oma_rev"
+  browse
+  checker_files
+  printf 'lemora: preparing Formal Conjectures checkout\n' >&2
   checkout_pin "$fc" "$(jq -er .formalConjectures.url "$config")" "$(fc_rev)"
   require_prepared
-  (cd "$fc"; elan toolchain install "$(cat lean-toolchain)"; lean --version; lake --version)
+  (cd "$fc"; retry elan toolchain install "$(cat lean-toolchain)"; lean --version; lake --version)
 }
 smoke() {
   require_prepared
   (cd "$fc"; lean "$root/tests/Smoke.lean")
 }
 case "${1:-help}" in
+  browse) browse ;;
   prepare) prepare ;;
   setup)
     prepare
-    (cd "$fc"; lake exe cache get)
+    printf 'lemora: preparing Mathlib cache (large download)\n' >&2
+    (cd "$fc"; retry lake exe cache get)
     smoke
     (cd "$fc"; lake env lean "$root/tests/MathlibSmoke.lean")
     ;;
+  cache) shift; require_prepared; (cd "$fc"; retry lake exe cache get "$@") ;;
   smoke) smoke ;;
   mathlib-smoke) require_prepared; (cd "$fc"; lake env lean "$root/tests/MathlibSmoke.lean") ;;
   doctor)
@@ -66,14 +118,14 @@ case "${1:-help}" in
     else printf 'Upstream not prepared. Run lemora prepare.\n'; fi
     ;;
   catalog)
-    require_prepared
+    browse
     kind="${2:-open}"
     jq -r --arg kind "$kind" '[.problems[] | select($kind == "any" or .kind == $kind) | {id, title, kind, difficulty}] | sort_by(.difficulty // 999) | .[] | [.id, .kind, (.difficulty // "unknown"), .title] | @tsv' "$oma/data/catalog.json"
     ;;
   brief)
     id="${2:-}"
     [[ "$id" =~ ^[A-Za-z0-9_.-]+$ ]] || die "usage: lemora brief ID"
-    curl --fail --silent --show-error --location --max-time 60 "$OMA_SITE/p/$id/agent.txt"
+    curl --http1.1 --fail --silent --show-error --location --retry 3 --connect-timeout 20 --max-time 120 "$OMA_SITE/p/$id/agent.txt"
     ;;
   lean)
     require_prepared
@@ -83,9 +135,12 @@ case "${1:-help}" in
     ;;
   check)
     require_prepared
-    [[ $# == 2 ]] || die "usage: lemora check submissions/{proofs,reductions,statements}/ID.lean"
+    [[ $# == 2 ]] || die "usage: lemora check submissions/proofs/ID.lean"
     rel="${2#submissions/}"
-    [[ "$2" == "submissions/$rel" && "$rel" =~ ^(proofs|reductions|statements)/[A-Za-z0-9_.-]+\.lean$ ]] || die "invalid submission path"
+    [[ "$2" == "submissions/$rel" && "$rel" =~ ^proofs/[A-Za-z0-9_.-]+\.lean$ ]] || die "invalid submission path"
+    id="$(basename "$rel" .lean)"
+    jq -e --arg id "$id" 'any(.problems[]; .id == $id)' "$oma/data/catalog.json" >/dev/null || die "lightweight checker supports direct catalogue proofs only; use the official full checker for statements and reductions"
+    checker_files
     src="$root/submissions/$rel"
     [[ -f "$src" && ! -L "$src" ]] || die "missing regular candidate: $src"
     cd "$oma"
@@ -97,15 +152,17 @@ case "${1:-help}" in
     ;;
   help|-h|--help)
     cat <<'EOF'
-lemora prepare        Fetch pinned upstreams and exact Lean toolchain (no Mathlib cache)
+lemora browse         Download only the pinned Lean catalogue (~3.6 MB)
+lemora prepare        Download minimal checker, Formal Conjectures and exact Lean toolchain (no Mathlib cache)
 lemora setup          Prepare, fetch Mathlib cache, run both smoke tests
 lemora doctor         Print environment and upstream versions
+lemora cache [MODULE...] Fetch Mathlib cache (optional module targets)
 lemora smoke          Verify core Lean
 lemora mathlib-smoke  Verify Mathlib
 lemora catalog [kind] List pinned catalogue (open, known, any); status may be stale
 lemora brief ID       Read a live problem brief without acquiring a lease
 lemora lean FILE      Compile a local research file in the Formal Conjectures environment
-lemora check PATH     Stage a candidate temporarily and run the official checker
+lemora check PATH     Check a direct catalogue proof using the pinned official checker
 EOF
     ;;
   *) die "unknown command: $1" ;;

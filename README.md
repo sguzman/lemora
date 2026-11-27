@@ -8,11 +8,14 @@ The workspace is independent of the upstream submission repository.
 ```sh
 git clone https://github.com/sguzman/lemora.git
 cd lemora
-nom develop -c lemora doctor
+nom develop -c lemora browse
+nom develop -c lemora catalog open
 nom develop -c lemora prepare
 nom develop -c lemora smoke
 nom develop -c lemora setup
 ```
+
+Browse needs only the pinned 3.6 MB catalogue; live briefs need no local catalogue or Lean. The old .workspace/oma checkout is left untouched and no longer used. Downloads are individually hash-checked, with retry and partial-file resume where the server supports it. Completed files are reused.
 
 The last command downloads the pinned Mathlib cache and may require several GB of disk
 space and a reliable connection. Re-running it reuses the local cache. No global
@@ -39,7 +42,7 @@ See [problem selection](research/SELECTION.md), [state](STATE.md),
 The catalog is a pinned snapshot; check current briefs and upstream status
 before committing to a target. No lease or submission is automatic.
 
-Local upstream checkouts and toolchain live under .workspace/ and are ignored.
+Local upstream files, checkouts and toolchain live under .workspace/ and are ignored.
 Keep original notes, proof attempts and experiment results in this repo.
-The official checker is the authority for candidate acceptance; a local Lean
+The lightweight checker supports direct catalogue proofs only. Reductions, newly formalized statements, and proofs of reduction steps require the full upstream checker and relevant data. The official checker is the authority for candidate acceptance; a local Lean
 compile alone does not establish a valid submission or a new mathematical result.

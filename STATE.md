@@ -25,3 +25,7 @@ Goal: reproducible Lean research environment and eventual contribution to Left t
 6. Only when explicitly approved, create/use an upstream fork and follow the live protocol.
 
 Stop at a human decision or a verified completion; do not manufacture extra work.
+
+## Low-bandwidth recovery — 2026-11-27
+
+Local Nix shell succeeded; OMA full checkout failed with HTTP/2 reset and early EOF. The pinned OMA tree contains ~312 MB of file contents. Replaced checkout with hash-verified individual files (~3.63 MB total) and catalogue-only browse. Old partial checkout retained. Direct catalogue proofs only for lightweight checking; full submission checks and reductions require the official full repo. Formal Conjectures, Lean and Mathlib still need downloads; retries added, completed files reused where supported. Runtime and resume behavior pending CI/local verification.

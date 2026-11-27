@@ -15,3 +15,5 @@
   Update STATE.md with evidence, commit IDs or links, failures, pending work, and the
   next concrete step. Do not claim CI or local QA passed without evidence.
 - Report concise progress, linked commits/CI, and whether human QA is required.
+
+- Low-bandwidth policy: browse first; reuse verified local data, show transfer progress, use bounded retries, and avoid unnecessary full-repo downloads. Do not delete partial user checkouts.
