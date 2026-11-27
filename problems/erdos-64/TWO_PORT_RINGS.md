@@ -48,3 +48,5 @@ CI pending. Next: exploit the necessary modular and ratio
 constraints to screen two-port blocks derived from edge deletions
 and structural decomposition; prioritize proof-based exclusions
 rather than brute force below known cubic frontier.
+
+Verification update: CI 46080713688 succeeded (18 Rust tests and 13 Lean supporting lemmas). Full graph construction remains informal. See RING_SUMSETS.md for complementary cutoff.

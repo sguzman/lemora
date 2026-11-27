@@ -181,3 +181,60 @@ fn cyclic_path_composition_controls(){
         }
     }
 }
+
+fn gcd(mut a:usize,mut b:usize)->usize{
+    while b!=0{(a,b)=(b,a%b);}
+    a
+}
+// Exact iterated sumset for bounded synthetic controls.
+fn sumset_step(old:&[bool],a:&[usize])->Vec<bool>{
+    let mut out=vec![false;old.len()+a.iter().max().unwrap()];
+    for (i,&v) in old.iter().enumerate(){
+        if v{for &j in a{out[i+j]=true;}}
+    }
+    out
+}
+#[test]
+fn sumset_saturation_controls(){
+    // All normalized subsets of [0,D] containing endpoints, gcd=1.
+    // At most 255 subsets per D, no graph existence claim.
+    for d in 1..=9usize{
+        for mask in 0..(1usize<<(d-1)){
+            let mut a=vec![0,d];
+            a.extend((1..d).filter(|&i|mask&(1<<(i-1))!=0));
+            if a.iter().copied().fold(0,gcd)!=1{continue;}
+            let c=d*(d-1);
+            let mut sums=vec![true];
+            for m in 1..=2*d+5{
+                sums=sumset_step(&sums,&a);
+                if m*d>=2*c{
+                    assert!((c..=m*d-c).all(|i|sums[i]));
+                }
+            }
+        }
+    }
+}
+#[test]
+fn broad_ring_cutoff_controls(){
+    // A is a shifted terminal spectrum, synthetically chosen.
+    for a in 2..=6usize{
+        for b in 2*a+1..=2*a+4{
+            for middle in a+1..b{
+                let d=gcd(b-a,middle-a);
+                if !d.is_power_of_two()||a%d!=0{continue;}
+                let width=(b-a)/d;
+                let c=width*(width-1);
+                let m=(3*d*c).div_ceil(b-2*a).max(3);
+                let norm=[0,(middle-a)/d,width];
+                let mut sums=vec![true];
+                for _ in 0..m{sums=sumset_step(&sums,&norm);}
+                let lo=m*a+d*c;
+                let hi=m*b-d*c;
+                assert!(hi>=2*lo);
+                let p=lo.next_power_of_two();
+                assert!(p>=4&&p<=hi&&p%d==0);
+                assert!(sums[(p-m*a)/d]);
+            }
+        }
+    }
+}
