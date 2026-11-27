@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: 46076194553 Rust succeeded; Lean pending. Adversarial search (CLEBSCH_ADVERSARIAL.md) found strict failure of optimized matching sides even with alpha<2/5 and rho>0.1752; unrestricted exact oracle still certifies. Regression committed, CI pending. Next: collect CI, explore broader low-degree support witness classes with negative control or reassess #128 direction; audit prior art before novelty claims. No full weighted theorem or breakthrough.
+2. Active #128: low-degree support classification (CLEBSCH_LOW_DEGREE.md). Exact exploratory 26 maximal degree-one supports and 322 degree-two; degree-two cost 409 recovers adversarial case (global 387). Rust regressions committed; collect CI 46076194553, 46076322484 and latest. Next: efficient parametric optimizer for degree-two supports and targeted universal-class falsification; reassess direction if no credible full theorem. No novelty claim; breakthrough stop remains active.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

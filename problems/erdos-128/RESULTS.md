@@ -53,3 +53,5 @@ Clebsch screening: primary structural regimes reviewed, five matching partitions
 Optimized matching-side exact formula: all 10000 sparse sample vectors pass in JS; all seven original failures already satisfy published high-independence bound. Rust reproduction and Lean pair lemma queued. See CLEBSCH_OPTIMIZED.md. No full weighted theorem or novelty claim.
 
 Adversarial Clebsch search found a strict counterexample to optimized matching sides (524.5 > N²/50, N=161); unrestricted optimum 387. Exact JS enumeration, Rust independent regression pending. See CLEBSCH_ADVERSARIAL.md. Not a counterexample to #128.
+
+Low-degree support audit: degree-one maximal supports 26 (ten parity and sixteen independent), degree-two 322. Degree-two exact restricted cost 409 on adversarial weighting vs 524.5 degree one and 387 global. JS exact enumeration, Rust reproduction pending. See CLEBSCH_LOW_DEGREE.md.

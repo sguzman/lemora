@@ -147,3 +147,78 @@ fn adversarial_matching_side_failure(){
     assert!(witness.iter().zip(doubled).all(|(&x,y)|x<=y));
     assert_eq!(super::weighted::cost(&g,&witness),1548);
 }
+
+fn degree_valid(g:&Graph,m:u64,d:u32)->bool{
+    (0..16).all(|i|m&(1<<i)==0||(m&g.adj[i]).count_ones()<=d)
+}
+fn maximal_supports(g:&Graph,d:u32)->(usize,Vec<u64>){
+    let valid:Vec<_>=(0..65536u64).map(|m|degree_valid(g,m,d)).collect();
+    let maximal=(0..65536u64).filter(|&m|valid[m as usize]&&
+        (0..16).all(|i|m&(1<<i)!=0||!valid[(m|(1<<i)) as usize])).collect();
+    (valid.iter().filter(|&&b|b).count(),maximal)
+}
+#[test]
+fn classify_low_degree_supports(){
+    let g=graph();
+    let (n,s)=maximal_supports(&g,1);
+    assert_eq!((n,s.len()),(2143,26));
+    let mut expected=vec![];
+    for m in MASKS{for b in 0..2{
+        expected.push((0..16).filter(|&i|parity(i&m)==b).fold(0u64,|s,i|s|(1<<i)));
+    }}
+    // The remaining maximal degree-one supports are open neighborhoods.
+    expected.extend(g.adj.iter().copied());
+    expected.sort_unstable();expected.dedup();
+    assert_eq!(s,expected);
+    let (n,s)=maximal_supports(&g,2);
+    assert_eq!((n,s.len()),(8007,322));
+    assert_eq!([4,6,8].map(|k|s.iter().filter(|m|m.count_ones()==k).count()),[40,192,90]);
+    // Every edge's compatible vertices lie in its matching parity side.
+    for (h,m) in GENS.into_iter().zip(MASKS){
+        for i in 0..16{
+            let j=i^h;
+            let side=(0..16).filter(|&u|parity(u&m)==parity(i&m))
+                .fold(0u64,|s,u|s|(1<<u));
+            assert_eq!(side,((!(g.adj[i]|g.adj[j]))&65535)|(1<<i)|(1<<j));
+        }
+    }
+}
+#[test]
+fn degree_two_support_recovers_adversarial_case(){
+    let g=graph();
+    let w=[24,0,14,4,4,0,0,8,20,2,27,26,0,2,4,26].map(|x|2*x);
+    let n=161;
+    let (_,supports)=maximal_supports(&g,2);
+    let mut best=u64::MAX;
+    for s in supports{
+        let cap:Vec<u64>=(0..16).map(|i|if s&(1<<i)!=0{w[i]}else{0}).collect();
+        // Sum of capacities need not equal original total; enumerate a
+        // fixed target n explicitly, not half the restricted total.
+        if cap.iter().sum::<u64>()<n{continue;}
+        let mut m=s;
+        loop{
+            let mut x:Vec<u64>=(0..16).map(|i|if m&(1<<i)!=0{cap[i]}else{0}).collect();
+            let used=x.iter().sum::<u64>();
+            if used<=n{
+                let rem=n-used;
+                if rem==0{best=best.min(super::weighted::cost(&g,&x));}
+                else{for i in 0..16{
+                    if m&(1<<i)==0&&rem<=cap[i]{
+                        x[i]=rem;best=best.min(super::weighted::cost(&g,&x));x[i]=0;
+                    }
+                }}
+            }
+            if m==0{break;}
+            m=(m-1)&s;
+        }
+    }
+    assert_eq!(best,1636);
+    let x=[13,0,28,0,0,0,0,16,40,0,0,52,0,4,8,0];
+    let support=x.iter().enumerate().filter(|(_,v)|**v>0)
+        .fold(0u64,|s,(i,_)|s|(1<<i));
+    assert!(degree_valid(&g,support,2));
+    assert_eq!(x.iter().sum::<u64>(),n);
+    assert!(x.iter().zip(w).all(|(&v,c)|v<=c));
+    assert_eq!(super::weighted::cost(&g,&x),best);
+    assert!(50*best<=4*n*n);
+}
