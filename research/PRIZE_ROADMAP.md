@@ -107,3 +107,5 @@ Machine-readable state: [prize-queue.json](prize-queue.json). Active research st
 See [RESEARCH_POLICY.md](RESEARCH_POLICY.md) for the owner's clarification on broad autonomy, sustained research, Lean and LaTeX milestone outputs, and the meaning of parking. This policy supersedes any earlier hard pass cap.
 
 2026-11-27: #128 parked after sustained campaign. Petersen results are known consequences; arbitrary Clebsch weights remain unresolved. See [campaign review](../problems/erdos-128/CAMPAIGN_REVIEW.md). #64 is next pending activation audit.
+
+2026-11-27: #64 activated for mathematical screening; original prize offer and polarity remain unverified. See [literature dossier](../problems/erdos-64/RESEARCH.md).
