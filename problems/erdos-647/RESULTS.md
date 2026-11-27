@@ -17,3 +17,5 @@ Pass 1: [modular audit](MODULAR_AUDIT.md). Independent enumeration reproduced
 96 residue classes conditional on prior forcing lemmas. New Rust regression
 written, not yet CI-verified. £25 is offered for a positive example; finite
 exclusion does not qualify. No new solution.
+
+Pass 2: [constructive audit](CONSTRUCTIVE_AUDIT.md). Parked after two passes; no new witness or eligible result. Lean setup/check/artifact steps passed on first job, final job and exact axiom logs pending.

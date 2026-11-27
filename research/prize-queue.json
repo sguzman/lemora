@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-27",
-  "active": "Erdos647.erdos_647",
+  "active": "Erdos7.erdos_7",
   "policy": "One active campaign; rotate after bounded research passes if no credible next step; no paid compute, public submission or prize contact without explicit approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -21,12 +21,16 @@
         "score": 60,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Modular obstructions, divisor lower bounds, certified intervals",
       "caveat": "A reported search through 10^22 makes naive enumeration inappropriate; verify literature and offer polarity.",
       "source": "https://lefttosolve.com/p/Erdos647.erdos_647",
       "original": "https://www.erdosproblems.com/647",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "parked": "2026-11-27",
+      "reason": "Two research passes: published sieve reproduced; constructive prime-cofactor finite-window method lacks a full-tail guarantee and effective simultaneous prime search. Prize explicitly rewards an example; no credible new witness route.",
+      "revisit": "New effective construction or rigorous full-window certification beyond existing frontier.",
+      "evidence": "problems/erdos-647/CONSTRUCTIVE_AUDIT.md"
     },
     {
       "rank": 2,
@@ -37,16 +41,17 @@
         "currency": "USD",
         "amount": 25,
         "group": "erdos-7",
-        "status": "advertised_not_guaranteed"
+        "status": "advertised_not_guaranteed",
+        "condition": "Erdos $25 for nonexistence proof; historical Selfridge $300 for first explicit example, current payment availability unconfirmed."
       },
       "difficulty": {
         "source": "lefttosolve",
         "score": 61,
         "max": 100
       },
-      "status": "queued",
+      "status": "active",
       "approach": "Exact-cover/SAT constructions, CRT and prime-factor constraints",
-      "caveat": "A finite covering would suffice; reproduce known restrictions before searching.",
+      "caveat": "Explicit construction and nonexistence have different historical awards; verify current terms. Recent preprint claims 45 divides LCM and minimum modulus <=9; audit before relying on it.",
       "source": "https://lefttosolve.com/p/Erdos7.erdos_7",
       "original": "https://www.erdosproblems.com/7",
       "checked": "2026-11-27"

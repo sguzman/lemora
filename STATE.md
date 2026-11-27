@@ -2,7 +2,7 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 remains active. Queue created at owner's request; activation of later candidates follows the roadmap when the owner directs the agent to execute the queue. No other campaign started by roadmap creation.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 parked after two passes, #7 active. Owner directed queue execution on 2026-11-27.
 
 ## Current checkpoint
 
@@ -11,23 +11,25 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Selected Erdős #647 with owner approval; no lease acquired, no external submission.
+- Erdős #647 parked, #7 active under authorized queue rotation; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
 
 ## Next steps (ordered)
 
-1. Inspect pending Lean job 140745053265 in run 46070206641 and new modular test CI; record exact pins and axioms. Rust reference job passed four tests and scan to 10^6.
-2. Pass 1 modular audit: reproduced 96 classes independently; see MODULAR_AUDIT.md. 55 closures/41 open reported but not independently proved. Prize specifically requires a witness.
-3. Pass 2: audit constructive prime-cofactor finite-window approach and assess whether it can extend to a full witness. If no credible next step, park #647 under roadmap and activate #7. Do not repeat retired sieve lanes.
-4. Explore computational frontier only if justified by a new method.
-5. Apply prize roadmap checkpoint/rotation policy when executing the queue. Persist queue and dossier state.
-6. Only when explicitly approved, follow live upstream submission protocol or contact award administrators.
+1. Collect final CI evidence for parked #647: runs 46070206641 and 46070488526.
+   First Lean job's Mathlib setup, lemma check and artifact steps succeeded as
+   of this checkpoint; job final status and exact axiom output pending.
+2. Active #7: read problems/erdos-7/README.md, audit recent literature and
+   build exact finite covering verifier with independent tests. Do not repeat
+   existing LCM<=10000 exclusions as a novelty claim.
+3. Pursue one targeted proof or construction approach under bounded roadmap
+   research passes; park if no credible next step. Record award polarity.
+4. Update queue, dossiers, CI evidence and state. No external submission,
+   award contact or spending without explicit approval.
 
-Active dossier: problems/erdos-647/README.md and RESULTS.md. Owner authorized remote
-research/CI while local setup downloads. No dependency on local setup for research.
-No new mathematical result yet. Report prior work separately from our results.
+No new mathematical solution or award. Remote research is independent of local setup.
 
 ## Low-bandwidth recovery — 2026-11-27
 

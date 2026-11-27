@@ -2,7 +2,8 @@ name: Erdos 647
 on:
   push:
     paths:
-      - 'problems/erdos-647/**'
+      - 'problems/erdos-647/search/**'
+      - 'problems/erdos-647/**/*.lean'
       - 'flake.nix'
       - 'flake.lock'
       - 'scripts/lemora.sh'
