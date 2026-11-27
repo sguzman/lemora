@@ -25,7 +25,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
-4. Active #470(i): interval Rust 15/15 passed (46083669788); final Lean pending. EXCESS_TWO_AUDIT.md identifies established near-perfect literature; technical manuscript committed, compilation queued. No credible distinct route or new frontier. Next: verify final Lean and manuscript, park #470(i) with review and activate #1052 after audit.
+4. Active #470(i): final Rust 15/15 and all 10 scalar Lean lemmas passed (46083669788). EXCESS_TWO_AUDIT.md and manuscript committed; manuscript CI 46083873915 still running. #1052 pre-activation audit persisted in problems/erdos-1052/RESEARCH.md. Next: collect manuscript CI, park #470(i), activate #1052 and implement verifier; no new solution.
 5. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
