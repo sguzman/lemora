@@ -7,6 +7,8 @@ mod region;
 mod convex;
 #[cfg(test)]
 mod exceptional;
+#[cfg(test)]
+mod two_exceptions;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]

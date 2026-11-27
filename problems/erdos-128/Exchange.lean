@@ -103,3 +103,43 @@ theorem petersen_light (a b d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
 #print axioms petersen_heavy
 #print axioms petersen_light
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+
+/-- The heavier exceptional part can supply the remaining half mass. -/
+theorem two_heavy_capacity (a b c : ℝ) (hb : 0 ≤ b)
+    (hc : 0 ≤ c) (hbc : c ≤ b) :
+    0 ≤ (8*a+b+c)/2 - 4*a ∧ (8*a+b+c)/2 - 4*a ≤ b := by
+  constructor <;> linarith
+
+theorem two_heavy_cost (a b c : ℝ) (ha : 0 ≤ a)
+    (h : 2*a ≤ b+c) : 50*(2*a^2) ≤ (8*a+b+c)^2 := by
+  have h1 := mul_nonneg ha (sub_nonneg.mpr h)
+  nlinarith [sq_nonneg (b+c-2*a)]
+
+theorem two_light_cost (a b c d : ℝ) (ha : 0 ≤ a)
+    (h : b+c ≤ 2*a) (hd : 2*a-b-c ≤ 2*d) :
+    50*(2*a^2-a*d) ≤ (8*a+b+c)^2 := by
+  have h1 := mul_nonneg ha (sub_nonneg.mpr h)
+  have h2 := mul_nonneg ha (sub_nonneg.mpr hd)
+  nlinarith [sq_nonneg (2*a-b-c)]
+
+/-- Petersen edge list in ascending two-subset bitmask order. -/
+def twoExceptionalEdges : List (Nat × Nat) :=
+  [(0,5),(0,8),(0,9),(1,4),(1,7),(1,9),(2,3),(2,6),(2,9),
+   (3,7),(3,8),(4,6),(4,8),(5,6),(5,7)]
+
+def supportEdges (s : List Nat) : List (Nat × Nat) :=
+  twoExceptionalEdges.filter (fun p => s.contains p.1 && s.contains p.2)
+
+theorem two_exception_supports :
+    supportEdges [0,1,2,3,4] = [(1,4),(2,3)] ∧
+    supportEdges [1,2,6,7,8] = [(1,7),(2,6)] ∧
+    supportEdges [0,2,3,4,7] = [(2,3),(3,7)] ∧
+    supportEdges [2,4,5,7,8] = [(4,8),(5,7)] := by decide
+
+#print axioms two_heavy_capacity
+#print axioms two_heavy_cost
+#print axioms two_light_cost
+#print axioms two_exception_supports
+end Lemora.Erdos128

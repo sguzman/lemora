@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Sparse halves in Petersen blow-ups with two exceptional parts}
+\author{Lemora research project}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit half-set witnesses for Petersen blow-ups with eight
+equal parts and two arbitrary parts, for both adjacency types.
+This internal research draft has no established novelty claim.
+\end{abstract}
+\begin{theorem}
+A Petersen blow-up with eight independent parts of size $a$ and two
+exceptional parts of sizes $b,c$, for nonnegative integers $a,b,c$,
+contains a set of $\lfloor(8a+b+c)/2\rfloor$ vertices inducing at
+most $(8a+b+c)^2/50$ edges. The corresponding real weighted
+statement holds with exactly half of the total mass.
+\end{theorem}
+\begin{proof}
+By relabelling assume $b\ge c$. Label the vertices by ascending
+two-element binary masks on a five-element ground set, joining disjoint
+pairs. The symmetric group on this ground set is transitive on ordered
+adjacent pairs and ordered distinct nonadjacent pairs. The exceptions
+can thus be placed at $0$ and $5$ (adjacent), or $0$ and $1$ (nonadjacent).
+Write $N=8a+b+c$, and let $k=\lfloor N/2\rfloor$ in the integer case
+and $k=N/2$ in the real case.
+
+For $b+c\ge2a$, use all four ordinary parts of the heavy support
+listed below, and mass $k-4a$ of part zero. This mass is in $[0,b]$.
+The exceptional part is isolated in this support and the two ordinary
+edges give cost $2a^2\le N^2/50$.
+
+For $b+c<2a$, take all five ordinary parts of the light support
+and remove $d=5a-k$ from the trim part. We have $0\le d\le a$.
+The trim part meets exactly one of the two induced edges.
+The cost is $2a^2-ad$. Set $\delta=2a-b-c\ge0$.
+Since $2d\ge\delta$,
+\[
+N^2-50(2a^2-ad)\ge\delta^2+5a\delta\ge0.
+\]
+The support data are as follows; direct inspection of disjointness
+adjacency verifies the stated edge counts.
+\[
+\begin{array}{c|c|c|c}
+\text{Pair}&\text{Heavy support}&\text{Light support}&\text{Trim}\\\hline
+\text{Adjacent}&0,1,2,3,4&1,2,6,7,8&1\\
+\text{Nonadjacent}&0,2,3,4,7&2,4,5,7,8&4
+\end{array}
+\]
+\end{proof}
+\paragraph{Scope.} This extends the one-exceptional-part note. It is not a
+solution of Erd\H{o}s problem 128. Compare weighted stability and
+structural results in \cite{NY,R}. Full graph-level Lean formalization
+and literature comparison remain outstanding. The accompanying Rust
+and scalar Lean checks were written with AI assistance; the source
+and verification instructions are in \texttt{TWO\_EXCEPTIONS.md}.
+\begin{thebibliography}{9}
+\bibitem{NY} S. Norin and L. Yepremyan, Sparse halves in dense
+triangle-free graphs, arXiv:1311.5818.
+\bibitem{R} A. A. Razborov, More about sparse halves in triangle-free
+graphs, arXiv:2104.09406.
+\end{thebibliography}
+\end{document}
