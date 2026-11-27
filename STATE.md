@@ -25,7 +25,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
-4. Active #470(i): CI 46083300025 passed both jobs. BASE_SEARCH.md records exact BigInt reference feasibility run: k=4 excluded by known weak bound; k=5,6,7 inconclusive on 50k node / 1M prime-probe caps, no witness. Checked Rust replication queued. Next: distinct odd-core construction or park if no credible route; no solution.
+4. Active #470(i): base search Rust passed 13 tests; Lean pending. CORE_INTERVALS.md gives conditional exclusion of all small-excess prime extensions except gap 2 for centrally saturated odd deficient cores (d>=2, q>=5), plus propagation criterion. New controls and scalar Lean checks queued. Next: audit gap-2 literature and assess credible distinct route or park #470(i). No witness, no confirmed novelty.
 5. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

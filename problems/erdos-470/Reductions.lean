@@ -90,3 +90,22 @@ theorem product_loss (x y : ℤ) :
 
 #print axioms product_loss
 end Lemora.Erdos470
+
+namespace Lemora.Erdos470
+
+/-- Central interval contains boundary gaps at deficiency >=3. -/
+theorem boundary_interval_large_deficiency (t d q g : ℕ)
+    (hd : 3≤d) (hq : 5≤q) (hg : 3≤g) (hsmall : g<q)
+    (he : 2*t=d*(q-1)+g) : g+3≤t := by
+  have hm : 3*(q-1) ≤ d*(q-1) := Nat.mul_le_mul_right (q-1) hd
+  omega
+
+/-- Deficiency two and odd core and prime: a gap >=3 is >=6. -/
+theorem boundary_interval_deficiency_two (m t q g : ℕ)
+    (hm : m=t+2) (hmOdd : m%2=1) (hqOdd : q%2=1)
+    (he : m+t=2*q+g) (hg : 3≤g) (hsmall : g<q) :
+    g+3≤t := by omega
+
+#print axioms boundary_interval_large_deficiency
+#print axioms boundary_interval_deficiency_two
+end Lemora.Erdos470

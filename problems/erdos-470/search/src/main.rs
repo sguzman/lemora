@@ -397,3 +397,60 @@ mod finite_branch_controls {
 
 #[cfg(test)]
 mod base_search;
+
+#[cfg(test)]
+mod core_intervals{
+    fn proper_sums(n:usize)->Vec<bool>{
+        let ds:Vec<_>=(1..n).filter(|&d|n%d==0).collect();
+        let mut a=vec![false;ds.iter().sum::<usize>()+1];
+        a[0]=true;
+        for d in ds{for i in (d..a.len()).rev(){a[i]|=a[i-d];}}
+        a
+    }
+    fn property(a:&[bool])->bool{
+        a.len()>=7&&a[3..a.len()-3].iter().all(|&x|x)
+    }
+    #[test]
+    fn interval_propagation_controls(){
+        let a=proper_sums(315);
+        assert_eq!(a.len()-1,309);
+        assert!(property(&a));
+        for q in [107,109,113,127,131,137,139,149,151]{
+            assert!(2*q<=309-5&&315<=(q+1)*309-5);
+            let n=315*q;
+            let b=proper_sums(n);
+            assert_eq!(b.len()-1,315+(q+1)*309);
+            assert!(property(&b));
+            assert!(b.len()-1<n);
+        }
+        assert!(!proper_sums(98595)[630]);
+    }
+    #[test]
+    fn boundary_gap_reduction_controls(){
+        for m in (3..=199usize).step_by(2){
+            let p=proper_sums(m);
+            if !property(&p){continue;}
+            let t=p.len()-1;
+            if t+2>m{continue;}
+            let d=m-t;
+            for q in [5,7,11,13,17,19,23,29,31,37,41,43,47]{
+                if m%q==0||m+t<=d*q{continue;}
+                let g=m+t-d*q;
+                if g>=q{continue;}
+                if g>=3{assert!(g<=t-3&&p[g]);}
+                assert_eq!(proper_sums(m*q)[g],g!=2);
+            }
+        }
+        // Arithmetic implication, independent of whether m is a real core.
+        for m in (3..=199usize).step_by(2){
+            for d in 2..m{
+                let t=m-d;
+                for q in (5..=199usize).step_by(2){
+                    if m+t<=d*q{continue;}
+                    let g=m+t-d*q;
+                    if g>=3&&g<q{assert!(g+3<=t);}
+                }
+            }
+        }
+    }
+}
