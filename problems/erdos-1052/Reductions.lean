@@ -57,3 +57,21 @@ theorem even_cut_order (i o q s : ℚ)
 #print axioms odd_cut_order
 #print axioms even_cut_order
 end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+
+/-- If the base is 1 modulo an odd modulus, its powers plus one
+cannot be divisible by that modulus. Arithmetic version. -/
+theorem minus_one_not_one (r x : ℕ) (hr : 3≤r) (hx : x%r=1) :
+    (x+1)%r=2 := by
+  rw [Nat.add_mod, hx]
+  have h1 : 1%r=1 := Nat.mod_eq_of_lt (by omega)
+  rw [h1]
+  exact Nat.mod_eq_of_lt (by omega)
+
+theorem valuation_nonmonotone_control :
+    (4:ℕ)%4=0 ∧ (10:ℕ)%4≠0 := by decide
+
+#print axioms minus_one_not_one
+#print axioms valuation_nonmonotone_control
+end Lemora.Erdos1052

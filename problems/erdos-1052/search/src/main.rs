@@ -162,3 +162,61 @@ mod dependency {
         }
     }
 }
+
+#[cfg(test)]
+mod order_constraints {
+    use super::*;
+    fn order(p:u128,r:u128)->u128 {
+        assert!(p%r!=0);
+        let mut x=p%r;let mut k=1;
+        while x!=1 {x=x*(p%r)%r;k+=1;assert!(k<r);}
+        k
+    }
+    fn modular_power(p:u128,e:u32,r:u128)->u128{
+        let mut x=1;for _ in 0..e{x=x*(p%r)%r;}x
+    }
+    #[test]
+    fn exact_order_criterion(){
+        let primes:Vec<_>=(3..=97).filter(|&p|prime(p,&mut 1000)==Some(true)).collect();
+        for &p in &primes{for &r in &primes{
+            if p==r{continue;}
+            let o=order(p,r);
+            for e in 1..=24{
+                let yes=modular_power(p,e,r)==r-1;
+                assert_eq!(yes,o%2==0&&(e as u128)%(o)==o/2);
+                if yes{
+                    assert_eq!(o.trailing_zeros(),e.trailing_zeros()+1);
+                    assert!(r.trailing_zeros()==0);
+                    assert!((r-1).trailing_zeros()>e.trailing_zeros());
+                }
+            }
+        }}
+    }
+    #[test]
+    fn invalid_closure_controls(){
+        // Odd r | p-1 does not imply r | p^e+1.
+        assert_eq!((7u128-1)%3,0);
+        for e in 1..=20{assert_eq!(modular_power(7,e,3),1);}
+        // Increasing an exponent does not preserve outgoing valuations.
+        assert_eq!((3u128+1).trailing_zeros(),2);
+        assert_eq!((3u128.pow(2)+1).trailing_zeros(),1);
+        assert_eq!((5u128+1)%3,0);
+        assert_ne!((5u128.pow(2)+1)%3,0);
+        // n=90 is a real solution with e_3=2, not e_3=1.
+        assert_eq!(product_verify(&[(2,1),(3,2),(5,1)],1000),Outcome::Perfect);
+    }
+    #[test]
+    fn known_edge_order_constraints(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let fs=factor(n,&mut 2_000_000).unwrap();
+            for &(p,e) in &fs{
+                for (r,_) in factor(p.pow(e)+1,&mut 2_000_000).unwrap(){
+                    if r==2{continue;}
+                    let o=order(p,r);
+                    assert_eq!(o.trailing_zeros(),e.trailing_zeros()+1);
+                    assert_eq!((e as u128)%o,o/2);
+                }
+            }
+        }
+    }
+}
