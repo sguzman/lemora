@@ -26,7 +26,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
-5. Active #1052: edge-order Rust passed 7 tests; previous cut Lean parser failure corrected, CI pending. EXPONENT_DOMAINS.md gives exact simultaneous required-edge domain (odd multiples of half lcm), guaranteed successor factors and exact 2-adic contributions; new controls queued. Next: safe propagation on forced edges and assess global restrictions. No new solution or uniform bound.
+5. Active #1052: exponent-domain Rust passed 10 tests. SAFE_SUPPORT.md derives fixed-support parity classes, 2-adic budget and safe forced successor factors; no uniform bound. Earlier cut Lean replacement had not applied; actual text now replaced and checked, CI pending. Next: assess useful structural exclusions / analytic route.
 6. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

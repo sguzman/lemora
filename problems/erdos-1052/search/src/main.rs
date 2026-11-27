@@ -280,3 +280,54 @@ mod exponent_domains {
         }}}
     }
 }
+
+#[cfg(test)]
+mod safe_support{
+    use super::*;
+    // Fixed support, a specified lower valuation bound on exponents.
+    // Return a necessary set of possible v2(e), not exact exponents.
+    fn classes(p:u128,others:&[u128],slack:u32)->Vec<u32>{
+        let mut out=vec![];
+        // Odd exponent: exact v2(p+1) charge, but p+1 could be
+        // a power of two so no odd outgoing target is required.
+        if (p+1).trailing_zeros()-1<=slack{out.push(0);}
+        // Positive even exponent has an odd target r (successor
+        // is 2 mod 8 and >2), hence v2(e)<v2(r-1).
+        let max=others.iter().filter(|&&r|r!=p&&r>2)
+            .map(|&r|(r-1).trailing_zeros()).max().unwrap_or(0);
+        for j in 1..max{out.push(j);}
+        out
+    }
+    #[test]
+    fn known_support_classes(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let f=factor(n,&mut 2_000_000).unwrap();
+            let ps:Vec<_>=f[1..].iter().map(|&(p,_)|p).collect();
+            let slack=f[0].1+1-ps.len() as u32;
+            for &(p,e) in &f[1..]{
+                assert!(classes(p,&ps,slack).contains(&e.trailing_zeros()));
+            }
+        }
+    }
+    #[test]
+    fn saturated_support_obstructions(){
+        assert!(classes(3,&[3,7,11],0).is_empty());
+        assert_eq!(classes(3,&[3,5,7],0),vec![1]);
+        assert_eq!(classes(3,&[3,17],0),vec![1,2,3]);
+        assert_eq!(classes(3,&[3,17],1),vec![0,1,2,3]);
+        // Saturation in the first example does not force e=2
+        // when the possible class is v2(e)=2 or 3.
+        assert_ne!((3u128.pow(4)+1)%(3u128.pow(2)+1),0);
+    }
+    #[test]
+    fn even_exponent_support_controls(){
+        for p in [3u128,5,7,11,13,17,19,23,29,31]{
+            for e in [2u32,4,6,8]{
+                let qs=factor(p.pow(e)+1,&mut 2_000_000).unwrap();
+                let targets:Vec<_>=qs.iter().filter(|&&(r,_)|r>2).map(|&(r,_)|r).collect();
+                assert!(!targets.is_empty());
+                assert!(targets.iter().all(|&r|(r-1).trailing_zeros()>e.trailing_zeros()));
+            }
+        }
+    }
+}

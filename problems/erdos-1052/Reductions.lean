@@ -31,28 +31,24 @@ end Lemora.Erdos1052
 
 namespace Lemora.Erdos1052
 /-- Cut-flow order in the odd-only case, as a rational ratio. -/
-theorem odd_cut_order (i o q s : ℚ)
-    (hi : 0<i) (hq : 0<q) (hlo : q<s) (hhi : s<2*q)
-    (h : i*s=o*q) : i<o ∧ o<2*i := by
-  constructor
-  · by_contra! hc
-    have h1 := mul_le_mul_of_nonneg_right hc hq.le
-    have h2 := mul_lt_mul_of_pos_left hlo hi
-    linarith
-  · by_contra! hc
-    have h1 := mul_le_mul_of_nonneg_right hc hq.le
-    have h2 := mul_lt_mul_of_pos_left hhi hi
-    nlinarith only [h1,h2,h]
-
-/-- Cut-flow order when the even component lies in the cut. -/
-theorem even_cut_order (i o q s : ℚ)
-    (hi : 0<i) (hq : 0<q) (hlo : q<s) (hhi : s<2*q)
-    (h : i*s=2*o*q) : o<i ∧ i<2*o := by
+theorem odd_cut_order (incoming outgoing q s : ℚ)
+    (hi : 0 < incoming) (hq : 0 < q) (hlo : q < s) (hhi : s < 2*q)
+    (h : incoming*s = outgoing*q) : incoming < outgoing ∧ outgoing < 2*incoming := by
   have h1 := mul_lt_mul_of_pos_left hlo hi
   have h2 := mul_lt_mul_of_pos_left hhi hi
-  have h3 : (2*o)*q < (2*i)*q := by nlinarith only [h2,h]
-  have h4 : i*q < (2*o)*q := by nlinarith only [h1,h]
-  exact ⟨by linarith [lt_of_mul_lt_mul_right h3 hq.le],lt_of_mul_lt_mul_right h4 hq.le⟩
+  have h3 : incoming*q < outgoing*q := by linarith only [h1,h]
+  have h4 : outgoing*q < (2*incoming)*q := by nlinarith only [h2,h]
+  exact ⟨(mul_lt_mul_right hq).mp h3, (mul_lt_mul_right hq).mp h4⟩
+
+theorem even_cut_order (incoming outgoing q s : ℚ)
+    (hi : 0 < incoming) (hq : 0 < q) (hlo : q < s) (hhi : s < 2*q)
+    (h : incoming*s = 2*outgoing*q) : outgoing < incoming ∧ incoming < 2*outgoing := by
+  have h1 := mul_lt_mul_of_pos_left hlo hi
+  have h2 := mul_lt_mul_of_pos_left hhi hi
+  have h3 : (2*outgoing)*q < (2*incoming)*q := by nlinarith only [h2,h]
+  have h4 : incoming*q < (2*outgoing)*q := by nlinarith only [h1,h]
+  have h5 := (mul_lt_mul_right hq).mp h3
+  exact ⟨by linarith only [h5], (mul_lt_mul_right hq).mp h4⟩
 
 #print axioms odd_cut_order
 #print axioms even_cut_order
@@ -84,4 +80,15 @@ theorem incompatible_parity_domains (e : ℕ) (h1 : e % 2 = 1) (h2 : e % 4 = 2) 
 
 #print axioms odd_cube_factor
 #print axioms incompatible_parity_domains
+end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+theorem forced_budget_parity (a k b c : ℕ)
+    (h : k+b+c ≤ a+1) (ht : a+1 < k+b+2) : c < 2 := by omega
+
+theorem even_power_odd_target_bound (r v : ℕ)
+    (h : 0 < v) (hr : r=4*v+1) : 5 ≤ r := by omega
+
+#print axioms forced_budget_parity
+#print axioms even_power_odd_target_bound
 end Lemora.Erdos1052
