@@ -238,3 +238,53 @@ fn broad_ring_cutoff_controls(){
         }
     }
 }
+
+fn reachable_fringe(gens:&[usize],limit:usize)->Vec<bool>{
+    let mut reachable=vec![false;limit+1];
+    reachable[0]=true;
+    for i in 1..=limit{
+        reachable[i]=gens.iter().any(|&g|g>0&&g<=i&&reachable[i-g]);
+    }
+    reachable
+}
+#[test]
+fn critical_ratio_fringe(){
+    // Synthetic spectra only; all subsets of [a,2a] containing endpoints.
+    for a in 2..=8usize{
+        for mask in 0..(1usize<<(a-1)){
+            let mut t=vec![0,a];
+            t.extend((1..a).filter(|&i|mask&(1<<(i-1))!=0));
+            let d=t.iter().copied().fold(0,gcd);
+            if !d.is_power_of_two(){continue;}
+            let width=a/d;
+            let c=width*(width-1)*d;
+            let lo=reachable_fringe(&t,c);
+            let reflected:Vec<_>=t.iter().map(|&i|a-i).collect();
+            let hi=reachable_fringe(&reflected,c);
+            let mut sums=vec![true];
+            for m in 1..=2*c+6{
+                sums=sumset_step(&sums,&t);
+                if m<c.max(3){continue;}
+                for x in (0..=m*a).step_by(d){
+                    let deficit=m*a-x;
+                    let predicted=if x<c{lo[x]}else if deficit<c{hi[deficit]}else{true};
+                    assert_eq!(sums[x],predicted);
+                }
+            }
+        }
+    }
+    // A={5,7,10}: powers congruent 1 or 3 mod 5 give missing lower fringe.
+    let lo=reachable_fringe(&[0,2,5],4);
+    assert!(!lo[1]&&!lo[3]);
+    for k in 4..=12{
+        let p=1usize<<k;
+        let m=p/5;
+        let r=p%5;
+        if !lo[r]{
+            let mut sums=vec![true];
+            for _ in 0..m{sums=sumset_step(&sums,&[0,2,5]);}
+            assert!(!sums[r]);
+            assert!(5*m<p&&p<10*m&&10*m<2*p);
+        }
+    }
+}

@@ -45,3 +45,5 @@ and all 13 supporting Lean lemmas with standard axioms only.
 Next: audit critical b=2a and screen actual admissible two-port
 gadgets. Stop prioritizing ring repetition if no credible block
 construction exists.
+
+Follow-up: see RING_CRITICAL.md for exact eventual fringe classification when b=2a.
