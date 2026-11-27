@@ -220,3 +220,63 @@ mod order_constraints {
         }
     }
 }
+
+#[cfg(test)]
+mod exponent_domains {
+    fn gcd(mut a:u64,mut b:u64)->u64{while b!=0{let c=a%b;a=b;b=c;}a}
+    // Required divisibilities by odd prime powers, encoded by orders.
+    // None means incompatible; zero or overflow is an explicit error.
+    fn combine(orders:&[u64])->Result<Option<u64>,&'static str>{
+        if orders.is_empty(){return Err("unconstrained domain");}
+        if orders.contains(&0){return Err("zero order");}
+        let v=orders[0].trailing_zeros();
+        if v==0||orders.iter().any(|o|o.trailing_zeros()!=v){return Ok(None);}
+        let mut l=1u64;
+        for &o in orders{l=(l/gcd(l,o)).checked_mul(o).ok_or("overflow")?;}
+        Ok(Some(l/2))
+    }
+    fn order(p:u64,m:u64)->u64{
+        assert_eq!(gcd(p,m),1);
+        let mut x=p%m;let mut o=1;
+        while x!=1{x=x*(p%m)%m;o+=1;assert!(o<m);}
+        o
+    }
+    fn pow(p:u64,e:u64,m:u64)->u64{
+        let mut x=1;for _ in 0..e{x=x*(p%m)%m;}x
+    }
+    #[test]
+    fn combined_orders_exhaustive(){
+        for a in 1..=40{for b in 1..=40{
+            let d=combine(&[a,b]).unwrap();
+            for e in 1..=1600{
+                let expected=a%2==0&&b%2==0&&e%a==a/2&&e%b==b/2;
+                assert_eq!(expected,d.is_some_and(|h|e%h==0&&(e/h)%2==1));
+            }
+        }}
+        assert_eq!(combine(&[2,6,10]),Ok(Some(15)));
+        assert_eq!(combine(&[2,4]),Ok(None));
+        assert_eq!(combine(&[u64::MAX-1,10]),Err("overflow"));
+    }
+    #[test]
+    fn prime_power_targets(){
+        for p in [2,3,5,7,11,13,17,19]{
+            for r in [3u64,5,7,11,13,17,19]{
+                if p==r{continue;}
+                for h in 1..=3{
+                    let m=r.pow(h);
+                    let o=order(p,m);
+                    let d=combine(&[o]).unwrap();
+                    for e in 1..=100{
+                        assert_eq!(pow(p,e,m)==m-1,d.is_some_and(|v|e%v==0&&(e/v)%2==1));
+                    }
+                }
+            }
+        }
+    }
+    #[test]
+    fn forced_successor_divides(){
+        for p in 2..=9u128{for d in 1..=5u32{for t in [1,3,5,7]{
+            assert_eq!((p.pow(d*t)+1)%(p.pow(d)+1),0);
+        }}}
+    }
+}

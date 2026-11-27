@@ -75,3 +75,13 @@ theorem valuation_nonmonotone_control :
 #print axioms minus_one_not_one
 #print axioms valuation_nonmonotone_control
 end Lemora.Erdos1052
+
+
+namespace Lemora.Erdos1052
+theorem odd_cube_factor (x : ℤ) : x^3+1=(x+1)*(x^2-x+1) := by ring
+
+theorem incompatible_parity_domains (e : ℕ) (h1 : e % 2 = 1) (h2 : e % 4 = 2) : False := by omega
+
+#print axioms odd_cube_factor
+#print axioms incompatible_parity_domains
+end Lemora.Erdos1052
