@@ -120,7 +120,9 @@ namespace Lemora.Erdos64
 /-- Central interval ratio from the bounded endpoint loss c. -/
 theorem broad_ring_window (a b m c : ℕ)
     (h : 2*m*a+3*c ≤ m*b) :
-    2*(m*a+c) ≤ m*b-c := by omega
+    2*(m*a+c) ≤ m*b-c := by
+  have h' : 2*(m*a+c)+c ≤ m*b := by nlinarith only [h]
+  omega
 
 #print axioms broad_ring_window
 end Lemora.Erdos64
