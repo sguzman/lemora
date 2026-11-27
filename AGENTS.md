@@ -17,3 +17,5 @@
 - Report concise progress, linked commits/CI, and whether human QA is required.
 
 - Low-bandwidth policy: browse first; reuse verified local data, show transfer progress, use bounded retries, and avoid unnecessary full-repo downloads. Do not delete partial user checkouts.
+
+- Prize-focused queue: read research/PRIZE_ROADMAP.md and research/prize-queue.json. When the owner directs queue execution, follow its activation, bounded research, parking and stop rules; keep one active campaign and update queue state alongside STATE.md. A roadmap is not authorization to submit, spend money or claim awards. Distinguish advertised prizes from actual eligibility and payment.

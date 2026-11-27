@@ -1,6 +1,8 @@
 # State — 2026-11-27
 
-Goal: reproducible Lean research environment and eventual contribution to Left to Solve.
+Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
+
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 remains active. Queue created at owner's request; activation of later candidates follows the roadmap when the owner directs the agent to execute the queue. No other campaign started by roadmap creation.
 
 ## Current checkpoint
 
@@ -21,7 +23,8 @@ Goal: reproducible Lean research environment and eventual contribution to Left t
 2. Audit published modular reductions and independently reproduce their residue sets.
 3. Seek new reductions/structural obstructions; formalize sound lemmas and persist attempts.
 4. Explore computational frontier only if justified by a new method.
-5. Only when explicitly approved, follow live upstream submission protocol.
+5. Apply prize roadmap checkpoint/rotation policy when executing the queue. Persist queue and dossier state.
+6. Only when explicitly approved, follow live upstream submission protocol or contact award administrators.
 
 Active dossier: problems/erdos-647/README.md and RESULTS.md. Owner authorized remote
 research/CI while local setup downloads. No dependency on local setup for research.

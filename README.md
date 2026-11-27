@@ -37,7 +37,7 @@ nom develop -c lemora lean experiments/Example.lean
 nom develop -c lemora check submissions/proofs/PROBLEM_ID.lean
 ```
 
-See [problem selection](research/SELECTION.md), [state](STATE.md),
+See the [prize research roadmap](research/PRIZE_ROADMAP.md) and [machine-readable queue](research/prize-queue.json), [problem selection](research/SELECTION.md), [state](STATE.md),
 [agent instructions](AGENTS.md) and [submission protocol](research/SUBMISSION.md).
 The catalog is a pinned snapshot; check current briefs and upstream status
 before committing to a target. No lease or submission is automatic.

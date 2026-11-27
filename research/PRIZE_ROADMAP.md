@@ -1,0 +1,98 @@
+# Prize research roadmap
+
+Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of success or earnings. All primary candidates were listed open on Left to Solve when checked. Difficulty is the site's heuristic (out of 100), not a success probability. Rewards are advertised historical offers, not guaranteed cash. Source links are per row in `prize-queue.json`.
+
+## Ordered queue
+
+| Rank | Problem | Advertised prize | Site difficulty | State |
+|---:|---|---:|---:|---|
+| 1 | [#647 — Divisor counts](https://lefttosolve.com/p/Erdos647.erdos_647) | £25 | 60/100 | active |
+| 2 | [#7 — Odd covering systems](https://lefttosolve.com/p/Erdos7.erdos_7) | $25 | 61/100 | queued |
+| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | queued |
+| 4 | [#64 — Power-of-two cycle lengths](https://lefttosolve.com/p/Erdos64.erdos_64) | $1000 | 68/100 | queued |
+| 5 | [#470 — Odd weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i) | $10 | 65/100 | queued |
+| 6 | [#1052 — Unitary perfect numbers](https://lefttosolve.com/p/Erdos1052.erdos_1052) | $10 | 65/100 | queued |
+| 7 | [#470 — Infinitely many primitive weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii) | $10 | 65/100 | queued |
+| 8 | [#32 — Sparse additive complements to primes](https://lefttosolve.com/p/Erdos32.erdos_32) | $50 | 69/100 | queued |
+| 9 | [#159 — Ramsey numbers R(C4,Kn)](https://lefttosolve.com/p/Erdos159.erdos_159) | $100 | 71/100 | queued |
+| 10 | [#86 — C4-free hypercube subgraphs](https://lefttosolve.com/p/Erdos86.erdos_86) | $100 | 72/100 | queued |
+
+#470 parts i and ii may share one award; never count them separately without confirmation. #647 is already active; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
+
+## Candidate research plans
+
+### 1. #647 — Divisor counts
+
+- Methods: Modular obstructions, divisor lower bounds, certified intervals.
+- Guardrail: A reported search through 10^22 makes naive enumeration inappropriate; verify literature and offer polarity.
+- [Original problem](https://www.erdosproblems.com/647) · [Live Lean target](https://lefttosolve.com/p/Erdos647.erdos_647)
+
+### 2. #7 — Odd covering systems
+
+- Methods: Exact-cover/SAT constructions, CRT and prime-factor constraints.
+- Guardrail: A finite covering would suffice; reproduce known restrictions before searching.
+- [Original problem](https://www.erdosproblems.com/7) · [Live Lean target](https://lefttosolve.com/p/Erdos7.erdos_7)
+
+### 3. #128 — Triangle-free graphs and sparse half-sets
+
+- Methods: Graph blow-ups, optimization of sparse half-sets, SAT/ILP, structural bounds.
+- Guardrail: A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.
+- [Original problem](https://www.erdosproblems.com/128) · [Live Lean target](https://lefttosolve.com/p/Erdos128.erdos_128)
+
+### 4. #64 — Power-of-two cycle lengths
+
+- Methods: Cubic graphs, cycle enumeration, symmetry breaking, structural reductions.
+- Guardrail: A finite counterexample could suffice; known bounds must be audited; finite tests cannot prove universality.
+- [Original problem](https://www.erdosproblems.com/64) · [Live Lean target](https://lefttosolve.com/p/Erdos64.erdos_64)
+
+### 5. #470 — Odd weird numbers
+
+- Methods: Prime-power factorizations, abundance bounds, subset-sum certificates.
+- Guardrail: Audit published exclusion bounds; no blind brute force.
+- [Original problem](https://www.erdosproblems.com/470) · [Live Lean target](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i)
+
+### 6. #1052 — Unitary perfect numbers
+
+- Methods: Multiplicative divisor sums, prime-power constraints, valuation bounds.
+- Guardrail: Finiteness question: enumeration alone cannot settle it.
+- [Original problem](https://www.erdosproblems.com/1052) · [Live Lean target](https://lefttosolve.com/p/Erdos1052.erdos_1052)
+
+### 7. #470 — Infinitely many primitive weird numbers
+
+- Methods: Parametric constructions, factor constraints, subset-sum obstructions.
+- Guardrail: Potentially shared award with part i; do not count twice.
+- [Original problem](https://www.erdosproblems.com/470) · [Live Lean target](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii)
+
+### 8. #32 — Sparse additive complements to primes
+
+- Methods: Covering constructions, sieves, asymptotic estimates.
+- Guardrail: Finite experiments cannot prove the asymptotic target.
+- [Original problem](https://www.erdosproblems.com/32) · [Live Lean target](https://lefttosolve.com/p/Erdos32.erdos_32)
+
+### 9. #159 — Ramsey numbers R(C4,Kn)
+
+- Methods: Extremal graph constructions and independence bounds.
+- Guardrail: Asymptotic result; require a rigorous exponent improvement.
+- [Original problem](https://www.erdosproblems.com/159) · [Live Lean target](https://lefttosolve.com/p/Erdos159.erdos_159)
+
+### 10. #86 — C4-free hypercube subgraphs
+
+- Methods: Symmetry-reduced cube search, product constructions, extremal inequalities.
+- Guardrail: Finite density records are not an asymptotic resolution.
+- [Original problem](https://www.erdosproblems.com/86) · [Live Lean target](https://lefttosolve.com/p/Erdos86.erdos_86)
+
+## Execution protocol
+
+1. Read STATE.md and prize-queue.json; resume the one active campaign. Check live status, recent literature and original prize terms before activating any queued problem. Compare the pinned statement to the original and record eligible proof/disproof directions; do not count special cases or weaker results as a solution.
+2. Create a per-problem dossier with exact target, known frontier, approaches, experiments, verification and next step. Start with a literature pass, then at most three distinct initial research passes (e.g. structural reduction, constructive search, alternative mathematical method). Each pass must state a falsifiable objective and explicit computational budget before running.
+3. Prefer mathematical pruning and independently testable certificates over extending brute-force bounds. Use Rust and Lean with Nix and bounded GitHub Actions jobs; no paid compute, no unnecessary repeated builds, and no local downloads needed to do remote research. Check CI results before making claims; preserve artifacts or compact evidence and logs in the repository.
+4. At the checkpoint, continue only if there is a concrete new promising step backed by evidence; otherwise mark parked with a reason, record negative results and any revisit trigger, and activate the next eligible candidate. No arbitrary claim of exhaustion or endless repeated work. A parked problem may return if a new lemma, method or literature update changes its prospects. No automatic repeated polling loops.
+5. A complete candidate must pass independent mathematical scrutiny, exact Lean target checking, axiom audit and original problem equivalence review. Distinguish finite exclusion, partial progress and complete resolution. Mark candidate-solved only after these checks; never claim the cash has been earned.
+6. Stop for human approval before submitting externally, claiming a prize, contacting a third party, or incurring costs. The Foundation's discretion applies even after publication. Document authorship, AI use and relevant journal policies. No promise of payout or publication.
+7. When all initial candidates are resolved, parked, ineligible or awaiting a decision, stop and report the queue state; do not silently invent more projects.
+
+## Award eligibility
+
+Left to Solve does not administer these prizes. The [Combinatorics Foundation](https://www.combinatoricsfoundation.org/erd%C5%91s-problems) says it may honor Erdős offers at its discretion; a novel solution must appear in a reputable peer-reviewed mathematics journal, with no earlier published solution. Check original offer wording, documentation, relevant direction and amount. A Lean proof, CI result, site points or partial progress does not establish payment eligibility. No payout is guaranteed. Use [live prize index](https://lefttosolve.com/prizes) for discovery and original sources for eligibility; verify current conditions before a claim.
+
+Machine-readable state: [prize-queue.json](prize-queue.json). Active research state: [STATE.md](../STATE.md).
