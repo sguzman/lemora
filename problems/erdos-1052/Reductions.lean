@@ -92,3 +92,13 @@ theorem even_power_odd_target_bound (r v : ℕ)
 #print axioms forced_budget_parity
 #print axioms even_power_odd_target_bound
 end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+
+/-- An even positive exponent gives a component at least p^2.
+Scalar comparison used by the abundance envelope. -/
+theorem abundance_ratio_bound (q m : ℚ) (hm : 0 < m) (h : m ≤ q) :
+    (q+1)*m ≤ (m+1)*q := by nlinarith only [h]
+
+#print axioms abundance_ratio_bound
+end Lemora.Erdos1052

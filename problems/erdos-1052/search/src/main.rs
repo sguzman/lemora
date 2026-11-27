@@ -331,3 +331,74 @@ mod safe_support{
         }
     }
 }
+
+#[cfg(test)]
+mod budget_abundance {
+    use super::*;
+    type Rat=(u128,u128);
+    fn mul(a:Rat,b:Rat)->Option<Rat>{Some((a.0.checked_mul(b.0)?,a.1.checked_mul(b.1)?))}
+    fn gt(a:Rat,b:Rat)->Option<bool>{Some(a.0.checked_mul(b.1)?>b.0.checked_mul(a.1)?)}
+    // DP by exact additional 2-adic budget. None inside the vector
+    // denotes an unreachable cost; outer None denotes overflow.
+    fn bound(ps:&[u128],b:usize)->Option<Option<Rat>>{
+        if b>1024{return None;}
+        let mut dp=vec![None;b+1];dp[0]=Some((1,1));
+        for &p in ps{
+            let p2=p.checked_mul(p)?;
+            let choices=[(0,(p2.checked_add(1)?,p2)),
+                ((p.checked_add(1)?.trailing_zeros()-1) as usize,(p+1,p))];
+            let mut next=vec![None;b+1];
+            for (i,v) in dp.into_iter().enumerate(){
+                if let Some(v)=v{for &(cost,ratio) in &choices{
+                    if i+cost>b{continue;}
+                    let x=mul(v,ratio)?;
+                    let slot=&mut next[i+cost];
+                    if match *slot{None=>true,Some(y)=>gt(x,y)?}{*slot=Some(x);}
+                }}
+            }
+            dp=next;
+        }
+        Some(dp[b])
+    }
+    fn possible(ps:&[u128],a:u32)->Option<bool>{
+        if ps.len()>a as usize+1{return Some(false);}
+        let two=2u128.checked_pow(a)?;
+        let target=(two.checked_mul(2)?,two.checked_add(1)?);
+        let b=a as usize+1-ps.len();
+        Some(match bound(ps,b)?{None=>false,Some(u)=>!gt(target,u)?})
+    }
+    #[test]
+    fn known_abundance_budget_controls(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let f=factor(n,&mut 2_000_000).unwrap();
+            let ps:Vec<_>=f[1..].iter().map(|&(p,_)|p).collect();
+            // Larger ratios may overflow raw cross-products; this must
+            // be inconclusive rather than an exclusion.
+            assert_ne!(possible(&ps,f[0].1),Some(false));
+        }
+        assert_eq!(possible(&[3,13],1),Some(false));
+        assert_eq!(possible(&[3,5],1),Some(true));
+        assert_eq!(possible(&[3,5],2),Some(true));
+    }
+    #[test]
+    fn support_sweep_exact(){
+        let ps=[3u128,5,7,11,13,17,19,23,29,31,37,41,43];
+        let(mut total,mut naive_pass,mut extra_reject)=(0,0,0);
+        for mask in 0usize..(1<<ps.len()){
+            let p:Vec<_>=ps.iter().enumerate().filter(|&(i,_)|mask&(1<<i)!=0).map(|(_,p)|*p).collect();
+            let k=p.len();
+            if !(2..=5).contains(&k){continue;}
+            let naive=p.iter().try_fold((1,1),|r,&q|mul(r,(q+1,q))).unwrap();
+            for a in (k-1)..=(k+3){
+                total+=1;
+                let two=1u128<<a;
+                if gt((2*two,two+1),naive).unwrap(){continue;}
+                naive_pass+=1;
+                if !possible(&p,a as u32).unwrap(){extra_reject+=1;}
+            }
+        }
+        println!("support sweep total={total} naive_pass={naive_pass} exact_budget_extra_reject={extra_reject}");
+        assert_eq!(total,11830);
+        assert!(extra_reject>=235);
+    }
+}
