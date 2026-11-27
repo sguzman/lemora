@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: optimized matching-side formula (CLEBSCH_OPTIMIZED.md) gives exact minimum within a parity class; exploratory all 10000 sparse weights pass, seven prior failures already covered by published independence theorem. Rust and Lean checks committed, CI pending. Next: collect CI, adversarially search weights outside known sufficient regimes and assess universal certificate. No full Clebsch proof or novelty claim; breakthrough stop remains active.
+2. Active #128: 46076194553 Rust succeeded; Lean pending. Adversarial search (CLEBSCH_ADVERSARIAL.md) found strict failure of optimized matching sides even with alpha<2/5 and rho>0.1752; unrestricted exact oracle still certifies. Regression committed, CI pending. Next: collect CI, explore broader low-degree support witness classes with negative control or reassess #128 direction; audit prior art before novelty claims. No full weighted theorem or breakthrough.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

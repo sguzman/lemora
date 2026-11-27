@@ -51,3 +51,5 @@ Adaptive mixed-witness longest-edge subdivision closes 9/15 residual initial cel
 Clebsch screening: primary structural regimes reviewed, five matching partitions yield continuous sufficient certificate. Explicit unequal example outside two major bounds, negative control; 500/500 exploratory positive vectors pass, sparse search has failures. No full weighted theorem or originality claim. See CLEBSCH.md. Rust and Lean CI pending.
 
 Optimized matching-side exact formula: all 10000 sparse sample vectors pass in JS; all seven original failures already satisfy published high-independence bound. Rust reproduction and Lean pair lemma queued. See CLEBSCH_OPTIMIZED.md. No full weighted theorem or novelty claim.
+
+Adversarial Clebsch search found a strict counterexample to optimized matching sides (524.5 > N²/50, N=161); unrestricted optimum 387. Exact JS enumeration, Rust independent regression pending. See CLEBSCH_ADVERSARIAL.md. Not a counterexample to #128.

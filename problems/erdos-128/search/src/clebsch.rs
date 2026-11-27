@@ -120,3 +120,30 @@ fn matching_pair_formula_exhaustive(){
         assert_eq!(brute,a*m.saturating_sub(a));
     }}}
 }
+
+#[test]
+fn adversarial_matching_side_failure(){
+    let g=graph();
+    let w=[24,0,14,4,4,0,0,8,20,2,27,26,0,2,4,26];
+    let n=w.iter().sum::<u64>();
+    assert_eq!(n,161);
+    let alpha=(0..65536u64).filter(|&m|g.count(m)==0)
+        .map(|m|(0..16).filter(|&i|m&(1<<i)!=0).map(|i|w[i]).sum::<u64>())
+        .max().unwrap();
+    assert_eq!(alpha,64);
+    assert!(5*alpha<2*n);
+    assert_eq!(super::weighted::cost(&g,&w),4884);
+    let q=optimized_side(&w).unwrap();
+    assert_eq!(q,1049);
+    assert!(25*q>u128::from(n).pow(2));
+    let doubled=w.map(|x|2*x);
+    let optimum=super::weighted::minimum(&g,&doubled).unwrap();
+    assert_eq!(optimum.edges,1548);
+    assert_eq!(optimum.selected.iter().sum::<u64>(),n);
+    assert!(optimum.selected.iter().zip(doubled).all(|(&x,y)|x<=y));
+    assert!(50*optimum.edges<=4*n*n);
+    let witness=[5,0,28,0,8,0,0,16,40,0,0,52,0,4,8,0];
+    assert_eq!(witness.iter().sum::<u64>(),n);
+    assert!(witness.iter().zip(doubled).all(|(&x,y)|x<=y));
+    assert_eq!(super::weighted::cost(&g,&witness),1548);
+}
