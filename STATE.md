@@ -19,9 +19,8 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 ## Next steps (ordered)
 
 1. #647 primary CI complete: Lean 4.33.1, FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib smoke and two lemmas passed; five Rust tests passed in second run. See RESULTS.md. Second Lean run was still running; no need to duplicate verification.
-2. Active #7 pass 1: exact finite witness verifier and six test cases committed; check Erdos 7 CI. See problems/erdos-7/RESULTS.md. Audit recent literature; do not repeat existing exclusions as novelty.
-3. Pursue one targeted proof or construction approach under bounded roadmap
-   research passes; park if no credible next step. Record award polarity.
+2. Active #7 pass 1 verified: six tests passed on CI 46070700814. Pass 2: prime-fiber capacity screen derived and exploratory benchmark recorded in FIBER_SCREEN.md; three Rust tests pending CI. Literature abstract checked, full proof unavailable.
+3. Pass 3: audit existing peel/grid certificates and assess a stronger conditional overlap or packing obstruction. If no credible advance beyond published work, park #7 and activate #128. Record award polarity.
 4. Update queue, dossiers, CI evidence and state. No external submission,
    award contact or spending without explicit approval.
 

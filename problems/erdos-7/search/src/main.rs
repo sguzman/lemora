@@ -122,3 +122,71 @@ mod tests {
         assert_eq!((r.covered,r.first_uncovered),oracle(&classes,r.period));
     }
 }
+
+#[cfg(test)]
+mod fiber_screen {
+    fn divisors(n: u64) -> Vec<u64> {
+        let mut ds = Vec::new();
+        let mut d = 1;
+        while d <= n/d {
+            if n%d == 0 {
+                if d > 1 { ds.push(d); }
+                if n/d != d && n/d > 1 { ds.push(n/d); }
+            }
+            d += 1;
+        }
+        ds
+    }
+    fn primes(mut n: u64) -> Vec<u64> {
+        let mut ps = Vec::new();
+        let mut p = 2;
+        while p <= n/p {
+            if n%p == 0 {
+                ps.push(p);
+                while n%p == 0 { n /= p; }
+            }
+            p += 1;
+        }
+        if n > 1 { ps.push(n); }
+        ps
+    }
+    // All moduli are distinct divisors of l. p is a prime divisor of l.
+    // Select u uncovered points in each p-fiber; every p-divisible class
+    // can cover at most min(u,l/m) of these selected points.
+    fn fiber_certificate(l: u64, ds: &[u64], p: u64) -> (u64,u64) {
+        let other: u64 = ds.iter().filter(|&&m| m%p != 0).map(|&m| l/(p*m)).sum();
+        let u = (l/p).saturating_sub(other);
+        let cap = ds.iter().filter(|&&m| m%p == 0).map(|&m| u.min(l/m)).sum();
+        (cap,p*u)
+    }
+    #[test]
+    fn density_pass_but_fiber_fails() {
+        let l = 945;
+        let ds = divisors(l);
+        assert_eq!(ds.iter().map(|m| l/m).sum::<u64>(),975);
+        assert_eq!(fiber_certificate(l,&ds,3),(507,594));
+    }
+    #[test]
+    fn known_even_cover_not_rejected() {
+        let ds = [2,3,4,6,12];
+        for p in [2,3] {
+            let (cap,required) = fiber_certificate(12,&ds,p);
+            assert!(cap >= required);
+        }
+    }
+    #[test]
+    fn bounded_period_screen() {
+        let (mut density_pass,mut rejected) = (0,0);
+        for l in (45..=1_000_000).step_by(90) {
+            let ds = divisors(l);
+            if ds.iter().map(|m| l/m).sum::<u64>() < l { continue; }
+            density_pass += 1;
+            if primes(l).iter().any(|&p| {
+                let (cap,required) = fiber_certificate(l,&ds,p);
+                cap < required
+            }) { rejected += 1; }
+        }
+        assert_eq!((density_pass,rejected),(1529,1312));
+        println!("conditional 45-multiple sample: density_pass={density_pass} fiber_reject={rejected}");
+    }
+}

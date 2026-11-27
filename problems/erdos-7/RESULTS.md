@@ -20,3 +20,11 @@ odd-class assignments, and a density-sufficient but incomplete family.
 No odd distinct covering found or claimed. CI pending.
 
 Next: audit literature and choose a targeted proof or constructive approach.
+
+## Verified pass 1
+
+CI run 46070700814, job 140746688278 completed successfully. All six verifier tests passed. No odd distinct cover found.
+
+## Pass 2
+
+See [fiber screen](FIBER_SCREEN.md). Derived a necessary prime-fiber capacity inequality; exploratory JS benchmark rejects 1,312/1,529 density-passing periods in a conditional sample. Three Rust tests added; CI pending. Not a new frontier result.
