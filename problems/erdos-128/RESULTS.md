@@ -55,3 +55,5 @@ Optimized matching-side exact formula: all 10000 sparse sample vectors pass in J
 Adversarial Clebsch search found a strict counterexample to optimized matching sides (524.5 > N²/50, N=161); unrestricted optimum 387. Exact JS enumeration, Rust independent regression pending. See CLEBSCH_ADVERSARIAL.md. Not a counterexample to #128.
 
 Low-degree support audit: degree-one maximal supports 26 (ten parity and sixteen independent), degree-two 322. Degree-two exact restricted cost 409 on adversarial weighting vs 524.5 degree one and 387 global. JS exact enumeration, Rust reproduction pending. See CLEBSCH_LOW_DEGREE.md.
+
+Degree-two exact optimizer: 8007 masks, 40688 extensions, 3200 exploratory mutations all pass; maximum ratio 2030/(4*171²). Rust recurrence and deterministic regression pending. See CLEBSCH_PARAMETRIC.md. No universal proof.

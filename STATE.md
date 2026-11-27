@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: low-degree support classification (CLEBSCH_LOW_DEGREE.md). Exact exploratory 26 maximal degree-one supports and 322 degree-two; degree-two cost 409 recovers adversarial case (global 387). Rust regressions committed; collect CI 46076194553, 46076322484 and latest. Next: efficient parametric optimizer for degree-two supports and targeted universal-class falsification; reassess direction if no credible full theorem. No novelty claim; breakthrough stop remains active.
+2. Active #128: parametric degree-two exact optimizer (CLEBSCH_PARAMETRIC.md), 8007 masks and 40688 extensions; 3200 exploratory mutations pass, max normalized cost 0.01736. Rust reproduction pending. Next: verify CI and assess analytic averaging / symmetry-reduced cone proof, or park #128 with revisit trigger if no tractable credible new direction. No universal theorem or novelty claim. Owner breakthrough stop remains active.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

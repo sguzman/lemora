@@ -222,3 +222,71 @@ fn degree_two_support_recovers_adversarial_case(){
     assert_eq!(super::weighted::cost(&g,&x),best);
     assert!(50*best<=4*n*n);
 }
+
+struct DegreeTwoPlan{ masks:Vec<u64>, extensions:Vec<Vec<usize>> }
+impl DegreeTwoPlan{
+    fn new(g:&Graph)->Self{
+        let valid:Vec<_>=(0..65536u64).map(|m|degree_valid(g,m,2)).collect();
+        let masks:Vec<_>=(0..65536u64).filter(|&m|valid[m as usize]).collect();
+        let extensions=masks.iter().map(|&m|(0..16).filter(|&i|
+            m&(1<<i)==0&&valid[(m|(1<<i)) as usize]).collect()).collect();
+        Self{masks,extensions}
+    }
+    // Input bounded by 1e6 per part. Output cost in doubled-capacity units.
+    fn minimum(&self,g:&Graph,w:&[u64;16])->Option<u64>{
+        assert!(w.iter().all(|&x|x<=1_000_000));
+        let n=w.iter().sum::<u64>();
+        let mut mass=vec![0u64;65536];
+        let mut cost=vec![0u64;65536];
+        let mut best=u64::MAX;
+        for (&m,ext) in self.masks.iter().zip(&self.extensions){
+            let z=m as usize;
+            if m!=0{
+                let i=m.trailing_zeros() as usize;
+                let p=m&(m-1);
+                mass[z]=mass[p as usize]+2*w[i];
+                cost[z]=cost[p as usize]+2*w[i]*mass[(p&g.adj[i]) as usize];
+            }
+            if mass[z]>n||cost[z]>=best{continue;}
+            let r=n-mass[z];
+            if r==0{best=best.min(cost[z]);continue;}
+            for &i in ext{
+                if 2*w[i]>=r{
+                    best=best.min(cost[z]+r*mass[(m&g.adj[i]) as usize]);
+                }
+            }
+        }
+        (best!=u64::MAX).then_some(best)
+    }
+}
+#[test]
+fn degree_two_parametric_search(){
+    let g=graph();
+    let plan=DegreeTwoPlan::new(&g);
+    assert_eq!(plan.masks.len(),8007);
+    assert_eq!(plan.extensions.iter().map(Vec::len).sum::<usize>(),40688);
+    assert_eq!(plan.minimum(&g,&[24,0,14,4,4,0,0,8,20,2,27,26,0,2,4,26]),Some(1636));
+    let mut seed=512u32;
+    fn rand(seed:&mut u32,n:u32)->u64{
+        *seed=seed.wrapping_mul(1664525).wrapping_add(1013904223);
+        u64::from((*seed>>8)%n)
+    }
+    let mut top=(0u64,1u64);
+    for _ in 0..16{
+        let mut w:[u64;16]=std::array::from_fn(|_|1+rand(&mut seed,20));
+        let n=w.iter().sum::<u64>();
+        let mut q=plan.minimum(&g,&w).unwrap();
+        for _ in 0..200{
+            let mut u=w;
+            let a=rand(&mut seed,16) as usize;
+            let b=rand(&mut seed,16) as usize;
+            let d=u[a].min(1+rand(&mut seed,8));
+            u[a]-=d;u[b]+=d;
+            let t=plan.minimum(&g,&u).unwrap();
+            assert!(50*t<=4*n*n);
+            if t*top.1>top.0*n*n{top=(t,n*n);}
+            if t>=q||rand(&mut seed,1000)<3{w=u;q=t;}
+        }
+    }
+    assert_eq!(top,(2030,171*171));
+}
