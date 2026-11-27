@@ -4,9 +4,9 @@ Goal: prize-focused original mathematical research, reproducible Lean verificati
 
 Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 and #7 parked, #128 active. Owner directed queue execution on 2026-11-27.
 
-## Execution pause — 2026-11-27
+## Execution resumed — 2026-11-27
 
-Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128 remains the current candidate. No new research iteration during this pause. Resume on explicit direction, update queue execution_paused=false, and apply the revised research-depth policy.
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128 remains the current candidate. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
 
 ## Current checkpoint
 
@@ -22,8 +22,8 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 
 ## Next steps (ordered)
 
-1. #7: prime-fiber CI 46070821893 passed; composite-fiber derivation and regression written, exploratory sample 109 survivors, CI pending. Collect final evidence for parked campaign.
-2. Active #128 pass 1: bounded exact sparse-half verifier and six tests committed. Check Erdos 128 CI. Verify original problem, reward polarity, pinned target and prior results; investigate weighted blow-ups and structural minimization.
+1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
+2. Active #128: six verifier tests passed (46071023039). Weighted blow-up oracle, four new tests, and scalar exchange Lean lemma written; CI pending. See WEIGHTED.md. Known reduction, not novel. Next: inspect prior census, verify exact target and prize, identify a distinct research avenue.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

@@ -1,4 +1,5 @@
 use std::{env,process};
+mod weighted;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]
@@ -41,6 +42,18 @@ impl Graph {
 }
 fn main() {
     let args:Vec<_>=env::args().skip(1).collect();
+    if args.first().map(String::as_str)==Some("weighted") {
+        let parse=|| -> Result<(Graph,Vec<u64>),&'static str> {
+            let ws:Vec<u64>=args.get(1).ok_or("usage: weighted w1,w2,... [u:v ...]")?.split(',').map(|x|x.parse().map_err(|_|"invalid weight")).collect::<Result<_,_>>()?;
+            let es:Vec<(usize,usize)>=args.iter().skip(2).map(|x|{let (u,v)=x.split_once(':').ok_or("expected u:v")?;Ok::<_,&str>((u.parse().map_err(|_|"invalid vertex")?,v.parse().map_err(|_|"invalid vertex")?))}).collect::<Result<_,_>>()?;
+            Ok((Graph::new(ws.len(),&es)?,ws))
+        };
+        let (g,ws)=match parse(){Ok(x)=>x,Err(e)=>{eprintln!("{e}");process::exit(2);}};
+        let m=match weighted::minimum(&g,&ws){Ok(x)=>x,Err(e)=>{eprintln!("{e}");process::exit(2);}};
+        let n=ws.iter().sum::<u64>();
+        println!("n={n} min_half_edges={} selected={:?} witness_cost={} scaled={} threshold={} base_triangle={} counterexample_candidate={}",m.edges,m.selected,weighted::cost(&g,&m.selected),50*m.edges,n*n,g.triangle(),!g.triangle()&&50*m.edges>n*n);
+        return;
+    }
     let parse=|| -> Result<Graph,&'static str> {
         let n:usize=args.first().ok_or("usage: lemora-sparse-halves N [u:v ...]")?.parse().map_err(|_|"invalid n")?;
         let edges:Result<Vec<_>,_>=args.iter().skip(1).map(|e|{
