@@ -28,3 +28,5 @@ CI run 46070700814, job 140746688278 completed successfully. All six verifier te
 ## Pass 2
 
 See [fiber screen](FIBER_SCREEN.md). Derived a necessary prime-fiber capacity inequality; exploratory JS benchmark rejects 1,312/1,529 density-passing periods in a conditional sample. Three Rust tests added; CI pending. Not a new frontier result.
+
+Pass 2 CI 46070821893: nine tests passed. Pass 3: [composite fibers](COMPOSITE_FIBERS.md), exploratory 109 survivors; Rust CI pending. Campaign parked; no solution.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-27",
-  "active": "Erdos7.erdos_7",
+  "active": "Erdos128.erdos_128",
   "policy": "One active campaign; rotate after bounded research passes if no credible next step; no paid compute, public submission or prize contact without explicit approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -49,12 +49,16 @@
         "score": 61,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Exact-cover/SAT constructions, CRT and prime-factor constraints",
       "caveat": "Explicit construction and nonexistence have different historical awards; verify current terms. Recent preprint claims 45 divides LCM and minimum modulus <=9; audit before relying on it.",
       "source": "https://lefttosolve.com/p/Erdos7.erdos_7",
       "original": "https://www.erdosproblems.com/7",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "parked": "2026-11-27",
+      "reason": "Three passes: exact verifier, prime-fiber and composite-fiber screens. Improved benchmark but no credible path beyond existing stronger claimed certificates.",
+      "revisit": "A demonstrably stronger obstruction, constructive architecture, or new literature reducing the frontier.",
+      "evidence": "problems/erdos-7/COMPOSITE_FIBERS.md"
     },
     {
       "rank": 3,
@@ -72,7 +76,7 @@
         "score": 65,
         "max": 100
       },
-      "status": "queued",
+      "status": "active",
       "approach": "Graph blow-ups, optimization of sparse half-sets, SAT/ILP, structural bounds",
       "caveat": "A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.",
       "source": "https://lefttosolve.com/p/Erdos128.erdos_128",

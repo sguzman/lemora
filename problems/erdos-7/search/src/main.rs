@@ -190,3 +190,50 @@ mod fiber_screen {
         println!("conditional 45-multiple sample: density_pass={density_pass} fiber_reject={rejected}");
     }
 }
+
+#[cfg(test)]
+mod composite_screen {
+    use super::gcd;
+    fn divisors(n: u64) -> Vec<u64> {
+        let mut out = Vec::new();
+        for d in 1..=n {
+            if d > n/d { break; }
+            if n%d == 0 {
+                if d>1 { out.push(d); }
+                if n/d != d && n/d >1 { out.push(n/d); }
+            }
+        }
+        out
+    }
+    fn cert(l:u64, ds:&[u64], q:u64) -> (u64,u64) {
+        let u = (l/q).saturating_sub(ds.iter().filter(|&&m| gcd(m,q)==1).map(|&m| l/(m*q)).sum());
+        let cap = ds.iter().map(|&m| (m,gcd(m,q))).filter(|&(_,g)| g>1)
+            .map(|(m,g)| (q/g)*u.min(l/(m*(q/g)))).sum();
+        (cap,q*u)
+    }
+    fn prime(n:u64)->bool { n>1 && (2..).take_while(|&d| d<=n/d).all(|d|n%d!=0) }
+    #[test]
+    fn composite_example() {
+        assert_eq!(cert(10395,&divisors(10395),9),(5196,5238));
+    }
+    #[test]
+    fn known_cover_passes_every_divisor() {
+        for q in divisors(12) {
+            let (a,b)=cert(12,&[2,3,4,6,12],q);
+            assert!(a>=b);
+        }
+    }
+    #[test]
+    fn composite_benchmark() {
+        let (mut prime_pass,mut all_pass)=(0,0);
+        for l in (45..=1_000_000).step_by(90) {
+            let ds=divisors(l);
+            if ds.iter().map(|m| l/m).sum::<u64>()<l {continue;}
+            let passes=|q| {let(a,b)=cert(l,&ds,q);a>=b};
+            if !ds.iter().copied().filter(|&q| prime(q)).all(passes) {continue;}
+            prime_pass+=1;
+            if ds.iter().copied().all(passes) {all_pass+=1;}
+        }
+        assert_eq!((prime_pass,all_pass),(217,109));
+    }
+}

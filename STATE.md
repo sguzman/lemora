@@ -2,7 +2,7 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 parked after two passes, #7 active. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 and #7 parked, #128 active. Owner directed queue execution on 2026-11-27.
 
 ## Current checkpoint
 
@@ -11,18 +11,16 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Erdős #647 parked, #7 active under authorized queue rotation; no lease acquired, no external submission.
+- Erdős #647 and #7 parked, #128 active under authorized queue rotation; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
 
 ## Next steps (ordered)
 
-1. #647 primary CI complete: Lean 4.33.1, FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib smoke and two lemmas passed; five Rust tests passed in second run. See RESULTS.md. Second Lean run was still running; no need to duplicate verification.
-2. Active #7 pass 1 verified: six tests passed on CI 46070700814. Pass 2: prime-fiber capacity screen derived and exploratory benchmark recorded in FIBER_SCREEN.md; three Rust tests pending CI. Literature abstract checked, full proof unavailable.
-3. Pass 3: audit existing peel/grid certificates and assess a stronger conditional overlap or packing obstruction. If no credible advance beyond published work, park #7 and activate #128. Record award polarity.
-4. Update queue, dossiers, CI evidence and state. No external submission,
-   award contact or spending without explicit approval.
+1. #7: prime-fiber CI 46070821893 passed; composite-fiber derivation and regression written, exploratory sample 109 survivors, CI pending. Collect final evidence for parked campaign.
+2. Active #128: read problems/erdos-128/README.md, audit exact target and prior results, implement bounded exact sparse-half verifier and controls.
+3. Pursue targeted approaches under roadmap; record limitations and rotate if no credible advance. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 

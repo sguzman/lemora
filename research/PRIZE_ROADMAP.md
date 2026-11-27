@@ -7,8 +7,8 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 | Rank | Problem | Advertised prize | Site difficulty | State |
 |---:|---|---:|---:|---|
 | 1 | [#647 — Divisor counts](https://lefttosolve.com/p/Erdos647.erdos_647) | £25 | 60/100 | parked |
-| 2 | [#7 — Odd covering systems](https://lefttosolve.com/p/Erdos7.erdos_7) | $25 | 61/100 | active |
-| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | queued |
+| 2 | [#7 — Odd covering systems](https://lefttosolve.com/p/Erdos7.erdos_7) | $25 | 61/100 | parked |
+| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | active |
 | 4 | [#64 — Power-of-two cycle lengths](https://lefttosolve.com/p/Erdos64.erdos_64) | $1000 | 68/100 | queued |
 | 5 | [#470 — Odd weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i) | $10 | 65/100 | queued |
 | 6 | [#1052 — Unitary perfect numbers](https://lefttosolve.com/p/Erdos1052.erdos_1052) | $10 | 65/100 | queued |
@@ -17,7 +17,7 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 | 9 | [#159 — Ramsey numbers R(C4,Kn)](https://lefttosolve.com/p/Erdos159.erdos_159) | $100 | 71/100 | queued |
 | 10 | [#86 — C4-free hypercube subgraphs](https://lefttosolve.com/p/Erdos86.erdos_86) | $100 | 72/100 | queued |
 
-#470 parts i and ii may share one award; never count them separately without confirmation. #647 is parked; #7 is active; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
+#470 parts i and ii may share one award; never count them separately without confirmation. #647 and #7 are parked; #128 is active; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
 
 ## Candidate research plans
 
@@ -99,3 +99,5 @@ Machine-readable state: [prize-queue.json](prize-queue.json). Active research st
 
 
 2026-11-27 update: #647 parked (see constructive audit). #7 award direction: $25 Erdős nonexistence; historical $300 Selfridge explicit example, current availability unverified.
+
+2026-11-27: #7 parked after three passes; #128 activated.
