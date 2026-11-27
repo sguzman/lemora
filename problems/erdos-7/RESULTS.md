@@ -1,0 +1,22 @@
+# Results — Erdős #7
+
+2026-11-27 — Pass 1, exact finite covering verifier.
+
+Objective: independently validate potential explicit examples and reject invalid
+witnesses without false positives. Budget: period at most 1,000,000, at most 1000
+classes, one 10-minute CI job. No global enumeration or new exclusion bound.
+
+The union of congruence classes is periodic with period L=lcm(m_i).
+Class i covers exactly L/m_i residues modulo L. Thus a cover requires
+sum(L/m_i)>=L. This follows from the union cardinality bound, independent of
+any independence assumption. The converse is false because classes can overlap.
+The Rust verifier uses exact integer density and explicitly marks the union.
+A separate direct oracle compares divisibility for each residue, independent of
+the marking procedure. It accepts signed residues, rejects non-distinct,
+even or trivial moduli, and checks overflow and resource limits.
+Outside-budget results are NOT mathematical exclusions. Tests include a valid
+distinct covering using even moduli, a repeated-modulus covering, 135 small
+odd-class assignments, and a density-sufficient but incomplete family.
+No odd distinct covering found or claimed. CI pending.
+
+Next: audit literature and choose a targeted proof or constructive approach.

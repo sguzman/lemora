@@ -18,12 +18,8 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 
 ## Next steps (ordered)
 
-1. Collect final CI evidence for parked #647: runs 46070206641 and 46070488526.
-   First Lean job's Mathlib setup, lemma check and artifact steps succeeded as
-   of this checkpoint; job final status and exact axiom output pending.
-2. Active #7: read problems/erdos-7/README.md, audit recent literature and
-   build exact finite covering verifier with independent tests. Do not repeat
-   existing LCM<=10000 exclusions as a novelty claim.
+1. #647 primary CI complete: Lean 4.33.1, FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib smoke and two lemmas passed; five Rust tests passed in second run. See RESULTS.md. Second Lean run was still running; no need to duplicate verification.
+2. Active #7 pass 1: exact finite witness verifier and six test cases committed; check Erdos 7 CI. See problems/erdos-7/RESULTS.md. Audit recent literature; do not repeat existing exclusions as novelty.
 3. Pursue one targeted proof or construction approach under bounded roadmap
    research passes; park if no credible next step. Record award polarity.
 4. Update queue, dossiers, CI evidence and state. No external submission,

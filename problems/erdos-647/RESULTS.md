@@ -19,3 +19,15 @@ written, not yet CI-verified. £25 is offered for a positive example; finite
 exclusion does not qualify. No new solution.
 
 Pass 2: [constructive audit](CONSTRUCTIVE_AUDIT.md). Parked after two passes; no new witness or eligible result. Lean setup/check/artifact steps passed on first job, final job and exact axiom logs pending.
+
+## Final primary CI evidence — 2026-11-27
+
+- Run 46070206641, Lean job 140745053265: completed success, Mathlib and core smoke passed.
+- Formal Conjectures pin: 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+- Lean toolchain: leanprover/lean4:v4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6).
+- lemora_smoke: no axioms; lemora_mathlib_smoke: [propext].
+- Lemora.Erdos647.interval_obstruction and shift_equiv: [propext, Quot.sound] each.
+- Pinned erdos_647 declaration matches dossier.
+- Run 46070488526, Rust job 140745991069: five tests passed, including modular sieve; same scan to 10^6. Second Lean job still running when checked; primary Lean verification already passed.
+
+These are verified auxiliary arithmetic theorems and reproduced computations, not a solution. Campaign remains parked.
