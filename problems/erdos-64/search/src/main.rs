@@ -119,3 +119,6 @@ mod gadgets;
 
 #[cfg(test)]
 mod markstrom;
+
+#[cfg(test)]
+mod components;

@@ -126,3 +126,12 @@ theorem broad_ring_window (a b m c : ℕ)
 
 #print axioms broad_ring_window
 end Lemora.Erdos64
+
+namespace Lemora.Erdos64
+/-- Two disjoint components can both trigger deletion of a high
+vertex only if its degree is four and the split is exactly 2+2. -/
+theorem two_component_trigger (d a b : ℕ)
+    (hd : 4 ≤ d) (ha : d ≤ a+2) (hb : d ≤ b+2)
+    (hab : a+b ≤ d) : d=4 ∧ a=2 ∧ b=2 := by omega
+#print axioms two_component_trigger
+end Lemora.Erdos64
