@@ -34,3 +34,18 @@ theorem perturbation_penalty_mono (k d r : ℝ)
 
 #print axioms perturbation_penalty_mono
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- Degree-two Bernstein coefficient certificate for a line segment.
+    A scalar inequality, not yet the full graph interpolation theorem. -/
+theorem segment_certificate (a b c T t : ℝ)
+    (ha : a ≤ T) (hb : b ≤ 2*T) (hc : c ≤ T)
+    (ht : 0 ≤ t) (ht1 : t ≤ 1) :
+    (1-t)^2*a + t*(1-t)*b + t^2*c ≤ T := by
+  have h1 := mul_nonneg (sq_nonneg (1-t)) (sub_nonneg.mpr ha)
+  have h2 := mul_nonneg (mul_nonneg ht (sub_nonneg.mpr ht1)) (sub_nonneg.mpr hb)
+  have h3 := mul_nonneg (sq_nonneg t) (sub_nonneg.mpr hc)
+  nlinarith
+
+#print axioms segment_certificate
+end Lemora.Erdos128

@@ -22,3 +22,5 @@ Pass 1 CI 46071023039, job 140747717136: 6/6 tests passed. Pass 2: [weighted ora
 Weighted solver verifier job 140749888947 completed success (run 46071690109); Lean job still in progress at check. Sustained research direction: [weight-neighborhood certificate](TRANSPORT.md), proof sketch and exact tests committed; new CI pending. No novelty or solution claim.
 
 Run 46071690109: weighted Rust verifier passed; Lean job failed at setup because cached Elan toolchain was already installed (no theorem check ran). Wrapper now checks installed toolchains and explicitly verifies the pinned version; regression prepare twice added to CI. Run 46071816675 was in progress at check. [Integer-region certificate](REGIONS.md) derived and tests written; pending CI. No novel result claimed.
+
+Run 46071916727: integer-region Rust verifier succeeded; Lean still running when inspected. [Continuous convex-hull certificate](CONVEX.md) derived; explicit C5 control touching equality, three Rust tests and scalar Bernstein lemma written. CI pending. No new extremal theorem or novelty claim.

@@ -44,6 +44,7 @@ jobs:
           nix develop -c lemora lean problems/erdos-128/Exchange.lean | tee exchange.txt
           grep -q 'Lemora.Erdos128.exchange_endpoint' exchange.txt
           grep -q 'Lemora.Erdos128.perturbation_penalty_mono' exchange.txt
+          grep -q 'Lemora.Erdos128.segment_certificate' exchange.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:

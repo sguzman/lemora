@@ -3,6 +3,8 @@ mod weighted;
 mod transport;
 #[cfg(test)]
 mod region;
+#[cfg(test)]
+mod convex;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]
