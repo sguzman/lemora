@@ -22,3 +22,15 @@ theorem exchange_endpoint (q d c a b : ℝ)
 
 #print axioms exchange_endpoint
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- Monotonicity of the scaled perturbation penalty in the certified range. -/
+theorem perturbation_penalty_mono (k d r : ℝ)
+    (hd : 0 ≤ d) (hdr : d ≤ r) (hr : 3*r ≤ 2*k) :
+    4*k*d - 3*d^2 ≤ 4*k*r - 3*r^2 := by
+  have hfactor : 0 ≤ 4*k - 3*(r+d) := by linarith
+  have hp := mul_nonneg (sub_nonneg.mpr hdr) hfactor
+  nlinarith
+
+#print axioms perturbation_penalty_mono
+end Lemora.Erdos128

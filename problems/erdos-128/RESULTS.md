@@ -18,3 +18,5 @@ Investigate weighted blow-ups and a finite reduction of the half-set
 minimization; do not repeat known graph census as a novelty claim.
 
 Pass 1 CI 46071023039, job 140747717136: 6/6 tests passed. Pass 2: [weighted oracle and scalar lemma](WEIGHTED.md) implemented; new tests and Lean CI pending. Known reduction; no new conjecture bound or manuscript claim.
+
+Weighted solver verifier job 140749888947 completed success (run 46071690109); Lean job still in progress at check. Sustained research direction: [weight-neighborhood certificate](TRANSPORT.md), proof sketch and exact tests committed; new CI pending. No novelty or solution claim.

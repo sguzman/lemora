@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: six verifier tests passed (46071023039). Weighted blow-up oracle, four new tests, and scalar exchange Lean lemma written; CI pending. See WEIGHTED.md. Known reduction, not novel. Next: inspect prior census, verify exact target and prize, identify a distinct research avenue.
+2. Active #128: weighted verifier CI job 140749888947 passed; Lean pending. Prior census inspected; original statement checked. New sustained direction: weight-neighborhood certificate, see TRANSPORT.md; two new Rust tests and scalar Lean monotonicity lemma pending CI. Next: verify both runs, extend transport certificate to adaptive covering of parameter regions, assess symbolic treatment near equality and compare stability literature. Prize polarity and pinned target still need checking.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
