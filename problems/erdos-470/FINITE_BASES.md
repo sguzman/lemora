@@ -86,3 +86,5 @@ Next: estimate branching cost using explicit budgets and
 test whether any unexplored base count is tractable, without
 claiming completion on budget exhaustion. If not, pivot to a
 different core or park #470(i).
+
+Follow-up: BASE_SEARCH.md records the capped feasibility experiment, with no completed exclusion for k>=5.

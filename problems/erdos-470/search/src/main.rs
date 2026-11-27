@@ -394,3 +394,6 @@ mod finite_branch_controls {
         }
     }
 }
+
+#[cfg(test)]
+mod base_search;
