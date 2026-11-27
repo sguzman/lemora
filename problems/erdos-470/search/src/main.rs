@@ -216,3 +216,68 @@ mod prime_extension{
         assert_ne!((sigma-2)%6,0);
     }
 }
+
+#[cfg(test)]
+mod two_prime_extension {
+    // Bounded exact positive-factor branch. Require both one-prime
+    // extensions deficient; this is the branch relevant to primitive
+    // abundant numbers. Synthetic controls only, not a frontier search.
+    fn pairs(s:u64,d:u64,g:u64)->Vec<(u64,u64)>{
+        let Some(k)=s.checked_mul(s+d).and_then(|x|x.checked_sub(d*g)) else{return vec![];};
+        if k==0{return vec![];}
+        let mut out=vec![];
+        let mut u=1;
+        while u<=k/u{
+            if k%u==0{
+                let v=k/u;
+                if (u+s)%d==0&&(v+s)%d==0{
+                    out.push(((u+s)/d,(v+s)/d));
+                }
+            }
+            u+=1;
+        }
+        out
+    }
+    fn prime(p:u64)->bool{
+        p>=2&&(2..).take_while(|&i|i<=p/i).all(|i|p%i!=0)
+    }
+    #[test]
+    fn factor_identity_matches_bounded_pair_scan(){
+        for m in 2..=100u64{
+            let s:u64=(1..=m).filter(|&x|m%x==0).sum();
+            if s>=2*m{continue;}
+            let d=2*m-s;
+            for g in 1..=20u64{
+                let mut found=pairs(s,d,g);
+                found.retain(|&(p,q)|p<q&&q<=100&&prime(p)&&prime(q)&&m%p!=0&&m%q!=0&&g<p);
+                let mut direct=vec![];
+                for p in 2..=100{
+                    if !prime(p)||m%p==0||d*p<=s||g>=p{continue;}
+                    for q in p+1..=100{
+                        if !prime(q)||m%q==0{continue;}
+                        if s*(p+1)*(q+1)==2*m*p*q+g{direct.push((p,q));}
+                    }
+                }
+                found.sort_unstable();
+                assert_eq!(found,direct,"m={m} g={g}");
+            }
+        }
+    }
+    #[test]
+    fn excess_630_core(){
+        let m=98595u64;
+        let ds:Vec<_>=(1..=m).filter(|&d|m%d==0).collect();
+        let s:u64=ds.iter().sum();
+        assert_eq!(s,195936);
+        assert_eq!(2*m-s,1254);
+        let mut reach=[false;631];reach[0]=true;
+        for d in ds.into_iter().filter(|&d|d<=630){
+            for i in (d as usize..=630).rev(){reach[i]|=reach[i-d as usize];}
+        }
+        assert!(!reach[630]);
+        // No two-prime multiplier with both primes >630.
+        let k=s*(s+1254)-1254*630;
+        assert!((1254*631-s).pow(2)>k);
+        assert!(pairs(s,1254,630).iter().all(|&(p,_)|p<=630));
+    }
+}

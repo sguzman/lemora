@@ -39,3 +39,19 @@ theorem no_scaled_term (a q x y : ℕ)
 #print axioms prime_extension_excess
 #print axioms no_scaled_term
 end Lemora.Erdos470
+
+namespace Lemora.Erdos470
+
+/-- Factorization of the two-prime extension equation over integers. -/
+theorem two_prime_factor (m s d p q g : ℤ)
+    (hd : s+d=2*m)
+    (he : s*(p+1)*(q+1)=2*m*p*q+g) :
+    (d*p-s)*(d*q-s)=s*(s+d)-d*g := by
+  have h1 : s*(p+1)*(q+1)=(s+d)*p*q+g := by rw [hd]; exact he
+  calc
+    (d*p-s)*(d*q-s) =
+      s*(s+d)+d*((s+d)*p*q-s*(p+1)*(q+1)) := by ring
+    _ = s*(s+d)-d*g := by rw [h1]; ring
+
+#print axioms two_prime_factor
+end Lemora.Erdos470

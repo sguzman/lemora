@@ -49,3 +49,5 @@ Lean lemmas added. First verifier Rust run 46082667678 passed
 4 tests, including 2,000 independent integer comparisons;
 Lean status pending. Next: examine core-gap structure and
 targeted search beyond known bounds; no naive enumeration.
+
+Verification update: initial CI 46082667678 passed both Rust and Lean. See TWO_PRIME_EXTENSIONS.md for the two-prime factorization and prior-art core-gap fixture.
