@@ -156,3 +156,159 @@ theorem three_light_cost (a B d : ℝ) (ha : 0 ≤ a)
 
 #print axioms three_light_cost
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+
+/-- A high-total region of the three-exception family. -/
+theorem three_very_heavy_cost (a B : ℝ) (ha : 0 ≤ a)
+    (hB : 26*a ≤ B) :
+    50*(2*a^2+3*a*B/4) ≤ (7*a+B)^2 := by
+  have h := mul_nonneg ha (sub_nonneg.mpr hB)
+  nlinarith [sq_nonneg (B-26*a), sq_nonneg a]
+
+def exceptionTriples : List (List Nat) :=
+  (List.range 10).flatMap (fun i =>
+    (List.range 10).flatMap (fun j =>
+      ((List.range 10).filter (fun k => decide (i < j) && decide (j < k))).map (fun k => [i,j,k])))
+
+def matchingSupports : List (List Nat) :=
+  [[3,4,6,7,9],
+   [2,4,5,7,8],
+   [3,5,6,8,9],
+   [3,4,6,7,9],
+   [2,4,5,7,8],
+   [2,4,5,8,9],
+   [2,4,5,7,9],
+   [2,4,5,7,8],
+   [1,5,6,8,9],
+   [1,3,5,6,8],
+   [3,4,6,7,9],
+   [1,3,5,8,9],
+   [1,3,5,6,8],
+   [1,3,5,6,9],
+   [1,3,5,6,8],
+   [1,2,6,7,8],
+   [1,2,6,7,8],
+   [2,4,5,7,8],
+   [2,4,5,8,9],
+   [2,4,5,7,9],
+   [2,4,5,7,8],
+   [1,2,6,7,8],
+   [1,3,5,8,9],
+   [1,3,5,6,8],
+   [1,3,5,6,9],
+   [1,3,5,6,8],
+   [2,4,7,8,9],
+   [1,3,6,8,9],
+   [3,4,6,7,9],
+   [1,2,6,7,8],
+   [1,2,3,4,5],
+   [1,2,3,4,5],
+   [1,2,3,4,5],
+   [1,2,3,4,5],
+   [1,2,3,4,5],
+   [1,2,3,4,5],
+   [0,4,6,7,9],
+   [0,3,6,7,9],
+   [0,3,4,6,7],
+   [0,3,4,7,9],
+   [0,3,4,6,9],
+   [0,3,4,6,7],
+   [0,3,4,6,7],
+   [0,2,6,7,8],
+   [0,2,6,7,8],
+   [2,4,5,7,8],
+   [2,4,5,8,9],
+   [2,4,5,7,9],
+   [2,4,5,7,8],
+   [0,2,6,7,8],
+   [2,5,7,8,9],
+   [3,5,6,8,9],
+   [0,3,6,7,9],
+   [0,2,6,7,8],
+   [0,3,4,7,9],
+   [0,3,4,6,9],
+   [0,3,4,6,7],
+   [0,3,4,6,7],
+   [0,2,3,4,5],
+   [0,2,3,4,5],
+   [0,2,3,4,5],
+   [0,2,3,4,5],
+   [0,2,3,4,5],
+   [0,2,3,4,5],
+   [0,1,6,7,8],
+   [0,1,6,7,8],
+   [4,5,7,8,9],
+   [1,5,6,8,9],
+   [0,4,6,7,9],
+   [0,1,6,7,8],
+   [0,1,6,7,8],
+   [1,3,5,8,9],
+   [1,3,5,6,8],
+   [1,3,5,6,9],
+   [1,3,5,6,8],
+   [0,3,4,7,9],
+   [0,3,4,6,9],
+   [0,3,4,6,7],
+   [0,3,4,6,7],
+   [0,1,3,4,5],
+   [0,1,3,4,5],
+   [0,1,3,4,5],
+   [0,1,3,4,5],
+   [0,1,3,4,5],
+   [0,1,3,4,5],
+   [0,1,2,6,7],
+   [0,1,2,7,8],
+   [0,1,2,6,8],
+   [0,1,2,6,7],
+   [0,1,2,6,7],
+   [0,1,2,7,8],
+   [0,1,2,6,8],
+   [0,1,2,6,7],
+   [0,1,2,6,7],
+   [0,1,2,4,5],
+   [0,1,2,4,5],
+   [0,1,2,4,5],
+   [0,1,2,4,5],
+   [0,1,2,4,5],
+   [0,1,2,4,5],
+   [0,1,2,7,8],
+   [0,1,2,6,8],
+   [0,1,2,6,7],
+   [0,1,2,6,7],
+   [0,1,2,3,5],
+   [0,1,2,3,5],
+   [0,1,2,3,5],
+   [0,1,2,3,5],
+   [0,1,2,3,5],
+   [0,1,2,3,5],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4],
+   [0,1,2,3,4]]
+
+def validMatchingSupport (x s : List Nat) : Bool :=
+  let es := supportEdges s
+  s.length == 5 &&
+  s.all (fun i => decide (i < 10) && !(x.contains i)) &&
+  decide s.Nodup && es.length == 2 &&
+  decide ((es.flatMap (fun p => [p.1,p.2])).Nodup)
+
+/-- Finite certificate: all generated triples have a disjoint 2-edge matching support. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+theorem three_matching_support_table :
+    exceptionTriples.length = 120 ∧
+    matchingSupports.length = 120 ∧
+    (exceptionTriples.zip matchingSupports).all
+      (fun p => validMatchingSupport p.1 p.2) = true := by decide
+
+#print axioms three_very_heavy_cost
+#print axioms three_matching_support_table
+end Lemora.Erdos128

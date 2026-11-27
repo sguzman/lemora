@@ -37,3 +37,5 @@ Run 46072269622 passed both jobs, five scalar lemmas have only standard axioms. 
 Three-exception light-side theorem in THREE_EXCEPTIONS.md. All 120 support cases independently enumerated in JS; Rust exhaustive small-weight regression and Lean scalar inequality pending CI. Heavy-side argument outstanding. No novelty claim.
 
 Manuscript CI 46072555139 succeeded (both draft PDFs compiled and artifact uploaded). Heavy-side independent-exception pattern test: exploratory 7964/8452 coverage, 488 unresolved by pattern; Rust reproduction and exact-oracle fallback pending. See HEAVY_PATTERNS.md. No full three-exception theorem.
+
+Run 46072676056 both jobs passed; 46072803308 Lean passed, Rust regression failed incorrect expected count (actual all 8452 covered). Corrected independent JS re-run agrees. Heavy-tail proof and finite light-side support table added, new CI pending. See HEAVY_TAIL.md.

@@ -67,6 +67,43 @@ fn heavy_grid_coverage(){
         covered.push(yes);
     }
     println!("covered={covered:?} fallback={fallback}");
-    assert_eq!(covered,vec![2003,2000,1975,1986]);
-    assert_eq!(fallback,488);
+    assert_eq!(covered,vec![2113,2113,2113,2113]);
+    assert_eq!(fallback,0);
+}
+
+#[test]
+fn very_heavy_fractional_witness(){
+    let v:Vec<u32>=(0..32u32).filter(|x|x.count_ones()==2).collect();
+    let mut es=vec![];
+    for i in 0..10{for j in i+1..10{if v[i]&v[j]==0{es.push((i,j));}}}
+    let g=Graph::new(10,&es).unwrap();
+    let mut checked=0;
+    for i in 0..10{for j in i+1..10{for k in j+1..10{
+        let ex=[i,j,k];
+        for a in 0..=2u64{for b in 0..=60u64{for c in [0,7,26,60]{
+            let d=60;
+            let total=b+c+d;
+            if total<26*a{continue;}
+            let weights=[b,c,d];
+            // Doubled weights: ordinary half mass a; exceptional total selected B.
+            let mut x=vec![a;10];
+            for &i in &ex{x[i]=0;}
+            let mut best=(0,0);
+            for mask in 0..8u64{
+                let indices:Vec<_>=(0..3).filter(|&i|mask&(1<<i)!=0).collect();
+                if indices.iter().enumerate().any(|(i,&p)|indices[..i].iter().any(|&q|g.adj[ex[p]]&(1<<ex[q])!=0)){continue;}
+                let mass:u64=indices.iter().map(|&i|2*weights[i]).sum();
+                if mass>best.0{best=(mass,mask);}
+            }
+            assert!(best.0>=total);
+            let mut left=total;
+            for i in 0..3{if best.1&(1<<i)!=0{let z=left.min(2*weights[i]);x[ex[i]]=z;left-=z;}}
+            assert_eq!(left,0);
+            let n=7*a+total;
+            assert_eq!(x.iter().sum::<u64>(),n);
+            assert!(50*weighted::cost(&g,&x)<=4*n*n);
+            checked+=1;
+        }}}
+    }}}
+    assert!(checked>0);
 }

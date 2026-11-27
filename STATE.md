@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: manuscript CI 46072555139 passed; earlier two-exception Rust passed. Collect current Lean and Rust logs for 46072555193 and 46072676056. Heavy-side pattern audit in HEAVY_PATTERNS.md: exploratory 7964/8452, 488 unresolved by construction; exact fallback Rust regression pending. Next: verify CI, seek complete symbolic family coverage allowing partial ordinary parts; audit existing weighted literature before claims and formalize finite support property. Novelty and full graph-level Lean outstanding.
+2. Active #128: 46072676056 both jobs passed, 12 Lean lemmas verified; 46072803308 Lean passed, Rust failed outdated expected count. Corrected JS variable shadowing: both JS and Rust cover 8452/8452 grid points. Heavy-tail proof B>=26a and finite 120-support Lean table added, regression/Lean CI pending. See HEAVY_TAIL.md. Next: verify CI, focus on 3a<B<26a with exact continuous region coverage or analytic witness inequalities, continue literature audit. No full graph-level Lean proof or novelty claim.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

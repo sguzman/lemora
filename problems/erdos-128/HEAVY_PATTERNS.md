@@ -36,3 +36,14 @@ or use a polyhedral partition of weights and exact polynomial bounds.
 A complete theorem requires coverage of the entire domain and literature
 audit. Manuscript compilation for earlier notes passed run 46072555139.
 No new publication claim.
+
+## Correction — 2026-11-27 16:08 local
+
+The exploratory JS code accidentally shadowed the third weight with a
+neighbor-degree variable. Rust job 140753495441 checked valid witnesses
+for ALL 8452 points, with counts [2113,2113,2113,2113], fallback=0; it
+failed only the incorrect expected-count assertion. Re-running JS with
+an explicitly named degree and independent weights array reproduced
+all four counts. The regression expectations have been corrected.
+There are no unresolved points in this particular grid. This does not
+establish coverage for arbitrary real weights or prove the conjecture.
