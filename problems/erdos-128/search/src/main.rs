@@ -11,6 +11,8 @@ mod exceptional;
 mod two_exceptions;
 #[cfg(test)]
 mod three_exceptions;
+#[cfg(test)]
+mod heavy_patterns;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]
