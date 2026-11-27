@@ -281,3 +281,76 @@ mod two_prime_extension {
         assert!(pairs(s,1254,630).iter().all(|&(p,_)|p<=630));
     }
 }
+
+#[cfg(test)]
+mod inverse_prime_power {
+    // Exact bounded trial division of the last-prime candidate integer.
+    fn prime_factors(mut n:u64,mut budget:u64)->Option<Vec<u64>>{
+        if n==0{return None;}
+        let mut out=vec![];
+        let mut p=2;
+        while p<=n/p{
+            if budget==0{return None;}
+            budget-=1;
+            if n%p==0{
+                out.push(p);
+                while n%p==0{n/=p;}
+            }
+            p+=1;
+        }
+        if n>1{out.push(n);}
+        Some(out)
+    }
+    // Fixed u, sigma(u), positive constants a,b,c. Test candidate
+    // prime-power using exact signed arithmetic. None on overflow.
+    fn last_powers(a:u64,b:u64,c:u64,u:u64,s:u64)->Option<Vec<(u64,u32)>>{
+        let z=a.checked_mul(s)?;
+        let delta=z.abs_diff(c);
+        let mut out=vec![];
+        for p in prime_factors(delta,100_000)?{
+            if u%p==0{continue;}
+            let p128=i128::from(p);
+            let coef=i128::from(z).checked_mul(p128)?
+                .checked_sub(i128::from(b).checked_mul(i128::from(u))?.checked_mul(p128-1)?)?;
+            let rhs=i128::from(z).checked_add(i128::from(c).checked_mul(p128-1)?)?;
+            if coef<=0||rhs%coef!=0{continue;}
+            let mut q=rhs/coef;
+            let mut e=0;
+            while q>1&&q%p128==0{q/=p128;e+=1;}
+            if q==1&&e>0{out.push((p,e));}
+        }
+        Some(out)
+    }
+    #[test]
+    fn inverse_last_power_controls(){
+        // Even weird 70 from core 10, t=7.
+        assert_eq!(last_powers(18,20,4,1,1),Some(vec![(7,1)]));
+        // General synthetic equation: all u<=50 and bounded prime powers.
+        for u in 1..=50u64{
+            let s:u64=(1..=u).filter(|&d|u%d==0).sum();
+            for p in [2u64,3,5,7,11,13]{
+                if u%p==0{continue;}
+                for e in 1..=4{
+                    let pp=p.pow(e);
+                    let sp=(0..=e).map(|i|p.pow(i)).sum::<u64>();
+                    let a=2*u;
+                    let b=s;
+                    let c=a*s*sp-b*u*pp;
+                    if a*s==c{continue;}
+                    let v=last_powers(a,b,c,u,s).unwrap();
+                    assert!(v.contains(&(p,e)),"u={u},p={p},e={e}");
+                }
+            }
+        }
+        assert_eq!(last_powers(1,1,1,1,1),None); // degenerate delta=0
+        assert_eq!(prime_factors(91,0),None);
+    }
+    #[test]
+    fn multiplier_residue_controls(){
+        let residues:Vec<_>=(0..32656u64).filter(|&t|(313*t+1)%32656==0).collect();
+        assert_eq!(residues.len(),1);
+        let t=residues[0];
+        assert_eq!(t%16,7);assert_eq!(t%13,12);assert_eq!(t%157,1);
+        assert_eq!((313*t+1)%32656,0);
+    }
+}

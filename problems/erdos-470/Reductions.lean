@@ -55,3 +55,24 @@ theorem two_prime_factor (m s d p q g : ℤ)
 
 #print axioms two_prime_factor
 end Lemora.Erdos470
+
+namespace Lemora.Erdos470
+
+/-- Last prime-power inversion given the geometric-sum identity. -/
+theorem last_prime_power_identity (a b c u s p v z : ℤ)
+    (hg : (p-1)*z=p*v-1)
+    (he : a*s*z=b*u*v+c) :
+    (a*s*p-b*u*(p-1))*v=a*s+c*(p-1) := by
+  calc
+    (a*s*p-b*u*(p-1))*v =
+        a*s*((p-1)*z+1)-b*u*v*(p-1) := by rw [hg]; ring
+    _ = (a*s*z-b*u*v)*(p-1)+a*s := by ring
+    _ = a*s+c*(p-1) := by rw [he]; ring
+
+theorem multiplier_residues (t s : ℕ)
+    (h : 32656*s=32865*t+105) :
+    t%16=7 ∧ t%13=12 ∧ t%157=1 := by omega
+
+#print axioms last_prime_power_identity
+#print axioms multiplier_residues
+end Lemora.Erdos470

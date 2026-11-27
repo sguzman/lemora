@@ -47,6 +47,8 @@ jobs:
           grep -q 'Lemora.Erdos470.prime_extension_excess' exchange.txt
           grep -q 'Lemora.Erdos470.no_scaled_term' exchange.txt
           grep -q 'Lemora.Erdos470.two_prime_factor' exchange.txt
+          grep -q 'Lemora.Erdos470.last_prime_power_identity' exchange.txt
+          grep -q 'Lemora.Erdos470.multiplier_residues' exchange.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
