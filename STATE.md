@@ -25,7 +25,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
-4. Active #470(i): exact bounded factorized weird-number verifier, complement subset-sum witnesses and scalar Lean lemmas committed; CI pending. VERIFIER.md records budgets and controls. Next: audit Fang's actual algorithm and seek a distinct constructive family; no new frontier or solution.
+4. Active #470(i): first verifier Rust passed 4 tests (2,000 integer controls), Lean pending. PRIME_EXTENSIONS.md audits Fang's full method and constructive prior art, derives exact reusable core subset-sum decomposition and inverse-gap criterion. New finite controls and scalar Lean checks queued; no new witness. Next: targeted core-gap analysis beyond established frontier.
 5. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

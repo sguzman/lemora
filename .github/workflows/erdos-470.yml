@@ -44,6 +44,8 @@ jobs:
           nix develop -c lemora lean problems/erdos-470/Reductions.lean | tee exchange.txt
           grep -q 'Lemora.Erdos470.complement_target' exchange.txt
           grep -q 'Lemora.Erdos470.small_excess' exchange.txt
+          grep -q 'Lemora.Erdos470.prime_extension_excess' exchange.txt
+          grep -q 'Lemora.Erdos470.no_scaled_term' exchange.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:

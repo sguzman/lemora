@@ -48,3 +48,5 @@ primitive weird numbers) is a separate question.
    extend blind search or treat synthetic abundance as a witness.
 
 No solution established. Next: verifier and full literature audit.
+
+Full Fang method audit and related core-gap literature: PRIME_EXTENSIONS.md. Amato et al. arXiv:1803.00324 section 1 reports historical $10 example/$25 nonexistence proof; actual payment unverified.

@@ -167,3 +167,52 @@ mod tests{
         assert!(matches!(verify(&factor(70),Budget{sums:1,..B}),Outcome::Inconclusive(_)));
     }
 }
+
+#[cfg(test)]
+mod prime_extension{
+    use super::*;
+    fn sums(ds:&[usize])->Vec<bool>{
+        let mut out=vec![false;ds.iter().sum::<usize>()+1];
+        out[0]=true;
+        for &d in ds{for i in (d..out.len()).rev(){out[i]|=out[i-d];}}
+        out
+    }
+    #[test]
+    fn exact_prime_extension_controls(){
+        let mut checked=0;
+        for m in 2..=200usize{
+            let ds:Vec<_>=(1..=m).filter(|&d|m%d==0).collect();
+            let sigma:usize=ds.iter().sum();
+            if sigma>=2*m{continue;}
+            let d=2*m-sigma;
+            let all=sums(&ds);
+            let proper=sums(&ds[..ds.len()-1]);
+            for q in [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47]{
+                if m%q==0||d*q>=sigma{continue;}
+                let a=sigma-d*q;
+                let semi=(0..proper.len()).any(|b|proper[b]&&q*(d+b)<all.len()&&all[q*(d+b)]);
+                if a<q{assert_eq!(semi,all[a]);}
+                let n=m*q;
+                let div:Vec<_>=(1..n).filter(|&x|n%x==0).collect();
+                let mut reach=vec![false;n+1];reach[0]=true;
+                for x in div{for i in (x..=n).rev(){reach[i]|=reach[i-x];}}
+                assert_eq!(semi,reach[n]);
+                checked+=1;
+            }
+        }
+        assert!(checked>100);
+    }
+    #[test]
+    fn inverse_gap_controls(){
+        // Core 10 produces the known even weird number 70.
+        let s=sums(&[1,2,5,10]);
+        assert!(!s[4]);
+        assert_eq!((18-4)/2,7);
+        // Odd core 315 has gap 2, but deficiency 6 excludes that residue.
+        let ds:Vec<_>=(1..=315).filter(|&d|315%d==0).collect();
+        let sigma:usize=ds.iter().sum();
+        assert_eq!(sigma,624);
+        assert!(!sums(&ds)[2]);
+        assert_ne!((sigma-2)%6,0);
+    }
+}
