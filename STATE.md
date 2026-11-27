@@ -6,20 +6,20 @@ Goal: reproducible Lean research environment and eventual contribution to Left t
 
 - Bootstrap source: Nix shell, pinned OMA snapshot, derived Formal Conjectures pin,
   workspace wrapper, core and Mathlib smoke tests, research/submission guidance.
-- Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local cache availability is unverified.
+- Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
 - No problem selected, no lease acquired, no external submission.
-- Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement pin runtime verification pending.
-- Lockfile: copied verified source metadata from Aevral's existing lock; runtime validation pending.
+- Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
+- Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
 
 ## Next steps (ordered)
 
-1. Check bootstrap CI on the 26.05 lock; fix failures without unnecessary lock updates.
-2. Verify prepare, core smoke, Mathlib cache and Mathlib smoke. Record exact FC and Lean pins.
-3. Audit candidate problems using the rubric in research/SELECTION.md. Present a shortlist
+1. Audit candidate problems using the rubric in research/SELECTION.md. Present a shortlist
    distinguishing genuinely open mathematics from known-result formalization.
+2. Verify full Mathlib cache and smoke in CI first; record exact FC and Lean pins. Defer local large downloads until a problem is selected.
+3. Verify local target-specific environment when required.
 4. Select a problem with the owner; preserve exact statement, references and research plan.
 5. Iterate on proof attempts, recording negative results and verified lemmas.
 6. Only when explicitly approved, create/use an upstream fork and follow the live protocol.
@@ -28,4 +28,4 @@ Stop at a human decision or a verified completion; do not manufacture extra work
 
 ## Low-bandwidth recovery — 2026-11-27
 
-Local Nix shell succeeded; OMA full checkout failed with HTTP/2 reset and early EOF. The pinned OMA tree contains ~312 MB of file contents. Replaced checkout with hash-verified individual files (~3.63 MB total) and catalogue-only browse. Old partial checkout retained. Direct catalogue proofs only for lightweight checking; full submission checks and reductions require the official full repo. Formal Conjectures, Lean and Mathlib still need downloads; retries added, completed files reused where supported. Runtime and resume behavior pending CI/local verification.
+Local Nix shell succeeded; OMA full checkout failed with HTTP/2 reset and early EOF. The pinned OMA tree contains ~312 MB of file contents. Replaced checkout with hash-verified individual files (~3.63 MB total) and catalogue-only browse. Old partial checkout retained. Direct catalogue proofs only for lightweight checking; full submission checks and reductions require the official full repo. Formal Conjectures, Lean and Mathlib still need downloads; retries added, completed files reused where supported. Runtime: local browse succeeded (owner transcript 2026-11-27 15:06 local, catalogue reached 100% with no reported error). CI run 46066902951 passed lock generation, shell/syntax checks, prepare and core Lean smoke. Mathlib cache and Mathlib smoke were not included in that CI run. Resume after an interruption has not been tested.
