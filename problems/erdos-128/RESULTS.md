@@ -1,0 +1,18 @@
+# Pass 1 — exact sparse-half verifier
+
+2026-11-27. Budget n<=20, one 10-minute CI job. Implemented a bitmask
+verifier with exact threshold 50e>n² and independent triangle detection.
+The minimum over floor(n/2)-subsets is also the minimum over all subsets
+of size >= floor(n/2), by monotonicity of induced edge counts.
+This matches the default-branch Lean target's rounding, not yet the
+pinned declaration or original historical statement.
+
+Controls: empty graphs, complete bipartite graph, balanced C5 blow-ups
+with n=10 and 20 attaining equality, complete graph with triangles,
+invalid edges, all 1024 labelled graphs on five vertices, and 64
+six-vertex graphs with independent triple enumeration. Six tests
+written, CI pending. No counterexample or new bound claimed.
+
+Next: verify original problem, prize direction, and published frontier.
+Investigate weighted blow-ups and a finite reduction of the half-set
+minimization; do not repeat known graph census as a novelty claim.

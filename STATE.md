@@ -19,7 +19,7 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 ## Next steps (ordered)
 
 1. #7: prime-fiber CI 46070821893 passed; composite-fiber derivation and regression written, exploratory sample 109 survivors, CI pending. Collect final evidence for parked campaign.
-2. Active #128: read problems/erdos-128/README.md, audit exact target and prior results, implement bounded exact sparse-half verifier and controls.
+2. Active #128 pass 1: bounded exact sparse-half verifier and six tests committed. Check Erdos 128 CI. Verify original problem, reward polarity, pinned target and prior results; investigate weighted blow-ups and structural minimization.
 3. Pursue targeted approaches under roadmap; record limitations and rotate if no credible advance. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
