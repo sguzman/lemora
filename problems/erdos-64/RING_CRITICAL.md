@@ -56,3 +56,5 @@ not an assertion of novelty. Next: stop extending the arithmetic
 taxonomy and assess actual two-port block existence, including
 a structural audit of minimal counterexamples and narrow-spectrum
 blocks. Any candidate must have all internal dyadic cycles absent.
+
+Verification update: Rust job 46081087959 passed the critical-fringe regressions. See TWO_PORT_BLOCKS.md for actual graph screening and bridge reduction.

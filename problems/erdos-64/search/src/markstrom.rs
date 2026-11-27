@@ -68,3 +68,34 @@ fn markstrom_vertex_deletion_obstruction(){
     assert_eq!(n,4);
     assert_eq!(include_str!("../data/markstrom24.g6").lines().count(),4);
 }
+
+#[test]
+fn markstrom_edge_deletion_obstruction(){
+    let mut count=0;
+    for (data,n,expected) in [
+        (include_str!("../data/markstrom24.g6"),24,4),
+        (include_str!("../data/markstrom26.g6"),26,23),
+    ]{
+        assert_eq!(data.lines().count(),expected);
+        for line in data.lines(){
+            let g=decode(line);
+            assert_eq!(g.adj.len(),n);
+            assert!(g.adj.iter().all(|a|a.count_ones()==3));
+            assert_eq!(cycles_through(&g,4).0,0);
+            assert_eq!(cycles_through(&g,8).0,0);
+            let es:Vec<_>=(0..n).flat_map(|i|(i+1..n).filter_map({
+                let g=&g;
+                move |j| (g.adj[i]&(1<<j)!=0).then_some((i,j))
+            })).collect();
+            for removed in 0..es.len(){
+                let keep:Vec<_>=es.iter().enumerate().filter_map(|(i,&e)|(i!=removed).then_some(e)).collect();
+                let h=Graph::new(n,&keep).unwrap();
+                let Outcome::Found(p)=h.search(10_000_000) else {panic!("no surviving cycle witness");};
+                assert_eq!(p.len(),16);
+                assert!(h.validates(&p));
+                count+=1;
+            }
+        }
+    }
+    assert_eq!(count,1041);
+}
