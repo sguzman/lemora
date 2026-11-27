@@ -1,0 +1,29 @@
+name: Bootstrap
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Generate and inspect lock
+        run: nix flake lock && nix flake show
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flake-lock
+          path: flake.lock
+      - name: Check wrapper syntax and shell
+        run: bash -n scripts/lemora.sh && nix develop -c lemora doctor
+      - name: Prepare exact upstream toolchain and smoke test
+        run: |
+          nix develop -c lemora prepare
+          nix develop -c lemora smoke

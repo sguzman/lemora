@@ -7,3 +7,12 @@ result-*
 
 # Ignore NixOS interactive test driver history
 **/.nixos-test-history
+
+# Lemora local state
+/.workspace/
+/.lake/
+/.elan/
+/result
+*.olean
+*.ilean
+.env
