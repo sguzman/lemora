@@ -56,3 +56,56 @@ fn homogeneous_h7_sufficient_obstruction(){
         }
     }}
 }
+
+#[test]
+fn mixed_gadget_window_bound(){
+    // l7,l15 are counts of visits; a7,a15 count distinguished visits.
+    for l7 in 0..=20u64{for l15 in 0..=20u64{
+        let l=l7+l15;
+        if l<3{continue;}
+        for a7 in 0..=l7{for a15 in 0..=l15{
+            if 2*(a7+a15)<l{continue;}
+            let lo=4*l7-a7+6*l15-2*a15;
+            let hi=7*l7+15*l15;
+            assert!(hi>=2*lo);
+            assert!(dyadic_in_interval(lo,hi).is_some());
+        }}
+    }}
+}
+#[test]
+fn cycle_space_averaging_controls(){
+    // K4, and K4 with one edge subdivided (a leaf block after
+    // removal of a bridge). The latter has one degree-two vertex.
+    let k4=vec![(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    let leaf=vec![(0,4),(4,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    for (n,es) in [(4,k4),(5,leaf)]{
+        let mut even=vec![];
+        for mask in 0..(1u64<<es.len()){
+            let mut parity=0u64;
+            for (i,&(u,v)) in es.iter().enumerate(){
+                if mask&(1<<i)!=0{parity^=(1<<u)|(1<<v);}
+            }
+            if parity==0{even.push(mask);}
+        }
+        for i in 0..es.len(){
+            assert_eq!(2*even.iter().filter(|&&m|m&(1<<i)!=0).count(),even.len());
+        }
+        let ports:Vec<Vec<usize>>=(0..n).map(|v|{
+            let mut p:Vec<_>=es.iter().enumerate().filter(|(_,e)|e.0==v||e.1==v)
+                .map(|(i,_)|i).collect();
+            if p.len()==2{p.push(es.len());} // missing port is bridge
+            assert_eq!(p.len(),3);p
+        }).collect();
+        for mut orientation in 0..3usize.pow(n as u32){
+            let choices:Vec<_>=ports.iter().map(|p|{
+                let i=p[orientation%3];orientation/=3;i
+            }).collect();
+            let mut total=0i64;
+            for &m in &even{
+                let a=choices.iter().filter(|&&i|m&(1<<i)!=0).count() as i64;
+                total+=2*a-i64::from(m.count_ones());
+            }
+            assert!(total>0);
+        }
+    }
+}

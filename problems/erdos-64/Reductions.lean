@@ -57,3 +57,22 @@ theorem h7_window_ratio (l a : ℕ) (ha : a ≤ l) (h : l ≤ 2*a) :
 #print axioms h15_window_ratio
 #print axioms h7_window_ratio
 end Lemora.Erdos64
+
+namespace Lemora.Erdos64
+
+theorem mixed_window_ratio (l7 l15 a7 a15 : ℕ)
+    (h7 : a7 ≤ l7) (h15 : a15 ≤ l15)
+    (h : l7+l15 ≤ 2*(a7+a15)) :
+    2*((4*l7-a7)+(6*l15-2*a15)) ≤ 7*l7+15*l15 := by omega
+
+/-- Twice the distinguished-port incidence budget exceeds the edge
+    count of a bridgeless cubic block or a nontrivial leaf block. -/
+theorem leaf_block_budget (n m c : ℕ)
+    (hn : 4 ≤ n) (hc : n ≤ c+1) (hm : 2*m ≤ 3*n)
+    (h : 5 ≤ n ∨ n ≤ c) :
+    m < 2*c := by
+  omega
+
+#print axioms mixed_window_ratio
+#print axioms leaf_block_budget
+end Lemora.Erdos64

@@ -24,7 +24,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
-3. Active #64: Garcia window lemma audited in full-text HTML. GADGET_WINDOWS.md records elementary prior-art consequences: all-H15 expansions cannot be full counterexamples; all-H7 on edge-transitive cubic bases cannot either. Exact gadget reconstruction and Rust/Lean regressions committed, CI pending. Collect earlier CI 46077038490 and latest. Next: assess heterogeneous gadget window obstructions / constructive feasibility; no novelty claim or prize solution.
+3. Active #64: MIXED_GADGETS.md proves an informal complete obstruction for every mixture/orientation of H7/H15 on nonempty finite simple cubic bases via cycle-space averaging, including bridges. Novelty unconfirmed; not a prize solution. Previous gadget Rust CI failed on sibling method visibility, fixed; new Rust/Lean checks pending. Stop for owner review of complete restricted construction-class result. Next after explicit continuation: review CI and investigate other gadget types or structural bounds.
 4. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

@@ -4,7 +4,7 @@ use super::{Graph,Outcome};
 impl Graph{
     // Bit l means a simple terminal path of l edges exists.
     // None means the search budget was exhausted, never an empty spectrum.
-    fn terminal_lengths(&self,a:usize,b:usize,mut budget:u64)->Option<u64>{
+    pub(super) fn terminal_lengths(&self,a:usize,b:usize,mut budget:u64)->Option<u64>{
         assert!(a<self.adj.len()&&b<self.adj.len()&&a!=b);
         fn visit(g:&Graph,v:usize,b:usize,seen:u64,l:usize,
                  budget:&mut u64,out:&mut u64)->Option<()>{
