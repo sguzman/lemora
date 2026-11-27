@@ -45,3 +45,15 @@ theorem star_pair_mod_four (p q a b : ℕ)
 #print axioms star_and_power
 #print axioms star_pair_mod_four
 end Lemora.Erdos64
+
+namespace Lemora.Erdos64
+
+theorem h15_window_ratio (l a : ℕ) (ha : a ≤ l) :
+    2*(6*l-2*a) ≤ 15*l := by omega
+
+theorem h7_window_ratio (l a : ℕ) (ha : a ≤ l) (h : l ≤ 2*a) :
+    2*(4*l-a) ≤ 7*l := by omega
+
+#print axioms h15_window_ratio
+#print axioms h7_window_ratio
+end Lemora.Erdos64

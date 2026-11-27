@@ -24,7 +24,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
-3. Active #64: THREE_CUTS.md derives aligned triple-spectrum crossing identity and conditional star/path closure constraints. Exact composition regressions and Lean scalar lemmas committed, CI pending. Next: audit existing Garcia window calculus and assess vertex-replacement constructions or stronger structural bounds. No novelty claim or solution. Reward polarity unverified. Collect CI 46076929717 and latest.
+3. Active #64: Garcia window lemma audited in full-text HTML. GADGET_WINDOWS.md records elementary prior-art consequences: all-H15 expansions cannot be full counterexamples; all-H7 on edge-transitive cubic bases cannot either. Exact gadget reconstruction and Rust/Lean regressions committed, CI pending. Collect earlier CI 46077038490 and latest. Next: assess heterogeneous gadget window obstructions / constructive feasibility; no novelty claim or prize solution.
 4. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

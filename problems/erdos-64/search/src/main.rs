@@ -113,3 +113,6 @@ fn main(){}
 
 #[cfg(test)]
 mod cuts;
+
+#[cfg(test)]
+mod gadgets;
