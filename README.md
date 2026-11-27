@@ -3,15 +3,15 @@
 A Nix-first Lean 4 research lab for problems on [Left to Solve](https://lefttosolve.com).
 The workspace is independent of the upstream submission repository.
 
-## Start on Linux (Nix with flakes enabled)
+## Start on Linux (Nix with flakes enabled; nom for progress, or nix if nom is unavailable)
 
 ```sh
 git clone https://github.com/sguzman/lemora.git
 cd lemora
-nix develop -c lemora doctor
-nix develop -c lemora prepare
-nix develop -c lemora smoke
-nix develop -c lemora setup
+nom develop -c lemora doctor
+nom develop -c lemora prepare
+nom develop -c lemora smoke
+nom develop -c lemora setup
 ```
 
 The last command downloads the pinned Mathlib cache and may require several GB of disk
@@ -23,16 +23,15 @@ not yet a fully Nix-store-only Lean build. On NixOS, upstream release binaries
 may need nix-ld or an FHS environment; the initial target is Arch/EndeavourOS.
 Only x86_64 Linux is targeted by initial CI; aarch64 is unverified.
 
-Nixpkgs uses the stable nixos-25.11 branch, resolved to an exact commit by flake.lock. Generate the lock with
-`nix flake lock` if absent; commit the real lock, never invent hashes.
+Nixpkgs uses the stable nixos-26.05 branch, resolved to an exact commit by flake.lock. The committed lock reuses the exact Nixpkgs revision from Aevral and IntegraX. Do not update it unnecessarily.
 
 ## Research loop
 
 ```sh
-nix develop -c lemora catalog open | head -40
-nix develop -c lemora brief PROBLEM_ID
-nix develop -c lemora lean experiments/Example.lean
-nix develop -c lemora check submissions/proofs/PROBLEM_ID.lean
+nom develop -c lemora catalog open | head -40
+nom develop -c lemora brief PROBLEM_ID
+nom develop -c lemora lean experiments/Example.lean
+nom develop -c lemora check submissions/proofs/PROBLEM_ID.lean
 ```
 
 See [problem selection](research/SELECTION.md), [state](STATE.md),
