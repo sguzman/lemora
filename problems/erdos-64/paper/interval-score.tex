@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A Cycle-Space Score Obstruction for Cubic Vertex Replacements}
+\author{Lemora research notes}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a sufficient criterion forcing a power-of-two cycle in
+a cubic vertex-replacement graph with interval-valued terminal
+path spectra. This is a draft restricted result, not a solution
+of the Erd\H{o}s--Gy\'arf\'as conjecture. Originality is unverified.
+\end{abstract}
+\begin{theorem}
+Let $B$ be a nonempty finite simple bridgeless cubic graph.
+Replace each vertex with a disjoint gadget with three labeled ports;
+one edge joins the corresponding ports for each base edge.
+For each vertex $v$ and unordered port pair $ij$, suppose all
+integer internal path lengths in $[a_v(ij),b_v(ij)]$ occur.
+A coincident port pair may use the trivial path of length zero.
+If
+\[
+\sum_v\sum_{ij} (b_v(ij)+1-2(a_v(ij)+1))\ge0,
+\]
+the replacement graph contains a simple cycle of power-of-two length.
+\end{theorem}
+\begin{proof}
+Choose a uniform even edge subset $F$ of $B$.
+Every edge belongs to a cycle, and symmetric difference with that
+cycle toggles the edge bijectively in the cycle space. Each edge
+therefore has marginal probability $1/2$. At a cubic vertex the
+only local possibilities are no edge or one of three pairs.
+If the pair probabilities are $p,q,r$, the marginals imply
+$p+q=p+r=q+r=1/2$, hence each is $1/4$.
+Give each pair the score appearing in the hypothesis and the
+empty pattern score zero. The expected total score is nonnegative.
+An even edge subset in a subcubic graph decomposes into disjoint
+simple cycles. If all simple cycles had negative score, every
+nonempty even subset would have negative score. Since the
+cycle space has a nonempty member, the expectation would be
+negative. Thus some simple cycle $C$ has nonnegative score.
+The independent internal path choices on $C$ realize every
+integer in $[L,U]$, where $L$ and $U$ sum the respective
+$a+1$ and $b+1$ contributions. The score condition implies
+$U\ge2L$, and $L\ge3$. This interval contains a power of two
+at least four. Disjoint gadgets ensure the lifted cycle is simple.
+\end{proof}
+\begin{corollary}
+For mixtures of bare vertices, triangles, Garcia's $H_7$ and
+$H_{15}$ gadgets on such bases, a sufficient condition is
+$n_7+17n_{15}\ge3(n_{\rm bare}+n_{\triangle})$.
+\end{corollary}
+\begin{proof}
+The three pair-score sums are respectively $-3,-3,1,17$.
+For $H_7$ the path intervals are $[2,6],[2,6],[3,6]$;
+for $H_{15}$ they are $[3,14],[3,14],[5,14]$, as in
+Garcia~\cite{garcia}. Apply the theorem.
+\end{proof}
+\paragraph{Scope and reproducibility.}
+This sufficient criterion excludes some proposed counterexample
+families, but does not address arbitrary graphs, or every possible
+replacement. With bridges, a leaf bridge-block has one degree-two
+vertex; its surviving pair occurs with probability $1/2$, so its
+local contribution must be adjusted. The exact graph lifting and
+window method are prior work. Related fixed-length orientation
+averaging has also appeared in independent online research.
+The repository contains Rust spectrum checks and Lean scalar
+lemmas in \texttt{problems/erdos-64}; the full graph-level theorem
+is not yet formalized. This note was developed with AI assistance;
+authorship, novelty, and external submission remain subject to
+review. No prize claim is made.
+\begin{thebibliography}{9}
+\bibitem{garcia} D. Garcia, Small graphs without power-of-two cycles:
+a lower bound of 24, a correction to a construction of Exoo, and
+explicit bounds for $f(k)$, arXiv:2609.04686v1, 2026.
+\end{thebibliography}
+\end{document}

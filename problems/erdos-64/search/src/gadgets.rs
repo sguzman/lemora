@@ -109,3 +109,38 @@ fn cycle_space_averaging_controls(){
         }
     }
 }
+
+#[test]
+fn general_interval_scores(){
+    let score=|a:i64,b:i64| b+1-2*(a+1);
+    assert_eq!(3*score(0,0),-3);
+    assert_eq!(3*score(1,2),-3);
+    assert_eq!(2*score(2,6)+score(3,6),1);
+    assert_eq!(2*score(3,14)+score(5,14),17);
+    // K4 and the triangular prism: all local even patterns equally likely.
+    for (n,es) in [(4,vec![(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]),
+                   (6,vec![(0,1),(1,2),(0,2),(3,4),(4,5),(3,5),(0,3),(1,4),(2,5)])]{
+        let mut patterns=vec![[0usize;8];n];
+        let mut count=0;
+        for mask in 0..(1u64<<es.len()){
+            let mut parity=0u64;
+            for (i,&(u,v)) in es.iter().enumerate(){
+                if mask&(1<<i)!=0{parity^=(1<<u)|(1<<v);}
+            }
+            if parity!=0{continue;}
+            count+=1;
+            for v in 0..n{
+                let ports:Vec<_>=es.iter().enumerate().filter(|(_,e)|e.0==v||e.1==v).map(|(i,_)|i).collect();
+                let pattern=ports.iter().enumerate().fold(0usize,|acc,(j,&i)|acc|((((mask>>i)&1)as usize)<<j));
+                patterns[v][pattern]+=1;
+            }
+        }
+        for p in patterns{
+            assert_eq!(p,[count/4,0,0,count/4,0,count/4,count/4,0]);
+        }
+    }
+    for n in 1..=100u64{for h in 0..=n{
+        if 20*h>=3*n{assert!(17*h>=3*(n-h));}
+        if 4*h>=3*n{assert!(h>=3*(n-h));}
+    }}
+}

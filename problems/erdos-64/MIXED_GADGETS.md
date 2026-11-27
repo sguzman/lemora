@@ -65,3 +65,5 @@ arbitrary cubic graphs, and not all potential counterexamples.
 Next after owner review: investigate sparse/narrow-spectrum
 two-port gadgets and/or stronger structural bounds, or park #64
 if no credible route remains.
+
+Verification update: CI 46077313705 passed all 14 Rust tests and nine supporting Lean lemmas (propext/Quot.sound only). Full graph proof remains informal.

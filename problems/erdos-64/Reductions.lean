@@ -76,3 +76,21 @@ theorem leaf_block_budget (n m c : ℕ)
 #print axioms mixed_window_ratio
 #print axioms leaf_block_budget
 end Lemora.Erdos64
+
+namespace Lemora.Erdos64
+
+/-- Counts of each local pair in a uniform even-subgraph family. -/
+theorem local_pair_balance (a b c t : ℕ)
+    (h1 : 2*(a+b)=t) (h2 : 2*(a+c)=t) (h3 : 2*(b+c)=t) :
+    4*a=t ∧ 4*b=t ∧ 4*c=t := by omega
+
+theorem h15_density (n h : ℕ) (hle : h ≤ n)
+    (hd : 3*n ≤ 20*h) : 3*(n-h) ≤ 17*h := by omega
+
+theorem h7_density (n h : ℕ) (hle : h ≤ n)
+    (hd : 3*n ≤ 4*h) : 3*(n-h) ≤ h := by omega
+
+#print axioms local_pair_balance
+#print axioms h15_density
+#print axioms h7_density
+end Lemora.Erdos64

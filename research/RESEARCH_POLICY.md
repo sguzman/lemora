@@ -63,3 +63,7 @@ known reproductions, unverified conjectures and intermediate engineering work
 are not breakthrough stops. For a credible complete solution candidate,
 stop and report even if full verification remains pending, with the precise
 remaining obligations. Do not claim a prize or novelty prematurely.
+
+## Stop checkpoint clarification — 2026-11-27
+
+After the owner asked whether #128 or #64 was solved, the assistant clarified that automatic stops should be reserved for credible complete prize-problem solutions, not restricted intermediate theorems. Owner then explicitly continued. Continue reporting and persisting intermediate milestones without stopping; stop for a credible full prize solution or a required human decision. This supersedes the broader intermediate milestone stop rule.

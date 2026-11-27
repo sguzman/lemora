@@ -20,15 +20,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p paper-build
-          for tex in problems/erdos-128/paper/*.tex; do
+          for tex in problems/*/paper/*.tex; do
             for pass in 1 2; do
               nix develop .#paper -c pdflatex -halt-on-error -interaction=nonstopmode -output-directory=paper-build "$tex"
             done
           done
           test -s paper-build/one-exception.pdf
           test -s paper-build/two-exceptions.pdf
+          test -s paper-build/interval-score.pdf
       - uses: actions/upload-artifact@v4
         with:
-          name: lemora-128-drafts
+          name: lemora-research-drafts
           path: paper-build/*.pdf
           if-no-files-found: error
