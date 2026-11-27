@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\title{Restricted prime-extension methods for odd weird numbers}
+\author{Lemora research notes}
+\date{27 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record exact reductions for extending deficient cores to weird
+numbers, a finite branching argument for a particular fixed-excess
+equation, and a central-interval criterion. Bounded experiments
+demonstrate the limitations of the search. This is a working
+technical note: no odd weird number, general nonexistence theorem,
+or claim of original publishable mathematics is established.
+\end{abstract}
+\section{Definitions and context}
+For a positive integer $m$, write $s=\sigma(m)$ for its divisor
+sum. Let $S_m$ and $P_m$ be the subset sums of all and of proper
+positive divisors, respectively. An abundant integer is weird
+exactly when its excess $\sigma(n)-2n$ is absent from $P_n$,
+by taking complements. Fang \cite{fang} reports exclusion of odd
+weird integers below $10^{21}$, and a conditional larger search.
+Prime-extension constructions have substantial prior art
+\cite{amato}. We do not repeat that computational frontier.
+\section{Inverse extensions}
+Suppose $m$ is deficient, with $d=2m-s>0$, and $q$ is a
+prime coprime to $m$. The proper divisors of $mq$ partition
+into the divisors of $m$ and $q$ times the proper divisors of $m$.
+Thus $mq$ is semiperfect if and only if some $y\in P_m$ has
+$q(d+y)\in S_m$. This follows by complementing the subset
+represented by $y$ within the proper divisors of $m$.
+When $g=s-dq$ satisfies $0<g<q$, weirdness is equivalent to
+$g\notin S_m$, because the scaled divisors exceed $g$.
+The inverse equation is $q=(s-g)/d$.
+For distinct new primes $p,q>g$, a missing sum $g\notin S_m$
+and excess $g$ imply weirdness. The excess equation is equivalent to
+\[
+ (dp-s)(dq-s)=s(s+d)-dg.
+\]
+On the positive-factor branch this reduces the candidate pairs
+to divisors of one explicitly known integer.
+More generally for $A\sigma(t)=Bt+C$, $t=up^e$,
+$p\nmid u$, put $S=\sigma(u)$ and $v=p^e$. Then
+\[
+ p\mid AS-C,\qquad
+ (ASp-Bu(p-1))v=AS+C(p-1).
+\]
+If $AS\ne C$, factor the nonzero difference to obtain finitely
+many candidate final primes, and check the positive coefficient
+and exact prime-power quotient. The degenerate case is not covered.
+\section{One fixed-excess route}
+A previously reported construction \cite{proofatlas} starts from
+$m=98595$, for which $\sigma(m)=195936$ and $630\notin S_m$.
+Our exact bounded subset-sum test reproduces this gap.
+A multiplier $t$ whose prime factors all exceed $630$ would
+give an odd weird number if
+\[
+ 32656\sigma(t)=32865t+105.
+\]
+Write $A=32656$, $B=32865$, $C=105$. For a fixed count $k$
+of distinct prime bases a finite search is possible. At a partial
+assignment let $u$ consist of fixed powers, let $L$ contain
+selected but unfixed primes and let $r$ count unselected bases.
+Put $R=(\sigma(u)/u)\prod_{p\in L}p/(p-1)$ and $T=B/A$.
+Equality $R=T$ is impossible: if $L$ is empty its reduced
+denominator is odd, otherwise its largest prime survives in
+the numerator and cannot divide $B$. If $R<T$, a remaining
+smallest prime $q$ must satisfy $q<rT/(T-R)$ by Bernoulli's
+inequality; if $r=0$ there is no completion. If $R>T$ and
+$L\ne\varnothing$, at least one unfixed power must satisfy
+\[
+ p^e\le\frac{R\sum_{p\in L}1/p+C/A}{R-T}.
+\]
+Indeed, each prime-power ratio is its limiting ratio times
+$1-1/p^{e+1}$, and the product of these correction factors
+is at least one minus the sum of their deficits.
+If $R>T$, $L=\varnothing$, and $r>0$, positive integer
+excess of the fixed part forces total excess at least $A>C$.
+Fully assigned nodes are tested directly.
+Each branching step decreases $2r+|L|$.
+This establishes finite branching and finite depth, not a
+useful universal bound on $k$ or runtime.
+\section{Central proper-divisor intervals}
+\begin{proposition}
+Suppose odd $m$ is deficient, $T=\sigma(m)-m\ge6$,
+$d=m-T\ge2$, and $[3,T-3]\cap\mathbb Z\subseteq P_m$.
+For an odd prime $q\ge5$ coprime to $m$ with
+$0<g=m+T-dq<q$, the integer $mq$ is weird if and only if $g=2$.
+\end{proposition}
+\begin{proof}
+Excess one is represented by $1$; excess two cannot be represented
+by distinct positive odd divisors. For $g\ge3$ and $d\ge3$,
+$2T=d(q-1)+g\ge3q$, so $T\ge q+2$ and $g\le T-3$.
+If $d=2$, then $g=2(m-1-q)$; oddness of $m,q$ implies
+$g\equiv2\pmod4$, hence $g\ge6$ and $q\le m-4$.
+Consequently $g\le q-1\le m-5=T-3$. In either case the
+assumed interval represents $g$.
+\end{proof}
+The same interval property propagates to $mq$ if
+$2q\le T-5$ and $m\le(q+1)T-5$. Indeed the successive
+gaps of $P_m$ are at most two. The translates of $[3,T-3]$
+by $qP_m$ cover $[3,(q+1)T-3]$, and translation by $m$
+then covers the remaining central interval. The proper-divisor
+sumset is $P_m+\{0,m\}+qP_m$.
+The core $315$ has this property; the gap-two inverse condition
+fails since $(624-2)/6$ is not integral. The general gap-two
+equation $\sigma(n)=2n+2$ for odd $n$ is an established open
+construction route. Li, Ma and Zhang \cite{li} give primitive
+abundance, coprimality, and a six-distinct-prime lower bound.
+\section{Computational limitations}
+The repository contains a checked bounded Rust verifier and
+independent small-integer controls. A BigInt reference search
+with a 50000-node and 1000000-prime-probe cap per base count
+completed only the weaker four-base exclusion for the specific
+630 route; five, six and seven bases were inconclusive.
+A separate checked Rust experiment reproduces the budgeted
+architecture. Overflow and budget exhaustion are not negative
+certificates. The supporting Lean arithmetic checks are not a
+formalization of the full number-theoretic proofs.
+The main obstacle is finding a new core or a tractable
+factorization strategy beyond the existing frontier. No
+complete solution or novelty claim is made.
+\begin{thebibliography}{9}
+\bibitem{fang} W. Fang, Searching on the boundary of abundance
+for odd weird numbers, arXiv:2207.12906.
+\bibitem{amato} G. Amato, M. F. Hasler, G. Melfi and
+M. Parton, arXiv:1803.00324.
+\bibitem{proofatlas} ProofAtlas, Existence of odd weird numbers,
+collaboration overview, accessed 27 November 2026.
+\bibitem{li} Y. Li, L. Ma and J. Zhang, Odd solutions of
+$\sigma(n)-2n=2$ have at least six distinct prime factors,
+Publ. Math. Debrecen 82 (2013), 255--266.
+doi:10.5486/PMD.2013.5125.
+\end{thebibliography}
+\end{document}

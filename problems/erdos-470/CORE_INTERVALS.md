@@ -61,3 +61,5 @@ proof is informal. Previous bounded search Rust passed
 Next: assess whether gap 2 and its fixed-excess equation
 offer a credible distinct route or are already exhausted
 in known literature. Do not prolong the stalled 630 search.
+
+Follow-up: EXCESS_TWO_AUDIT.md records known near-perfect literature; interval Rust regressions passed 15 tests. Final Lean pending.

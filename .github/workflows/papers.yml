@@ -28,6 +28,7 @@ jobs:
           test -s paper-build/one-exception.pdf
           test -s paper-build/two-exceptions.pdf
           test -s paper-build/interval-score.pdf
+          test -s paper-build/odd-core-extensions.pdf
       - uses: actions/upload-artifact@v4
         with:
           name: lemora-research-drafts
