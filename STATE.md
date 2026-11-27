@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: Petersen campaign remains closed as known. Clebsch screening in CLEBSCH.md: five parity partitions give a sufficient continuous weighted-half certificate, explicit example outside independence and low-density regimes; failures exist. Rust and Lean checks committed, CI pending. Next: collect CI evidence, classify failure cases against all published structural bounds and seek complete certificate or pivot if prior art subsumes target. Novelty unestablished; owner breakthrough stop applies to complete substantive unresolved result.
+2. Active #128: optimized matching-side formula (CLEBSCH_OPTIMIZED.md) gives exact minimum within a parity class; exploratory all 10000 sparse weights pass, seven prior failures already covered by published independence theorem. Rust and Lean checks committed, CI pending. Next: collect CI, adversarially search weights outside known sufficient regimes and assess universal certificate. No full Clebsch proof or novelty claim; breakthrough stop remains active.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

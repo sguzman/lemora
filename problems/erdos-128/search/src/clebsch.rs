@@ -54,3 +54,69 @@ fn criterion_is_not_universal(){
     let w=[0,10,0,0,0,70,0,51,5,0,62,90,0,0,0,90];
     assert!(sides(&w).is_empty());
 }
+
+/* Doubled half mass permits exact fractional witnesses for odd totals.
+   For each matching edge fill the larger endpoint first; extra mass
+   has constant marginal cost equal to its capacity. */
+fn optimized_side(w:&[u64;16])->Option<u128>{
+    let n=w.iter().map(|&x|u128::from(x)).sum::<u128>();
+    let mut best=None;
+    for (g,m) in GENS.into_iter().zip(MASKS){
+        for side in 0..2{
+            let mut pairs=vec![];
+            for i in 0..16{
+                if parity(i&m)==side&&i<(i^g){
+                    let a=u128::from(w[i].max(w[i^g]));
+                    let b=u128::from(w[i].min(w[i^g]));
+                    pairs.push((a,b));
+                }
+            }
+            let s=pairs.iter().map(|&(a,b)|a+b).sum::<u128>();
+            if 2*s<n{continue;}
+            let free=pairs.iter().map(|&(a,_)|2*a).sum::<u128>();
+            let mut r=n.saturating_sub(free);
+            let mut q=0;
+            pairs.sort_unstable();
+            for (a,b) in pairs{
+                let t=r.min(2*b);
+                r-=t;q+=a*t;
+            }
+            assert_eq!(r,0);
+            // q = twice the original edge cost.
+            best=Some(best.map_or(q,|x:u128|x.min(q)));
+        }
+    }
+    best
+}
+#[test]
+fn reproduce_sparse_screen(){
+    let g=graph();
+    let independent:Vec<_>=(0..65536u64).filter(|&m|g.count(m)==0).collect();
+    let mut seed=17u32;
+    fn rand(seed:&mut u32,n:u32)->u64{
+        *seed=seed.wrapping_mul(1664525).wrapping_add(1013904223);
+        u64::from((*seed>>8)%n)
+    }
+    let mut uniform=0;let mut improved=0;let mut known=0;
+    for _ in 0..10000{
+        let w:[u64;16]=std::array::from_fn(|_|if rand(&mut seed,2)!=0{0}else{rand(&mut seed,100)});
+        let n=w.iter().sum::<u64>();
+        assert!(n>0);
+        let q=optimized_side(&w).unwrap();
+        assert!(25*q<=u128::from(n).pow(2));
+        improved+=1;
+        if !sides(&w).is_empty(){uniform+=1;}else{
+            let alpha=independent.iter().map(|&m|(0..16).filter(|&i|m&(1<<i)!=0).map(|i|w[i]).sum::<u64>()).max().unwrap();
+            assert!(5*alpha>=2*n);
+            known+=1;
+        }
+    }
+    assert_eq!((uniform,improved,known),(9993,10000,7));
+}
+#[test]
+fn matching_pair_formula_exhaustive(){
+    for a in 0..=10u64{for b in 0..=a{for m in 0..=a+b{
+        let brute=(0..=a).filter(|&x|x<=m&&m-x<=b).map(|x|x*(m-x)).min().unwrap();
+        assert_eq!(brute,a*m.saturating_sub(a));
+    }}}
+}

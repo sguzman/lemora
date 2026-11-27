@@ -340,3 +340,17 @@ theorem matching_side_cost (s q t n : ℝ)
 
 #print axioms matching_side_cost
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- For a single matching edge, filling the larger capacity first
+    minimizes the product at a fixed combined mass above that capacity. -/
+theorem matching_pair_min (a b m x y : ℝ)
+    (hab : b ≤ a) (hxa : x ≤ a) (hyb : y ≤ b)
+    (hm : x+y=m) (hma : a ≤ m) :
+    a*(m-a) ≤ x*y := by
+  have hyx : y ≤ a := le_trans hyb hab
+  have hp := mul_nonneg (sub_nonneg.mpr hxa) (sub_nonneg.mpr hyx)
+  nlinarith only [hp, congrArg (fun t : ℝ => a*t) hm]
+
+#print axioms matching_pair_min
+end Lemora.Erdos128
