@@ -39,3 +39,7 @@ arguments allow ratios far from balance, but originality remains
 unconfirmed: other structural results may imply them. Do not present
 the family results as new published mathematics until a systematic
 comparison is completed.
+
+## Superseding prior-art finding
+
+Razborov's Corollary 3.7 implies the full weighted Petersen family; see PRIOR_ART.md. This note is retained as a reproduction, not an originality claim.

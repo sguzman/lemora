@@ -45,3 +45,5 @@ Run 46074847151: 30 Rust tests passed; Lean failed at doc-comment preceding set_
 Mixed-witness variable-total certificate derived; exploratory JS covers 14/29 initial gaps (remaining [1,0,6,8]); Rust reproduction pending. See MIXED_CELLS.md. No complete family proof.
 
 Adaptive mixed-witness longest-edge subdivision closes 9/15 residual initial cells in exploratory JS, leaves 6 parent cells with 28 unresolved subcells. Rust independent reproduction pending. See REFINEMENT.md. No complete family proof.
+
+**Prior-art closure:** Razborov 2022 Corollary 3.7 proves the full Petersen blow-up family by the five-star averaging argument in PRIOR_ART.md. Our family proofs are reproductions of consequences of a stronger published theorem. Retire Petersen-specific residual-cell search as a novelty target. Manuscripts relabelled; Lean averaging lemma and updated paper CI pending.

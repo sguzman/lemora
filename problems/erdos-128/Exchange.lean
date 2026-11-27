@@ -312,3 +312,19 @@ theorem three_matching_support_table :
 #print axioms three_very_heavy_cost
 #print axioms three_matching_support_table
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- Five star weights sum to twice the Petersen blow-up mass.
+    At least one star has weight >= 2/5 of the total.
+    This is the arithmetic reduction to Razborov's Corollary 3.7,
+    not a formalization of that published theorem. -/
+theorem petersen_star_average (n s0 s1 s2 s3 s4 : ℝ)
+    (hs : s0+s1+s2+s3+s4 = 2*n) :
+    2*n ≤ 5*s0 ∨ 2*n ≤ 5*s1 ∨ 2*n ≤ 5*s2 ∨
+      2*n ≤ 5*s3 ∨ 2*n ≤ 5*s4 := by
+  by_contra! h
+  rcases h with ⟨h0,h1,h2,h3,h4⟩
+  linarith
+
+#print axioms petersen_star_average
+end Lemora.Erdos128

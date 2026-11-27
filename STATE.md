@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: adaptive mixed-witness subdivision to depth 6 (REFINEMENT.md), exploratory 9/15 initial residual cells closed; 6 parent cells with 28 unresolved leaves. Rust exact regression committed, CI pending. Next: collect CI evidence from 46075587227, 46075694594 and latest, apply variable-total scaled diagonal-budget or analytic near-balance proof. Literature and full Lean formalization outstanding. Owner breakthrough stop on complete theorem.
+2. Active #128: prior-art closure of Petersen subcampaign (PRIOR_ART.md). Razborov 2022 Corollary 3.7 covers all triangle-free graphs with independence ratio >=2/5; five-star averaging proves this ratio for all Petersen blow-ups. Earlier family proofs and residual cells are known consequences, not novel theorem targets. Retain code/notes and relabel manuscript drafts as reproductions. Lean averaging lemma and updated manuscript CI pending. Next: collect outstanding CI evidence; review published structural regimes and choose a genuinely uncovered family (e.g. weighted Clebsch only after prior-art audit) or reassess #128 direction. Owner breakthrough stop applies to novel substantive result, not known reproduction.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
