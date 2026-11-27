@@ -2,7 +2,7 @@
   "schema_version": 1,
   "as_of": "2026-11-27",
   "active": "Erdos128.erdos_128",
-  "policy": "One active campaign; rotate after bounded research passes if no credible next step; no paid compute, public submission or prize contact without explicit approval.",
+  "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
     {
@@ -30,7 +30,8 @@
       "parked": "2026-11-27",
       "reason": "Two research passes: published sieve reproduced; constructive prime-cofactor finite-window method lacks a full-tail guarantee and effective simultaneous prime search. Prize explicitly rewards an example; no credible new witness route.",
       "revisit": "New effective construction or rigorous full-window certification beyond existing frontier.",
-      "evidence": "problems/erdos-647/CONSTRUCTIVE_AUDIT.md"
+      "evidence": "problems/erdos-647/CONSTRUCTIVE_AUDIT.md",
+      "phase": "preliminary-screening"
     },
     {
       "rank": 2,
@@ -58,7 +59,8 @@
       "parked": "2026-11-27",
       "reason": "Three passes: exact verifier, prime-fiber and composite-fiber screens. Improved benchmark but no credible path beyond existing stronger claimed certificates.",
       "revisit": "A demonstrably stronger obstruction, constructive architecture, or new literature reducing the frontier.",
-      "evidence": "problems/erdos-7/COMPOSITE_FIBERS.md"
+      "evidence": "problems/erdos-7/COMPOSITE_FIBERS.md",
+      "phase": "preliminary-screening"
     },
     {
       "rank": 3,
@@ -81,7 +83,8 @@
       "caveat": "A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.",
       "source": "https://lefttosolve.com/p/Erdos128.erdos_128",
       "original": "https://www.erdosproblems.com/128",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "phase": "preliminary-screening"
     },
     {
       "rank": 4,
@@ -257,5 +260,6 @@
       "reason": "Site reports accepted proof pending human review; check original statement and eligibility before activation.",
       "source": "https://lefttosolve.com/p/erdos-634"
     }
-  ]
+  ],
+  "execution_paused": true
 }

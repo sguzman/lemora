@@ -4,6 +4,10 @@ Goal: prize-focused original mathematical research, reproducible Lean verificati
 
 Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647 and #7 parked, #128 active. Owner directed queue execution on 2026-11-27.
 
+## Execution pause — 2026-11-27
+
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128 remains the current candidate. No new research iteration during this pause. Resume on explicit direction, update queue execution_paused=false, and apply the revised research-depth policy.
+
 ## Current checkpoint
 
 - Bootstrap source: Nix shell, pinned OMA snapshot, derived Formal Conjectures pin,
@@ -20,7 +24,7 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 
 1. #7: prime-fiber CI 46070821893 passed; composite-fiber derivation and regression written, exploratory sample 109 survivors, CI pending. Collect final evidence for parked campaign.
 2. Active #128 pass 1: bounded exact sparse-half verifier and six tests committed. Check Erdos 128 CI. Verify original problem, reward polarity, pinned target and prior results; investigate weighted blow-ups and structural minimization.
-3. Pursue targeted approaches under roadmap; record limitations and rotate if no credible advance. No external submissions or costs without approval.
+3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 

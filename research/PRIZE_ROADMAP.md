@@ -84,12 +84,12 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 ## Execution protocol
 
 1. Read STATE.md and prize-queue.json; resume the one active campaign. Check live status, recent literature and original prize terms before activating any queued problem. Compare the pinned statement to the original and record eligible proof/disproof directions; do not count special cases or weaker results as a solution.
-2. Create a per-problem dossier with exact target, known frontier, approaches, experiments, verification and next step. Start with a literature pass, then at most three distinct initial research passes (e.g. structural reduction, constructive search, alternative mathematical method). Each pass must state a falsifiable objective and explicit computational budget before running.
+2. Create a per-problem dossier with exact target, known frontier, approaches, experiments, verification and next step. Start with a literature pass, then approximately three distinct screening passes (not a hard limit) (e.g. structural reduction, constructive search, alternative mathematical method). Each pass must state a falsifiable objective and explicit computational budget before running.
 3. Prefer mathematical pruning and independently testable certificates over extending brute-force bounds. Use Rust and Lean with Nix and bounded GitHub Actions jobs; no paid compute, no unnecessary repeated builds, and no local downloads needed to do remote research. Check CI results before making claims; preserve artifacts or compact evidence and logs in the repository.
-4. At the checkpoint, continue only if there is a concrete new promising step backed by evidence; otherwise mark parked with a reason, record negative results and any revisit trigger, and activate the next eligible candidate. No arbitrary claim of exhaustion or endless repeated work. A parked problem may return if a new lemma, method or literature update changes its prospects. No automatic repeated polling loops.
+4. At the screening checkpoint, plan sustained research if credible avenues remain; otherwise park with a reason, negative results and revisit trigger, and activate the next eligible candidate. Reassess parked candidates after initial screening. No arbitrary claim of exhaustion or endless repeated work. A parked problem may return if a new lemma, method or literature update changes its prospects. No automatic repeated polling loops.
 5. A complete candidate must pass independent mathematical scrutiny, exact Lean target checking, axiom audit and original problem equivalence review. Distinguish finite exclusion, partial progress and complete resolution. Mark candidate-solved only after these checks; never claim the cash has been earned.
 6. Stop for human approval before submitting externally, claiming a prize, contacting a third party, or incurring costs. The Foundation's discretion applies even after publication. Document authorship, AI use and relevant journal policies. No promise of payout or publication.
-7. When all initial candidates are resolved, parked, ineligible or awaiting a decision, stop and report the queue state; do not silently invent more projects.
+7. When initial screening finishes, review parked dossiers and prioritize credible sustained campaigns. When no credible research or verification remains, stop and report the queue state; do not silently invent more projects.
 
 ## Award eligibility
 
@@ -101,3 +101,7 @@ Machine-readable state: [prize-queue.json](prize-queue.json). Active research st
 2026-11-27 update: #647 parked (see constructive audit). #7 award direction: $25 Erdős nonexistence; historical $300 Selfridge explicit example, current availability unverified.
 
 2026-11-27: #7 parked after three passes; #128 activated.
+
+## Research depth and publication milestones
+
+See [RESEARCH_POLICY.md](RESEARCH_POLICY.md) for the owner's clarification on broad autonomy, sustained research, Lean and LaTeX milestone outputs, and the meaning of parking. This policy supersedes any earlier hard pass cap.
