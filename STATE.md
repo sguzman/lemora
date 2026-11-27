@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: run 46074847151 Rust 30/30 passed, Lean failed parsing the support-table doc comment (scalar heavy-tail inequality checked). Moved comment inside set_option scope; retry pending. Continuous triangulation audit (TRIANGULATION.md): exact JS 70167/70196 initial cells certified, 29 unresolved; Rust regression pending. Adaptive refinement remains incomplete. Next: verify CI, resolve gaps by stronger witnesses or local tangent, review literature, then formalize complete family if achieved. Owner breakthrough stop checkpoint is now in RESEARCH_POLICY.md.
+2. Active #128: continuous initial triangulation 70167/70196, mixed-witness exact variable-total criterion improves exploratory coverage to 70181/70196, 15 residual cells [1,0,6,8]. See MIXED_CELLS.md; Rust regression committed, CI pending. Check run 46075587227 for prior triangulation and Lean support table. Next: stronger mixed certificates / adaptive subdivision or equality arguments, collect CI logs, audit literature. Stop for owner review on complete family proof per RESEARCH_POLICY.md.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

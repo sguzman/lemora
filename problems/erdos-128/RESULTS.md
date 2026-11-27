@@ -41,3 +41,5 @@ Manuscript CI 46072555139 succeeded (both draft PDFs compiled and artifact uploa
 Run 46072676056 both jobs passed; 46072803308 Lean passed, Rust regression failed incorrect expected count (actual all 8452 covered). Corrected independent JS re-run agrees. Heavy-tail proof and finite light-side support table added, new CI pending. See HEAVY_TAIL.md.
 
 Run 46074847151: 30 Rust tests passed; Lean failed at doc-comment preceding set_option (heavy-tail scalar theorem passed). Syntax fix committed, verification pending. Continuous triangulation experiment: 70167/70196 initial cells certified in JS; 29 gaps; Rust regression pending. No complete new family theorem in this iteration.
+
+Mixed-witness variable-total certificate derived; exploratory JS covers 14/29 initial gaps (remaining [1,0,6,8]); Rust reproduction pending. See MIXED_CELLS.md. No complete family proof.

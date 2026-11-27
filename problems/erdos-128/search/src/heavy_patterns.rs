@@ -135,10 +135,11 @@ fn continuous_tetrahedron_audit(){
     let g=Graph::new(10,&es).unwrap();
     let perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
     let mut failures=vec![];
+    let mut mixed_failures=vec![];
     for ex in [[0,1,2],[0,1,3],[0,1,4],[0,1,9]]{
         let ps=patterns(&g,ex);
         let mut cache:HashMap<[u64;3],Vec<u64>>=HashMap::new();
-        let mut count=0;let mut bad=0;
+        let mut count=0;let mut bad=0;let mut mixed_bad=0;
         for z in 3..26{for y in 0..=z{for x in 0..=y{for p in perms{
             let mut vs=[[x,y,z];4];
             for j in 0..3{vs[j+1]=vs[j];vs[j+1][p[j]]+=1;}
@@ -150,11 +151,76 @@ fn continuous_tetrahedron_audit(){
                 bits
             });}
             let b=vs.map(|v|&cache[&v]);
-            if !(0..b[0].len()).any(|i|b[0][i]&b[1][i]&b[2][i]&b[3][i]!=0){bad+=1;}
+            if !(0..b[0].len()).any(|i|b[0][i]&b[1][i]&b[2][i]&b[3][i]!=0){
+                bad+=1;
+                let cs=vs.map(|v|corners(&g,ex,v,1));
+                if !choose(&g,&cs){mixed_bad+=1;println!("mixed gap {ex:?} {vs:?}");}
+            }
         }}}}
         assert_eq!(count,17549);
         failures.push(bad);
+        mixed_failures.push(mixed_bad);
     }
     println!("uncertified initial tetrahedra: {failures:?}");
     assert_eq!(failures,vec![2,2,6,19]);
+    assert_eq!(mixed_failures,vec![1,0,6,8]);
+}
+
+#[derive(Clone,Debug)]
+struct Corner { x:Vec<u64>, q:u64, n:u64 }
+
+// Coordinates scaled by a common denominator D. Capacities and half
+// masses are represented at twice that scale. Enumerate all endpoint
+// vertices of the feasible capped simplex by the exchange reduction.
+fn corners(g:&Graph,ex:[usize;3],v:[u64;3],d:u64)->Vec<Corner>{
+    let [x,y,z]=v;
+    let mut w=vec![2*d;10];
+    for (i,b) in ex.into_iter().zip([x,y-x,z-y]){w[i]=2*b;}
+    let k=7*d+z;
+    let n=2*k;
+    let mut out=vec![];
+    let mut seen=std::collections::BTreeSet::new();
+    let mut add=|x:&Vec<u64>|{
+        let q=weighted::cost(g,x);
+        if 50*q<=n*n&&seen.insert(x.clone()){out.push(Corner{x:x.clone(),q,n});}
+    };
+    for m in 0..1024u64{
+        let mut x:Vec<u64>=(0..10).map(|i|if m&(1<<i)!=0{w[i]}else{0}).collect();
+        let used=x.iter().sum::<u64>();
+        if used>k{continue;}
+        let rem=k-used;
+        if rem==0{add(&x);continue;}
+        for i in 0..10{
+            if m&(1<<i)==0&&rem<=w[i]{
+                x[i]=rem;add(&x);x[i]=0;
+            }
+        }
+    }
+    out.sort_by_key(|c|c.q);
+    out
+}
+fn pair_ok(g:&Graph,a:&Corner,b:&Corner)->bool{
+    let mut cross=0u64;
+    for i in 0..10{for j in 0..i{
+        if g.adj[i]&(1<<j)!=0{cross+=a.x[i]*b.x[j]+a.x[j]*b.x[i];}
+    }}
+    50*cross<=2*a.n*b.n
+}
+fn choose(g:&Graph,cs:&[Vec<Corner>;4])->bool{
+    fn search(g:&Graph,cs:&[Vec<Corner>;4],order:&[usize;4],
+              sel:&mut Vec<(usize,usize)>)->bool{
+        if sel.len()==4{return true;}
+        let i=order[sel.len()];
+        for (j,c) in cs[i].iter().enumerate(){
+            if sel.iter().all(|&(a,b)|pair_ok(g,c,&cs[a][b])){
+                sel.push((i,j));
+                if search(g,cs,order,sel){return true;}
+                sel.pop();
+            }
+        }
+        false
+    }
+    let mut order=[0,1,2,3];
+    order.sort_by_key(|&i|cs[i].len());
+    search(g,cs,&order,&mut vec![])
 }
