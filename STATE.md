@@ -9,22 +9,23 @@ Goal: reproducible Lean research environment and eventual contribution to Left t
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- No problem selected, no lease acquired, no external submission.
+- Selected Erdős #647 with owner approval; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
 
 ## Next steps (ordered)
 
-1. Audit candidate problems using the rubric in research/SELECTION.md. Present a shortlist
-   distinguishing genuinely open mathematics from known-result formalization.
-2. Verify full Mathlib cache and smoke in CI first; record exact FC and Lean pins. Defer local large downloads until a problem is selected.
-3. Verify local target-specific environment when required.
-4. Select a problem with the owner; preserve exact statement, references and research plan.
-5. Iterate on proof attempts, recording negative results and verified lemmas.
-6. Only when explicitly approved, create/use an upstream fork and follow the live protocol.
+1. Inspect Erdos 647 CI: reference scan/tests, full Mathlib smoke, and arithmetic
+   lemma axioms. Record exact run URLs, results, formal-conjectures pin and Lean version.
+2. Audit published modular reductions and independently reproduce their residue sets.
+3. Seek new reductions/structural obstructions; formalize sound lemmas and persist attempts.
+4. Explore computational frontier only if justified by a new method.
+5. Only when explicitly approved, follow live upstream submission protocol.
 
-Stop at a human decision or a verified completion; do not manufacture extra work.
+Active dossier: problems/erdos-647/README.md and RESULTS.md. Owner authorized remote
+research/CI while local setup downloads. No dependency on local setup for research.
+No new mathematical result yet. Report prior work separately from our results.
 
 ## Low-bandwidth recovery — 2026-11-27
 

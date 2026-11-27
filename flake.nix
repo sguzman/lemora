@@ -9,6 +9,7 @@
       pkgs = import nixpkgs { inherit system; };
       lemora = pkgs.writeShellScriptBin "lemora" (builtins.readFile ./scripts/lemora.sh);
     in {
+      search = pkgs.mkShell { packages = with pkgs; [ rustc cargo ]; };
       default = pkgs.mkShell {
         packages = with pkgs; [
           lemora elan git gh curl jq python3 bash coreutils findutils gnugrep gnused
