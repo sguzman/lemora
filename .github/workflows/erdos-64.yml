@@ -45,6 +45,8 @@ jobs:
           grep -q 'Lemora.Erdos64.dyadic_double' exchange.txt
           grep -q 'Lemora.Erdos64.cubic_fraction' exchange.txt
           grep -q 'Lemora.Erdos64.equal_closing_lengths' exchange.txt
+          grep -q 'Lemora.Erdos64.star_and_power' exchange.txt
+          grep -q 'Lemora.Erdos64.star_pair_mod_four' exchange.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:

@@ -86,3 +86,54 @@ fn exhaustive_small_two_cut_gluing(){
         }
     }}
 }
+
+/* A simple cycle crosses a three-edge cut exactly twice, if at all.
+   Pair order is (0,1), (0,2), (1,2), with labels aligned across cut. */
+const PAIRS:[(usize,usize);3]=[(0,1),(0,2),(1,2)];
+fn triple_spectra(g:&Graph,t:[usize;3])->Option<[u64;3]>{
+    assert!(t[0]!=t[1]&&t[0]!=t[2]&&t[1]!=t[2]);
+    let mut out=[0;3];
+    for (i,(a,b)) in PAIRS.into_iter().enumerate(){
+        out[i]=g.terminal_lengths(t[a],t[b],100_000)?;
+    }
+    Some(out)
+}
+fn three_cut_crossing(a:[u64;3],b:[u64;3])->bool{
+    (0..3).any(|i|crossing_dyadic(a[i],b[i]).is_some())
+}
+#[test]
+fn exhaustive_three_cut_composition(){
+    let e=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    let sides:Vec<_>=(0..64u64).map(|m|{
+        let es:Vec<_>=e.iter().enumerate().filter(|(i,_)|m&(1<<i)!=0).map(|(_,p)|*p).collect();
+        let g=Graph::new(4,&es).unwrap();
+        let spectra=triple_spectra(&g,[0,1,2]).unwrap();
+        let local=matches!(g.search(1000),Outcome::Found(_));
+        (es,spectra,local)
+    }).collect();
+    for (ae,a,alocal) in &sides{for (be,b,blocal) in &sides{
+        let mut edges=ae.clone();
+        edges.extend(be.iter().map(|&(u,v)|(u+4,v+4)));
+        edges.extend([(0,4),(1,5),(2,6)]);
+        let g=Graph::new(8,&edges).unwrap();
+        let expected=*alocal||*blocal||three_cut_crossing(*a,*b);
+        match g.search(100_000){
+            Outcome::Found(p)=>{assert!(expected);assert!(g.validates(&p));}
+            Outcome::Absent=>assert!(!expected),
+            Outcome::Inconclusive=>panic!("budget exhausted"),
+        }
+    }}
+}
+#[test]
+fn closure_length_arithmetic(){
+    for k in 2..=5{for l in 2..=5{
+        let p=(1usize<<k)-2;
+        let q=(1usize<<l)-2;
+        assert!(!(p+q+2).is_power_of_two());
+        let p=(1usize<<k)-1;
+        let q=(1usize<<l)-1;
+        assert_eq!((p+q+2).is_power_of_two(),k==l);
+        let q=(1usize<<k);
+        assert!((p-1+q+2).is_power_of_two());
+    }}
+}

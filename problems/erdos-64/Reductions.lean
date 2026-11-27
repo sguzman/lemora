@@ -26,3 +26,22 @@ theorem equal_closing_lengths (p q k : ℕ)
 
 #print axioms equal_closing_lengths
 end Lemora.Erdos64
+
+namespace Lemora.Erdos64
+
+/-- A path forced by star closure, paired with an unshifted power path. -/
+theorem star_and_power (p q k : ℕ)
+    (hp : p+2=2^k) (hq : q=2^k) :
+    p+q+2=2^(k+1) := by
+  rw [pow_succ]
+  omega
+
+/-- Two star-closure paths cannot themselves force a dyadic cycle
+    divisible by four: their combined length is 2 modulo 4. -/
+theorem star_pair_mod_four (p q a b : ℕ)
+    (hp : p+2=4*a) (hq : q+2=4*b) :
+    (p+q+2)%4=2 := by omega
+
+#print axioms star_and_power
+#print axioms star_pair_mod_four
+end Lemora.Erdos64
