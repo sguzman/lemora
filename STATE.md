@@ -24,7 +24,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
-3. Active #64: generalized interval-score theorem and manuscript committed; Rust job 46080473561 succeeded, Lean and manuscript status to collect. MARKSTROM_DELETIONS.md screens all 96 single-vertex deletions of four fixed order-24 graphs; exact JS counts show every deletion retains a 16-cycle, independent Rust regressions queued. Next: investigate narrower gadget architectures/two-port blocks or bare-vertex mixtures and stronger minimal-counterexample constraints; novelty unconfirmed, no full solution.
+3. Active #64: Markstrom deletion Rust regression passed (46080588550); interval-score manuscript compiled (46080473591). TWO_PORT_RINGS.md derives conditional full-counterexample criterion: internally dyadic-free cubic two-port block with shifted path max<2 min, or suitable modular restriction, gives a counterexample by cyclic repetition. No such block found. Arithmetic checks committed, CI pending. Next: screen viable two-port blocks using necessary spectrum constraints and structural reductions; audit overlap. No full solution.
 4. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

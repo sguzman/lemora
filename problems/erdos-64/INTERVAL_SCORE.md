@@ -72,3 +72,5 @@ Next: exploit this necessary score condition to narrow the search
 for noninterval or narrow-spectrum gadgets; investigate whether
 existing minimal 24-vertex graphs yield suitable three-port
 components, without duplicating published small graph census.
+
+Verification update: manuscript CI 46080473591 completed successfully. Previous Rust job passed 15 tests; supporting Lean run still pending at this checkpoint.

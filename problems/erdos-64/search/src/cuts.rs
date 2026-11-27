@@ -137,3 +137,47 @@ fn closure_length_arithmetic(){
         assert!((p-1+q+2).is_power_of_two());
     }}
 }
+
+/* If all shifted terminal lengths belong to [a,b] with b<2a,
+   find a ring size m>=3 whose whole crossing window lies strictly
+   between adjacent powers. No graph existence is assumed here. */
+fn narrow_ring(a:u64,b:u64)->Option<(u64,u64)>{
+    if a==0||b<a||u128::from(b)>=2*u128::from(a){return None;}
+    let mut p=4u64;
+    loop{
+        let m=p/a+1;
+        if m>=3&&u128::from(m)*u128::from(b)<2*u128::from(p){return Some((m,p));}
+        p=p.checked_mul(2)?;
+    }
+}
+#[test]
+fn narrow_ring_arithmetic(){
+    for a in 2..=128u64{for b in a..2*a{
+        let (m,p)=narrow_ring(a,b).unwrap();
+        assert!(m>=3&&p.is_power_of_two());
+        assert!(p<m*a&&m*b<2*p);
+    }}
+    assert_eq!(narrow_ring(2,4),None);
+    assert_eq!(narrow_ring(3,2),None);
+}
+#[test]
+fn cyclic_path_composition_controls(){
+    // Simple paths are not admissible cubic two-port blocks.
+    // They test only the cycle-lifting identity on exact rings.
+    for n in 2..=8usize{
+        for copies in 3..=64/n{
+            let mut es=vec![];
+            for c in 0..copies{
+                for i in 1..n{es.push((c*n+i-1,c*n+i));}
+                es.push((c*n+n-1,((c+1)%copies)*n));
+            }
+            let g=Graph::new(n*copies,&es).unwrap();
+            let expected=(n*copies).is_power_of_two();
+            match g.search(100000){
+                Outcome::Found(p)=>{assert!(expected);assert!(g.validates(&p));}
+                Outcome::Absent=>assert!(!expected),
+                Outcome::Inconclusive=>panic!("budget exhausted"),
+            }
+        }
+    }
+}

@@ -94,3 +94,23 @@ theorem h7_density (n h : ℕ) (hle : h ≤ n)
 #print axioms h15_density
 #print axioms h7_density
 end Lemora.Erdos64
+
+namespace Lemora.Erdos64
+
+/-- A conservative integer sufficient condition for the ring gap.
+Here p is a lower power of two, m=floor(p/a)+1, and b<2a.
+The hypotheses express the floor estimate and a large enough p. -/
+theorem narrow_ring_gap (a b m p : ℕ)
+    (hlo : p < m*a) (hfloor : m*a ≤ p+a)
+    (hsize : a*b < p*(2*a-b)) (hb : b ≤ 2*a)
+    (ha : 0 < a) : p < m*a ∧ m*b < 2*p := by
+  have he : p*(2*a-b)+p*b=2*p*a := by
+    rw [← Nat.mul_add]
+    rw [Nat.sub_add_cancel hb]
+    ring
+  have hmul : m*a*b ≤ (p+a)*b := Nat.mul_le_mul_right b hfloor
+  have hlt : m*b*a < (2*p)*a := by nlinarith only [hmul, he, hsize]
+  exact ⟨hlo, (Nat.mul_lt_mul_right ha).mp hlt⟩
+
+#print axioms narrow_ring_gap
+end Lemora.Erdos64
