@@ -21,3 +21,5 @@
 - Prize-focused queue: read research/PRIZE_ROADMAP.md and research/prize-queue.json. When the owner directs queue execution, follow its activation, bounded research, parking and stop rules; keep one active campaign and update queue state alongside STATE.md. A roadmap is not authorization to submit, spend money or claim awards. Distinguish advertised prizes from actual eligibility and payment.
 
 - Read research/RESEARCH_POLICY.md. Owner grants broad autonomy within research scope; screening is not a hard pass cap. Formalize promising intermediate results in Lean, write LaTeX manuscript drafts at substantive milestones, and preserve evidence and novelty boundaries. Respect explicit pauses; never submit externally or incur costs without approval.
+
+- Breakthrough stop: follow the owner review checkpoint in RESEARCH_POLICY.md. Stop after a substantive complete mathematical milestone or credible solution candidate; persist evidence, report scope and uncertainty, and require explicit continuation.

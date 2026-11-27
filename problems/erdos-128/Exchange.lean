@@ -300,9 +300,9 @@ def validMatchingSupport (x s : List Nat) : Bool :=
   decide s.Nodup && es.length == 2 &&
   decide ((es.flatMap (fun p => [p.1,p.2])).Nodup)
 
-/-- Finite certificate: all generated triples have a disjoint 2-edge matching support. -/
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 4000000 in
+/-- Finite certificate: all generated triples have a disjoint 2-edge matching support. -/
 theorem three_matching_support_table :
     exceptionTriples.length = 120 ∧
     matchingSupports.length = 120 ∧

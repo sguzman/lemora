@@ -107,3 +107,54 @@ fn very_heavy_fractional_witness(){
     }}}
     assert!(checked>0);
 }
+
+/* Coordinates (x,y,z)=(b,b+c,B), with a=1.
+   All calculations use doubled selected masses and integer endpoints.
+   A single pattern at all four vertices extends by interpolation:
+   ordinary parts are fixed, exceptional support is independent,
+   and edge cost is affine in exceptional selected mass. */
+fn tangent_pass(p:&Pattern,v:[u64;3])->bool{
+    let [x,y,z]=v;
+    let b=[x,y-x,z-y];
+    let full=2*u64::from(p.ordinary.count_ones());
+    if full>7+z{return false;}
+    let mut rem=7+z-full;
+    let mut cost=2*p.edges;
+    for &(i,d) in &p.order{
+        let q=rem.min(2*b[i]);
+        rem-=q;cost+=d*q;
+    }
+    rem==0&&5*cost<=4*z+8
+}
+#[test]
+fn continuous_tetrahedron_audit(){
+    use std::collections::HashMap;
+    let v:Vec<u32>=(0..32u32).filter(|x|x.count_ones()==2).collect();
+    let mut es=vec![];
+    for i in 0..10{for j in i+1..10{if v[i]&v[j]==0{es.push((i,j));}}}
+    let g=Graph::new(10,&es).unwrap();
+    let perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+    let mut failures=vec![];
+    for ex in [[0,1,2],[0,1,3],[0,1,4],[0,1,9]]{
+        let ps=patterns(&g,ex);
+        let mut cache:HashMap<[u64;3],Vec<u64>>=HashMap::new();
+        let mut count=0;let mut bad=0;
+        for z in 3..26{for y in 0..=z{for x in 0..=y{for p in perms{
+            let mut vs=[[x,y,z];4];
+            for j in 0..3{vs[j+1]=vs[j];vs[j+1][p[j]]+=1;}
+            if vs.iter().any(|v|v[0]>v[1]||v[1]>v[2]){continue;}
+            count+=1;
+            for &v in &vs{cache.entry(v).or_insert_with(||{
+                let mut bits=vec![0u64;ps.len().div_ceil(64)];
+                for (i,p) in ps.iter().enumerate(){if tangent_pass(p,v){bits[i/64]|=1<<(i%64);}}
+                bits
+            });}
+            let b=vs.map(|v|&cache[&v]);
+            if !(0..b[0].len()).any(|i|b[0][i]&b[1][i]&b[2][i]&b[3][i]!=0){bad+=1;}
+        }}}}
+        assert_eq!(count,17549);
+        failures.push(bad);
+    }
+    println!("uncertified initial tetrahedra: {failures:?}");
+    assert_eq!(failures,vec![2,2,6,19]);
+}

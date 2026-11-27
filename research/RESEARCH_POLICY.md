@@ -49,3 +49,17 @@ are infrastructure, not automatically publishable mathematics.
 
 Owner paused research on 2026-11-27. Persist this policy only; resume work
 when the owner directs continuation.
+
+## Breakthrough stop checkpoint — owner instruction 2026-11-27
+
+When a complete prize problem or substantive previously unresolved mathematical
+milestone is established, stop the auto-continue campaign for owner review.
+Persist the exact theorem, proof, independent verification status, Lean and
+LaTeX evidence, and novelty caveats. Report clearly whether it is a full prize
+solution or a restricted theorem. End with [[MILESTONE]] followed by
+[[INPUT_REQUIRED]] on its own final line; do not use [[CONTINUE]] for this
+checkpoint. Resume only on the owner's explicit continuation. Routine tests,
+known reproductions, unverified conjectures and intermediate engineering work
+are not breakthrough stops. For a credible complete solution candidate,
+stop and report even if full verification remains pending, with the precise
+remaining obligations. Do not claim a prize or novelty prematurely.
