@@ -74,3 +74,59 @@ mod tests{
         assert_eq!(certify(&g,&[(vec![2;5],vec![3,0,2,0,0])]),Verdict::Invalid);
     }
 }
+
+/* For exactly two points, test the entire quadratic on the simplex.
+   The older coefficient test remains sufficient for arbitrary hulls.
+   Reuse validation by requiring valid endpoints before computing. */
+fn certify_segment(g:&Graph,points:&[(Vec<u64>,Vec<u64>)])->Verdict{
+    if points.len()!=2{return Verdict::Invalid;}
+    match certify(g,points){
+        Verdict::Certified=>return Verdict::Certified,
+        Verdict::Invalid=>return Verdict::Invalid,
+        Verdict::Inconclusive=>{}
+    }
+    let n=u128::from(points[0].0.iter().sum::<u64>());
+    let t=n*n;
+    // Scale by 50, so no floating point or divisibility assumption.
+    let a=50*u128::from(weighted::cost(g,&points[0].1));
+    let c=50*u128::from(weighted::cost(g,&points[1].1));
+    if a>t||c>t{return Verdict::Inconclusive;}
+    let b=50*mixed(g,&points[0].1,&points[1].1);
+    if b<=2*t{return Verdict::Certified;}
+    let (u,v,e)=(t-a,t-c,b-2*t);
+    // Bounds of certify() guarantee these products fit u128:
+    // N<=20*10^6, all scaled coefficients <=50*N^2.
+    if e*e<=4*u*v{Verdict::Certified}else{Verdict::Inconclusive}
+}
+
+#[cfg(test)]
+mod segment_tests{
+    use super::*;
+    #[test]
+    fn petersen_segment_improves_coefficient_test(){
+        let vs:Vec<u32>=(0..32u32).filter(|v|v.count_ones()==2).collect();
+        let mut edges=vec![];
+        for i in 0..vs.len(){for j in 0..i{if vs[i]&vs[j]==0{edges.push((j,i));}}}
+        let g=Graph::new(10,&edges).unwrap();
+        let p=vec![
+            (vec![9,9,12,6,8,14,11,12,9,10],vec![9,0,0,0,8,0,11,12,0,10]),
+            (vec![11,18,6,10,17,10,7,8,6,7],vec![11,0,0,0,17,0,7,8,0,7]),
+        ];
+        assert_eq!(weighted::cost(&g,&p[0].1),178);
+        assert_eq!(weighted::cost(&g,&p[1].1),196);
+        assert_eq!(mixed(&g,&p[0].1,&p[1].1),416);
+        assert_eq!(certify(&g,&p),Verdict::Inconclusive);
+        assert_eq!(certify_segment(&g,&p),Verdict::Certified);
+        for k in 0..=100u64{
+            let x:Vec<u64>=(0..10).map(|i|(100-k)*p[0].1[i]+k*p[1].1[i]).collect();
+            assert!(50*weighted::cost(&g,&x)<=100_000_000);
+        }
+    }
+    #[test]
+    fn rejects_bad_interpolation_and_invalid(){
+        let g=Graph::new(2,&[(0,1)]).unwrap();
+        let p=vec![(vec![2,0],vec![1,0]),(vec![0,2],vec![0,1])];
+        assert_eq!(certify_segment(&g,&p),Verdict::Inconclusive);
+        assert_eq!(certify_segment(&g,&p[..1]),Verdict::Invalid);
+    }
+}

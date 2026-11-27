@@ -24,3 +24,5 @@ Weighted solver verifier job 140749888947 completed success (run 46071690109); L
 Run 46071690109: weighted Rust verifier passed; Lean job failed at setup because cached Elan toolchain was already installed (no theorem check ran). Wrapper now checks installed toolchains and explicitly verifies the pinned version; regression prepare twice added to CI. Run 46071816675 was in progress at check. [Integer-region certificate](REGIONS.md) derived and tests written; pending CI. No novel result claimed.
 
 Run 46071916727: integer-region Rust verifier succeeded; Lean still running when inspected. [Continuous convex-hull certificate](CONVEX.md) derived; explicit C5 control touching equality, three Rust tests and scalar Bernstein lemma written. CI pending. No new extremal theorem or novelty claim.
+
+[Exact segment test](SEGMENTS.md) derived; Petersen witness example passes discriminant despite failing old coefficient test. Two Rust tests and scalar Lean lemma committed, CI pending. No new graph theorem claimed.

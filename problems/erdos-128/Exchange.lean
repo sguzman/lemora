@@ -49,3 +49,26 @@ theorem segment_certificate (a b c T t : ℝ)
 
 #print axioms segment_certificate
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- A nonnegative quadratic on the nonnegative orthant, using the
+    discriminant criterion. Here the mixed coefficient may be negative. -/
+theorem segment_deficit (u v e a b : ℝ)
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (he : e^2 ≤ 4*u*v)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    0 ≤ u*a^2 + v*b^2 - e*a*b := by
+  by_cases hzero : u = 0
+  · subst u
+    have hezero : e = 0 := by nlinarith [sq_nonneg e]
+    subst e
+    have hp := mul_nonneg hv (sq_nonneg b)
+    nlinarith
+  · have hpos : 0 < u := lt_of_le_of_ne hu (Ne.symm hzero)
+    have hs := sq_nonneg (2*u*a - e*b)
+    have hp := mul_nonneg (sub_nonneg.mpr he) (sq_nonneg b)
+    by_contra! h
+    have hn := mul_neg_of_pos_of_neg (show 0 < 4*u by linarith) h
+    nlinarith only [hs, hp, hn]
+
+#print axioms segment_deficit
+end Lemora.Erdos128
