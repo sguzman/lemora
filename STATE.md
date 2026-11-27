@@ -6,11 +6,11 @@ Goal: reproducible Lean research environment and eventual contribution to Left t
 
 - Bootstrap source: Nix shell, pinned OMA snapshot, derived Formal Conjectures pin,
   workspace wrapper, core and Mathlib smoke tests, research/submission guidance.
-- Nixpkgs exact commit selected from stable nixos-26.05.
+- Initial Nixpkgs SHA was rejected by GitHub HTTP 422 in local setup and CI. Replaced with stable nixos-25.11 branch; exact revision must come from a genuine generated lockfile.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
 - No problem selected, no lease acquired, no external submission.
-- Verification: source review only at authoring time; CI and local runtime not yet verified.
+- Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement pin runtime verification pending.
 - Lockfile: pending genuine Nix generation and persistence.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
 

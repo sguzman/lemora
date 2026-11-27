@@ -1,6 +1,6 @@
 {
   description = "Lemora: Nix-first Lean research workspace";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/5b31ff946309736077f0c4ee23bb85d0a1c181";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
   outputs = { self, nixpkgs }: let
     systems = [ "x86_64-linux" "aarch64-linux" ];
     each = nixpkgs.lib.genAttrs systems;

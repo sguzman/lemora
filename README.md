@@ -23,7 +23,7 @@ not yet a fully Nix-store-only Lean build. On NixOS, upstream release binaries
 may need nix-ld or an FHS environment; the initial target is Arch/EndeavourOS.
 Only x86_64 Linux is targeted by initial CI; aarch64 is unverified.
 
-Nixpkgs is pinned by exact commit in flake.nix. Generate the lock with
+Nixpkgs uses the stable nixos-25.11 branch, resolved to an exact commit by flake.lock. Generate the lock with
 `nix flake lock` if absent; commit the real lock, never invent hashes.
 
 ## Research loop
