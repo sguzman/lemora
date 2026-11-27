@@ -5,6 +5,8 @@ mod transport;
 mod region;
 #[cfg(test)]
 mod convex;
+#[cfg(test)]
+mod exceptional;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]

@@ -29,3 +29,5 @@ Run 46071916727: integer-region Rust verifier succeeded; Lean still running when
 
 CI 46072021997: 18 Rust tests passed and all three scalar Lean lemmas passed, standard axioms [propext, Classical.choice, Quot.sound]. CI 46072149862 Rust completed success; Lean still pending at checkpoint. Pinned Formal Conjectures declaration at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 inspected; rounding and threshold match the default declaration.
 [Scaled diagonal-budget hull certificate](SCALING.md) derived and two-dimensional Petersen example found, three Rust tests and Lean scalar lemma pending CI. No novelty claim.
+
+Run 46072149862 Lean and Rust completed success; segment_deficit axiom audit passed. [Complete one-exceptional-part Petersen family](ONE_EXCEPTION.md): explicit all-ratio proof and LaTeX internal note; two Rust tests and two scalar Lean lemmas pending CI. Full graph formalization and novelty not established; manuscript not compiled.

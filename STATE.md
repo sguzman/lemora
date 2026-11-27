@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: Rust 18 tests and first three Lean scalar lemmas passed in 46072021997; 46072149862 Rust passed, Lean pending. Scaled diagonal-budget certificate and Petersen triangle implemented (SCALING.md); new CI pending. Pinned Formal Conjectures declaration at 9097e2f90e66d2f6244209cb1c07f7120d17ec53 inspected; rounding and threshold match the default declaration. Prize polarity still needs checking. Next: collect exact CI logs, plan a complete nontrivial family coverage milestone rather than further isolated test examples; review prior weighted stability results and select family or pivot to structural proof. Full graph-level Lean and novelty remain open.
+2. Active #128: 46072149862 both jobs passed; 46072269622 results pending. Complete one-exceptional-part Petersen family proved informally via explicit witnesses; see ONE_EXCEPTION.md and paper/one-exception.tex (internal draft, not compiled). Rust and scalar Lean checks pending. Next: verify latest CI, compile draft under Nix and formalize witness arithmetic/graph structure; investigate two exceptional parts by adjacency type, compare existing weighted literature. Prize polarity still needs checking; novelty unestablished.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

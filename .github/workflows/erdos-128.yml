@@ -47,6 +47,8 @@ jobs:
           grep -q 'Lemora.Erdos128.segment_certificate' exchange.txt
           grep -q 'Lemora.Erdos128.segment_deficit' exchange.txt
           grep -q 'Lemora.Erdos128.scaled_pair' exchange.txt
+          grep -q 'Lemora.Erdos128.petersen_heavy' exchange.txt
+          grep -q 'Lemora.Erdos128.petersen_light' exchange.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:

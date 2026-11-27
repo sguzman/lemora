@@ -84,3 +84,22 @@ theorem scaled_pair (a b p q e : ℝ)
 
 #print axioms scaled_pair
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+/-- Scalar edge-count inequality for the heavy exceptional part. -/
+theorem petersen_heavy (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) :
+    50*(2*a^2) ≤ (9*a+b)^2 := by
+  have h := mul_nonneg ha (sub_nonneg.mpr hab)
+  nlinarith [sq_nonneg (b-a)]
+
+/-- Scalar edge-count inequality for the light exceptional part. -/
+theorem petersen_light (a b d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hba : b ≤ a) (hd : a-b ≤ 2*d) :
+    50*(2*a^2-a*d) ≤ (9*a+b)^2 := by
+  have h := mul_nonneg ha (sub_nonneg.mpr hd)
+  have h' := mul_nonneg ha (sub_nonneg.mpr hba)
+  nlinarith [sq_nonneg (a-b)]
+
+#print axioms petersen_heavy
+#print axioms petersen_light
+end Lemora.Erdos128

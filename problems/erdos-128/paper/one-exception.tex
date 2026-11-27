@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Sparse halves in one-exceptional-part Petersen blow-ups}
+\author{Lemora research project}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An elementary explicit construction verifies the Erd\H{o}s sparse-half
+threshold for Petersen blow-ups with nine equal parts and one arbitrary
+part. This is a preliminary internal research note; novelty relative to
+existing weighted and stability results has not been established.
+\end{abstract}
+\begin{theorem}
+Let the ten independent parts of a Petersen blow-up have sizes
+$(b,a,\ldots,a)$, with $a,b$ nonnegative integers. There is a set of
+$\lfloor(9a+b)/2\rfloor$ vertices inducing at most $(9a+b)^2/50$ edges.
+The analogous weighted statement holds for nonnegative real $a,b$,
+with half mass $(9a+b)/2$.
+\end{theorem}
+\begin{proof}
+Number the two-element subsets of $\{0,1,2,3,4\}$ by increasing binary
+bitmask, starting at zero, and join disjoint pairs. The induced edges
+on either $\{0,1,2,3,4\}$ or $\{1,2,3,4,5\}$ are precisely
+$\{1,4\}$ and $\{2,3\}$. By vertex transitivity it suffices to place
+the exceptional part at vertex zero.
+Write $N=9a+b$ and $k=\lfloor N/2\rfloor$ in the integer case,
+or $k=N/2$ in the real case.
+If $b\ge a$, take all four parts $1,2,3,4$ and $k-4a$ from part zero.
+The latter lies in $[0,b]$, and the cost is $2a^2\le N^2/50$.
+If $b\le a$, start with parts $1,2,3,4,5$ and remove $d=5a-k$
+from part one. We have $0\le d\le a$ and $2d\ge a-b$.
+The cost is $2a^2-ad$, and
+\[
+ N^2-50(2a^2-ad)
+ \ge (a-b)^2+5a(a-b)\ge0.
+\]
+The resulting selection has mass $k$ in both cases.
+\end{proof}
+\paragraph{Scope and verification.}
+The theorem is only a restricted family result. The accompanying
+Rust regression and Lean scalar inequalities await CI at the time of
+writing; the full graph-level theorem is not formalized. This note
+was produced with AI assistance in the Lemora project and is not a
+publication or claim of priority. Compare the weighted stability work
+of Norin and Yepremyan \cite{NY} and structural results of Razborov
+\cite{R}. Reproduction: see \texttt{ONE\_EXCEPTION.md} and
+\texttt{search/src/exceptional.rs} in the Erd\H{o}s 128 dossier.
+\begin{thebibliography}{9}
+\bibitem{NY} S. Norin and L. Yepremyan, Sparse halves in dense
+triangle-free graphs, arXiv:1311.5818.
+\bibitem{R} A. A. Razborov, More about sparse halves in triangle-free
+graphs, arXiv:2104.09406.
+\end{thebibliography}
+\end{document}
