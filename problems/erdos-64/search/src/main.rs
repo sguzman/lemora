@@ -110,3 +110,6 @@ fn exhaustive_four_vertex_control(){
     }
 }
 fn main(){}
+
+#[cfg(test)]
+mod cuts;

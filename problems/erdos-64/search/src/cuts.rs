@@ -1,0 +1,88 @@
+//! Exact terminal path spectra for a two-edge cut.
+use super::{Graph,Outcome};
+
+impl Graph{
+    // Bit l means a simple terminal path of l edges exists.
+    // None means the search budget was exhausted, never an empty spectrum.
+    fn terminal_lengths(&self,a:usize,b:usize,mut budget:u64)->Option<u64>{
+        assert!(a<self.adj.len()&&b<self.adj.len()&&a!=b);
+        fn visit(g:&Graph,v:usize,b:usize,seen:u64,l:usize,
+                 budget:&mut u64,out:&mut u64)->Option<()>{
+            if *budget==0{return None;}
+            *budget-=1;
+            if v==b{*out|=1u64<<l;return Some(());}
+            let mut next=g.adj[v]&!seen;
+            while next!=0{
+                let u=next.trailing_zeros() as usize;
+                next&=next-1;
+                visit(g,u,b,seen|(1<<u),l+1,budget,out)?;
+            }
+            Some(())
+        }
+        let mut out=0;
+        visit(self,a,b,1<<a,0,&mut budget,&mut out)?;
+        Some(out)
+    }
+}
+fn crossing_dyadic(a:u64,b:u64)->Option<(usize,usize)>{
+    for i in 1..64{if a&(1u64<<i)==0{continue;}
+        for j in 1..64{if b&(1u64<<j)==0{continue;}
+            let len:usize=i+j+2;
+            if len>=4&&len.is_power_of_two(){return Some((i,j));}
+        }
+    }
+    None
+}
+fn path(n:usize)->Graph{
+    Graph::new(n,&(1..n).map(|i|(i-1,i)).collect::<Vec<_>>()).unwrap()
+}
+#[test]
+fn path_gluing_controls(){
+    for a in 2..=16usize{for b in 2..=16usize{
+        let g=path(a);let h=path(b);
+        let pa=g.terminal_lengths(0,a-1,1000).unwrap();
+        let pb=h.terminal_lengths(0,b-1,1000).unwrap();
+        assert_eq!(pa,1<<(a-1));assert_eq!(pb,1<<(b-1));
+        let mut edges:Vec<_>=(1..a).map(|i|(i-1,i)).collect();
+        edges.extend((1..b).map(|i|(a+i-1,a+i)));
+        edges.extend([(0,a),(a-1,a+b-1)]);
+        let joined=Graph::new(a+b,&edges).unwrap();
+        let found=matches!(joined.search(100_000),Outcome::Found(_));
+        assert_eq!(crossing_dyadic(pa,pb).is_some(),found);
+        assert_eq!(found,(a+b).is_power_of_two());
+    }}
+}
+#[test]
+fn terminal_spectra_and_budget(){
+    let g=Graph::new(5,&[(0,1),(1,4),(0,2),(2,3),(3,4),(0,4)]).unwrap();
+    assert_eq!(g.terminal_lengths(0,4,1000),Some((1<<1)|(1<<2)|(1<<3)));
+    assert_eq!(g.terminal_lengths(0,4,0),None);
+    assert_eq!(Graph::new(2,&[]).unwrap().terminal_lengths(0,1,100),Some(0));
+    assert_eq!(crossing_dyadic(1<<3,1<<3),Some((3,3)));
+    assert_eq!(crossing_dyadic(1<<3,1<<7),None);
+}
+#[test]
+fn exhaustive_small_two_cut_gluing(){
+    // Two 4-vertex sides; all 64 edge subsets per side.
+    // This validates a composition identity, not a frontier search.
+    let e=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    let sides:Vec<_>=(0..64u64).map(|m|{
+        let es:Vec<_>=e.iter().enumerate().filter(|(i,_)|m&(1<<i)!=0).map(|(_,p)|*p).collect();
+        let g=Graph::new(4,&es).unwrap();
+        let lengths=g.terminal_lengths(0,3,1000).unwrap();
+        let local=matches!(g.search(1000),Outcome::Found(_));
+        (es,lengths,local)
+    }).collect();
+    for (ae,a,alocal) in &sides{for (be,b,blocal) in &sides{
+        let mut edges=ae.clone();
+        edges.extend(be.iter().map(|&(u,v)|(u+4,v+4)));
+        edges.extend([(0,4),(3,7)]);
+        let g=Graph::new(8,&edges).unwrap();
+        let expected=*alocal||*blocal||crossing_dyadic(*a,*b).is_some();
+        match g.search(100_000){
+            Outcome::Found(p)=>{assert!(expected);assert!(g.validates(&p));}
+            Outcome::Absent=>assert!(!expected),
+            Outcome::Inconclusive=>panic!("budget exhausted"),
+        }
+    }}
+}

@@ -23,8 +23,8 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. #128 parked after sustained research; see CAMPAIGN_REVIEW.md. Near-uniform Clebsch proof for 4b<=11a derived, Lean scalar lemmas and Rust checks queued. Petersen known, matching-side universality refuted, arbitrary Clebsch proof unresolved; revisit trigger in prize-queue.json. Collect outstanding CI evidence (46076561455 and new run) without extending this campaign merely for tests.
-3. Active #64: primary preprint frontier audited; reported exclusions n<=40 general, <=48 cubic, <=66 bipartite. Exact FC declaration pinned, $1000 advertised metadata verified; original offer/polarity unverified, no claim authorized. RESEARCH.md records scope and plan. Bounded Rust cycle verifier and Lean arithmetic lemmas committed, CI pending. Next: verify CI, audit minimality and doubling reductions against current literature before seeking stronger structural theorem.
+2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
+3. Active #64: initial Rust verifier passed (46076804182), Lean pending. Prior art already covers bridges/cut vertices. TWO_CUTS.md derives conditional terminal exponent disjointness in a two-edge cut with distinct nonadjacent terminal pairs. Exact path spectra and composition regressions plus Lean arithmetic committed, CI pending. Historical reward $100 proof/$50 counterexample differs from $1000 catalogue; eligibility unverified. Next: verify CI, audit three-edge-cut and gadget spectrum constraints; no novelty or full solution claim.
 4. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
