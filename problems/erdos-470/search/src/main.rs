@@ -1,0 +1,169 @@
+//! Exact bounded verification of a factored positive integer.
+use std::collections::BTreeMap;
+#[derive(Debug,PartialEq,Eq)]
+enum Outcome {
+    NotAbundant,
+    Semiperfect { target:u128, subset:Vec<u128> },
+    Weird,
+    InvalidFactors,
+    Inconclusive(&'static str),
+}
+#[derive(Clone,Copy)]
+struct Budget { steps:u64, divisors:usize, sums:usize }
+fn tick(b:&mut Budget)->bool {
+    if b.steps==0 {false} else {b.steps-=1;true}
+}
+// Exact primality by trial division, deliberately bounded; no probable primes.
+fn prime(p:u128,b:&mut Budget)->Option<bool>{
+    if p<2{return Some(false);}
+    if p%2==0{return Some(p==2);}
+    let mut d=3;
+    while d<=p/d{
+        if !tick(b){return None;}
+        if p%d==0{return Some(false);}
+        d+=2;
+    }
+    Some(true)
+}
+fn verify(factors:&[(u128,u32)],mut b:Budget)->Outcome{
+    let mut n=1u128;
+    let mut divisors=vec![1u128];
+    let mut prev=0;
+    if b.divisors==0{return Outcome::Inconclusive("divisor cap");}
+    for &(p,e) in factors{
+        if p<=prev||e==0{return Outcome::InvalidFactors;}
+        match prime(p,&mut b){
+            Some(true)=>{},
+            Some(false)=>return Outcome::InvalidFactors,
+            None=>return Outcome::Inconclusive("primality budget"),
+        }
+        prev=p;
+        let initial=divisors.len();
+        let mut power=1u128;
+        for _ in 0..e{
+            if !tick(&mut b){return Outcome::Inconclusive("factor budget");}
+            let Some(v)=power.checked_mul(p) else{return Outcome::Inconclusive("overflow");};
+            power=v;
+            for i in 0..initial{
+                if divisors.len()>=b.divisors||!tick(&mut b){return Outcome::Inconclusive("divisor budget");}
+                let Some(v)=divisors[i].checked_mul(power) else{return Outcome::Inconclusive("overflow");};
+                divisors.push(v);
+            }
+        }
+        let Some(v)=n.checked_mul(power) else{return Outcome::Inconclusive("overflow");};
+        n=v;
+    }
+    divisors.sort_unstable();
+    assert_eq!(divisors.pop(),Some(n));
+    let Some(total)=divisors.iter().try_fold(0u128,|s,&d|s.checked_add(d)) else{return Outcome::Inconclusive("overflow");};
+    if total<=n{return Outcome::NotAbundant;}
+    let target=n.min(total-n);
+    if b.sums==0{return Outcome::Inconclusive("sum cap");}
+    // Each predecessor was present BEFORE the current divisor was added.
+    // Snapshot keys prevents reuse of a divisor in a single iteration.
+    let mut seen=BTreeMap::from([(0u128,(0u128,0u128))]);
+    for d in divisors.into_iter().filter(|&d|d<=target).rev(){
+        let prior:Vec<_>=seen.range(..=target-d).map(|(&s,_)|s).collect();
+        for s in prior{
+            if !tick(&mut b){return Outcome::Inconclusive("subset-sum budget");}
+            let t=s+d;
+            if seen.contains_key(&t){continue;}
+            if seen.len()>=b.sums{return Outcome::Inconclusive("sum cap");}
+            seen.insert(t,(s,d));
+            if t==target{
+                let mut subset=vec![];
+                let mut cursor=t;
+                while cursor!=0{
+                    let &(before,value)=seen.get(&cursor).unwrap();
+                    subset.push(value);
+                    cursor=before;
+                }
+                return Outcome::Semiperfect{target,subset};
+            }
+        }
+    }
+    Outcome::Weird
+}
+fn main(){
+    let args:Vec<_>=std::env::args().skip(1).collect();
+    if args.is_empty(){
+        eprintln!("usage: erdos-470-search PRIME:EXP [PRIME:EXP ...] (strictly increasing primes)");
+        return;
+    }
+    let parsed:Option<Vec<(u128,u32)>>=args.iter().map(|s|{
+        let (p,e)=s.split_once(':')?;
+        Some((p.parse().ok()?,e.parse().ok()?))
+    }).collect();
+    match parsed{
+        Some(f)=>println!("{:?}",verify(&f,Budget{steps:20_000_000,divisors:100_000,sums:500_000})),
+        None=>eprintln!("invalid factor syntax"),
+    }
+}
+#[cfg(test)]
+mod tests{
+    use super::*;
+    const B:Budget=Budget{steps:2_000_000,divisors:100_000,sums:100_000};
+    fn factor(mut n:u128)->Vec<(u128,u32)>{
+        let mut d=2;let mut f=vec![];
+        while d<=n/d{
+            let mut e=0;
+            while n%d==0{n/=d;e+=1;}
+            if e>0{f.push((d,e));}
+            d+=1;
+        }
+        if n>1{f.push((n,1));}
+        f
+    }
+    fn direct(n:usize)->(bool,bool){
+        let ds:Vec<_>=(1..n).filter(|&d|n%d==0).collect();
+        let abundant=ds.iter().sum::<usize>()>n;
+        let mut reach=vec![false;n+1];reach[0]=true;
+        for d in ds{for x in (d..=n).rev(){reach[x]|=reach[x-d];}}
+        (abundant,reach[n])
+    }
+    #[test]
+    fn known_weird(){
+        for n in [70,836,4030,5830,7192]{
+            assert_eq!(verify(&factor(n),B),Outcome::Weird,"{n}");
+        }
+    }
+    #[test]
+    fn known_controls(){
+        for n in [1,3,6,28,49,315]{
+            assert_eq!(verify(&factor(n),B),Outcome::NotAbundant,"{n}");
+        }
+        for n in [12,20,945,1575]{
+            assert!(matches!(verify(&factor(n),B),Outcome::Semiperfect{..}),"{n}");
+        }
+    }
+    #[test]
+    fn all_small_independent(){
+        for n in 1..=2000usize{
+            let (abundant,semi)=direct(n);
+            match verify(&factor(n as u128),B){
+                Outcome::NotAbundant=>assert!(!abundant,"{n}"),
+                Outcome::Weird=>assert!(abundant&&!semi,"{n}"),
+                Outcome::Semiperfect{target,mut subset}=>{
+                    assert!(abundant&&semi,"{n}");
+                    let ds:u128=(1..n).filter(|&d|n%d==0).map(|x|x as u128).sum();
+                    assert_eq!(target,(n as u128).min(ds-n as u128));
+                    assert_eq!(subset.iter().sum::<u128>(),target);
+                    subset.sort_unstable();
+                    assert!(subset.windows(2).all(|w|w[0]<w[1]));
+                    assert!(subset.iter().all(|&d|d>0&&d<n as u128&&n as u128%d==0));
+                }
+                other=>panic!("{n}: {other:?}"),
+            }
+        }
+    }
+    #[test]
+    fn rejects_invalid_and_budget(){
+        for f in [vec![(9,1)],vec![(3,0)],vec![(3,1),(2,1)],vec![(3,1),(3,1)]]{
+            assert_eq!(verify(&f,B),Outcome::InvalidFactors);
+        }
+        assert!(matches!(verify(&[(1000000007,1)],Budget{steps:1,..B}),Outcome::Inconclusive(_)));
+        assert!(matches!(verify(&[(2,128)],Budget{divisors:1000,..B}),Outcome::Inconclusive("overflow")));
+        assert!(matches!(verify(&factor(70),Budget{divisors:1,..B}),Outcome::Inconclusive(_)));
+        assert!(matches!(verify(&factor(70),Budget{sums:1,..B}),Outcome::Inconclusive(_)));
+    }
+}
