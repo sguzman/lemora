@@ -58,6 +58,7 @@ fn quotient_criticality_exhaustive_controls(){
             let rows=quotient(&g);
             let actual=quotient_critical(c,&rows);
             assert_eq!(actual,direct_critical(&g));
+            assert_eq!(actual,quotient_critical_peel(c,&rows));
             if actual&&c>=2{
                 let split=rows.iter().filter(|r|r.iter().filter(|&&x|x==2).count()==2&&r.iter().sum::<u32>()==4).count();
                 assert!(c<=rows.len()+split);
@@ -75,4 +76,66 @@ fn quotient_split_controls(){
     // Every singleton has a light incidence, yet the union of the first two
     // components has none. Singleton tests alone are insufficient.
     assert!(!quotient_critical(3,&[vec![2,2,1],vec![1,2,1]]));
+}
+
+/* Delete one low component, then repeatedly peel every high vertex
+   of positive remaining degree below 3 together with all its remaining
+   adjacent low components. Zero-degree high vertices are irrelevant.
+   Returns the surviving index mask, a maximal qualifying core. */
+fn quotient_peel(c:usize,rows:&[Vec<u32>],seed:usize)->u64{
+    assert!(c>0&&c<64&&seed<c);
+    let mut live=((1u64<<c)-1)&!(1<<seed);
+    loop{
+        let mut remove=0;
+        for r in rows{
+            let mut neighbors=0;
+            let mut degree=0;
+            for (i,&w) in r.iter().enumerate(){
+                if live&(1<<i)!=0&&w!=0{neighbors|=1<<i;degree+=w;}
+            }
+            if degree<3{remove|=neighbors;}
+        }
+        if remove==0{return live;}
+        live&=!remove;
+    }
+}
+fn quotient_critical_peel(c:usize,rows:&[Vec<u32>])->bool{
+    (0..c).all(|i|quotient_peel(c,rows,i)==0)
+}
+#[test]
+fn quotient_peel_exhaustive(){
+    // All pairs of three-column rows with entries 0..3 and row sum >=4.
+    let rows:Vec<Vec<u32>>=(0..64u32).map(|x|vec![x%4,(x/4)%4,(x/16)%4])
+        .filter(|r|r.iter().sum::<u32>()>=4).collect();
+    for a in &rows{for b in &rows{
+        let rs=[a.clone(),b.clone()];
+        assert_eq!(quotient_critical(3,&rs),quotient_critical_peel(3,&rs));
+    }}
+}
+#[test]
+fn c4_component_neighbor_capacity(){
+    // K5 incidence subdivision, with disjoint original edges matched.
+    // A C4-free min-degree-three control, not a dyadic-free candidate.
+    let pairs=[[(0,1),(2,3)],[(0,2),(3,4)],[(0,3),(1,4)],
+               [(0,4),(1,2)],[(1,3),(2,4)]];
+    let mut es=vec![];
+    for (i,p) in pairs.iter().enumerate(){
+        let x=5+2*i;
+        for (j,&(u,v)) in p.iter().enumerate(){es.extend([(u,x+j),(v,x+j)]);}
+        es.push((x,x+1));
+    }
+    let g=Graph::new(15,&es).unwrap();
+    assert_eq!(g.min_degree(),3);
+    for i in 0..15{for j in i+1..15{
+        assert!((g.adj[i]&g.adj[j]).count_ones()<=1);
+    }}
+    for component in low_components(&g){
+        for h in 0..5{
+            let neighbors=g.adj[h]&component;
+            let demand:u32=(0..15).filter(|&v|neighbors&(1<<v)!=0)
+                .map(|v|(g.adj[v]&component).count_ones()).sum();
+            assert!(demand<=component.count_ones());
+        }
+    }
+    assert_eq!(quotient_critical(5,&quotient(&g)),quotient_critical_peel(5,&quotient(&g)));
 }

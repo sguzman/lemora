@@ -66,3 +66,5 @@ Next: exploit the exact quotient criterion as a branch-and-bound
 filter and see whether combining it with forbidden C4/C8 gives
 a genuine strengthened degree bound; if no credible improvement,
 park #64 with explicit revisit triggers and advance to #470(i).
+
+Verification update: CI 46081512519 succeeded, 24 Rust tests and 15 supporting Lean lemmas. See QUOTIENT_PEEL.md for the exact polynomial-time version and final structural assessment.

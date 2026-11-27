@@ -24,7 +24,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
-3. Active #64: run 46081247557 passed 22 Rust tests and 14 Lean scalar lemmas; corrected broad-ring proof verified. COMPONENT_QUOTIENT.md derives exact degree-three criticality test on weighted low-component/high-vertex incidence and component-count bound. External excess-degree proof repository unavailable (404); originality unconfirmed. New controls/Lean scalar lemma queued. Next: assess quotient pruning combined with C4/C8; if no credible improvement, park #64 and advance #470(i). No full solution.
+3. Active #64: run 46081512519 passed 24 Rust tests and 15 Lean scalar lemmas. QUOTIENT_PEEL.md replaces exponential incidence checking with exact polynomial peeling, adds C4/C8 local constraints; no stronger global degree bound established. Final Rust regressions queued. Next: collect final CI and park #64 with campaign dossier/revisit triggers; audit and activate #470(i). No full solution or confirmed novelty.
 4. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
