@@ -290,3 +290,20 @@ fn degree_two_parametric_search(){
     }
     assert_eq!(top,(2030,171*171));
 }
+
+#[test]
+fn clebsch_range_certificate(){
+    let mut seed=991u32;
+    for a in 1..=8u64{
+        let b=11*a/4;
+        assert!(25*(a+b).pow(2)<=128*a*b);
+        for _ in 0..256{
+            let w:[u64;16]=std::array::from_fn(|_|{
+                seed=seed.wrapping_mul(1664525).wrapping_add(1013904223);
+                a+u64::from(seed>>8)%(b-a+1)
+            });
+            // One side per direction is heavy, and every heavy side passes.
+            assert!(sides(&w).len()>=5);
+        }
+    }
+}

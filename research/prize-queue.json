@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-27",
-  "active": "Erdos128.erdos_128",
+  "active": null,
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -78,13 +78,17 @@
         "score": 65,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Graph blow-ups, optimization of sparse half-sets, SAT/ILP, structural bounds",
       "caveat": "A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.",
       "source": "https://lefttosolve.com/p/Erdos128.erdos_128",
       "original": "https://www.erdosproblems.com/128",
       "checked": "2026-11-27",
-      "phase": "preliminary-screening"
+      "phase": "sustained-research",
+      "parked": "2026-11-27",
+      "reason": "Petersen family subsumed by Razborov 2022. Clebsch restricted matching construction disproved; degree-two optimizer and near-uniform continuous bound retained. Arbitrary 15-dimensional weight simplex has no tractable complete proof strategy yet; novelty unconfirmed.",
+      "revisit": "An analytic degree-two universal inequality, substantially reduced exact cone certificate, or prior-art-confirmed uncovered family with credible proof plan.",
+      "evidence": "problems/erdos-128/CAMPAIGN_REVIEW.md"
     },
     {
       "rank": 4,

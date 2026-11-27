@@ -57,3 +57,5 @@ Adversarial Clebsch search found a strict counterexample to optimized matching s
 Low-degree support audit: degree-one maximal supports 26 (ten parity and sixteen independent), degree-two 322. Degree-two exact restricted cost 409 on adversarial weighting vs 524.5 degree one and 387 global. JS exact enumeration, Rust reproduction pending. See CLEBSCH_LOW_DEGREE.md.
 
 Degree-two exact optimizer: 8007 masks, 40688 extensions, 3200 exploratory mutations all pass; maximum ratio 2030/(4*171²). Rust recurrence and deterministic regression pending. See CLEBSCH_PARAMETRIC.md. No universal proof.
+
+Near-uniform range 4b<=11a has direct continuous proof; supporting CI pending. #128 parked after sustained research; no novel theorem/prize solution, see CAMPAIGN_REVIEW.md. Next #64 activation audit.

@@ -354,3 +354,25 @@ theorem matching_pair_min (a b m x y : ℝ)
 
 #print axioms matching_pair_min
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+
+/-- Four matching pairs with each endpoint in [a,b].
+The aggregate pair-product upper bound and range ratio imply
+the uniform matching-side certificate. -/
+theorem matching_range_bound (a b s q : ℝ)
+    (hprod : 4*q ≤ 2*(a+b)*s-16*a*b)
+    (hrange : 25*(a+b)^2 ≤ 128*a*b) :
+    25*q ≤ 2*s^2 := by
+  nlinarith only [hprod, hrange, sq_nonneg (8*s-25*(a+b))]
+
+theorem matching_ratio_eleven_fourths (a b : ℝ)
+    (ha : 0 ≤ a) (hab : a ≤ b) (hr : 4*b ≤ 11*a) :
+    25*(a+b)^2 ≤ 128*a*b := by
+  have h1 := mul_nonneg (sub_nonneg.mpr hab) (sub_nonneg.mpr hr)
+  have h2 := mul_nonneg ha (sub_nonneg.mpr hr)
+  nlinarith only [h1, h2, sq_nonneg a]
+
+#print axioms matching_range_bound
+#print axioms matching_ratio_eleven_fourths
+end Lemora.Erdos128
