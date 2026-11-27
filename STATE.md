@@ -26,7 +26,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
-5. Active #1052: exact checked product and valuation verifier implemented, five known positive controls and independent gcd checks for 2,000 small integers. VERIFIER.md records known parity/2-adic constraints. CI pending; next classical structural proof audit and source-dependency graph. No new witness or uniform bound.
+5. Active #1052: DEPENDENCY_CUTS.md derives exact weighted cut balance and strong connectivity, odd source/terminal SCC constraints; 4,138 cut controls on the five known examples and scalar Lean checks queued. No uniform bound; source SCCs already appear in recent preprint. Next: audit exponent parity and 3-Higgs bridge.
 6. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

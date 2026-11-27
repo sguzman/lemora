@@ -28,3 +28,32 @@ theorem odd_component_bound (a k v : ℕ) (h : k≤v) (hv : v=a+1) :
 #print axioms one_component_obstruction
 #print axioms odd_component_bound
 end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+/-- Cut-flow order in the odd-only case, as a rational ratio. -/
+theorem odd_cut_order (i o q s : ℚ)
+    (hi : 0<i) (hq : 0<q) (hlo : q<s) (hhi : s<2*q)
+    (h : i*s=o*q) : i<o ∧ o<2*i := by
+  constructor
+  · by_contra! hc
+    have h1 := mul_le_mul_of_nonneg_right hc hq.le
+    have h2 := mul_lt_mul_of_pos_left hlo hi
+    linarith
+  · by_contra! hc
+    have h1 := mul_le_mul_of_nonneg_right hc hq.le
+    have h2 := mul_lt_mul_of_pos_left hhi hi
+    nlinarith only [h1,h2,h]
+
+/-- Cut-flow order when the even component lies in the cut. -/
+theorem even_cut_order (i o q s : ℚ)
+    (hi : 0<i) (hq : 0<q) (hlo : q<s) (hhi : s<2*q)
+    (h : i*s=2*o*q) : o<i ∧ i<2*o := by
+  have h1 := mul_lt_mul_of_pos_left hlo hi
+  have h2 := mul_lt_mul_of_pos_left hhi hi
+  have h3 : (2*o)*q < (2*i)*q := by nlinarith only [h2,h]
+  have h4 : i*q < (2*o)*q := by nlinarith only [h1,h]
+  exact ⟨by linarith [lt_of_mul_lt_mul_right h3 hq.le],lt_of_mul_lt_mul_right h4 hq.le⟩
+
+#print axioms odd_cut_order
+#print axioms even_cut_order
+end Lemora.Erdos1052

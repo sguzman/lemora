@@ -118,3 +118,47 @@ mod tests{
         assert_eq!(valuation_verify(&[(2,10)],0),Outcome::Inconclusive("factor budget"));
     }
 }
+
+#[cfg(test)]
+mod dependency {
+    use super::*;
+    #[test]
+    fn exact_cuts_and_reachability(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let f=factor(n,&mut 2_000_000).unwrap();
+            let qs:Vec<_>=f.iter().map(|&(p,e)|p.pow(e)).collect();
+            let rows:Vec<_>=qs.iter().map(|&q|factor(q+1,&mut 2_000_000).unwrap()).collect();
+            let k=f.len();
+            let full=(1usize<<k)-1;
+            let mut reach=vec![0usize;k];
+            for i in 0..k{
+                reach[i]=1<<i;
+                for &(p,_) in &rows[i]{
+                    let j=f.iter().position(|&(b,_)|b==p).unwrap();
+                    assert_ne!(i,j);
+                    reach[i]|=1<<j;
+                }
+            }
+            for j in 0..k{for i in 0..k{if reach[i]&(1<<j)!=0{reach[i]|=reach[j];}}}
+            assert!(reach.iter().all(|&v|v==full));
+            for mask in 1..full{
+                let(mut incoming,mut outgoing,mut qprod,mut sprod)=(1u128,1u128,1u128,1u128);
+                for i in 0..k{
+                    let inside=mask&(1<<i)!=0;
+                    if inside{qprod*=qs[i];sprod*=qs[i]+1;}
+                    for &(p,e) in &rows[i]{
+                        let j=f.iter().position(|&(b,_)|b==p).unwrap();
+                        let target=mask&(1<<j)!=0;
+                        if inside&&!target{outgoing*=p.pow(e);}
+                        if !inside&&target{incoming*=p.pow(e);}
+                    }
+                }
+                let extra=if mask&1!=0{2}else{1};
+                assert!(incoming>1&&outgoing>1);
+                assert_eq!(incoming*sprod,extra*outgoing*qprod);
+                if extra==1{assert!(incoming<outgoing&&outgoing<2*incoming);}
+                else{assert!(outgoing<incoming&&incoming<2*outgoing);}
+            }
+        }
+    }
+}

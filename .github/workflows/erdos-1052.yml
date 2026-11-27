@@ -45,6 +45,8 @@ jobs:
           grep -q 'Lemora.Erdos1052.two_even_factors_obstruction' exchange.txt
           grep -q 'Lemora.Erdos1052.one_component_obstruction' exchange.txt
           grep -q 'Lemora.Erdos1052.odd_component_bound' exchange.txt
+          grep -q 'Lemora.Erdos1052.odd_cut_order' exchange.txt
+          grep -q 'Lemora.Erdos1052.even_cut_order' exchange.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
