@@ -1,6 +1,8 @@
 use std::{env,process};
 mod weighted;
 mod transport;
+#[cfg(test)]
+mod region;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]

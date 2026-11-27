@@ -89,7 +89,19 @@ prepare() {
   printf 'lemora: preparing Formal Conjectures checkout\n' >&2
   checkout_pin "$fc" "$(jq -er .formalConjectures.url "$config")" "$(fc_rev)"
   require_prepared
-  (cd "$fc"; retry elan toolchain install "$(cat lean-toolchain)"; lean --version; lake --version)
+  (
+    cd "$fc"
+    toolchain="$(cat lean-toolchain)"
+    installed="$(elan toolchain list)"
+    if printf '%s\n' "$installed" | awk '{print $1}' | grep -Fx -- "$toolchain" >/dev/null; then
+      printf 'lemora: reusing installed toolchain %s\n' "$toolchain" >&2
+    else
+      retry elan toolchain install "$toolchain"
+    fi
+    # Verify the exact named toolchain, not an unrelated default.
+    elan run "$toolchain" lean --version
+    elan run "$toolchain" lake --version
+  )
 }
 smoke() {
   require_prepared

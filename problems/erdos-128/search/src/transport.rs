@@ -22,7 +22,7 @@ fn transport(x:&[u64], old:&[u64], new:&[u64])->Option<(Vec<u64>,u64)>{
 // Inputs are bounded by weighted::minimum's constraints; u128 avoids
 // overflow in the scaled integer comparison.
 #[cfg(test)]
-fn certifies(g:&Graph,w:&[u64],x:&[u64],r:u64)->bool{
+pub(crate) fn certifies(g:&Graph,w:&[u64],x:&[u64],r:u64)->bool{
     if g.triangle() || w.len()!=g.adj.len() || x.len()!=w.len() ||
         w.iter().any(|&v|v>1_000_000) || x.iter().zip(w).any(|(a,b)|a>b){return false;}
     let n=u128::from(w.iter().sum::<u64>());
