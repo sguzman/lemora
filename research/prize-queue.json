@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-27",
-  "active": "Erdos64.erdos_64",
+  "active": "Erdos470.erdos_470.parts.i",
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -106,15 +106,18 @@
         "score": 68,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Cubic graphs, cycle enumeration, symmetry breaking, structural reductions",
       "caveat": "Published preprint reports general order <=40, cubic <=48, bipartite <=66; avoid duplicating searches. Original reward offer and direction not verified. Mathematical screening only.",
       "source": "https://lefttosolve.com/p/Erdos64.erdos_64",
       "original": "https://www.erdosproblems.com/64",
       "checked": "2026-11-27",
-      "phase": "preliminary-screening",
+      "phase": "sustained-research",
       "activated": "2026-11-27",
-      "evidence": "problems/erdos-64/RESEARCH.md"
+      "evidence": "problems/erdos-64/CAMPAIGN_REVIEW.md",
+      "parked": "2026-11-27",
+      "reason": "Interval-score obstruction, exact ring spectrum criteria and component-quotient pruning derived; 1,041 edge deletions and 96 vertex deletions failed; no admissible two-port block, stronger global bound or general proof route found.",
+      "revisit": "Admissible dyadic-free block with narrow or modular spectrum; verified stronger degree-critical structural theorem; tractable new construction beyond existing census; or verified new literature."
     },
     {
       "rank": 5,
@@ -125,19 +128,23 @@
         "currency": "USD",
         "amount": 10,
         "group": "erdos-470",
-        "status": "advertised_not_guaranteed"
+        "status": "advertised_not_guaranteed",
+        "condition": "Guy B2 reports $10 for resolving existence of odd weird numbers; original offer and payment not independently verified."
       },
       "difficulty": {
         "source": "lefttosolve",
         "score": 65,
         "max": 100
       },
-      "status": "queued",
+      "status": "active",
       "approach": "Prime-power factorizations, abundance bounds, subset-sum certificates",
       "caveat": "Audit published exclusion bounds; no blind brute force.",
       "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.i",
       "original": "https://www.erdosproblems.com/470",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "phase": "preliminary-screening",
+      "activated": "2026-11-27",
+      "evidence": "problems/erdos-470/RESEARCH.md"
     },
     {
       "rank": 6,
@@ -169,9 +176,10 @@
       "title": "Infinitely many primitive weird numbers",
       "reward": {
         "currency": "USD",
-        "amount": 10,
-        "group": "erdos-470",
-        "status": "advertised_not_guaranteed"
+        "amount": null,
+        "group": "erdos-470-ii",
+        "status": "unverified_no_documented_offer",
+        "condition": "Maintained problem index reports no prize mentioned in Er87b for part ii; retain as queued research, not confirmed prize candidate."
       },
       "difficulty": {
         "source": "lefttosolve",
@@ -180,7 +188,7 @@
       },
       "status": "queued",
       "approach": "Parametric constructions, factor constraints, subset-sum obstructions",
-      "caveat": "Potentially shared award with part i; do not count twice.",
+      "caveat": "No separate documented reward confirmed; reassess eligibility before activation.",
       "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii",
       "original": "https://www.erdosproblems.com/470",
       "checked": "2026-11-27"

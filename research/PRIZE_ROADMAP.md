@@ -8,16 +8,16 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 |---:|---|---:|---:|---|
 | 1 | [#647 — Divisor counts](https://lefttosolve.com/p/Erdos647.erdos_647) | £25 | 60/100 | parked |
 | 2 | [#7 — Odd covering systems](https://lefttosolve.com/p/Erdos7.erdos_7) | $25 | 61/100 | parked |
-| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | active |
-| 4 | [#64 — Power-of-two cycle lengths](https://lefttosolve.com/p/Erdos64.erdos_64) | $1000 | 68/100 | queued |
-| 5 | [#470 — Odd weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i) | $10 | 65/100 | queued |
+| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | parked |
+| 4 | [#64 — Power-of-two cycle lengths](https://lefttosolve.com/p/Erdos64.erdos_64) | $1000 | 68/100 | parked |
+| 5 | [#470 — Odd weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i) | $10 | 65/100 | active |
 | 6 | [#1052 — Unitary perfect numbers](https://lefttosolve.com/p/Erdos1052.erdos_1052) | $10 | 65/100 | queued |
 | 7 | [#470 — Infinitely many primitive weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii) | $10 | 65/100 | queued |
 | 8 | [#32 — Sparse additive complements to primes](https://lefttosolve.com/p/Erdos32.erdos_32) | $50 | 69/100 | queued |
 | 9 | [#159 — Ramsey numbers R(C4,Kn)](https://lefttosolve.com/p/Erdos159.erdos_159) | $100 | 71/100 | queued |
 | 10 | [#86 — C4-free hypercube subgraphs](https://lefttosolve.com/p/Erdos86.erdos_86) | $100 | 72/100 | queued |
 
-#470 parts i and ii may share one award; never count them separately without confirmation. #647 and #7 are parked; #128 is active; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
+#470(i) has a reported $10 offer; part ii has no verified documented offer. #647, #7, #128 and #64 are parked; #470(i) is active; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
 
 ## Candidate research plans
 
@@ -60,7 +60,7 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 ### 7. #470 — Infinitely many primitive weird numbers
 
 - Methods: Parametric constructions, factor constraints, subset-sum obstructions.
-- Guardrail: Potentially shared award with part i; do not count twice.
+- Guardrail: No separately documented offer verified; reassess eligibility before activation.
 - [Original problem](https://www.erdosproblems.com/470) · [Live Lean target](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii)
 
 ### 8. #32 — Sparse additive complements to primes
@@ -109,3 +109,5 @@ See [RESEARCH_POLICY.md](RESEARCH_POLICY.md) for the owner's clarification on br
 2026-11-27: #128 parked after sustained campaign. Petersen results are known consequences; arbitrary Clebsch weights remain unresolved. See [campaign review](../problems/erdos-128/CAMPAIGN_REVIEW.md). #64 is next pending activation audit.
 
 2026-11-27: #64 activated for mathematical screening; original prize offer and polarity remain unverified. See [literature dossier](../problems/erdos-64/RESEARCH.md).
+
+2026-11-27: #64 parked after sustained research; final CI succeeded. #470(i) activated after exact target and frontier audit. See [#64 review](../problems/erdos-64/CAMPAIGN_REVIEW.md) and [#470(i) dossier](../problems/erdos-470/RESEARCH.md).
