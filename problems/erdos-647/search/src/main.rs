@@ -89,3 +89,23 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod modular_frontier {
+    #[test]
+    fn reproduce_published_twelve_form_sieve() {
+        let shifts = [1usize, 2, 3, 4, 5, 6, 8, 9, 10, 12, 18, 24];
+        let primes = [11usize, 13, 17, 19];
+        let allowed = |r: usize, p: usize| {
+            shifts.iter().all(|&k| ((2520 / k) * r) % p != 1)
+        };
+        let local: Vec<Vec<usize>> = primes.iter().map(|&p| {
+            (0..p).filter(|&r| allowed(r, p)).collect()
+        }).collect();
+        assert_eq!(local, vec![vec![0], vec![0,3], vec![0,4,7,8,12,16],
+            vec![0,3,6,9,12,14,17,18]]);
+        let count = (0..46189).filter(|&r| primes.iter().all(|&p| allowed(r,p))).count();
+        assert_eq!(count, 96);
+        assert_eq!(count, local.iter().map(Vec::len).product::<usize>());
+    }
+}

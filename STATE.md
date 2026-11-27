@@ -18,10 +18,9 @@ Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordere
 
 ## Next steps (ordered)
 
-1. Inspect Erdos 647 CI: reference scan/tests, full Mathlib smoke, and arithmetic
-   lemma axioms. Record exact run URLs, results, formal-conjectures pin and Lean version.
-2. Audit published modular reductions and independently reproduce their residue sets.
-3. Seek new reductions/structural obstructions; formalize sound lemmas and persist attempts.
+1. Inspect pending Lean job 140745053265 in run 46070206641 and new modular test CI; record exact pins and axioms. Rust reference job passed four tests and scan to 10^6.
+2. Pass 1 modular audit: reproduced 96 classes independently; see MODULAR_AUDIT.md. 55 closures/41 open reported but not independently proved. Prize specifically requires a witness.
+3. Pass 2: audit constructive prime-cofactor finite-window approach and assess whether it can extend to a full witness. If no credible next step, park #647 under roadmap and activate #7. Do not repeat retired sieve lanes.
 4. Explore computational frontier only if justified by a new method.
 5. Apply prize roadmap checkpoint/rotation policy when executing the queue. Persist queue and dossier state.
 6. Only when explicitly approved, follow live upstream submission protocol or contact award administrators.
