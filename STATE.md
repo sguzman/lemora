@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: continuous initial triangulation 70167/70196, mixed-witness exact variable-total criterion improves exploratory coverage to 70181/70196, 15 residual cells [1,0,6,8]. See MIXED_CELLS.md; Rust regression committed, CI pending. Check run 46075587227 for prior triangulation and Lean support table. Next: stronger mixed certificates / adaptive subdivision or equality arguments, collect CI logs, audit literature. Stop for owner review on complete family proof per RESEARCH_POLICY.md.
+2. Active #128: adaptive mixed-witness subdivision to depth 6 (REFINEMENT.md), exploratory 9/15 initial residual cells closed; 6 parent cells with 28 unresolved leaves. Rust exact regression committed, CI pending. Next: collect CI evidence from 46075587227, 46075694594 and latest, apply variable-total scaled diagonal-budget or analytic near-balance proof. Literature and full Lean formalization outstanding. Owner breakthrough stop on complete theorem.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

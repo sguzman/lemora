@@ -136,10 +136,15 @@ fn continuous_tetrahedron_audit(){
     let perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
     let mut failures=vec![];
     let mut mixed_failures=vec![];
+    let mut refined_failures=vec![];
+    let mut refined_leaves=vec![];
+    let mut unresolved_leaves=vec![];
     for ex in [[0,1,2],[0,1,3],[0,1,4],[0,1,9]]{
         let ps=patterns(&g,ex);
         let mut cache:HashMap<[u64;3],Vec<u64>>=HashMap::new();
         let mut count=0;let mut bad=0;let mut mixed_bad=0;
+        let mut refined_bad=0;let mut leaves=0;let mut gaps=0;
+        let mut refined_cache=HashMap::new();
         for z in 3..26{for y in 0..=z{for x in 0..=y{for p in perms{
             let mut vs=[[x,y,z];4];
             for j in 0..3{vs[j+1]=vs[j];vs[j+1][p[j]]+=1;}
@@ -154,16 +159,28 @@ fn continuous_tetrahedron_audit(){
             if !(0..b[0].len()).any(|i|b[0][i]&b[1][i]&b[2][i]&b[3][i]!=0){
                 bad+=1;
                 let cs=vs.map(|v|corners(&g,ex,v,1));
-                if !choose(&g,&cs){mixed_bad+=1;println!("mixed gap {ex:?} {vs:?}");}
+                if !choose(&g,&cs){
+                    mixed_bad+=1;
+                    let scaled=vs.map(|v|v.map(|x|64*x));
+                    let (ok,bad)=refine(&g,ex,scaled,0,&mut refined_cache);
+                    leaves+=ok;gaps+=bad;
+                    if bad!=0{refined_bad+=1;println!("residual parent {ex:?} {vs:?}: {bad} leaves");}
+                }
             }
         }}}}
         assert_eq!(count,17549);
         failures.push(bad);
         mixed_failures.push(mixed_bad);
+        refined_failures.push(refined_bad);
+        refined_leaves.push(leaves);
+        unresolved_leaves.push(gaps);
     }
     println!("uncertified initial tetrahedra: {failures:?}");
     assert_eq!(failures,vec![2,2,6,19]);
     assert_eq!(mixed_failures,vec![1,0,6,8]);
+    assert_eq!(refined_failures,vec![1,0,2,3]);
+    assert_eq!(refined_leaves,vec![6,0,61,77]);
+    assert_eq!(unresolved_leaves,vec![1,0,11,16]);
 }
 
 #[derive(Clone,Debug)]
@@ -223,4 +240,34 @@ fn choose(g:&Graph,cs:&[Vec<Corner>;4])->bool{
     let mut order=[0,1,2,3];
     order.sort_by_key(|&i|cs[i].len());
     search(g,cs,&order,&mut vec![])
+}
+
+/* Longest-edge bisection, depth <=6, all coordinates on denominator 64.
+   Each pair of children has disjoint interiors and covers its parent.
+   Return counts of certified and unresolved leaves. No unresolved leaf
+   is silently treated as certified. */
+fn refine(g:&Graph,ex:[usize;3],vs:[[u64;3];4],depth:usize,
+          cache:&mut std::collections::HashMap<[u64;3],Vec<Corner>>)->(usize,usize){
+    for &v in &vs{cache.entry(v).or_insert_with(||corners(g,ex,v,64));}
+    let cs=vs.map(|v|cache[&v].clone());
+    if choose(g,&cs){return (1,0);}
+    if depth==6{return (0,1);}
+    let mut pair=(0,1);
+    let mut best=0;
+    for i in 0..4{for j in 0..i{
+        let d:u64=(0..3).map(|k|vs[i][k].abs_diff(vs[j][k]).pow(2)).sum();
+        if d>best{best=d;pair=(j,i);}
+    }}
+    let (i,j)=pair;
+    let mut mid=[0;3];
+    for k in 0..3{
+        let sum=vs[i][k]+vs[j][k];
+        assert_eq!(sum%2,0);
+        mid[k]=sum/2;
+    }
+    let mut a=vs;let mut b=vs;
+    a[i]=mid;b[j]=mid;
+    let (l1,g1)=refine(g,ex,a,depth+1,cache);
+    let (l2,g2)=refine(g,ex,b,depth+1,cache);
+    (l1+l2,g1+g2)
 }
