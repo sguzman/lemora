@@ -33,3 +33,5 @@ CI 46072021997: 18 Rust tests passed and all three scalar Lean lemmas passed, st
 Run 46072149862 Lean and Rust completed success; segment_deficit axiom audit passed. [Complete one-exceptional-part Petersen family](ONE_EXCEPTION.md): explicit all-ratio proof and LaTeX internal note; two Rust tests and two scalar Lean lemmas pending CI. Full graph formalization and novelty not established; manuscript not compiled.
 
 Run 46072269622 passed both jobs, five scalar lemmas have only standard axioms. Run 46072404254 Rust passed; Lean pending at check. Complete two-exception family argument in TWO_EXCEPTIONS.md, extended LaTeX draft and Nix manuscript CI added. Two Rust tests and four Lean lemmas pending. No novelty or award claim.
+
+Three-exception light-side theorem in THREE_EXCEPTIONS.md. All 120 support cases independently enumerated in JS; Rust exhaustive small-weight regression and Lean scalar inequality pending CI. Heavy-side argument outstanding. No novelty claim.

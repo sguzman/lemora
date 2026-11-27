@@ -143,3 +143,16 @@ theorem two_exception_supports :
 #print axioms two_light_cost
 #print axioms two_exception_supports
 end Lemora.Erdos128
+
+namespace Lemora.Erdos128
+
+/-- Light-side scalar inequality with three exceptional parts. -/
+theorem three_light_cost (a B d : ℝ) (ha : 0 ≤ a)
+    (h : B ≤ 3*a) (hd : 3*a-B ≤ 2*d) :
+    50*(2*a^2-a*d) ≤ (7*a+B)^2 := by
+  have h1 := mul_nonneg ha (sub_nonneg.mpr h)
+  have h2 := mul_nonneg ha (sub_nonneg.mpr hd)
+  nlinarith [sq_nonneg (3*a-B)]
+
+#print axioms three_light_cost
+end Lemora.Erdos128

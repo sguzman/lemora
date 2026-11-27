@@ -23,7 +23,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 ## Next steps (ordered)
 
 1. #7 final CI 46070945239 completed successfully, 12 tests passed; parked dossier evidence updated.
-2. Active #128: 46072269622 both jobs passed (five scalar Lean lemmas); 46072404254 Rust passed, Lean pending. Two-exception Petersen family proof covers adjacent/nonadjacent and all real/integer ratios, including odd totals. TWO_EXCEPTIONS.md, paper/two-exceptions.tex, Rust and scalar/finite Lean checks committed; Nix paper shell and workflow added. Next: verify both math and paper CI, record exact logs, review known weighted Petersen theorem/stability and assess extension to three exceptions/general supports. Full graph-level proof, novelty and award polarity outstanding.
+2. Active #128: 46072404254 and 46072555193 Rust jobs passed; Lean and paper CI status still to collect. Three-exception light-side proof (B<=3a), all 120 supports checked in JS, Rust and scalar Lean regression committed (THREE_EXCEPTIONS.md). Heavy-side remains open; 60/360 isolated-heavy supports fail, so do not reuse two-exception proof blindly. Next: verify CI, formalize finite support property, develop heavy-side multi-support argument or exact region coverage; review literature before adding manuscript claims. Novelty and full graph-level Lean outstanding.
 3. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.

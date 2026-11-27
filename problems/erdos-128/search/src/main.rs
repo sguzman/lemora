@@ -9,6 +9,8 @@ mod convex;
 mod exceptional;
 #[cfg(test)]
 mod two_exceptions;
+#[cfg(test)]
+mod three_exceptions;
 
 const MAX_N: usize = 20;
 #[derive(Clone,Debug)]
