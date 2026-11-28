@@ -26,7 +26,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
-5. Active #1052: final mathematical CI 46085740932 passed both jobs (18 Rust tests; 14 supporting Lean lemmas, only standard axioms or none). Consolidated LaTeX draft in problems/erdos-1052/paper/unitary-perfect-reductions.tex (commit 9b16675dae9993e8df2c0055af9713c768e7b681); manuscript build pending verification. No absolute bound or full solution. Next: verify manuscript CI, write campaign review, evaluate remaining global-bound routes and park if no credible route remains; then activate #470(ii) under queue policy.
+5. Active #1052: final mathematical CI 46085740932 passed both jobs (18 Rust tests; 14 supporting Lean lemmas, only standard axioms or none). Consolidated LaTeX draft in problems/erdos-1052/paper/unitary-perfect-reductions.tex (commit 9b16675dae9993e8df2c0055af9713c768e7b681); manuscript build pending verification. No absolute bound or full solution. Campaign review completed (problems/erdos-1052/CAMPAIGN_REVIEW.md, commit 306747d9833dddeb1505fd73b2c43428cc0a27b7); recommends parking once manuscript verification is complete. Next: check manuscript CI 46091488308, record result, park #1052 and activate next eligible queue item under policy.
 6. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
@@ -46,3 +46,7 @@ Owner terminal transcript confirms all nine pinned Lake dependencies were reused
 ## #1052 mathematical checkpoint — 2026-11-28 UTC
 
 Run 46085740932 at e5e4a4688f18c6d43bde2b1f2d1cf7f37d52d7cd passed. Lean job 140794757480 audited fourteen supporting arithmetic lemmas; printed dependencies were propext, Classical.choice, Quot.sound or none, with no sorryAx. Rust job 140794757823 passed 18/18. Full graph theorems remain informal. Manuscript consolidates cuts, congruences, exact parity budget, deterministic squarefree reconstruction and basin compression, including an explicit unbounded family of relaxed basin constraints (not actual UPNs). Originality unconfirmed. No external submission. Manuscript CI not yet verified. Queue unchanged.
+
+## #1052 campaign review — 2026-11-28 UTC
+
+Primary Subbarao–Warren 1966 paper inspected, including Lemma 1, remark (3.6), and Theorems 3–4. Exact parity budget and fixed-count/fixed-even-exponent finiteness are classical. No uniform bound or credible remaining route identified. Campaign review preserves explicit relaxed-basin counterfamily and revisit triggers. Manuscript run 46091488308 last observed in progress; #1052 remains active until verified. No owner action required.
