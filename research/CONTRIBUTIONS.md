@@ -167,3 +167,7 @@ Exhaustive Rust regression passed CI 46164309258 / 141038335366, exactly reprodu
 ## 2026-11-28 UTC — W2-AO
 
 Finite product F intersect complement G proves F3 non-entry without infinite recurrence formalization: 60 reachable states, 55 contextual pairs, three accepting states, zero crossings. Rust regression 5774743fd4538927dff989e6aebe9e49eabe1aea, pending corrected PR #3 CI. Initial Lean run 46164718512 verified generic certificate construction and all four support lemmas; final F3 seed check failed instance synthesis, corrected e951b47c3417eaaea55764a2bb592619973a134b. Corrected head f23ce67fe820a77fcd26d9e811a9aef6dfba75ce. No official submission/credit evidence.
+
+## 2026-11-28 UTC — W2-AP
+
+Corrected PR #3 run 46165079479 Rust job 141040688901 passed 103 tests including finite F3 exclusion product; Lean job 141040689171 in progress. Staged literal G-table exclusion proof draft (not compiled) in ExclusionDraft.lean.txt at dfe8fffc859923eddc074c444b5c47bf8174dbae. Full G correspondence and kernel proof remain pending. No new official target, lease, submission or credit evidence.
