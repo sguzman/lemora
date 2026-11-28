@@ -95,3 +95,7 @@ Proved unbounded exact entry distances and strict growth of every finite backwar
 ## 2026-11-28 UTC — W2-X review
 
 Regular substitution closure for permanently protected skeleton languages, including the 52-state inductive J1 extension and unbounded-delay family coverage. Code 8938aa0b9b34023e05a260f96066ff54fbfdcc47; proof and independent finite counts in SYMBOLIC_CERTIFICATION.md. Scoped contribution, not a full universality proof. Full Lean formalization, Rust execution, external novelty, official matched task/lease/checker, submission, PR and credit remain unverified. Preserve in existing Wolfram handoff.
+
+## 2026-11-28 UTC — W2-Y review
+
+Second alternating regular safety extension materialized by independent finite saturation; J2 has 168 minimal states and is inductive but incomplete. Code f6616df8986bcdd455e4e8df161408c17457fdc5; proof and counts in SYMBOLIC_CERTIFICATION.md. Third construction capped, no claim of infinite strict growth for the alternating chain. Rust execution, Lean formalization, external novelty, official matched target/lease/checker, submission, PR and credit remain unverified. Retain in existing Wolfram handoff as scoped intermediate research.
