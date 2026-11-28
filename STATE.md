@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D uniform large-prime separation: independent subset bound |U|>=|T|/(1+C K log n/(log Y)^2), yields many small-prime survivors with disjoint large-prime supports but cannot exclude private obstruction primes. Exact genuine shift-row witness n=10086935 has three residuals each a product of two distinct inert primes >625, six distinct primes. See LARGE_PRIME_SEPARATION.md. Corrected Lean CI 46153739378 passed, all nine declarations audited standard axioms (job 141005725217). Latest previous Rust suite 34/34 passed (job 141006138780), manuscript and newer Lean pending at inspection. New finite certificate test and manuscript extension pending CI. Official join protocol rechecked; live contribution and brief endpoints inaccessible; no eligible upstream submission/credit verified. Next distinct pointwise approach (near-square or nonlinear descent) and reassessment of remaining credible routes. No full proof, novelty, or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D uniform pointwise small-prime parity sieve in collision-free exponent boxes: Q_y=lcm p²(p-1) over inert p<=y, fresh p-primary component gives conditional survival >=(p-1)/p² at good primes, yielding explicit lower bound (log n)^(h-c/2+o(1)) for y=c loglog n, c<1/2, subject to finite good-prime hypothesis. See POINTWISE_PARITY_SIEVE.md. Every failing survivor must have at least two distinct inert primes >y with odd valuation. No large-prime coverage bound, no universal solution. Previous corrected Rust verifier 141005725030 passed; Lean 141005725217 pending at inspection. Two new finite tests pending, manuscript extended. Contribution ledger unchanged: no official eligibility/credit verified. Next uniform shared-divisor/large-prime covering estimate or specific barrier. No novelty or prize. Prior state historical.
 
 ---

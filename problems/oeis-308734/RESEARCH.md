@@ -102,3 +102,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Pointwise parity sieve
 
 [POINTWISE_PARITY_SIEVE.md](POINTWISE_PARITY_SIEVE.md): uniform small-prime survivor count using fresh primary exponent components. Finite cutoff hypotheses and large-prime obstruction explicit; no pointwise existence proof.
+
+## Large-prime separation
+
+[LARGE_PRIME_SEPARATION.md](LARGE_PRIME_SEPARATION.md): uniform graph independent-set bound and exact private-prime witness. Nine supporting Lean declarations verified; pointwise existence remains open.

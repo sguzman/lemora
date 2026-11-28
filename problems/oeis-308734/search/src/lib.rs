@@ -722,3 +722,27 @@ mod pointwise_parity_sieve_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod private_prime_barrier_tests {
+    #[test]
+    fn private_large_prime_obstructions_in_actual_shift_row() {
+        use std::collections::BTreeSet;
+        let n=10_086_935u64;
+        assert_eq!(n%8,7);
+        let factors=[(1487u64,6779u64),(1667,6047),(1091,9239)];
+        let mut seen=BTreeSet::new();
+        for (d,(p,q)) in factors.into_iter().enumerate(){
+            let s=9u64.pow(4)+25u64.pow(d as u32);
+            assert_eq!(n-s,p*q);
+            for a in [p,q]{
+                assert!(a>625&&a%4==3);
+                assert!((2..).take_while(|v|v*v<=a).all(|v|a%v!=0));
+                assert!(seen.insert(a));
+            }
+            let mut budget=100_000;
+            assert_eq!(super::two_square(n-s,&mut budget),Ok(false));
+        }
+        assert_eq!(seen.len(),6);
+    }
+}

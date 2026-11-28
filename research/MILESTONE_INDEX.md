@@ -89,3 +89,5 @@ Sun follow-up: [pointwise character sum](../problems/oeis-308734/POINTWISE_CHARA
 Sun follow-up: [greedy CRT barrier](../problems/oeis-308734/GREEDY_CRT_BARRIER.md), strengthened necessary exponent growth, informal proof using Mertens in progression, finite regression pending; no novelty or full proof.
 
 Sun follow-up: [pointwise parity sieve](../problems/oeis-308734/POINTWISE_PARITY_SIEVE.md), uniform partial-sieve lower bound for logarithmic boxes subject to finite principal-unit hypotheses. Large-prime covering unresolved, full formalization and novelty outstanding.
+
+Sun follow-up: [large-prime separation](../problems/oeis-308734/LARGE_PRIME_SEPARATION.md), elementary graph bound and exact private-prime barrier, no global existence result. Corrected nine-lemma Lean audit passed; analytic formalization and novelty outstanding.

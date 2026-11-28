@@ -132,6 +132,14 @@ For the separated boxes with $h=2$ or $3$ independent exponents, trim the expone
 \]
 distinct surviving shifts for every target in the appropriate primitive class. The prime number theorem gives $\log Q_y\le(2+o(1))y$ and the product is $\exp(-(1/2+o(1))y)$. Thus for $y=c\log\log n$, $0<c<1/2$, the explicit lower bound is $(\log n)^{h-c/2+o(1)}$, conditional on the finite principal-unit hypotheses. Every failing survivor must still have two distinct inert primes greater than $y$ occurring to odd valuation in its odd residual, which is one modulo four. The method gives no control of this remaining large-prime covering problem and does not prove universal existence. See \texttt{POINTWISE\_PARITY\_SIEVE.md}.
 
+
+\section{Large-prime separation and private obstructions}
+For any subset $T$ of the separated shifts, join two vertices if their positive residuals share a prime exceeding $Y>5$. For each prime $p>Y$ dividing a residual, $\operatorname{ord}_p(9)\ge\log(p+1)/\log9$; fixing all other exponents bounds its fiber in the box by $K(1/\operatorname{ord}_p(9)+1/L_b)\ll K/\log p$. Each residual has at most $\log n/\log Y$ distinct prime factors exceeding $Y$. The graph therefore has maximum degree $O(K\log n/(\log Y)^2)$ and a greedy independent subset of size at least
+\[
+ \frac{|T|}{1+C K\log n/(\log Y)^2}.
+\]
+For $Y=n^\delta$, $\delta>0$ fixed, applying the preceding conditional sieve yields at least $(\log n)^{1-c/2+o(1)}$ survivors with pairwise disjoint large-prime supports. But private large primes remain uncontrolled: if every selected residual fails and none has a medium-prime obstruction, each may have its own two inert primes exceeding $Y$. The resulting product bound does not contradict the size of the residual product for $\delta<1/2$. An exact illustrative row at $n=10086935$ has shifts $9^4+25^d$, $d=0,1,2$, whose residuals are $1487\cdot6779$, $1667\cdot6047$, and $1091\cdot9239$ respectively. These six distinct inert primes exceed 625. This is not a counterexample to the full conjecture. It illustrates the private-prime gap in the actual shift family. Details in \texttt{LARGE\_PRIME\_SEPARATION.md}.
+
 \section{Remaining obligations}
 Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment is established in the preceding section; positivity of the limiting function follows under the explicit absence hypothesis in the preceding section; unconditional positivity remains open. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
 \begin{thebibliography}{9}
