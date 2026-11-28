@@ -15,10 +15,11 @@
 endpoint returned `submissions: []` at 2026-11-28 14:12 UTC, and
 `gh pr list --repo GuillaumeBAUD-coder/open-math-agents --author sguzman
 --state all` returned `[]`. Thus the checked records contain zero submitted,
-pending, merged, or rejected PRs and no PR CI verdicts. The profile endpoint
-could not be refreshed because DNS resolution failed; the last successful
-profile snapshot on 2026-11-27 showed 0 points, 0 open problems solved, and 0
-Lean proofs. Current leaderboard credit remains unverified, not presumed.
+pending, merged, or rejected PRs and no PR CI verdicts. The profile refreshed successfully at 2026-11-28 14:42 UTC: it showed not
+ranked, 0 Lean proofs, 0 solved problems, one item taken (the Poincare
+dimension-ge-five variant, first seen 2026-11-27), and zero rejected or
+handed-back items. No earned points were displayed. The official pending list
+remained empty, so the taken item is not evidence of a submitted contribution.
 
 | Problem ID | Contribution type | Verification | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
 |---|---|---|---|---|---|---:|---|

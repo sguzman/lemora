@@ -15,14 +15,9 @@ relaxation. The campaign remains exploratory; no uniform bound is known.
 
 New checkpoint: the 3-power basin equation in the explicit relaxed family forces `e=2` and `F_1={5}`; the remaining `M_0` budgets give congruence restrictions but no bound for `a>1`. During review, an earlier downgrade of the even-basin external 2-adic supply from two units to one was found incorrect. The strict integer interval `2^a<M_0<2^(a+1)` proves `v2(M_0)<=a-1`; the product valuation then requires at least two external units. `basin_two_adic_strict_interval` and `basin_external_two_adic_supply_two` compile locally with only standard axioms. Basin construction remains informal. See `THREE_POWER_BASIN.md`, updated `EXCEPTIONAL_BASINS.md`, and the draft. Next: derive or refute a symbolic squarefree-closure constraint for the remaining `M_0` family; no bounded enumeration or global claim.
 
-LTS backlog audit: GitHub author-filtered PR list and official pending list were
-both empty on 2026-11-28; no OMA PR CI verdicts or merges exist. Last verified
-profile snapshot (2026-11-27) was 0 points/0 proofs; current refresh failed at
-DNS, so current leaderboard credit is unknown. The official wrapper now points
-to the shared Lemora Formal Conjectures checkout and the OMA checker rejected
-the held Poincaré skeleton for `sorry`; no submission was attempted. See
-`research/CONTRIBUTIONS.md`. Next refresh profile after network recovery and
-continue the authorized #1052 arithmetic analysis on this branch.
+LTS backlog audit refreshed 2026-11-28 14:42 UTC: authenticated account `sguzman`; OMA author-filtered PR list `[]`; official pending submissions `[]`; no OMA PR CI verdicts or merges. Public profile shows not ranked, 0 Lean proofs, 0 solved problems, 1 item taken (Poincare dimension-ge-five, first seen 2026-11-27), and 0 rejected/handed-back items; no earned points are displayed. The official wrapper points to shared Lemora Formal Conjectures; checker rejected the held generated skeleton for `sorry`, and it was not submitted. Preserve its existing lease and skeleton. See `research/CONTRIBUTIONS.md`.
+
+Lemora checkpoint `f907e761c4ad6cd442e2330be289f008ab3c77b4` is pushed to `origin/research/erdos1052-parallel` and verified by `ls-remote`. GitHub workflows succeeded: Erdos 1052 run 46157375017, Research manuscripts 46157374964, Bootstrap 46157374970. The local Lean axiom audit and CI cover scalar arithmetic helpers only; the basin construction remains informal. Next: symbolic squarefree-closure analysis of the remaining `M_0` family.
 
 ---
 
