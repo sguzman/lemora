@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-H: derived exact normal-form state grammar and maximal realized-state forward-closed divergence certificate for any finite algebra; implemented normal_form_states, certified_divergent_states and explore_certified with four regression tests in c396262d890c5b7e70ac504f6b7e47272b7457eb. W2-F Lean job 141012318533 confirmed all 32 audited declarations, permitted axioms. W2-G CI still unverified. Published normalization automaton located (Barendregt et al. Fig. 11, https://www.cs.ru.nl/~henk/BEKW.pdf, printed p16); inspected screenshot. Initial manual transcription failed 141 of 39^3 model identities and was discarded; direct PDF download blocked by DNS. Do not treat approximate table as exact. Next obtain/check exact table (or primary regular grammar), test model and normal-form acceptance, then integrate complete finite protected classifier; inspect active-hole infinite skeletons thereafter. Official join protocol reviewed; no exact official target/lease or qualifying submission verified. No universality, novelty or credit claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-G: finite protected symbolic closure is decidable via erasure to S and Waldmann's normalization theorem (weak=strong), no cycles and finite branching; protection alone for nonnormalizing erasures remains open. Implemented general Rust symbolic closure explorer and conditional exact future-state union (Complete/Unsafe/Budget), not total normalization precheck. See SYMBOLIC_CERTIFICATION.md. W2-F verifier 141012318724 and manuscript 141012318610 passed, Lean 141012318533 pending at inspection. Added five Rust tests and two supporting Lean drafts, updated manuscript. Next integrate exact published normalization grammar; investigate infinite protected skeletons with active-region holes. No general universality, prize, novelty or official credit verified. Prior state historical.
 
 ---
