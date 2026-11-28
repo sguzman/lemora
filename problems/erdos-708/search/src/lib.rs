@@ -811,3 +811,80 @@ mod three_prime_barrier_tests {
         }
     }
 }
+
+/// Optimize singleton/pair grouping using exact minimum covers in [1,M],
+/// rather than counting input support incidences. By integer dominance
+/// these costs are valid for every interval of length M.
+pub fn surrogate_pair_bound(a:&[usize],mut work:usize)->Result<(usize,Vec<(usize,usize)>),Error>{
+    let inst=Instance::new(a)?;
+    let n=inst.demands.len();
+    if n>20{return Err(Error::Budget);}
+    let mut c=vec![0usize;n];
+    let mut w=vec![vec![0usize;n];n];
+    for (i,&(p,d)) in inst.demands.iter().enumerate(){
+        // Charge all generated columns to the shared budget.
+        work=work.checked_sub(inst.m).ok_or(Error::Budget)?;
+        let mut v:Vec<_>=(1..=inst.m).map(|k|valuation(k,p)).collect();
+        v.sort_unstable_by(|a,b|b.cmp(a));
+        let mut s=0usize;
+        for x in v{if s>=d{break;}s=s.saturating_add(x);c[i]+=1;}
+        if s<d{return Err(Error::Infeasible);}
+    }
+    for i in 0..n{for j in 0..i{
+        let (p,d)=inst.demands[i];let (q,e)=inst.demands[j];
+        work=work.checked_sub(inst.m).ok_or(Error::Budget)?;
+        let cols:Vec<_>=(1..=inst.m).map(|k|vec![valuation(k,p),valuation(k,q)]).collect();
+        let cost=min_cover(&cols,&[d,e],&mut work)?;
+        let saving=c[i].checked_add(c[j]).ok_or(Error::Overflow)?.checked_sub(cost).ok_or(Error::Infeasible)?;
+        w[i][j]=saving;w[j][i]=saving;
+    }}
+    fn solve(mask:u32,w:&[Vec<usize>],memo:&mut BTreeMap<u32,(usize,Option<usize>)>,work:&mut usize)->Result<usize,Error>{
+        if mask==0{return Ok(0);}
+        if let Some(&(v,_))=memo.get(&mask){return Ok(v);}
+        *work=work.checked_sub(1).ok_or(Error::Budget)?;
+        let i=mask.trailing_zeros() as usize;let rest=mask&!(1<<i);
+        let mut best=(solve(rest,w,memo,work)?,None);
+        let mut rem=rest;
+        while rem!=0{let j=rem.trailing_zeros() as usize;rem&=rem-1;
+            if w[i][j]>0{
+                let s=solve(rest&!(1<<j),w,memo,work)?.checked_add(w[i][j]).ok_or(Error::Overflow)?;
+                if s>best.0{best=(s,Some(j));}
+            }
+        }
+        memo.insert(mask,best);Ok(best.0)
+    }
+    let mut mask=(1u32<<n)-1;let mut memo=BTreeMap::new();
+    let saving=solve(mask,&w,&mut memo,&mut work)?;
+    let mut pairs=vec![];
+    while mask!=0{let i=mask.trailing_zeros() as usize;let j=memo[&mask].1;mask&=!(1<<i);
+        if let Some(j)=j{pairs.push((inst.demands[i].0,inst.demands[j].0));mask&=!(1<<j);}
+    }
+    let total=c.into_iter().try_fold(0usize,|s,x|s.checked_add(x)).ok_or(Error::Overflow)?;
+    Ok(((total-saving).min(inst.m),pairs))
+}
+
+#[cfg(test)]
+mod surrogate_tests{
+    use super::*;
+    #[test]
+    fn five_type_barrier_overcome(){
+        let a=[30,42,66,70,110,154,105,165,231,385];
+        assert_eq!(integer_pair_bound(&a,1000).unwrap().0,24);
+        let (bound,pairs)=surrogate_pair_bound(&a,1000000).unwrap();
+        assert_eq!(bound,9);assert_eq!(pairs.len(),2);
+    }
+    #[test]
+    fn small_shift_controls(){
+        for a in [vec![6,9,10,12,15],vec![2,3,6],vec![4,6,8],vec![10,15,21,35]]{
+            let (b,_)=surrogate_pair_bound(&a,1000000).unwrap();
+            let (old,_)=integer_pair_bound(&a,1000000).unwrap();
+            assert!(b<=old);
+            let inst=Instance::new(&a).unwrap();
+            let d:Vec<_>=inst.demands.iter().map(|&(_,d)|d).collect();
+            for l in 0..=20{
+                assert!(min_cover(&inst.direct_columns(l).unwrap(),&d,&mut 10000000).unwrap()<=b);
+            }
+        }
+        assert_eq!(surrogate_pair_bound(&[6,10],0),Err(Error::Budget));
+    }
+}

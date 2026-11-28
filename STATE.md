@@ -217,3 +217,7 @@ Previous full CI passed (19 Rust, 3 scalar Lean). Added constructive replay for 
 ## #708 higher-dimensional barrier — 2026-11-28 UTC
 
 Three-prime integer dominance disproved abstractly and on actual interval A={6,9,10,12,15}, I=[2305,2319], exact cover 6>n=5 (not >2n). Elementary proof and exhaustive independent subset check; 52,762 profiles visited, 23,056,093 frontier comparisons including failure. Two Rust regressions added. Manuscript indexed; check CI. Next investigate weaker triple cost or support-weighted pair overlap rather than attempting the false direct extension. No complete prize solution or novelty claim.
+
+## #708 surrogate pair grouping — 2026-11-28 UTC
+
+Three-page manuscript compiled in 46097477187; previous Bruhat Rust suite 21/21 passed. Proved stronger singleton/pair matching bound via exact initial-interval surrogate costs. Five-type all-triples example now certifies <=9 versus previous 24 and target 20, with explicit surrogate sets and JS DP. Two new Rust tests pending; check pending barrier/Lean CI. Next derive global estimates or barriers for surrogate matching bound and investigate additional structural routes. No full solution or novelty claim.

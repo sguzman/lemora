@@ -19,5 +19,5 @@ Strongest candidate for further independent review: #128 certificate refinement,
 
 ## Campaign 2 — #708
 
-- [Integer two-prime dominance manuscript](../problems/erdos-708/paper/integer-two-prime-dominance.tex): exact 2n restricted to four primes with arbitrary exponents, via classical Bruhat rank order; informal full argument, supporting Lean only, novelty and independent review pending. Build run 46097477187; verify conclusion before asserting compiled.
+- [Integer two-prime dominance manuscript](../problems/erdos-708/paper/integer-two-prime-dominance.tex): exact 2n restricted to four primes with arbitrary exponents, via classical Bruhat rank order; informal full argument, supporting Lean only, novelty and independent review pending. Build run 46097477187 succeeded (3 pages).
 - [Three-prime obstruction](../problems/erdos-708/THREE_PRIME_BARRIER.md): concrete n=5, M=15 interval with exact cover 6 disproves direct three-prime integer dominance. Not a counterexample to 2n. Exact JS enumeration and elementary proof; Rust regression pending.
