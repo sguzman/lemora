@@ -18,3 +18,5 @@ For a sequence with k/N^(1/3)->c>0, take a subsequential weak limit mu of unifor
 
 ## Verification
 Dependency-free Rust enumerates multiset triples and signed triples with exact collisions. Also verifies exact discrete smoothing energy bound for H=1_A * 1_{0,...,h-1}: H*H*tilde H <= 2h³+k(2k-1)h² pointwise, and sum(H*H)^2 <= kh times that bound. This discrete version uses the same proof (integer-lattice convolution mass h³ and kernel max <=h²), independently checks integer arithmetic rather than approximating continuous integrals. All subsets of [1,12] tested against independent ordered-triple oracle; smoothing checks h=1..5 on valid sets. CI pending.
+
+Correction and follow-up: the unordered good count is k²(k-1)/2, but ordered good count is k(k-1)², not k²(k-1); initial Rust test incorrectly used the latter. CI 46099742338 failed on that assertion. Multiplicity cap and smoothing proof unchanged. See RESIDUE_ENERGY.md for correction and conditional residue refinement.

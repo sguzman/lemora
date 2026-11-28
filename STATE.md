@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Rust verifier 4096 subset controls pending. Next verify CI, examine whether pointwise limit constraint or residue-conditioned packing improves known inequality; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
+Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Initial Rust CI failed 1/2 due to ordered good triple count assertion; corrected to k(k-1)^2. Derived conditional residue energy penalty, new CI pending. Next investigate pointwise potential or independent packing mechanism; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
 
 ---
 
@@ -295,3 +295,7 @@ Seven Rust tests passed 46099300926. Intact polarity core allows <=2 old neighbo
 ## #552 closure and #241 screening — 2026-11-28 UTC
 
 Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed. Closure/revisit triggers saved. #241 dossier pinned exact repeated-multiset B3 target and screened Rechnitzer 2026 autoconvolution (upper approx 1.51546117), November ill-distribution theorem. #552 active for final verification only; next confirm remaining CI and activate #241. No prize solution or novelty claim.
+
+## #241 residue energy — 2026-11-28 UTC
+
+Initial CI 46099742338 failed at incorrect ordered triple count k²(k-1); fixed k(k-1)², unordered count and multiplicity bound unchanged. Derived exact product-group smoothing and conditional 2/c³ >= M + half sum of nontrivial residue-character fourth powers; true energy ceiling equality forces fixed-modulus equidistribution. New exhaustive residue diagnostics pending. Next verify and investigate pointwise potential/independent constraints. No unconditional improvement, novelty or prize claim.

@@ -15,3 +15,7 @@ Read Green Theorem 17 and White transfer explicitly; distinguish known combinato
 ## Activation: signed packing
 
 [Signed packing and smoothing](SIGNED_PACKING.md) reconstructs Green's known counting bound and a direct smoothing proof of the existing autoconvolution transfer. Also derives bounded signed-triple density for weak limits. No improved constant. New Rust exact multiset/signed verifier and 4096 subset controls pending. Next test whether pointwise limit constraints or residue-conditioned packing improve the energy argument.
+
+## Residue-conditioned energy
+
+[RESIDUE_ENERGY.md](RESIDUE_ENERGY.md): corrected ordered triple test count after CI failure. For any fixed-modulus residue mass limit p, 2/c³ >= M + (1/2) sum_nontrivial |p_hat|^4. Thus near equality in true Green energy ceiling forces equidistribution in every fixed modulus. No unconditional gain when p is uniform. Corrected test and new residue convolution regression pending. Next pointwise potential/independent packing mechanism.

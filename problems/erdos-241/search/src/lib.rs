@@ -56,7 +56,7 @@ mod tests{
             assert!(g.keys().all(|x|!e.contains_key(x)));
             assert_eq!(e.len(),a.len());
             for &x in &a{assert_eq!(e[&(x as i128)],2*k-1);}
-            assert_eq!(g.values().sum::<u128>(),k*k*(k-1));
+            assert_eq!(g.values().sum::<u128>(),k*(k-1)*(k-1));
             for h in 1..=5usize{
                 let mut f=vec![0;12+h];
                 for &x in &a{for j in 0..h{f[x as usize+j]+=1;}}
@@ -77,5 +77,64 @@ mod tests{
         assert_eq!(is_b3(&[1,1],100),Err(Error::InvalidInput));
         assert_eq!(is_b3(&[1,4,16],0),Err(Error::Budget));
         assert_eq!(signed_counts(&[1,4,16],0),Err(Error::Budget));
+    }
+}
+
+#[cfg(test)]
+mod residue_tests {
+    use super::*;
+    fn conv(a:&[i128],b:&[i128])->Vec<i128>{
+        let mut c=vec![0;a.len()+b.len()-1];
+        for (i,&x) in a.iter().enumerate(){for (j,&y) in b.iter().enumerate(){c[i+j]+=x*y;}}
+        c
+    }
+    fn energy(a:&[i128])->i128{a.iter().map(|&x|x*x).sum()}
+    fn smooth(a:&[i64],r:usize,h:usize)->Vec<Vec<i128>>{
+        let mut f=vec![vec![0;12+h];r];
+        for &a in a{for j in 0..h{f[a as usize%r][a as usize+j]+=1;}}
+        f
+    }
+    #[test]
+    fn residue_conditioned_energy(){
+        for mask in 1..1usize<<12{
+            let a:Vec<_>=(1..=12i64).filter(|&i|mask>>(i-1)&1!=0).collect();
+            if !is_b3(&a,10000).unwrap(){continue;}
+            let k=a.len() as i128;
+            for r in 2..=4usize{
+                let h=2*r;
+                let f=smooth(&a,r,h);
+                let len=f[0].len();
+                let mut p=vec![vec![0;2*len-1];r];
+                for i in 0..r{for j in 0..r{
+                    let c=conv(&f[i],&f[j]);
+                    for (z,&v) in p[(i+j)%r].iter_mut().zip(&c){*z+=v;}
+                }}
+                let mut max=0;
+                for residue in 0..r{
+                    let mut t=vec![0;3*len-2];
+                    for j in 0..r{
+                        let mut rev=f[j].clone();rev.reverse();
+                        let c=conv(&p[(residue+j)%r],&rev);
+                        for (z,&v) in t.iter_mut().zip(&c){*z+=v;}
+                    }
+                    max=max.max(*t.iter().max().unwrap());
+                }
+                let h=h as i128;let r_i=r as i128;
+                let bound=2*h*h*h/r_i+k*(2*k-1)*h*h;
+                assert!(max<=bound);
+                let e=p.iter().map(|z|energy(z)).sum::<i128>();
+                assert!(e<=k*h*bound);
+                let total:Vec<_>=(0..len).map(|i|f.iter().map(|z|z[i]).sum()).collect();
+                let ordinary=energy(&conv(&total,&total));
+                assert!(ordinary<=r_i*e);
+                if r==2{
+                    let sign:Vec<_>=f[0].iter().zip(&f[1]).map(|(x,y)|x-y).collect();
+                    let signed=energy(&conv(&sign,&sign));
+                    assert_eq!(2*e,ordinary+signed);
+                    let mass=sign.iter().sum::<i128>();
+                    assert!(signed*(2*len-1) as i128>=mass.pow(4));
+                }
+            }
+        }
     }
 }
