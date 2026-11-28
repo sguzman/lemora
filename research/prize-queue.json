@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "active": "Erdos32.erdos_32",
+  "active": null,
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -223,15 +223,17 @@
         "score": 69,
         "max": 100
       },
-      "status": "active",
+      "status": "queued",
       "approach": "Covering constructions, sieves, asymptotic estimates",
       "caveat": "October 2026 preprint claims negative O(log N) prize variant; weaker little-o(log^2 N) distinct, no verified separate offer.",
       "source": "https://lefttosolve.com/p/Erdos32.erdos_32",
       "original": "https://www.erdosproblems.com/32",
       "checked": "2026-11-27",
-      "phase": "eligibility-frontier-audit",
+      "phase": "eligibility-deferred",
       "activated": "2026-11-28",
-      "evidence": "problems/erdos-32/RESEARCH.md"
+      "evidence": "problems/erdos-32/RESEARCH.md",
+      "reason": "Radomskii v3 claims negative resolution of the $50 variant; selected proof steps audited without immediate obstruction, full verification pending. Separate weaker question remains open; no verified prize for it.",
+      "revisit": "Specific flaw in v3, independent review changes status, or documented prize for weaker target."
     },
     {
       "rank": 9,
