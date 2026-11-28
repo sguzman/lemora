@@ -616,3 +616,27 @@ mod nonisolated_factor_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod common_cutoff_tests {
+    fn chi(d:u64)->i64{match d%4{1=>1,3=>-1,_=>0}}
+    fn isqrt(n:u64)->u64{
+        let mut x=0;while (x+1)*(x+1)<=n{x+=1;}x
+    }
+    fn r2(m:u64)->i64{4*(1..=m).filter(|&d|m%d==0).map(chi).sum::<i64>()}
+    #[test]
+    fn common_cutoff_bounded_error(){
+        for n in (1007u64..=10007).step_by(80){
+            let x=isqrt(n);
+            let mut shifts=std::collections::BTreeSet::new();
+            for b in 0..=4{for d in 0..=3{
+                let s=9u64.pow(b)+25u64.pow(d);
+                if s<=3*x{shifts.insert(s);}
+            }}
+            let lhs=shifts.iter().map(|&s|r2(n-s)).sum::<i64>();
+            let rhs=8*(1..=x).map(|d|chi(d)*shifts.iter().filter(|&&s|(n-s)%d==0).count() as i64).sum::<i64>();
+            // C<=3: each extra divisor and complementary divisor is in [sqrt(n)-3,sqrt(n)].
+            assert!((lhs-rhs).abs()<=8*16+4*4);
+        }
+    }
+}

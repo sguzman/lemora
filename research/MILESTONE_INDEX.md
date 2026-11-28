@@ -83,3 +83,5 @@ Sun follow-up: [three-exponent density extension](../problems/oeis-308734/THREE_
 Sun follow-up: [isolated order factors](../problems/oeis-308734/ISOLATED_ORDER_FACTORS.md). Unconditional posterior lower ratio at an explicit class of primes, narrowing the conditional density-one hypothesis. Full formalization, general distribution and novelty unverified.
 
 Sun follow-up: [non-isolated order factors](../problems/oeis-308734/NONISOLATED_ORDER_FACTORS.md). Conditional posterior ratio bound with inert deletions and independently integrated split distortion; no general positivity claim, full formalization and novelty outstanding.
+
+Sun follow-up: [pointwise character sum](../problems/oeis-308734/POINTWISE_CHARACTER_SUM.md), bounded-error uniform character reduction; no signed-tail lower bound. Six supporting elementary Lean drafts, axiom audit pending. Novelty and full proof unverified.

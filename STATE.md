@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D exact pointwise common-cutoff character formula with O(1) boundary error, uniform small-denominator orbit approximation O(KD²/log n), exact inert-prime cutoff sqrt(n/kappa). Signed divisor tail is the concrete pointwise gap; no density argument closes it. See POINTWISE_CHARACTER_SUM.md. Added Lean drafts primitive_complete, square_residues_eight, seven_square_pattern, high_two_exponent_zero, positive_two_exponent_four_dvd, restricted_seven_exponents; explicit CI axiom audit pending. Previous full CI 46104735682 and manuscript 46104735713 passed; latest prior CI was in progress at inspection. Added finite common-cutoff test. Next verify Lean and pursue uniform signed-tail bound or a specific obstruction. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C non-isolated order-factor theorem: intervening inert primes delete at most M_r indices per line, split interveners >p/2 yield bounded distortion B, giving R_p >= (1+1/p) max(0,r-(t+1)M_r)/(rB) even for Wieferich exceptions. See NONISOLATED_ORDER_FACTORS.md. Verified explicit order examples 43,67,139 by JS. Previous full CI 46104543977 passed; isolated-factor verifier job 140854835737 passed, Lean and manuscript pending at inspection. Added one finite test, manuscript extended. Next review the remaining pointwise analytic gap and independently audit promising formalizable reductions; do not mistake conditional density one for prize resolution. No full solution, novelty, prize or submission. Prior state historical.
 
 ---

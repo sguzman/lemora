@@ -90,3 +90,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Non-isolated order factors
 
 [NONISOLATED_ORDER_FACTORS.md](NONISOLATED_ORDER_FACTORS.md): deletion and bounded split-prime distortion broaden the exceptional-prime bypass. Remaining general distribution and pointwise proof gaps are explicit.
+
+## Pointwise character sum
+
+[POINTWISE_CHARACTER_SUM.md](POINTWISE_CHARACTER_SUM.md): exact uniform common-cutoff character identity with bounded error and small-modulus orbit approximation. The signed tail remains uncontrolled. Lean elementary reductions extended, CI pending.
