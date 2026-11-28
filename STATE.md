@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-P: exact independent-mark reduction for actual permanent protection (projection/lifting at protected templates); C likewise decomposes over initial marks by exhaustive 19-state quotient triple product, 101 reachable states / 10,201 ordered applications / zero acceptance equivalence violations (66 first-coordinate accepting, 35 rejecting). Hence C completeness iff complete on single initial marked occurrences, so multi-mark counterexample searches redundant. Implemented audit_mark_union and uncertified_mark_addresses with bottom-up pure state/top-down context maps in 5dcfb492b84827cc9ebf98a955701dea32c687b8; three Rust tests unexecuted, prior push CI unverified. Full proof informal, novelty unverified. Next derive exact single-mark residual/context obligations or find a distinct invariant certifying a rejected single-mark term. General permanent-protection completeness and prize problem unresolved. No new official submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-O exact finite audit of compositional C: 51 realized summary states, 132,651 root triples, 35 contextual pairs; zero forward/backward acceptance crossings and zero unsafe accepting states. Minimization refinement 10,17,19,19 yields minimal 19-state recognizing algebra, all 6,859 S identities hold. Independent JS checks, Rust materialization 3c90fb3d5098ed54fc7dc8be5718f67aeb4fd866 and minimizer 39e637aa823b6ccaad20682de3ff4ac223612444; three Rust tests pending. This rigorously excludes the W2-N predecessor-separation strategy at any size. General safety of rejecting terms unresolved; next direct exposure proof or distinct invariant witnessing permanently protected rejected term. Generic exact preimage for other languages still unfinished. Local Rust/Lean absent, CI unverified, novelty pending. Official protocol checked, profile inaccessible and no exact official target/lease/submission verified. Prior state historical.
 
 ---
