@@ -156,3 +156,27 @@ Next: analyze the deterministic squarefree closure of `2^a+1` against the
 remaining `M_0` budgets symbolically; retain 90 as a positive control and
 avoid repeating bounded enumeration. This restricted result does not solve
 the finiteness conjecture; novelty is unverified.
+
+## Odd-a successor residue obstruction — 2026-11-28
+
+In the same relaxed two-basin realization, suppose `a` is odd. The root
+consumes the full 3-adic target, so every squarefree node `p` is `1 mod 3`.
+Every odd prime factor of `p+1` is a child in the same basin; writing
+`p+1=2^b m` with `m` odd therefore gives `m=1 mod 3`. Since
+`p+1=2 mod 3`, `b` must be odd. If a node were `19 mod 24`, then
+`p+1=4 mod 8` would force `b=2`, contradiction. The modular arithmetic
+is kernel-checked by `two_pow_mod_three`,
+`successor_two_exponent_odd`, `successor_two_exponent_of_mod_eight`, and
+`no_successor_cofactor_at_residue_nineteen` in `Reductions.lean`; the
+factor-closure transfer from actual basins remains informal.
+
+Consequently, for odd `a>1`, the squarefree quotient `(2^a+1)/3` cannot be
+prime or contain a prime `19 mod 24`. Its root primes multiply to `3 mod 8`
+and each has odd successor valuation, hence their residues lie in
+`{1,5,7} mod 8` and include both a `5` and a `7`. Those two roots contribute
+at least four units to the total `a-1`, giving the necessary size bound
+`|F_0| <= a-3`. The finite-product step is proved in the manuscript note
+but is not yet Lean-formalized. This gives a factorization filter, not a
+uniform bound or a solution; novelty is unverified. Next: formalize the
+finite-product residue argument and test whether the forced root classes
+propagate through the deterministic closure beyond this local budget.

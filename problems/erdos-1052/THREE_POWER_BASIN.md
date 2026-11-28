@@ -100,6 +100,51 @@ The case $a=1$ gives the known number $90=2\cdot3^2\cdot5$, with
 $F_0=\varnothing$ and $F_1=\{5\}$. This recovers a known example, not a
 new one. For $a>1$, realizability of the forced $M_0$ basin is unresolved.
 
+## Odd-exponent local closure obstruction
+
+Assume the same basin realization and let $a$ be odd. LTE gives
+$v_3(2^a+1)=1+v_3(a)$. The exact total 3-adic budget is one, so
+$3\nmid a$ and no node $p\in F_0$ has $3\mid p+1$. Hence every
+$p\in F_0$ is $1\pmod3$. For each such node, write
+$p+1=2^b m$ with $m$ odd. Every odd prime factor of $m$ is a child
+in the same basin, and is therefore also $1\pmod3$; thus $m\equiv1\pmod3$.
+Since $p+1\equiv2\pmod3$, this forces $2^b\equiv2\pmod3$, so $b$ is
+odd. In particular every $v_2(p+1)$ in this basin is odd.
+
+This rules out any basin node $p\equiv19\pmod{24}$: such a prime is
+$1\pmod3$ and $3\pmod8$, so $p+1$ has 2-adic valuation exactly two,
+contradicting the odd-exponent condition. The scalar arithmetic is
+kernel-checked by `successor_two_exponent_odd`,
+`successor_two_exponent_of_mod_eight`, and
+`no_successor_cofactor_at_residue_nineteen` in `Reductions.lean`.
+Applying the local result to a basin node uses the informal fact that all
+odd factors of its successor lie in the same squarefree basin.
+
+As a consequence, for odd $a>1$ the root quotient
+$Q=(2^a+1)/3$ cannot be prime. The earlier exact budget gives
+$a\equiv1\pmod6$, so $Q\equiv1\pmod3$; also $a\geq7$ implies
+$Q\equiv3\pmod8$. If $Q$ were prime, it would be a root node congruent
+to $19\pmod{24}$, which the local closure obstruction excludes. More
+generally the support of $Q$ cannot contain any prime congruent to
+$19\pmod{24}$. This is a necessary factorization filter, not a bound on
+$a$; composite quotients with the allowed residues remain unresolved.
+
+Each prime in $Q$ is a squarefree node: the root's valuation at that prime
+already supplies its unique incoming unit, so its exponent in $2^a+1$ must
+be one. Thus $Q$ is the product of its distinct root primes.
+There is also a size consequence. Let $R$ be the prime support of $Q$.
+Because $Q$ is squarefree, its residue modulo eight is the product of the
+root residues. Since $Q\equiv3\pmod8$ and each root $r$ has odd
+$v_2(r+1)$, each root is $1$, $5$, or $7\pmod8$. A product of these
+residues is $3\pmod8$ only if both the number of $5$ residues and the
+number of $7$ residues are odd. Thus there are distinct roots $r_1,r_3$
+with $r_1\equiv5\pmod8$ and $r_3\equiv7\pmod8$. They contribute
+$v_2(r_1+1)=1$ and $v_2(r_3+1)\geq3$, respectively. Every other node
+contributes at least one to the total $a-1$, proving
+$|F_0|\leq a-3$. This strictly improves the direct bound
+$|F_0|\leq a-1$ in this odd branch. The finite-product residue argument
+and its transfer to the basin support are not yet formalized in Lean.
+
 ## Status and next test
 
 This narrows the explicit two-basin relaxation to a forced $3^2$-to-5

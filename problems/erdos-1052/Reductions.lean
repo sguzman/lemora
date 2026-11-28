@@ -220,3 +220,89 @@ theorem basin_external_two_adic_supply_two (a basin rest : ℕ)
 #print axioms basin_two_adic_strict_interval
 #print axioms basin_external_two_adic_supply_two
 end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+
+/-- Powers of two modulo three alternate with the exponent parity. -/
+theorem two_pow_mod_three (b : ℕ) :
+    2^b % 3 = if b % 2 = 0 then 1 else 2 := by
+  induction b with
+  | zero => norm_num
+  | succ b ih =>
+    have hb : b % 2 = 0 ∨ b % 2 = 1 := by omega
+    rcases hb with hb | hb
+    · have hs : (b+1) % 2 = 1 := by omega
+      simp [pow_succ, Nat.mul_mod, hb, hs, ih]
+    · have hs : (b+1) % 2 = 0 := by omega
+      simp [pow_succ, Nat.mul_mod, hb, hs, ih]
+
+/-- If an odd cofactor of p+1 is 1 modulo 3 and p is 1 modulo 3,
+then the exponent of two in this factorization is odd. In a genuine
+2-adic factorization, this is the parity of v_2(p+1). -/
+theorem successor_two_exponent_odd (p b m : ℕ)
+    (hp : p % 3 = 1) (hm : m % 3 = 1)
+    (hfactor : 2^b * m = p+1) : b % 2 = 1 := by
+  have hmod : (2^b * m) % 3 = (p+1) % 3 := by rw [hfactor]
+  have hrhs : (p+1) % 3 = 2 := by simp [Nat.add_mod, hp]
+  rw [hrhs, Nat.mul_mod, hm] at hmod
+  norm_num at hmod
+  have hpow : 2^b % 3 = 2 := by omega
+  have hpar := two_pow_mod_three b
+  rw [hpow] at hpar
+  by_cases hb : b % 2 = 0
+  · simp [hb] at hpar
+  · have hne : b % 2 ≠ 0 := hb
+    simp [hne] at hpar
+    omega
+
+/-- A successor p ≡ 3 mod 8 has 2-adic valuation exactly two. -/
+theorem successor_two_exponent_of_mod_eight (p b m : ℕ)
+    (hp : p % 8 = 3) (hm : m % 2 = 1)
+    (hfactor : 2^b * m = p+1) : b = 2 := by
+  have hmod : (2^b * m) % 8 = 4 := by
+    rw [hfactor, Nat.add_mod, hp]
+  have hbig : ¬ 3 ≤ b := by
+    intro hb
+    have hdiv : 8 ∣ 2^b * m := by
+      refine ⟨2^(b-3) * m, ?_⟩
+      rw [show b = 3+(b-3) by omega, pow_add]
+      norm_num [mul_assoc]
+    have hzero := Nat.mod_eq_zero_of_dvd hdiv
+    omega
+  by_cases hb0 : b = 0
+  · subst b
+    have hm8 : m % 8 % 2 = 1 := by omega
+    norm_num [pow_zero] at hmod
+    omega
+  by_cases hb1 : b = 1
+  · subst b
+    have hm8 : m % 8 < 8 := Nat.mod_lt _ (by norm_num)
+    have hm8odd : m % 8 % 2 = 1 := by omega
+    have hmod' : (2 * (m % 8)) % 8 = 4 := by
+      simpa [pow_one, Nat.mul_mod] using hmod
+    omega
+  · omega
+
+/-- The odd-a basin cannot contain a node p ≡ 19 mod 24: its required
+odd cofactor is 1 modulo 3, but p+1 has 2-adic valuation two. -/
+theorem successor_modular_closure_obstruction (p b m : ℕ)
+    (hp3 : p % 3 = 1) (hp8 : p % 8 = 3)
+    (hm3 : m % 3 = 1) (hm2 : m % 2 = 1)
+    (hfactor : 2^b * m = p+1) : False := by
+  have hbodd := successor_two_exponent_odd p b m hp3 hm3 hfactor
+  have hbtwo := successor_two_exponent_of_mod_eight p b m hp8 hm2 hfactor
+  omega
+
+theorem no_successor_cofactor_at_residue_nineteen (p b m : ℕ)
+    (hp : p % 24 = 19) (hm3 : m % 3 = 1) (hm2 : m % 2 = 1)
+    (hfactor : 2^b * m = p+1) : False := by
+  have hp3 : p % 3 = 1 := by omega
+  have hp8 : p % 8 = 3 := by omega
+  exact successor_modular_closure_obstruction p b m hp3 hp8 hm3 hm2 hfactor
+
+#print axioms two_pow_mod_three
+#print axioms successor_two_exponent_odd
+#print axioms successor_two_exponent_of_mod_eight
+#print axioms successor_modular_closure_obstruction
+#print axioms no_successor_cofactor_at_residue_nineteen
+end Lemora.Erdos1052

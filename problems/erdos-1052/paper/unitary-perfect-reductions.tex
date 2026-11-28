@@ -176,6 +176,31 @@ exactly one base in $F_0$ is $2\pmod3$ and contributes one factor of 3.
 The $a=1$ case is the known number 90. These conditions do not settle
 $a>1$ or yield a uniform bound.
 
+For odd $a$, the root uses the entire 3-adic budget, so every
+$s\in F_0$ is $1\pmod3$. For each node write $s+1=2^b m$ with $m$
+odd. Its odd successor factors are children in the same basin, hence
+$m\equiv1\pmod3$. Since $s+1\equiv2\pmod3$, $b$ must be odd. The
+scalar parity statement is kernel-checked by
+\texttt{successor\_two\_exponent\_odd}. Therefore no node can be
+$19\pmod{24}$: its successor would have 2-adic valuation exactly two,
+contradicting oddness. The combined local obstruction is also checked
+in \texttt{Reductions.lean}; transferring it to basin nodes uses the
+informal closure property above.
+
+When $a>1$ is odd, set $Q=(2^a+1)/3$. The prior budget yields
+$a\equiv1\pmod6$, so $Q\equiv1\pmod3$, and $a\geq7$ gives
+$Q\equiv3\pmod8$. Its prime support is squarefree: each root prime
+already receives its unique incoming unit from $2^a+1$, so no root
+valuation can exceed one or be supplied by a second parent. Thus $Q$ cannot
+be prime, and its support contains no prime $19\pmod{24}$. More precisely,
+every root prime has residue $1$, $5$, or $7\pmod8$ by the oddness of
+$v_2(s+1)$. Their product is $3\pmod8$, so the support contains roots
+$r_1\equiv5\pmod8$ and $r_3\equiv7\pmod8$. These contribute one and
+at least three units, respectively, to the total $a-1$; all other nodes
+contribute at least one. Hence $|F_0|\leq a-3$. The finite-product
+residue argument remains informal; this necessary condition does not
+bound $a$ or settle realizability.
+
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known
 example reconstruction and compressed basin checks, and fourteen
