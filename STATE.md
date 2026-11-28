@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AP final: corrected PR #3 run 46165079479 passed both jobs. Rust job 141040688901: 103 passed, 0 failed, 1 intentionally ignored (previously separately passed); Lean job 141040689171: all 66 axiom outputs, zero forbidden axioms. f3Certificate, symbolic_certificate_sound and f3_permanently_protected depend only on propext. PR #3 merged as b5e7983b7753ac73d5035fbfc0fcd86b7bf99ef5; main Foundation.lean, symbolic.rs and workflow blob SHAs verified identical to tested head f23ce67fe820a77fcd26d9e811a9aef6dfba75ce. ExclusionDraft.lean.txt at dfe8fffc859923eddc074c444b5c47bf8174dbae remains uncompiled, with literal G quotient and product projection. Next integrate and verify exclusion proof on internal branch; distinguish literal G-table language from original compositional G until correspondence established. Optimize finite checks if resource usage demands. No official matched target/lease/submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AP: corrected PR #3 run 46165079479 Rust job 141040688901 passed 103 tests, zero failed, one intentionally ignored; new finite_product_excludes_all_future_g_entry passed. Lean job 141040689171 still in progress at axiom check; no final verdict available. Staged exclusion proof draft in problems/wolfram-s-combinator/ExclusionDraft.lean.txt, commit dfe8fffc859923eddc074c444b5c47bf8174dbae: literal 26-state G quotient, 60-state product, pair masks and projection, generic forward certificate and evaluation homomorphism, theorem f3_no_g_table_descendant. This is NOT yet compiled or imported; the finite proof obligations via decide may need optimization (60^3 enumeration), and the literal G table still needs correspondence with the high-level compositional recognizer. Keep draft separate until positive F3 proof PR #3 resolves. Next poll Lean job, verify axioms and merge if clean; then integrate/verify exclusion draft, preferably using a smaller certificate or efficient finite checks if needed. Official target/lease/credit unresolved; no new submission. Prior state historical.
 
 ---
