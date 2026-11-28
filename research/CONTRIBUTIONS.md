@@ -91,3 +91,7 @@ Exact contextual implication compression of reflexive preimages, second extensio
 ## 2026-11-28 UTC — W2-W review
 
 Proved unbounded exact entry distances and strict growth of every finite backward extension of our G certificate, via a one-step seed and frozen independent composition. Code 8f5a6f606f2e588758b2155687b5d2e5bedfce33; proof and finite BFS checks in SYMBOLIC_CERTIFICATION.md. This is a scoped obstruction to our bounded-extension strategy, not a full Wolfram solution or proof of nonregularity. External novelty, Rust tests, Lean formalization and official matching task/lease/checker/submission/credit remain unverified. Add to existing Wolfram handoff.
+
+## 2026-11-28 UTC — W2-X review
+
+Regular substitution closure for permanently protected skeleton languages, including the 52-state inductive J1 extension and unbounded-delay family coverage. Code 8938aa0b9b34023e05a260f96066ff54fbfdcc47; proof and independent finite counts in SYMBOLIC_CERTIFICATION.md. Scoped contribution, not a full universality proof. Full Lean formalization, Rust execution, external novelty, official matched task/lease/checker, submission, PR and credit remain unverified. Preserve in existing Wolfram handoff.
