@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-C exact regular-event decision on unique infinite Zachos orbit, seed AA with A=S(SS)(SS). Finite macro tuple (tower state, context transformation, per-state powers, exact offset-state sets) evolves deterministically, decides all regular events on this orbit by repeat detection, no concrete size bound. Orbit closed form prior art in pinned Forage409 source inspected; finite-state algorithm independently derived, novelty unverified. See ZACHOS_EVENTS.md. Previous Rust 141010266959 passed; previous Lean and manuscript pending at inspection. New 3 Rust tests and 6 supporting Lean drafts, manuscript extended. Complete orbit/finite macro argument informal. Next actual regular inductive separator construction or counterexample on rigorous infinite orbit; no general decision, universality proof, prize or credit. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-B complete bounded-slice event subclass: for a checked regular inductive invariant I containing t, if I∩H or I minus H is finite, compute exact leaf bound via live grammar cycle detection and DP, then finite BFS (crossing bound is negative pruning or positive event respectively). Negative cases have explicit regular inductive separators. Both detector/complement can be infinite; general completeness unresolved. See BOUNDED_SLICES.md. Previous 16-test Rust verifier 141009593020 passed, manuscript 141009592617 passed; previous 3 new Lean theorems pending at inspection. New 4 Rust tests, 2 Lean drafts, updated manuscript pending. Next broad invariant construction or rigorously characterized infinite orbit obstruction. No novelty, prize or official credit verified. Prior state historical.
 
 ---
