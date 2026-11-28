@@ -300,6 +300,54 @@ theorem no_successor_cofactor_at_residue_nineteen (p b m : ℕ)
   have hp8 : p % 8 = 3 := by omega
   exact successor_modular_closure_obstruction p b m hp3 hp8 hm3 hm2 hfactor
 
+theorem successor_residue_class_of_odd_exponent (p b m : ℕ)
+    (hm : m % 2 = 1) (hb : b % 2 = 1)
+    (hfactor : 2^b * m = p+1) :
+    p % 8 = 1 ∨ p % 8 = 5 ∨ p % 8 = 7 := by
+  have hmod : (2^b * m) % 8 = (p+1) % 8 := by rw [hfactor]
+  by_cases hb1 : b = 1
+  · subst b
+    have hm8 : m % 8 < 8 := Nat.mod_lt _ (by norm_num)
+    have hm8odd : m % 8 % 2 = 1 := by omega
+    norm_num [pow_one, Nat.mul_mod] at hmod
+    omega
+  · have hb3 : 3 ≤ b := by omega
+    have hdiv : 8 ∣ 2^b * m := by
+      refine ⟨2^(b-3) * m, ?_⟩
+      rw [show b = 3+(b-3) by omega, pow_add]
+      norm_num [mul_assoc]
+    have hzero := Nat.mod_eq_zero_of_dvd hdiv
+    have hpzero : (p+1) % 8 = 0 := by omega
+    omega
+
+theorem successor_v2_positive (p : ℕ) (hp : p % 2 = 1) :
+    1 ≤ padicValNat 2 (p+1) := by
+  have hpFact : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hdiv : 2^1 ∣ p+1 := by
+    norm_num
+    omega
+  have hpos : p+1 ≠ 0 := by omega
+  have hval := (padicValNat_dvd_iff_le (p := 2) hpos).1 hdiv
+  omega
+
+theorem successor_v2_at_least_three_of_mod_eight (p : ℕ)
+    (hp : p % 8 = 7) : 3 ≤ padicValNat 2 (p+1) := by
+  have hpFact : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hmod : (p+1) % 8 = 0 := by omega
+  have hdiv8 : 8 ∣ p+1 := Nat.dvd_of_mod_eq_zero hmod
+  have hdiv : 2^3 ∣ p+1 := by norm_num at hdiv8 ⊢; exact hdiv8
+  have hpos : p+1 ≠ 0 := by omega
+  have hval := (padicValNat_dvd_iff_le (p := 2) hpos).1 hdiv
+  omega
+
+theorem two_pow_mod_eight_zero_of_large_exponent (a : ℕ)
+    (ha : 3 ≤ a) : 2^a % 8 = 0 := by
+  have hdiv : 8 ∣ 2^a := by
+    refine ⟨2^(a-3), ?_⟩
+    rw [show a = 3+(a-3) by omega, pow_add]
+    norm_num [mul_assoc]
+  exact Nat.mod_eq_zero_of_dvd hdiv
+
 theorem finset_prod_mod_eight_one_five (s : Finset ℕ)
     (hclass : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 5) :
     (∏ p ∈ s, p) % 8 = 1 ∨ (∏ p ∈ s, p) % 8 = 5 := by
@@ -396,14 +444,58 @@ theorem finset_root_residues_imply_basin_size_bound
     hpositive (hlarge p hpBasin hp7)
   omega
 
+theorem odd_basin_card_bound_of_closed_profile
+    (a q : ℕ) (basin roots : Finset ℕ)
+    (b m : ℕ → ℕ)
+    (ha : 3 ≤ a) (hq : 3*q = 2^a+1)
+    (hrootProd : (∏ p ∈ roots, p) = q)
+    (hsubset : roots ⊆ basin)
+    (hodd : ∀ p ∈ basin, p % 2 = 1)
+    (hp3 : ∀ p ∈ basin, p % 3 = 1)
+    (hm2 : ∀ p ∈ basin, m p % 2 = 1)
+    (hm3 : ∀ p ∈ basin, m p % 3 = 1)
+    (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p+1)
+    (htotal : (∑ p ∈ basin, padicValNat 2 (p+1)) = a-1) :
+    basin.card + 3 ≤ a := by
+  have hpow := two_pow_mod_eight_zero_of_large_exponent a ha
+  have hqMod8 : q % 8 = 3 := by
+    have hmod : (3*q) % 8 = (2^a+1) % 8 := by rw [hq]
+    have hrhs : (2^a+1) % 8 = 1 := by
+      rw [Nat.add_mod, hpow]
+    rw [hrhs, Nat.mul_mod] at hmod
+    norm_num at hmod
+    omega
+  have hrootMod8 : (∏ p ∈ roots, p) % 8 = 3 := by
+    rw [hrootProd]
+    exact hqMod8
+  have hclass : ∀ p ∈ roots, p % 8 = 1 ∨ p % 8 = 5 ∨ p % 8 = 7 := by
+    intro p hp
+    have hpBasin := hsubset hp
+    have hb := successor_two_exponent_odd p (b p) (m p)
+      (hp3 p hpBasin) (hm3 p hpBasin) (hfactor p hpBasin)
+    exact successor_residue_class_of_odd_exponent p (b p) (m p)
+      (hm2 p hpBasin) hb (hfactor p hpBasin)
+  apply finset_root_residues_imply_basin_size_bound roots basin
+    (fun p => padicValNat 2 (p+1)) a hsubset hclass hrootMod8
+  · intro p hp
+    exact successor_v2_positive p (hodd p hp)
+  · intro p hp hp7
+    exact successor_v2_at_least_three_of_mod_eight p hp7
+  · exact htotal
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
 #print axioms successor_modular_closure_obstruction
 #print axioms no_successor_cofactor_at_residue_nineteen
+#print axioms successor_residue_class_of_odd_exponent
+#print axioms successor_v2_positive
+#print axioms successor_v2_at_least_three_of_mod_eight
+#print axioms two_pow_mod_eight_zero_of_large_exponent
 #print axioms finset_prod_mod_eight_one_five
 #print axioms finset_prod_mod_eight_one_seven
 #print axioms finset_prod_mod_eight_three_support
 #print axioms finset_sum_ge_card_plus_two
 #print axioms finset_root_residues_imply_basin_size_bound
+#print axioms odd_basin_card_bound_of_closed_profile
 end Lemora.Erdos1052

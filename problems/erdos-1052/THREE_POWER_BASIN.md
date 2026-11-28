@@ -142,12 +142,13 @@ with $r_1\equiv5\pmod8$ and $r_3\equiv7\pmod8$. They contribute
 $v_2(r_1+1)=1$ and $v_2(r_3+1)\geq3$, respectively. Every other node
 contributes at least one to the total $a-1$, proving
 $|F_0|\leq a-3$. This strictly improves the direct bound
-$|F_0|\leq a-1$ in this odd branch. The generic implication from root
-residues, root inclusion, positive successor valuations, and the total
-valuation budget to this size bound is kernel-checked by
-`finset_root_residues_imply_basin_size_bound`. The product-residue lemma is
-`finset_prod_mod_eight_three_support`. Deriving these hypotheses from an
-actual basin remains informal.
+$|F_0|\leq a-1$ in this odd branch. The generic closed-profile theorem
+`odd_basin_card_bound_of_closed_profile` kernel-checks the implication from
+a root quotient equation, root inclusion, per-node successor factorizations
+and congruences, and the exact valuation budget to this size bound. Its
+product and sum sublemmas are `finset_prod_mod_eight_three_support` and
+`finset_root_residues_imply_basin_size_bound`. Showing that an actual
+unitary-perfect basin has this closed profile remains informal.
 
 ## Status and next test
 
