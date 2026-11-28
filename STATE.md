@@ -62,3 +62,7 @@ Latest located Radomskii v3 dated Nov 1 includes self-contained large-shift argu
 ## #159 activation — 2026-11-28 UTC
 
 Pinned target and original reward polarity aligned. Live target inaccessible; original PDF screenshot timed out but extracted text confirms equation (5) and offer. No later resolution found in limited literature search. Elementary codegree, neighborhood matching and polynomial-slack core reductions recorded, not novel. Dossier commit d895dbcd156607cc9cfd5c2b347846e3d9ca58bd. No CI or code yet. Queue active #159.
+
+## #159 structural checkpoint — 2026-11-28 UTC
+
+Derived classical logarithmic upper bound using the published sparse-neighborhood coloring theorem (not a reconstruction of original unpublished proof). Recorded neighborhood union lemma and its square-root barrier. Added dependency-free Rust exhaustive controls through six vertices and two Lean candidate lemmas, with path-scoped CI. Verification pending. Next: inspect #159 CI, repair any failures, investigate coordinated choices across neighborhoods / incidence geometry. See problems/erdos-159/STRUCTURAL_CONTROLS.md. No original asymptotic bound.
