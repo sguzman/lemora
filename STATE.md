@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-Q: exact simultaneous single-origin exposure semidecision on the pure complete-development orbit, by tracking original leaf identities through duplication and deletion. Before first exposure, each single-hole projection commutes with a full development; hence first exposure is detected at the same round as in its inert symbolic trajectory. Unexposed origins at a pure normal form are permanently protected; divergent unexposed origins remain unknown. Hash-consed provenance DAG implementation 0f7f076d6182e3fd5802b1c602fad0d9c0192c44, cumulative node/round caps, two Rust tests unexecuted. Independent JS unfolded enumeration through seven leaves: 197 pure terms, 1,275 marked projections, zero discrepancies through eight rounds, 193 normalizing trajectories completed. Next analyze unresolved rejected single origins on divergent pure trajectories, derive finite residual/context obligations or prove a permanently protected rejected example. General completeness, novelty, full Lean formalization, current push CI and official submission eligibility remain unverified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-P: exact independent-mark reduction for actual permanent protection (projection/lifting at protected templates); C likewise decomposes over initial marks by exhaustive 19-state quotient triple product, 101 reachable states / 10,201 ordered applications / zero acceptance equivalence violations (66 first-coordinate accepting, 35 rejecting). Hence C completeness iff complete on single initial marked occurrences, so multi-mark counterexample searches redundant. Implemented audit_mark_union and uncertified_mark_addresses with bottom-up pure state/top-down context maps in 5dcfb492b84827cc9ebf98a955701dea32c687b8; three Rust tests unexecuted, prior push CI unverified. Full proof informal, novelty unverified. Next derive exact single-mark residual/context obligations or find a distinct invariant certifying a rejected single-mark term. General permanent-protection completeness and prize problem unresolved. No new official submission or credit verified. Prior state historical.
 
 ---
