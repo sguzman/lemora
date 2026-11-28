@@ -419,3 +419,33 @@ fn fixed_direction_dual_barrier(){
     assert_eq!(sums,[394310608482971139840,2092955624686080,1046477809507584,1255773326049792,91196096667715072,4583860249716930816,125365134646417877280,104033451759224634720,110417595867615551040,84754086380557964640,21276805108148862400,32425851781210921920,40357510291969328640,41614152485641178400,16912286530288528320,9820926303496478400,9996166096642552640,10514307093093326720,16599546068184235840,14402286910613465120,12381537604971399840,5134123966922333760,9583642142005438720,18531194316197875840]);
     assert!(sums.iter().all(|&x|x>0));
 }
+
+#[test]
+fn exhaustive_seven_vertex_classification(){
+    let mut idx=[[0usize;7];7];let mut k=0;
+    for i in 0..7{for j in i+1..7{idx[i][j]=k;idx[j][i]=k;k+=1;}}
+    let mut triangles=Vec::new();
+    for i in 0..7{for j in i+1..7{for k in j+1..7{
+        triangles.push((1usize<<idx[i][j])|(1usize<<idx[j][k])|(1usize<<idx[i][k]));
+    }}}
+    let mut covered=vec![false;1<<21];
+    let ps=permutations::<7>();
+    for g in &GRAPHS{
+        let a=adjacency(g);
+        let mut first=true;
+        for p in &ps{
+            let mut mask=0usize;
+            for i in 0..7{for j in i+1..7{mask|=(a[p[i]][p[j]] as usize)<<idx[i][j];}}
+            if first{assert!(!covered[mask],"duplicate orbit");first=false;}
+            assert!(triangles.iter().all(|&t|mask&t!=t));
+            covered[mask]=true;
+        }
+    }
+    let mut count=0;
+    for mask in 0..1usize<<21 {
+        let tf=triangles.iter().all(|&t|mask&t!=t);
+        assert_eq!(covered[mask],tf,"mask {mask}");
+        if tf{count+=1;}
+    }
+    println!("Classified all 2^21 masks, {count} triangle-free labeled graphs in 107 distinct orbits");
+}

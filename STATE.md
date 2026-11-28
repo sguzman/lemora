@@ -160,3 +160,7 @@ Exploratory LP on six pointwise and eighteen SOS multipliers, 107 rows, eleven t
 ## #128 exact fixed-direction dual — 2026-11-28 UTC
 
 Exact BigInt nonnegative row witness at beta=0.026095 has all 24 column sums strictly positive; excludes every nonzero nonnegative reweighting of the fixed 24 directions at this target. Preserved weights, sums and Rust test; CI pending. This is not an unrestricted certificate barrier. Next justify 0.026099 witness via classification/positivity/collision and consolidate note; no credible substantial fixed-direction improvement.
+
+## #128 generalized certificate proof — 2026-11-28 UTC
+
+Draft paper/fixed-direction-certificate.tex derives generalized fractional-half positivity and asymptotic collision contradiction with exact reweighted certificate; adds exhaustive 2^21 labeled graph classification regression. Pending classification, manuscript and final mathematical CI. This is a computer-assisted restricted frontier improvement candidate, not a full prize solution. Next verify compilation/tests and correct any issues, then conclude bounded reassessment if no credible larger advance. No independent novelty or complete Lean proof.
