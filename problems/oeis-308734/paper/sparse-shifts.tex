@@ -35,8 +35,29 @@ Chamizo's shifted correlation formula \cite{cham} and the classical diagonal bou
  \sum_{\substack{q\mid s-t\\q\text{ odd}}}\frac1q+o(1).
 \]
 The average has a convergent limit. To see this, remove powers of three from $q$, writing $q'$, and set $H(q)=\operatorname{ord}_{q'}(9)$ (one if $q'=1$). The fraction of pairs with $q\mid s-t$ is at most $1/H(q)+1/L_b$. The sum $\sum_{q\text{ odd}}1/(qH(q))$ converges by partial summation: moduli coprime to three of order at most $Y$ divide $\prod_{j\le Y}(9^j-1)$, with reciprocal divisor sum $O(\log(Y+2))$ by Mertens' bound. Powers of three give a geometric factor. For $q>D$ up to $N^\delta$ the averaged tail is bounded by the convergent series tail plus $O(\delta+1/\log N)$; larger divisors of a nonzero difference contribute $o(1)$ by the subpolynomial divisor bound. Taking limits in this order controls the tail. Truncating the two-adic valuation at $J$ costs $O(2^{-J})$ in the bounded average. Each fixed truncation depends only on a finite residue histogram, whose limit exists by eventual periodicity of powers. Thus the limit is explicitly characterized by converging finite computations.
+
+\section{Periodic approximation}
+Let $\mu_Q$ be the limiting shift distribution modulo $Q$ and define
+$F_Q(t)=\pi\sum_s\mu_Q(s)\rho_Q(t-s)/Q$. On any cofinal divisibility chain these nonnegative functions form a martingale by residue lifting.
+The squared modulus of the Fourier coefficient of $\rho_Q/Q$ at a reduced character $a/q$ is $w(q)$, equal to $q^{-2}$ for odd $q$, zero for $q=2\bmod4$, and $4q^{-2}$ for $4\mid q$. Indeed squaring the quadratic Gauss sum and changing variables leaves only the terms $2u=0\bmod q$. Parseval therefore gives
+\[
+ {\mathbb E}_Q F_Q^2=\pi^2{\mathbb E}_{s,t\sim\mu_Q}
+ \sum_{q\mid Q}w(q)c_q(s-t),
+\]
+with $c_q$ the Ramanujan sum and independent draws of the complete shift residues.
+For $Q=2^JR$, $R$ odd, the two-adic factor converges uniformly on nonzero differences to $|2-3/2^{v_2(h)}|$. The odd factor equals
+\[
+ \sum_{\substack{d\mid R\\d\mid h}}\frac1d
+ \sum_{k\mid R/d}\frac{\mu(k)}{k^2}.
+\]
+For each fixed odd $d$ the inner coefficient tends to $8/\pi^2$. The averaged divisor-tail estimate in the previous section justifies truncation at fixed $d\le D$ and then $D\to\infty$. At fixed $Q$ the diagonal is $O_Q(1/K)$ and can be omitted before taking the cofinal limit. Hence $\lim_Q{\mathbb E}_Q F_Q^2=\lim_N{\mathbb E}_N W_N^2=L<\infty$. The lattice-point residue mean also implies $\lim_N{\mathbb E}_N W_N F_Q={\mathbb E}_Q F_Q^2$, so
+\[
+ \lim_N{\mathbb E}_N|W_N-F_Q|^2=L-{\mathbb E}_Q F_Q^2\to0.
+\]
+The martingale converges in $L^2$ to a nonnegative profinite function $F$. Chebyshev's inequality, periodicity, and then $L^2$ convergence show that the upper absolute density of zero weighted counts on $7\bmod8$ is at most the Haar probability of $F=0$ on that progression. The same upper bound holds for actual counterexamples to Sun. Almost-everywhere positivity of $F$ remains unproved: positivity at each finite modulus does not suffice. See \texttt{PERIODIC\_APPROXIMATION.md} for details and limits.
+
 \section{Remaining obligations}
-Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment and proving positivity of the limiting function are separate obligations. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
+Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment is established in the preceding section; positivity of the limiting function remains a separate obligation. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
 \begin{thebibliography}{9}
 \bibitem{rad} A. Radomskii, arXiv:2504.09954v1 (2025), Example 2 and Lemma 2.1.
 \bibitem{cham} F. Chamizo, The additive problem for the number of representations as a sum of two squares, Mediterr. J. Math. 19 (2022), 44, doi:10.1007/s00009-021-01959-3.

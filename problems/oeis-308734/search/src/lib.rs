@@ -378,3 +378,44 @@ mod weighted_local_tests {
         for n in [7usize,15,23]{assert_eq!(r24[(n+24-10)%24],16*r3[(n+2)%3]);}
     }
 }
+
+#[cfg(test)]
+mod periodic_kernel_tests {
+    fn gcd(mut a:u64,mut b:u64)->u64{while b!=0{let r=a%b;a=b;b=r;}a}
+    fn mobius(mut n:u64)->i64{
+        let mut mu=1;let mut p=2;while p<=n/p{
+            if n%p==0{n/=p;mu=-mu;if n%p==0{return 0;}}p+=1;
+        }if n>1{-mu}else{mu}
+    }
+    fn ramanujan(q:u64,h:u64)->i64{
+        (1..=gcd(q,h)).filter(|&d|q%d==0&&h%d==0)
+            .map(|d|d as i64*mobius(q/d)).sum()
+    }
+    #[test]
+    fn local_kernel_matches_residue_autocorrelation(){
+        for q in 1..=100u64{
+            let mut rho=vec![0u64;q as usize];
+            for x in 0..q{for y in 0..q{rho[((x*x+y*y)%q) as usize]+=1;}}
+            for h in 0..q{
+                let lhs:u64=(0..q).map(|t|rho[t as usize]*rho[((t+h)%q) as usize]).sum();
+                let rhs:i64=(1..=q).filter(|&d|q%d==0).map(|d|{
+                    let w=if d%2==1{1}else if d%4==0{4}else{0};
+                    w*ramanujan(d,h)*(q/d).pow(2) as i64
+                }).sum();
+                assert_eq!(lhs as i64,q as i64*rhs,"q={q},h={h}");
+            }
+        }
+    }
+    #[test]
+    fn odd_kernel_divisor_expansion(){
+        for r in (1..=151u64).step_by(2){for h in 1..=100u64{
+            let lhs:i64=(1..=r).filter(|&q|r%q==0)
+                .map(|q|ramanujan(q,h)*(r/q).pow(2) as i64).sum();
+            let rhs:i64=(1..=r).filter(|&d|r%d==0&&h%d==0).map(|d|{
+                (1..=r/d).filter(|&k|(r/d)%k==0)
+                    .map(|k|d as i64*mobius(k)*(r/(d*k)).pow(2) as i64).sum::<i64>()
+            }).sum();
+            assert_eq!(lhs,rhs);
+        }}
+    }
+}

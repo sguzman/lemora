@@ -58,3 +58,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Weighted variance
 
 [WEIGHTED_VARIANCE.md](WEIGHTED_VARIANCE.md): exact full-average second-moment limit and nonvanishing conditional variance obstruction; [analytic draft](paper/sparse-shifts.tex). Next periodic approximation and positivity.
+
+## Periodic approximation
+
+[PERIODIC_APPROXIMATION.md](PERIODIC_APPROXIMATION.md): exact averaged kernel match, L² martingale limit, reduction of density-one existence to positivity almost everywhere. No positivity claim. Next lower-tail estimates.

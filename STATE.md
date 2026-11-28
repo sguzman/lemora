@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C periodic approximation theorem: Fourier Gauss/Ramanujan kernel exactly matches Chamizo singular series in averaged limit, giving L² convergence of periodic conditional means to nonnegative profinite martingale F and vanishing double-limit mean-square error against W_N. Sun exceptional upper density on 7 mod8 bounded by Haar mass of F=0 on that progression. Positivity a.e. unresolved. See PERIODIC_APPROXIMATION.md. Prior CI jobs [[{"id":140851587739,"name":"lean","status":"in_progress","conclusion":null},{"id":140851588007,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140851586447,"name":"latex","status":"in_progress","conclusion":null}]] at inspection. Two finite kernel tests pending; analytic manuscript extended. Next conditional second moments/local convolution lower-tail bounds, all parity branches if needed. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734, Wolfram next after credible exhaustion. M3-C weighted sparse-shift variance: audited Chamizo 2022 Thm 1.1, derived exact convergent characterization of full-average second moment via divisor/order tail and fixed residue histograms. On n=7 mod8, mod3 conditional means 2pi/3 and 8pi/3 twice imply variance liminf >=8pi²/9 about 2pi. Constant-centered variance insufficient; no claim of positive-density zero set. See WEIGHTED_VARIANCE.md. Prior sparse-shift Rust verifier job 140851131212 passed; Lean pending at inspection. Added residue-density test, consolidated analytic manuscript draft. Next match periodic conditional means to singular-series limit, then positivity on target progression with all parity branches. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
 
 ---
