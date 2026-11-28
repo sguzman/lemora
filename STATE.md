@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-O exact finite audit of compositional C: 51 realized summary states, 132,651 root triples, 35 contextual pairs; zero forward/backward acceptance crossings and zero unsafe accepting states. Minimization refinement 10,17,19,19 yields minimal 19-state recognizing algebra, all 6,859 S identities hold. Independent JS checks, Rust materialization 3c90fb3d5098ed54fc7dc8be5718f67aeb4fd866 and minimizer 39e637aa823b6ccaad20682de3ff4ac223612444; three Rust tests pending. This rigorously excludes the W2-N predecessor-separation strategy at any size. General safety of rejecting terms unresolved; next direct exposure proof or distinct invariant witnessing permanently protected rejected term. Generic exact preimage for other languages still unfinished. Local Rust/Lean absent, CI unverified, novelty pending. Official protocol checked, profile inaccessible and no exact official target/lease/submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-N: exact multi-constant finite-algebra contextual state relation and unsafe states; maximal protected forward-closed state union via backwards closure. Existence of a certificate in some finite algebra iff regular inductive separator exists. Implemented SymbolicAlgebra 030645ecde24a0944b73c106ba0a33036128dc9e with three Rust tests pending CI. Independent 3,873 templates / 432 steps agree with exact three-state example. Separation search: 90,316 protected single-hole templates through 11 leaves rejected by C; none had a one-step C successor. Not a completeness proof. Next exact one-step preimage automata / inverse contraction with differing duplicated-subtree prunings, or invariant beyond C. Local Rust/Lean tools absent, push CI unverified, full proof informal, novelty unknown. Official join.txt retrieved; profile unavailable, no matched target/lease/submission/credit verified. Prior state historical.
 
 ---
