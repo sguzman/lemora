@@ -259,3 +259,7 @@ Prefix-pattern absorbing detector family forces every universal min-rank word to
 ## Shallit #4 refinement and manuscript — 2026-11-28 UTC
 
 Refined auxiliary replacement to O(N log² N) using constant >=1/8 fraction of good delimiter choices per table/pair and prefix. Indexed Nicol Lemma 11 reviewed: minimum rank required for permutation powers; no general bypass established. Consolidated manuscript, three scalar Lean lemmas and one deterministic Rust regression. CI pending. Next verify and reassess; park unless concrete simultaneous rank compression or alternate construction. No prize improvement/novelty claim.
+
+## Shallit closure and #552 screening — 2026-11-28 UTC
+
+Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280). No credible remaining direct asymptotic improvement; closure and revisit conditions preserved. #552 pinned theorem inspected; exact equivalence with unbounded sqrt(m)-f(m), where f=max min degree of C4-free graphs, derived; historical $100 prize applies to asymptotic question only. Shallit active for final verification only; next confirm remaining CI and activate #552. No full prize solution, novelty or award.

@@ -68,7 +68,10 @@
       "first_pass": "Read original 2014 problem slides and Nicol preprint; check exact requested ratio, award coverage and current record. Enumerate canonical DFA/NFA only for diagnostic bounds; seek structural separation family or asymptotic inequality. No external contact.",
       "priority_score": 26,
       "evidence": "problems/shallit-4/RESEARCH.md",
-      "phase": "transition-enumeration-and-structural-audit"
+      "phase": "closure-verification",
+      "closure": "problems/shallit-4/CLOSURE.md",
+      "verification": "Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280).",
+      "revisit": "Single-exponential common suffix, weaker saturation property sufficient for powers, or different short hard-pair construction."
     },
     {
       "rank": 3,
@@ -95,7 +98,9 @@
         "https://erdosproblemaday.com/day/552-c4-star-46-vertex-witness"
       ],
       "first_pass": "Use C4-free maximum-minimum-degree equivalence, polarity/projective-plane constructions, degree constraints and integer rounding; seek infinite families or bounded-deficit obstruction, not just exact finite values.",
-      "priority_score": 23
+      "priority_score": 23,
+      "evidence": "problems/erdos-552/RESEARCH.md",
+      "phase": "screened-ready"
     },
     {
       "rank": 4,
