@@ -131,3 +131,7 @@ Prior two-palette verifier run 46093366163 job 140819159134 passed seven tests. 
 ## #86 regular-union checkpoint — 2026-11-28 UTC
 
 REGULAR_UNIONS.md extends random internal-edge restrictions to arbitrary vertex-dependent square-free subgraphs whose block unions are regular (or regular supersets). Same weighted density bound; nonregular sampling bias and dense unions remain outside. Also derives robust high/low palette balance h^2<=eta*h+2*l for parity lifts. Added exhaustive 65536 arbitrary micro masks and high/low checks; CI pending. Next verify, consolidate manuscript and assess campaign disposition; no credible general proof or disproof currently. No novelty or full solution claim.
+
+## #86 manuscript checkpoint — 2026-11-28 UTC
+
+Latest regular-union verifier run 46093594533 passed nine tests. Consolidated signed-field defects, local-statistics barrier, two-palette theorem, arbitrary-palette and regular-union restrictions, high/low inequality into paper/hypercube-defects-and-lifts.tex. Explicitly corrected previous face_budget scalar lemma (old implication did not express the actual density bound) to use separate selected and total edge counts with positive face multiplicity. New Lean and manuscript CI pending. No full theorem formally verified; no novelty claim. Next inspect CI, fix any failures, audit prior art and prepare campaign review if no credible general route. No external submission.

@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Signed fields and block-restriction obstructions\\for square-free hypercube subgraphs}
+\author{Lemora research notes}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record exact signed-field identities, limitations of local
+statistics, and density bounds for several block-lift architectures
+in the square-free hypercube problem. The bounds exclude fixed
+asymptotic density excesses within the stated restricted families.
+They do not resolve Erd\H{o}s problem 86 or improve the unrestricted
+Tur\'an frontier. This is an internal AI-assisted research draft;
+novelty and publication suitability are unconfirmed.
+\end{abstract}
+
+\section{The target}
+Let $Q_n$ be the graph on $\{0,1\}^n$ with edges joining vertices
+differing in exactly one coordinate. Write $v=2^n$, $E=nv/2$, and
+$D_n=\operatorname{ex}(Q_n,C_4)/E$.
+A square is determined by two free coordinates and the other fixed
+coordinates. For $n\ge2$ there are $F=n(n-1)v/8$ squares, each edge
+belonging to $n-1$ of them. Selecting alternate edge layers gives
+a square-free graph of density at least $1/2$: each square meets
+two successive layers in two edges apiece. Restricting to random
+coordinate subcubes shows $D_n$ is nonincreasing.
+The problem \cite{erdos} asks whether $\lim_nD_n=1/2$.
+Baber's flag-algebra bound is $0.60318$ \cite{baber}.
+The following analysis does not replace that bound.
+
+\section{Signed fields and defects}
+For an edge set of size $m$, give selected edges sign $+1$ and
+the others sign $-1$. Let $A$ be the symmetric signed adjacency
+matrix, $d(x)$ the selected degree, and $h=A\mathbf1$.
+Then $h(x)=2d(x)-n$ and
+$\sum_xh(x)=4m-2E=nv(2\rho-1)$, where $\rho=m/E$.
+
+The fully frustrated or odd-square case is classical
+\cite{minamoto,wang}. The product of the four signs of each
+square is $-1$. Any such signing is a vertex gauge of
+$b_i(x)=(-1)^{\sum_{j<i}x_j}$: the ratio has square product $+1$,
+so path products depend only on endpoints, by swapping distinct
+coordinate steps and canceling consecutive identical steps.
+The signed coordinate flips for $b_i$ anticommute and square
+to the identity, giving $A^2=nI$ after gauge conjugation.
+Thus $\sum_xh(x)^2=nv$ and Cauchy--Schwarz yields
+$\rho\le1/2+1/(2\sqrt n)$.
+Minamoto's revised preprint attributes the classical field identity
+and small-dimensional optima to earlier fully frustrated cube work.
+Wang's November 2026 preprint reports sharper frustration-index
+results; we do not independently certify those results.
+
+\begin{proposition}
+Write $F_0,F_4$ for empty and full squares and $F_{\rm opp}$
+for squares with exactly two opposite selected edges. Then
+\[
+\sum_xh(x)^2=nv+8(F_0+F_4-F_{\rm opp}).
+\]
+For a square-free graph, with $p_j=F_j/F$,
+\[
+\rho\le\frac12+\frac12
+\sqrt{\frac1n+\left(1-\frac1n\right)(p_0-p_{\rm opp})}.
+\]
+\end{proposition}
+\begin{proof}
+The diagonal of $A^2$ equals $n$.
+A square with cyclic signs $a,b,c,d$ contributes
+$2(ab+bc+cd+da)$ to the sum of off-diagonal entries,
+since each pair of opposite vertices has precisely two length-two
+paths. This contribution is $8$ for empty and full squares,
+$-8$ for opposite-two squares and zero for odd or adjacent-two
+squares. Summation proves the identity. The density estimate
+follows from Cauchy--Schwarz and $F_4=0$.
+\end{proof}
+A fixed positive density excess $\epsilon$ requires
+$p_0-p_{\rm opp}\ge (4n\epsilon^2-1)/(n-1)$.
+The defect difference is not known to vanish for arbitrary
+square-free graphs. Every three-dimensional subcube has an even
+number of even-square defects, since the product of its six face
+sign products equals one.
+
+\section{Local statistics and their limitations}
+At a vertex $x$, a pair of selected incident directions permits
+at most one selected cross edge, since two complete a square.
+Counting edges out of selected neighbors therefore gives
+\[
+\sum_{y\sim_G x}(d(y)-1)
+\le\binom{d(x)}2+d(x)(n-d(x)).
+\]
+Summing the equivalent inequality
+$\sum_{y\sim_G x}d(y)\le nd(x)-\binom{d(x)}2$ yields
+$3\sum_xd(x)^2\le(2n+1)\sum_xd(x)$.
+Consequently $D_n\le(2n+1)/(3n)$ by Jensen's inequality
+(the empty graph is trivial). This elementary bound is weaker
+than the known unrestricted frontier.
+
+Consider a local distribution on $Q_3$: with probability $4/5$
+take a uniformly random cube automorphism of the edge set
+\[
+01,\ 04,\ 13,\ 23,\ 26,\ 37,\ 45,\ 46,\ 57
+\]
+where integers denote binary vertices; otherwise take the empty
+graph. The nine-edge graph has exactly three selected edges per
+square. The distribution has $\rho=3/5$, $p_3=4/5$, $p_0=1/5$,
+and passes the face and defect inequalities above in the limiting
+relaxation, as well as local three-cube parity.
+It is not a globally realizable asymptotic construction.
+Indeed its probabilities $a_j$ of all $j$ specified incident
+directions being selected are $(a_1,a_2,a_3)=(3/5,2/5,1/5)$,
+because the nine-edge graph has six degree-two vertices and two
+degree-three vertices. In a large cube the analogous sampling
+without replacement differs from independent sampling by $O(1/n)$.
+For $X=d(x)/n$ at a random vertex, $a_j=\mathbb E X^j+O(1/n)$.
+Cauchy--Schwarz requires $a_2^2\le a_1a_3+O(1/n)$, which the
+given mixture violates. This example concerns the stated local
+constraints only, not a full flag-algebra relaxation.
+
+\section{Two-palette parity-block lifts}
+Partition the coordinates into $k$ nonempty blocks of sizes $d_i$,
+$\sum_i d_i=n$. In block $i$ use one of two fixed nonempty
+square-free edge sets (palettes) in $Q_{d_i}$ according only to
+the parities of vertices in the other blocks.
+This assigns a sign to every macro edge of $Q_k$.
+Write $a_i\ge b_i$ for the two palette densities.
+
+A mixed square exists above a macro square if and only if both
+pairs of parallel macro palettes have nonempty intersection.
+Choose an internal edge from each intersection; their product
+is the desired square because every internal edge has opposite
+parity endpoints. Conversely a mixed square supplies those edges.
+
+\begin{theorem}
+If the lift is square-free, at most one block has intersecting
+palettes. Write $d_0$ for its size or zero if none. Then
+\[
+\rho\le\frac12+
+\frac{d_0+\sqrt{\sum_{i\ne0}d_i^2}}{2n},
+\]
+where the sum includes all blocks when there is no exceptional block.
+In particular $\max_i d_i=o(n)$ implies $\limsup\rho\le1/2$.
+\end{theorem}
+\begin{proof}
+Two blocks with intersecting palette pairs would have nonempty
+intersections on both axes of every macro square between them,
+including equal labels because palettes are nonempty.
+Thus there is at most one such block.
+First suppose all palette pairs are disjoint. Equal opposite
+labels on both axes would likewise create a mixed square.
+The allowed macro sign patterns are therefore odd or adjacent-two.
+With $w_i=d_i(a_i-b_i)$ and $s_i(z)$ the macro sign incident at
+$z$ in direction $i$, put $h_w(z)=\sum_iw_i s_i(z)$.
+Expansion of $h_w^2$ and summation over macro vertices gives
+$\mathbb E h_w^2=\sum_iw_i^2$: the mixed terms for each macro
+square cancel by the cyclic-sign calculation above.
+Furthermore
+\[
+\rho=\frac{\sum_i d_i(a_i+b_i)+\mathbb E h_w}{2n}.
+\]
+The exact average follows from uniform parities of the other
+blocks. Disjointness gives $a_i+b_i\le1$ and $w_i\le d_i$.
+Cauchy--Schwarz proves the bound.
+If one block is exceptional, fix its parity, apply the bound to
+the remaining macro directions, and average over its two parities.
+Bound the exceptional block's density by one.
+Finally $\sum_i d_i^2\le n\max_i d_i$ gives the limiting assertion.
+\end{proof}
+
+\section{Arbitrary palettes and weighted restrictions}
+Allow any finite number of palettes (including empty ones), still
+depending only on the other block parities. Let $U_i$ be the union
+of used palettes with density $u_i$. Independently sample an
+internal edge uniformly from each nonempty $U_i$; for an empty
+union use a uniform full-cube edge and assign weight zero.
+Declare a macro edge selected if its palette contains the sampled
+internal edge in its direction. Each sample is square-free by
+the mixed-square criterion. Conversely any selected mixed square
+is witnessed by some such sample; within-block square-freeness
+is a separate requirement.
+
+Write $r_i$ for the density of selected macro edges in direction
+$i$ in the sample, and $w_i=d_i u_i$. Exact expectation gives
+\[
+\rho=\frac1n\mathbb E\sum_iw_i r_i.
+\]
+For any square-free macro graph, sort weights in decreasing order
+and put $w_{k+1}=0$. Averaging restrictions to the first $j$
+directions gives $\sum_{i\le j}r_i\le jD_j$. Summation by parts
+then yields
+\[
+\sum_iw_i r_i\le\sum_{j=1}^k(w_j-w_{j+1})jD_j.
+\]
+Using the elementary bound above proves
+\begin{equation}\label{weighted}
+\rho\le\frac{2\sum_i d_i u_i+\max_i d_i u_i}{3n}.
+\end{equation}
+In particular weighted mean union density at most $3/4$
+asymptotically suffices when $\max_i d_i=o(n)$.
+With Baber's bound, for any $\epsilon>0$ fix $J$ such that
+$D_j\le0.60318+\epsilon$ for $j\ge J$. The excess contribution
+from $j<J$ is bounded by $J\max_i w_i/n=o(1)$. Thus
+$\rho\le0.60318\sum_iw_i/n+o(1)$ in this regime,
+and weighted mean union density at most $0.5/0.60318$ in the
+limit suffices. This is a restricted consequence of an existing
+bound, not a better unconditional bound.
+
+For two palettes allowing emptiness, assume all $d_i\ge2$.
+Split the blocks into those with two nonempty palettes and those
+with at most one. Condition on the parities of the latter when
+applying the two-palette theorem to the former.
+Condition on the former parities for the second group: its union
+densities are at most $3/4$ by the square-incidence bound, so
+apply \eqref{weighted}. The contributions add after averaging,
+with total error $o(1)$ for $\max d_i=o(n)$. Singleton blocks
+with an empty palette are excluded from this corollary.
+
+\section{Regular unions without parity dependence}
+Consider any square-free subgraph of the original cube, with
+arbitrary dependence on the other block vertices. Suppose in each
+block all edges used in any fiber belong to a regular spanning
+subgraph $U_i$ of that block cube, possibly empty.
+Sample internal edges as above; their product is an embedded
+macro cube, and its restriction is square-free.
+A uniform endpoint of a uniform edge of a nonempty regular graph
+is uniform over the vertex set. The same holds for the full-cube
+sampling rule on an empty block. Averaging over independent
+samples and endpoint choices of other blocks therefore gives
+exactly $\rho=\mathbb E[\sum_iw_i r_i]/n$.
+The weighted bound \eqref{weighted} applies without any
+parity-dependence assumption. The sampling graphs need only
+contain all edges used, not equal their union.
+If the omitted actual edges outside suitable regular sampling
+graphs number $o(E)$, deletion gives the same bound up to $o(1)$.
+Irregular unions generally bias the endpoint distribution.
+Dense regular unions are not excluded.
+
+\subsection{High and low palette frequencies}
+In the parity-dependent case write $a_i(z)$ for the palette
+density at macro vertex $z$ in direction $i$ and let
+$b_i=d_i/n$, $\eta=\max_i b_i$.
+For $0\le t<1/2$ call a palette high if its density exceeds
+$1/2+t$, low if its density is below $1/2-t$.
+Let $H(z)$ and $L(z)$ be the sums of $b_i$ over the high and low
+incident directions respectively, and $h,\ell$ their means.
+Two high incident directions $i,j$ force at least one opposite
+palette to be disjoint from its high counterpart, hence low.
+Counting pair weights gives
+\[
+\frac{H(z)^2-\sum_{i\ {\rm high}}b_i^2}{2}
+\le \sum_{i\ne j}b_i b_j\mathbf1_{\{i\ {\rm low\ at}\ z+e_j\}}.
+\]
+Averaging and Jensen imply $h^2\le\eta h+2\ell$.
+Also $\rho\le1/2+t+(1/2-t)h$.
+A persistent density excess with $\eta=o(1)$ therefore forces a
+positive weighted frequency of substantially sub-half palettes
+for some fixed $t>0$. This is necessary, not sufficient for a
+counterexample and not a contradiction.
+
+\section{Verification and limits}
+The dependency-free Rust controls exhaust all $4114$ edge masks
+through $Q_3$ and $32906$ gauge signings through $Q_4$ with global
+sign fixed. They check the canonical matrix square, the signed
+defect identity, the rooted-star inequality and local witness.
+They also exhaust $4096$ two-palette macro assignments in $Q_3$,
+of which $760$ are valid lifts, and $81$ three-palette assignments
+in $Q_2$. The eight-test verifier
+\href{https://github.com/sguzman/lemora/actions/runs/46093471399}{46093471399}
+passed. A later suite adds $65536$ arbitrary micro selections
+inside regular matching supersets, plus high/low controls.
+CI evidence is maintained in the repository; finite controls
+do not prove asymptotic statements.
+Lean checks supporting scalar and sign lemmas, not the full graph
+theorems. An updated face-incidence scalar lemma is submitted
+to CI in this revision. All nonclassical derivations here remain
+informal, without independent mathematical review or a complete
+novelty audit.
+
+The open regimes include dense multi-palette unions, irregular
+vertex-dependent selections, macroscopic blocks, and general
+square-free graphs. No complete solution, prize entitlement,
+or external submission is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} Erd\H{o}s Problems, problem 86,
+\url{https://www.erdosproblems.com/86}.
+\bibitem{baber} R. Baber, Tur\'an densities of hypercubes,
+\url{https://arxiv.org/abs/1201.3587}.
+\bibitem{minamoto} M. Minamoto, $C_4$-Free Subgraphs of the Hypercubes
+$Q_6$, $Q_7$, and $Q_8$: Odd Squares, Fully Frustrated Models,
+and Computational Structure, v5,
+\url{https://arxiv.org/abs/2603.29127v5}.
+\bibitem{wang} L. Wang, The frustration index of fully frustrated
+hypercubes, \url{https://arxiv.org/abs/2611.14906}.
+\end{thebibliography}
+\end{document}

@@ -2,9 +2,14 @@ import Mathlib
 
 namespace Lemora.Erdos86
 
-theorem face_budget (m f n : ℕ)
-    (h : m * n ≤ 3 * f) (hf : 4 * f = n * (2 * m)) :
-    4 * (m * n) ≤ 3 * (n * (2 * m)) := by omega
+/-- Face-incidence bound: k is the positive number of faces per edge. -/
+theorem face_budget (m e f k : ℝ)
+    (hk : 0 < k) (h : k * m ≤ 3 * f) (hf : 4 * f = k * e) :
+    4 * m ≤ 3 * e := by
+  by_contra hn
+  have hpos : 0 < k * (4 * m - 3 * e) :=
+    mul_pos hk (sub_pos.mpr (lt_of_not_ge hn))
+  linarith [hpos]
 
 theorem square_sign (a b c d : ℤ) (h : a*b*c*d = -1)
     (ha : a*a = 1) (hb : b*b = 1) : c*d = -(a*b) := by
