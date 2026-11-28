@@ -83,3 +83,7 @@ Two more exact counterexamples to initial recognition by G and a generic exact r
 ## 2026-11-28 UTC — W2-U review
 
 Exact materialization and minimization of bounded preimage recognizers, with strict first extension and explicit state-budget limit on second. Code d51cb6f9e674fba72ca15eb4538de30a90806936, independent counts and proof in SYMBOLIC_CERTIFICATION.md. Scoped computational result; not a complete prize solution. No full formalization, Rust test execution, novelty or official matching target/lease/checker/submission/credit verified. Retain in Wolfram handoff.
+
+## 2026-11-28 UTC — W2-V review
+
+Exact contextual implication compression of reflexive preimages, second extension materialized independently, and concrete strict-growth witnesses through G3. Code 6287618143306a1a7bd9e439059d0746a599498f; proof, counts and witnesses in SYMBOLIC_CERTIFICATION.md. Scoped intermediate automata result; antichain approach is standard in automata algorithms, novelty of this application unverified. No Rust execution, full Lean formalization, official matched target/lease/checker/submission/credit verified. Preserve in Wolfram handoff, not a full prize solution.
