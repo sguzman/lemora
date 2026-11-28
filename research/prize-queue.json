@@ -156,14 +156,14 @@
       },
       "source": "https://www.erdosproblems.com/1191",
       "formal_target": "FormalConjectures/ErdosProblems/1191.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Question i: liminf A(x)*sqrt(log x)/sqrt(x)=0 for every infinite Sidon set. Existing upper bound by constant; July work on infinite Sidon-type sets and recent diagnostics. O'Bryant 2026 arXiv:2606.28651 gives known constant 2/sqrt(log 2). Independent sliding-window derivation and residue variance penalty; extremal constant forces fixed-modulus L² residue stability, no unconditional improvement. New CI pending.",
+      "frontier": "Question i: liminf A(x)*sqrt(log x)/sqrt(x)=0 for every infinite Sidon set. Existing upper bound by constant; July work on infinite Sidon-type sets and recent diagnostics. O'Bryant 2026 arXiv:2606.28651 gives known constant 2/sqrt(log 2). Independent sliding-window derivation and residue variance penalty; extremal constant forces fixed-modulus L² residue stability, no unconditional improvement. New CI pending. Conditional saturation yields joint localization: count of d in (alpha H,beta H] with smaller endpoint in [H^u,H^v) divided by H tends to (beta-alpha)log(v/u)/log2, 1<u<v<2. All fixed-ratio triangular moment constraints have a compatible marginal model; actual endpoint consistency unresolved. New controls pending.",
       "references": [
         "https://erdosproblemaday.com/report/1191",
         "https://arxiv.org/abs/2607.20753"
       ],
       "first_pass": "Audit published liminf inequality; analyze equality/stability in scale energy and cross-scale differences. Treat part ii construction as related reserve, not a second reward.",
       "priority_score": 19,
-      "phase": "residue-energy-verification",
+      "phase": "endpoint-localization",
       "evidence": "problems/erdos-1191/RESEARCH.md"
     },
     {

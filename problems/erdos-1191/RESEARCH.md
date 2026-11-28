@@ -15,3 +15,7 @@ Reconstruct classical short-difference packing and scale-energy bound. For any c
 ## Residue energy
 
 [RESIDUE_ENERGY.md](RESIDUE_ENERGY.md): O'Bryant's 2026 constant identified; independent sliding-window proof, finite residue penalty and extremal weighted L² stability. New Rust and scalar Lean checks pending. No novelty or unconditional improvement.
+
+## Conditional endpoint localization
+
+[LOCALIZATION.md](LOCALIZATION.md): joint short-difference and position-exponent law at saturation, almost all differences realized, compatible marginal model. Two exact finite controls pending. No unconditional improvement or novelty claim.

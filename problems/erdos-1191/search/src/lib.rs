@@ -73,3 +73,54 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod localization_tests {
+    fn window_pairs(a:&[i64],h:i64,l:i64,u:i64)->i64{
+        (l..u).map(|t|{
+            let n=a.iter().filter(|&&x|t<x&&x<=t+h).count() as i64;
+            n*(n-1)
+        }).sum()
+    }
+    fn endpoint_weight(a:&[i64],h:i64,l:i64,u:i64)->i64{
+        let mut s=0;
+        for (i,&x) in a.iter().enumerate(){
+            for &b in &a[..i]{
+                if l<=b&&b<u {s+=2*(h-(x-b)).max(0);}
+            }
+        }
+        s
+    }
+    #[test]
+    fn interval_squeeze(){
+        for mask in 0..(1u32<<8){
+            let a:Vec<i64>=(1..=8).filter(|&i|mask&(1<<(i-1))!=0).collect();
+            for h in 1..=5{
+                for l in 0..=9{
+                    for u in l..=10{
+                        let w=endpoint_weight(&a,h,l,u);
+                        assert!(window_pairs(&a,h,l,u-h)<=w);
+                        assert!(w<=window_pairs(&a,h,l-h,u));
+                    }
+                }
+            }
+        }
+    }
+    #[test]
+    fn triangular_inversion(){
+        for mask in 0..(1u32<<10){
+            let a:Vec<i64>=(1..=10).filter(|&i|mask&(1<<(i-1))!=0).collect();
+            for (l,u) in [(0,11),(2,5),(5,9)]{
+                for d in 1..=10{
+                    let mut count=0;
+                    for (i,&x) in a.iter().enumerate(){
+                        for &b in &a[..i]{
+                            if l<=b&&b<u&&x-b==d{count+=1;}
+                        }
+                    }
+                    assert_eq!(endpoint_weight(&a,d+1,l,u)-2*endpoint_weight(&a,d,l,u)+endpoint_weight(&a,d-1,l,u),2*count);
+                }
+            }
+        }
+    }
+}

@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. Known O'Bryant constant 2/sqrt(log2); residue energy and conditional L² stability. Previous CI 46101370200 still in progress at inspection. Derived conditional joint short-difference localization in problems/erdos-1191/LOCALIZATION.md: if extremal constant attained, normalized count for difference band (alpha H,beta H] and smaller endpoint in [H^u,H^v) tends to (beta-alpha)log(v/u)/log2; almost all differences realized. A compatible marginal model exists, no shared-endpoint consistency or unconditional improvement. Added two Rust regression tests; CI pending. Next verify, examine triangle/endpoint consistency or stronger mechanism, reassess. Full primary proof, novelty, prize solution and submission outstanding. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. O'Bryant 2026 known upper constant 2/sqrt(log2) identified (indexed abstract; full primary proof pending). Independent sliding-window proof, exact residue energy budget and conditional extremal L² stability derived in problems/erdos-1191/RESIDUE_ENERGY.md. New Rust and three supporting Lean scalar lemmas CI pending. Next verify, study compatibility of scale profiles and possible stronger obstruction. No unconditional improvement, novelty, prize solution or submission. Prior state historical.
 
 ---
