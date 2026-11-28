@@ -69,3 +69,5 @@ Campaign 2 closed: [review](CAMPAIGN_2_REVIEW.md). Six ranked candidates parked,
 Sun A308734 follow-up: [weighted variance](../problems/oeis-308734/WEIGHTED_VARIANCE.md), [analytic draft](../problems/oeis-308734/paper/sparse-shifts.tex). Explicit limiting second-moment characterization and mod3 conditional variance barrier. Full formalization and novelty outstanding; CI pending.
 
 Sun follow-up: [periodic approximation](../problems/oeis-308734/PERIODIC_APPROXIMATION.md), exact weighted L² limit and exceptional-set transfer. Positivity remains unresolved; full analytic formalization and novelty pending. Manuscript updated.
+
+Sun follow-up: [cylinder coverage](../problems/oeis-308734/CYLINDER_COVERAGE.md), quantitative L² tail and positive density in every compatible cylinder. Full formalization and novelty pending; no density-one claim.

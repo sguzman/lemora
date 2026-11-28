@@ -56,6 +56,16 @@ For each fixed odd $d$ the inner coefficient tends to $8/\pi^2$. The averaged di
 \]
 The martingale converges in $L^2$ to a nonnegative profinite function $F$. Chebyshev's inequality, periodicity, and then $L^2$ convergence show that the upper absolute density of zero weighted counts on $7\bmod8$ is at most the Haar probability of $F=0$ on that progression. The same upper bound holds for actual counterexamples to Sun. Almost-everywhere positivity of $F$ remains unproved: positivity at each finite modulus does not suffice. See \texttt{PERIODIC\_APPROXIMATION.md} for details and limits.
 
+
+\section{Quantitative tail and compatible cylinders}
+Put $q'=q/3^{v_3(q)}$ and $H(q)=\operatorname{ord}_{q'}(9)$, with $H=1$ when $q'=1$. The eventual residue law of $9^b$ modulo $q$ is uniform on $H(q)$ values. Its convolution with the independent $25^d$ residue law has maximum atom at most $1/H(q)$. Parseval and $w(q)\le4/q^2$ give
+\[
+ \|F-F_{D!}\|_2^2\le4\pi^2\sum_{q>D}\frac{1}{qH(q)}
+ \ll\frac{\log\log(D+3)}{\log D}.
+\]
+For the last bound, moduli coprime to three of order at most $Y$ have reciprocal sum $O(\log(Y+2))$, as before. Dyadic decomposition bounds the reciprocal-order weighted tail beyond order $Y$ by $O(\log(Y+2)/Y)$. Split $q=3^jm>D$ according as $m>\sqrt D$ (then $H(q)\ge\log(m+1)/\log9$) or $3^j>\sqrt D$ (geometric tail).
+For $8\mid M$, if $M$ has no repeated inert prime $p>3$ simultaneously Wieferich in bases three and five, every class $t=7\bmod8$ has $F_M(t)>0$. The increasing-prime principal-unit argument in the dossier applies with $a=c=0$, and exponents beyond the finite transients. The two-adic remainder $t-2$ is $5\bmod8$, and later exponent changes preserve its solvability. The resulting shift has positive limiting orbit mass. Hence the weighted first moment in the cylinder is $F_M(t)/M$, and Cauchy--Schwarz with global second moment $L$ gives a lower absolute density of represented integers at least $F_M(t)^2/(M^2L)$. This is conditional on the stated modulus restriction, and does not imply almost-everywhere positivity. The remaining sufficient condition is control of the lower tail of $F_{D!}$ at a threshold tending slowly to zero. See \texttt{CYLINDER\_COVERAGE.md} for details.
+
 \section{Remaining obligations}
 Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment is established in the preceding section; positivity of the limiting function remains a separate obligation. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
 \begin{thebibliography}{9}

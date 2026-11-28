@@ -62,3 +62,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Periodic approximation
 
 [PERIODIC_APPROXIMATION.md](PERIODIC_APPROXIMATION.md): exact averaged kernel match, L² martingale limit, reduction of density-one existence to positivity almost everywhere. No positivity claim. Next lower-tail estimates.
+
+## Quantitative periodic tail and cylinder coverage
+
+[CYLINDER_COVERAGE.md](CYLINDER_COVERAGE.md): Fourier tail bound, positive density in compatible arithmetic cylinders, explicit lower-tail criterion. Next prime-by-prime local density analysis; positivity a.e. still open.

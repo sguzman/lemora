@@ -419,3 +419,39 @@ mod periodic_kernel_tests {
         }}
     }
 }
+
+#[cfg(test)]
+mod periodic_tail_tests {
+    fn gcd(mut a:usize,mut b:usize)->usize{while b!=0{let r=a%b;a=b;b=r;}a}
+    fn orbit(base:usize,q:usize)->Vec<usize>{
+        let mut seen=vec![None;q];let mut seq=Vec::new();let mut x=1%q;
+        while seen[x].is_none(){seen[x]=Some(seq.len());seq.push(x);x=x*base%q;}
+        seq[seen[x].unwrap()..].to_vec()
+    }
+    #[test]
+    fn eventual_orbit_and_collision_bound(){
+        for q in 1..=300usize{
+            let u=orbit(9,q);let v=orbit(25,q);let mut qp=q;
+            while qp%3==0{qp/=3;}
+            assert_eq!(u.len(),orbit(9,qp).len());
+            assert!(u.iter().all(|&s|gcd(s,qp)==1));
+            let mut hist=vec![0usize;q];
+            for &s in &u{for &t in &v{hist[(s+t)%q]+=1;}}
+            assert!(hist.iter().all(|&count|count<=v.len()));
+            assert!(hist.iter().map(|&z|z*z).sum::<usize>()<=u.len()*v.len()*v.len());
+        }
+    }
+    #[test]
+    fn selected_cylinders_have_eventual_orbit_witness(){
+        for q in [8usize,24,72,200,392,504,968,1800,3528]{
+            let u=orbit(9,q);let v=orbit(25,q);
+            let mut sq=vec![false;q];for x in 0..q{sq[x*x%q]=true;}
+            let a:Vec<_>=(0..q).filter(|&x|sq[x]).collect();
+            let mut two=vec![false;q];
+            for &x in &a{for &y in &a{two[(x+y)%q]=true;}}
+            for n in (7..q).step_by(8){
+                assert!(u.iter().any(|&s|v.iter().any(|&t|two[(n+2*q-s-t)%q])),"q={q} n={n}");
+            }
+        }
+    }
+}

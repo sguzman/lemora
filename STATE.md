@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C quantitative periodic Fourier tail O(loglog D/log D) at Q=D!, and positive-density existence in every compatible 7 mod8 cylinder modulo M without repeated inert double-Wieferich primes. See CYLINDER_COVERAGE.md. Lower-tail criterion for density one isolated; not proved. Prior weighted variance CI 46103690449 and manuscript 46103690214 passed; latest prior jobs [[{"id":140851925900,"name":"lean","status":"in_progress","conclusion":null},{"id":140851926081,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140851925814,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Two new finite checks pending; manuscript extended. Next prime-by-prime conditional local density/lower-tail martingale analysis. No density-one or universal proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C periodic approximation theorem: Fourier Gauss/Ramanujan kernel exactly matches Chamizo singular series in averaged limit, giving L² convergence of periodic conditional means to nonnegative profinite martingale F and vanishing double-limit mean-square error against W_N. Sun exceptional upper density on 7 mod8 bounded by Haar mass of F=0 on that progression. Positivity a.e. unresolved. See PERIODIC_APPROXIMATION.md. Prior CI jobs [[{"id":140851587739,"name":"lean","status":"in_progress","conclusion":null},{"id":140851588007,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140851586447,"name":"latex","status":"in_progress","conclusion":null}]] at inspection. Two finite kernel tests pending; analytic manuscript extended. Next conditional second moments/local convolution lower-tail bounds, all parity branches if needed. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
 
 ---
