@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. O'Bryant 2026 known upper constant 2/sqrt(log2) identified (indexed abstract; full primary proof pending). Independent sliding-window proof, exact residue energy budget and conditional extremal L² stability derived in problems/erdos-1191/RESIDUE_ENERGY.md. New Rust and three supporting Lean scalar lemmas CI pending. Next verify, study compatibility of scale profiles and possible stronger obstruction. No unconditional improvement, novelty, prize solution or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer, payout unverified. #708, Shallit #4, #552, #241 parked. #241 Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed. Closure: problems/erdos-241/CLOSURE.md. #1191 pinned target audited: for all infinite Sidon sets liminf A(x)sqrt(log x/x)=0. Known finite constant upper bound, not zero. Indexed 2026 sources screened, primary historical proof and live award scope pending. Dossier problems/erdos-1191/RESEARCH.md. Next reconstruct classical short-difference packing and scale-energy argument; study equality/stability and cross-scale differences; exact controls for concrete inequalities. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
 
 ---

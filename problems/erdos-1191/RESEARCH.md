@@ -11,3 +11,7 @@
 
 ## Next concrete work
 Reconstruct classical short-difference packing and scale-energy bound. For any collection of disjoint integer intervals partitioned into cells of width H, the within-cell positive differences of a Sidon set are all distinct and <H. Thus sum over cells binom(n_cell,2) <= H-1. Apply Cauchy-Schwarz per interval to lower-bound this by (n_interval^2 / number_of_cells - n_interval)/2; select scales where the linear error is controlled. Audit classical literature to distinguish reproduction from refinement. Investigate equality/stability, multi-scale shared difference budget and cross-scale differences. Build exact Rust controls only when they test a proposed inequality; formalize promising intermediate lemmas. No claim of novelty or solution. No lease or submission.
+
+## Residue energy
+
+[RESIDUE_ENERGY.md](RESIDUE_ENERGY.md): O'Bryant's 2026 constant identified; independent sliding-window proof, finite residue penalty and extremal weighted L² stability. New Rust and scalar Lean checks pending. No novelty or unconditional improvement.
