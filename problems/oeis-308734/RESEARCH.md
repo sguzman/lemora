@@ -98,3 +98,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Greedy CRT exponent barrier
 
 [GREEDY_CRT_BARRIER.md](GREEDY_CRT_BARRIER.md): stronger necessary exponent growth on a sequence via greedy inert-prime covering. Not a pointwise existence proof. Lean syntax corrected; CI pending.
+
+## Pointwise parity sieve
+
+[POINTWISE_PARITY_SIEVE.md](POINTWISE_PARITY_SIEVE.md): uniform small-prime survivor count using fresh primary exponent components. Finite cutoff hypotheses and large-prime obstruction explicit; no pointwise existence proof.

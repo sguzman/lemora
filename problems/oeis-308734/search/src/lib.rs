@@ -675,3 +675,50 @@ mod greedy_crt_tests {
         }));}
     }
 }
+
+#[cfg(test)]
+mod pointwise_parity_sieve_tests {
+    fn pow(mut a:u64,mut e:u64,m:u64)->u64{
+        let mut v=1;
+        while e>0{if e%2==1{v=v*a%m;}a=a*a%m;e/=2;}v
+    }
+    #[test]
+    fn principal_unit_parity_choices(){
+        for (p,b) in [(3u64,25u64),(7,9),(11,25),(19,9)]{
+            let q=p*p*p;
+            assert_ne!(pow(b,p-1,p*p),1);
+            for residue in 0..p{
+                let fixed=pow(b,residue,q);
+                let target=fixed;
+                let mut count=0;
+                for k in 0..p*p{
+                    let shift=pow(b,residue+(p-1)*k,q);
+                    let diff=(target+q-shift)%q;
+                    if diff!=0&&diff%(p*p)==0{count+=1;}
+                }
+                assert_eq!(count,p-1);
+            }
+        }
+    }
+    #[test]
+    fn complete_period_two_prime_parity_sieve(){
+        // 3^3 and 7^3: common exponent period lcm(18,294)=882.
+        let q=882u64;
+        let m=27*343;
+        let u=(0..q).map(|b|{
+            // canonical representative >=2, to stabilize the nonunit 3-part.
+            pow(9,b+q,m)
+        }).collect::<Vec<_>>();
+        let v=(0..q).map(|d|pow(25,d,m)).collect::<Vec<_>>();
+        for n in [0u64,1,2,7,31,77]{
+            let mut count=0u64;
+            for &a in &u{for &b in &v{
+                let diff=(n+2*m-a-b)%m;
+                if [3u64,7].iter().all(|&p|
+                    diff%p!=0||(diff%(p*p)==0&&diff%(p*p*p)!=0)
+                ){count+=1;}
+            }}
+            assert!(count*9*49>=q*q*2*6);
+        }
+    }
+}
