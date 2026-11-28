@@ -519,3 +519,59 @@ mod fixed_type_tests{
         assert!(conflict_order(*a.iter().max().unwrap(),&r.bins).unwrap().is_some());
     }
 }
+
+#[cfg(test)]
+mod two_prime_tests {
+    use super::*;
+    #[test]
+    fn hinge_mixed_difference_nonnegative(){
+        for x in -20i64..=20{for a in 0..=10{for b in 0..=10{
+            let h=|t:i64|t.max(0);
+            assert!(h(x+a+b)+h(x)>=h(x+a)+h(x+b));
+        }}}
+    }
+    #[test]
+    fn two_prime_majorization_exact_patterns(){
+        let primes=[2,3,5,7,11,13];
+        let mut cases=0usize;
+        for m in 2..=40{
+            for (i,&p) in primes.iter().enumerate(){for &q in &primes[i+1..]{
+                if q>m{continue;}
+                let ps=minimal_patterns(m,p,100000).unwrap();
+                let qs=minimal_patterns(m,q,100000).unwrap();
+                for (u,v) in [(1,1),(1,2),(2,1),(1,3),(3,1),(0,1),(1,0)]{
+                    let mut base:Vec<_>=(1..=m).map(|k|u*valuation(k,p)+v*valuation(k,q)).collect();
+                    base.sort_unstable_by(|x,y|y.cmp(x));
+                    for a in &ps{for b in &qs{
+                        let mut shifted:Vec<_>=a.iter().zip(b).map(|(&x,&y)|u*x+v*y).collect();
+                        shifted.sort_unstable_by(|x,y|y.cmp(x));
+                        let (mut s,mut t)=(0usize,0usize);
+                        for (&x,&y) in base.iter().zip(&shifted){
+                            s+=x;t+=y;assert!(s<=t,"M={m}, p={p}, q={q}, weights={u},{v}");
+                            cases+=1;
+                        }
+                    }}
+                }
+            }}
+        }
+        assert!(cases>1000000);
+        println!("Checked {cases} exact-pattern weighted prefix inequalities");
+    }
+    #[test]
+    fn two_prime_integer_cover_controls(){
+        // Exhaustive small subsets whose prime support has size at most two.
+        for m in 2usize..=8{
+            let inputs:Vec<_>=(2..=m).filter(|&k|{
+                let mut x=k;
+                for p in [2,3]{while x%p==0{x/=p;}}
+                x==1
+            }).collect();
+            for mask in 1usize..(1usize<<inputs.len()){
+                let a:Vec<_>=inputs.iter().enumerate().filter_map(|(i,&x)|(mask>>i&1!=0).then_some(x)).collect();
+                let inst=Instance::new(&a).unwrap();
+                let result=worst_case(&inst,100000,100000,10000000).unwrap();
+                assert!(result.minimum<=a.len()+1);
+            }
+        }
+    }
+}
