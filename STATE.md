@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BV: drafted completeDevelopment, parallel_two_prefix inversion, triangle property by recursive source-size proof, diamond, ParallelSteps equivalence with SymbolicSteps, strip lemma, finite confluence, backward permanent protection and original T14 seed theorem. Source ad8f2e9d18be0a0584a2d6d12cb54d5841468ebe verified true. Added 11 audit entries (140 total), PR #11 head df698855ee5d1f987e705fbd7bbfaded24216782, runs []. Not yet compiled; possible dependent pattern matching/termination tactic errors in triangle, inspect CI before claiming proof. PR #10 Rust 113 passed, Lean 141077576820 last in progress. Next verify confluence proof, repair actual errors, then formalize seven minimized D tables and explicit finite entry witnesses via generic observation certificate/backward theorem. No general decision, prize or external novelty claim; official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BU: combined PR #10 Rust job 141077577010 passed 113 tests, zero failures, two ignored; Lean 141077576820 pending. Staged generic ObservationCertificate with head/arg/bad soundness and closure/safety theorems; minimized 11-state T14 table and concrete seed head step plus reduct protection in c4613c94fa61cc5cd0e816cb6f7ccc17c1285949. Audit eight new declarations, PR #11 https://github.com/sguzman/lemora/pull/11 head c7d06cee3ed1dde7b0a6d7a75f508b232847c80f, runs [{"id":46177075968,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46177075811,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Crucial formalization gap: current Lean protected_common_descendant only assumes common normal form; full symbolic confluence not formalized, so proving predecessor protection from a protected reduct requires parallel diamond/strip lemma and persistence. Next prove parallel diamond (e.g. complete development triangle), finite confluence and backward protection in Lean, then add seven minimized D tables and explicit entry paths, reuse generic certificate; do not claim seed theorem until kernel passes. Manuscript jobs [{"id":141077645588,"name":"latex","status":"completed","conclusion":"success"}]. No general decision or prize claim; official eligibility unresolved. Prior state historical.
 
 ---
