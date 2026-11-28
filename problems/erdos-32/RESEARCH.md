@@ -59,28 +59,32 @@ exceptional set is density zero, not finite; Radomskii's lower bound is
 `Ω(log x log log x)`, which is still `o(log² x)`. The main target remains
 open on the evidence checked.
 
-The lower-bound paper's block theorem leaves a substantial gap: its bound
-only forces `B(X) ≳ log X log log X`, while refuting the target by a lower
-bound would require `B(X) ≳ log² X` (or another obstruction to a small exact
-complement). A straightforward repetition of the same sieve argument is
-not a research advance.
+## Bounded proof audit — 2026-11-27
 
-## Next bounded research pass
+The full 32-page v3 of arXiv:2610.14127 was checked through its large-shift
+Lemma 3.1 and block Theorem 1.1. The proof map and equation-level estimates
+are recorded in `BLOCK_AUDIT.md`; no contradiction was found in the steps
+reviewed, but this is not an independent referee report. The version
+explicitly leaves the main `o((log X)^2)` target open.
 
-Audit the complete proof of the block theorem in arXiv:2610.14127 and the
-cited large-shift lemma. Trace exactly where the modulus size, exceptional
-interval, and average residue-class loss yield the `log log X` factor. Then
-write a short proof-obligation map with one of these outcomes:
+The `log log X` gain comes from the survivor density `phi(Q)/Q ~ 1/loglog X`
+after the primorial sieve, while the large-shift lemma handles only
+`O(log X)` forms. The theorem's positive integer block length reaches the
+`log X log log X` scale; at `B(X) ~ log^2 X` its prescribed length is below
+one, and setting `H=1` leaves about `log^2 X/loglog X` shifts, beyond that
+lemma's capacity. This diagnoses the current proof architecture; it is not
+an impossibility result.
 
-1. a rigorously justified change that improves the lower bound for **exact**
-   complements; or
-2. a documented bottleneck showing why this proof architecture alone does
-   not bridge to `log² X`.
+## Next bounded pass
 
-Budget: one literature/proof audit, no computational search and no Lean
-formalization until an elementary sublemma is both novel-looking and stable.
-Do not claim the main conjecture solved from a density-one complement or a
-finite computation.
+Check primary sources for a distinct consequence of **exact eventual
+coverage** that improves the surviving-shift count or bypasses the
+large-shift lemma. The goal is a precise additional estimate usable at the
+`log^2 X` scale, or a documented reason the reviewed covering approach does
+not yield one. Budget: one focused literature pass, no computational search
+and no Lean formalization unless a specific novel elementary sublemma
+emerges. Do not claim the main conjecture solved from a density-one
+complement or finite computation.
 
 ## Environment and isolation
 

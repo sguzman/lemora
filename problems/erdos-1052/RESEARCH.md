@@ -23,8 +23,9 @@ settle finiteness or infinitude.
 - Subbarao and Warren, Canadian Math. Bull. 9 (1966), 147–153,
   DOI 10.4153/CMB-1966-018-4: reported no odd examples, finite
   for fixed 2-component or fixed distinct-prime count. The
-  primary-source theorem scopes are confirmed; detailed proof
-  audit remains pending. Wall, DOI 10.4153/CMB-1975-021-9, establishes
+  primary-source theorem scopes and full limiting arguments have been
+  audited; neither gives a bound uniform in its fixed parameter. See
+  `EXCEPTIONAL_BASINS.md`. Wall, DOI 10.4153/CMB-1975-021-9, establishes
   fifth example is next after 87360. OEIS A002827 lists five:
   6,60,90,87360,146361946186458562560000.
 - Wall (1987, 1988) reported sixth example must have odd component
@@ -73,6 +74,9 @@ the squarefree odd-part case and does not cover arbitrary repeated odd
 components. See the primary papers at
 [Subbarao–Warren](https://doi.org/10.4153/CMB-1966-018-4) and
 [Graham](https://doi.org/10.1080/00150517.1989.12429544).
+The full limiting subsequence arguments in Theorems 3--4 were checked;
+their exact hypotheses and the non-uniform basin estimate are recorded in
+`EXCEPTIONAL_BASINS.md`.
 
 The exceptional-basin note and draft in `paper/exceptional-basin-reduction.tex`
 record a conditional reconstruction and basin-compression milestone. During
@@ -83,7 +87,7 @@ is kernel-checked in `Reductions.lean`; the basin partition and its product
 identity remain informal. The Rust regression suite passed 18/18 locally.
 This is partial structure, not a finiteness result; novelty is unverified.
 
-Next: inspect the extraction and limiting arguments in Subbarao–Warren
-Theorems 3–4 for any uniform parameter that can be forced by the basin
-constraints. If no such bridge emerges, document why and reassess whether
-#1052 should remain active or be parked.
+Next: look for a uniform constraint on exceptional bases or the even
+component exponent that can combine with the fixed-parameter theorems.
+If no distinct route remains after a bounded pass, reassess whether #1052
+should remain active or be parked.

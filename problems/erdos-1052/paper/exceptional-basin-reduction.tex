@@ -118,8 +118,22 @@ The strict inequalities imply $u<a$, $1\le v\le e$, and
 \]
 This is a relative interval restriction, not an absolute bound. The
 strong-connectivity condition also applies to the compressed graph after
-ignoring internal squarefree vertices. No argument here bounds the
-number or size of exceptional components.
+ignoring internal squarefree vertices. Even the two-basin scalar
+conditions permit unbounded parameters: for any $a\ge2$ and $e\ge1$,
+take $q_0=2^a$, $q_1=3^e$, $M_0=3\cdot2^{a-1}$, and
+$M_1=4\cdot3^{e-1}$. Then $M_0/q_0=3/2$, $M_1/q_1=4/3$, and
+$M_0M_1=2q_0q_1$, so both strict basin inequalities and the product
+identity hold with support on the exceptional bases. This is only a family
+in the compressed scalar relaxation; no realizing squarefree forests are
+claimed.
+
+The fixed-parameter finiteness theorems of Subbarao--Warren do not remove
+this dependence. Their Theorem~3 fixes the exponent of the even component,
+and Theorem~4 fixes the number of distinct prime factors; the limiting
+arguments do not give bounds uniform in those parameters. Our estimate for
+the squarefree part is likewise controlled by the exceptional successors.
+A uniform constraint on the exceptional set remains necessary for this
+approach to imply finiteness.
 
 \section{Formal and computational evidence}
 The accompanying Rust verifier checks product and valuation formulations
