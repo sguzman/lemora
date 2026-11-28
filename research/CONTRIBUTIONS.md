@@ -99,3 +99,7 @@ Regular substitution closure for permanently protected skeleton languages, inclu
 ## 2026-11-28 UTC — W2-Y review
 
 Second alternating regular safety extension materialized by independent finite saturation; J2 has 168 minimal states and is inductive but incomplete. Code f6616df8986bcdd455e4e8df161408c17457fdc5; proof and counts in SYMBOLIC_CERTIFICATION.md. Third construction capped, no claim of infinite strict growth for the alternating chain. Rust execution, Lean formalization, external novelty, official matched target/lease/checker, submission, PR and credit remain unverified. Retain in existing Wolfram handoff as scoped intermediate research.
+
+## 2026-11-28 UTC — W2-Z review
+
+Exact base substitution-closure audit and analytical equality of the two unbounded certificate unions, with concrete J2/J3 separator. Code 23d2c4fca4e7ad16babfd181faef95adf5b77a1f; proof and independent finite product results in SYMBOLIC_CERTIFICATION.md. Scoped intermediate result, not a general universality or safety decision. Rust execution, Lean formalization, external novelty, official target/lease/checker, dispatch, PR and credit unverified. Retain in existing Wolfram handoff.
