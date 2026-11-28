@@ -468,7 +468,8 @@ mod relative_martingale_tests {
             for n in 0..p {
                 for s in 0..p{
                     let count:usize=(0..p).map(|j|rho[(n+q-s-j*p)%q]).sum();
-                    let expected=p as i64*(p as i64-chi+if n==s{chi*p as i64}else{0});
+                    // Each pair modulo p has p^2 lifts modulo p^2.
+                    let expected=(p as i64).pow(2)*(p as i64-chi+if n==s{chi*p as i64}else{0});
                     assert_eq!(count as i64,expected,"p={p},n={n},s={s}");
                 }
             }
