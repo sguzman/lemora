@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BJ: Rust head-first solver push run 46173233773 job 141066131342 passed 109 tests, zero failed, one ignored; exact contextual BFS and compact predecessor regressions passed. Added six-case known frontier benchmark (F1–F6, budgets 8/32/128 concrete nodes, leaf cap 512) in 290a0438b64fdc2427c3968c6dc6ccc0c84fa141; CI nocapture diagnostic d1f0f5f7327395807ec4922ce081835ed220cd7d. Internal draft PR #9 https://github.com/sguzman/lemora/pull/9 at latter head, runs [{"id":46173427159,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46173427125,"name":"Bootstrap","status":"queued","conclusion":null}]. Benchmark results pending; do not infer speedup. PR #8 Lean job 141065851850 status in_progress. Next inspect PR #8/9, merge #8 only after clean 121-output audit, then reconcile PR #9 workflow with merged theorem audit before integration (retain all 121 checks; temporary extra diagnostic step may be removed after recording actual counts). Official submission eligibility unresolved; no general decision or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BI: implemented bounded memoized head-first state reachability in Rust, using concrete dependency equations, independently chosen argument states and reverse-dependency least fixed point. Sound lower bound under cuts, exact on uncut graph or saturation of all globally realized states; no negative claims for incomplete results. Two new regression tests compare small exact contextual BFS and nine-leaf compact-certificate predecessor. Branch research/wolfram-head-reachability head 148322259eba0af6cabc586189eeace851636823, verified persistence, runs [{"id":46173233759,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46173233773,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Notes a773366c32bdf6946379df6062b390410921802e. PR #8 run 46173149040 Rust passed; Lean 141065851850 in progress. Updated manuscript build 46173025358 passed, artifact 15274336932 available (not visually inspected). Next verify PR #8 121 declarations and new Rust solver, repair and merge only on success; compare budget and coverage on established frontier. No general decision or novelty claim; official submission eligibility unresolved. Prior state historical.
 
 ---
