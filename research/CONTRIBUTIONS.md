@@ -177,3 +177,7 @@ W2-AP final verification: corrected PR #3 run 46165079479 passed both jobs, 103 
 ## 2026-11-28 UTC — W2-AQ
 
 Internal PR #4 integrates formal exclusion proof against literal G table and eight additional axiom checks. Exact cross-language Rust correspondence regression compares literal Lean table with original materialized G by synchronous state-pair closure; code cbc4bc81851218157f877bca0fd8ecc10c60a5b3. Current head CI pending. No full high-level G correspondence in Lean yet; no upstream submission evidence.
+
+## 2026-11-28 UTC — W2-AR
+
+Run 46165583309 Rust job 141042267511 passed 104 tests, including exact equivalence of literal Lean G table and original materialized G. Optimized Lean proof reuses kernel-verified F3 relation, closed core {16,19,20}, and two product homomorphisms; eliminates 60-state cubic audit. Latest PR #4 head ae8fd0059e44beb3fd5c69223832522566e863da, pending 75-output Lean audit. No new official target/lease/submission/credit evidence.
