@@ -50,3 +50,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Represented-integer obstruction
 
 [REPRESENTED_DENSITY.md](REPRESENTED_DENSITY.md): finite-menu rational similarities fail on a relative-density-one subset of n=7 mod8 even allowing arbitrary initial representations. Uses classical S-unit finiteness and Landau–Ramanujan, not kernel-checked. Next analytic sparse-shift branch.
+
+## M3-C analytic result
+
+[SPARSE_SHIFT_DENSITY.md](SPARSE_SHIFT_DENSITY.md): positive-proportion existence with Omega(log^(3/2) N) distinct shifts on n=7 mod8, using Radomskii's 2025 sieve framework. Novelty not asserted. Next conditioned variance and weighted correlations; no uniform pointwise result.

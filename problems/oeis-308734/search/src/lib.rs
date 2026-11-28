@@ -329,3 +329,38 @@ mod primitive_ratio_tests {
         assert!(norms.len()<=243);
     }
 }
+
+#[cfg(test)]
+mod sparse_shift_tests {
+    use std::collections::BTreeSet;
+    #[test]
+    fn separated_shift_box(){
+        let shifts:Vec<u64>=(5..=8).flat_map(|b|(0..=2).map(move|d|9u64.pow(b)+25u64.pow(d))).collect();
+        assert_eq!(shifts.len(),12);
+        assert_eq!(shifts.iter().copied().collect::<BTreeSet<_>>().len(),shifts.len());
+        assert!(shifts.iter().all(|s|s%8==2));
+        for &p in &[7u64,11,13,17,19,23,31]{
+            let mut z=9%p;let mut h=1;
+            while z!=1{z=z*9%p;h+=1;}
+            for &s in &shifts{
+                let count=shifts.iter().filter(|&&t|t%p==s%p).count();
+                assert!(count<=3*((4+h-1)/h));
+            }
+        }
+    }
+    #[test]
+    fn primitive_five_residual_injection(){
+        fn prime(mut n:u64)->bool{
+            if n==0{return false;}
+            let mut p=2;while p<=n/p{
+                if n%p==0{if p%4!=1{return false;}while n%p==0{n/=p;}}p+=1;
+            }n==1||n%4==1
+        }
+        let a:Vec<u64>=(1..=1000).filter(|&n|prime(n)).collect();
+        let a5:BTreeSet<u64>=(1..=5000).filter(|&n|n%8==5&&prime(n)).collect();
+        let one:Vec<_>=a.iter().filter(|&&n|n%8==1).map(|&n|5*n).collect();
+        let five:Vec<_>=a.iter().filter(|&&n|n%8==5).copied().collect();
+        assert!(one.iter().chain(&five).all(|n|a5.contains(n)));
+        assert!(2*a5.len()>=a.len());
+    }
+}

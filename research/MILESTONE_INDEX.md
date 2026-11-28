@@ -61,3 +61,7 @@ Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three
 #30 final verification: Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed. [Closure](../problems/erdos-30/CLOSURE.md). No unconditional improvement; full formalization and novelty outstanding.
 
 Campaign 2 closed: [review](CAMPAIGN_2_REVIEW.md). Six ranked candidates parked, final suites sum to 71 Rust tests and 22 supporting scalar Lean lemmas. Six consolidated manuscripts compiled. No full prize solution.
+
+## Sun A308734 — sparse-shift partial density theorem (2026-11-28 UTC)
+
+[SPARSE_SHIFT_DENSITY.md](../problems/oeis-308734/SPARSE_SHIFT_DENSITY.md): positive proportion of n=7 mod8 have Omega(log^(3/2) N) admissible shift choices with odd primitive residuals. Informal analytic deduction from Radomskii 2025, cited sieve input not independently re-proved, full Lean proof and novelty not established. Finite controls pending. No prize resolution. Manuscript planned after conditioned variance checkpoint.
