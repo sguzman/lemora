@@ -136,4 +136,87 @@ theorem basin_no_full_self_supply (q m k : ℕ)
   omega
 
 #print axioms basin_no_full_self_supply
+
+/-- A basin integer below 2^(a+1) has 2-adic valuation at most a. -/
+theorem basin_two_adic_local_bound (a m : ℕ) (hm : 0 < m)
+    (hbound : m < 2^(a+1)) : padicValNat 2 m ≤ a := by
+  by_contra! h
+  have hp : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hd : 2^(a+1) ∣ m :=
+    (padicValNat_dvd_iff_le (p := 2) hm.ne').2 (by omega)
+  have hl : 2^(a+1) ≤ m := Nat.le_of_dvd hm hd
+  omega
+
+/-- If the full product has valuation a+1 and one basin supplies at most a,
+the remaining basins collectively supply at least one factor of 2. -/
+theorem basin_external_two_adic_supply (a basin rest : ℕ)
+    (hbasin : 0 < basin) (hrest : 0 < rest)
+    (hlocal : padicValNat 2 basin ≤ a)
+    (htotal : padicValNat 2 (basin * rest) = a+1) :
+    1 ≤ padicValNat 2 rest := by
+  rw [padicValNat.mul hbasin.ne' hrest.ne'] at htotal
+  omega
+
+#print axioms basin_two_adic_local_bound
+#print axioms basin_external_two_adic_supply
+end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+
+/-- A one-node 3-power basin cannot satisfy the relaxed factor equation
+once its internal parameter is at least nine. This is only the scalar
+arithmetic step; the basin hypotheses are recorded in the research note. -/
+theorem three_basin_no_large_factor (t r : ℕ) (ht : 9 ≤ t)
+    (h : (3*t+1)*(r+1)=4*t*r) : False := by
+  have hz : ((3:ℤ)*(t:ℤ)+1)*((r:ℤ)+1)=4*(t:ℤ)*(r:ℤ) := by
+    exact_mod_cast h
+  have heq : (r:ℤ)*((t:ℤ)-1)=3*(t:ℤ)+1 := by
+    nlinarith only [hz]
+  have htZ : (9:ℤ) ≤ (t:ℤ) := by exact_mod_cast ht
+  by_cases hr : (r:ℤ) ≤ 3
+  · have hprod : (r:ℤ)*((t:ℤ)-1) ≤ 3*((t:ℤ)-1) :=
+      mul_le_mul_of_nonneg_right hr (by linarith)
+    nlinarith only [heq, hprod]
+  · have hr4 : (4:ℤ) ≤ (r:ℤ) := by omega
+    have hprod : 4*((t:ℤ)-1) ≤ (r:ℤ)*((t:ℤ)-1) :=
+      mul_le_mul_of_nonneg_right hr4 (by linarith)
+    nlinarith only [heq, hprod, htZ]
+
+/-- At the remaining parameter t=3, the one-node relaxed factor equation
+forces the squarefree prime to be 5. -/
+theorem three_basin_small_factor (r : ℕ)
+    (h : (3*3+1)*(r+1)=4*3*r) : r=5 := by
+  norm_num at h
+  omega
+
+theorem basin_two_adic_strict_interval (a m : ℕ) (hm : 0 < m)
+    (hlo : 2^a < m) (hhi : m < 2^(a+1)) : padicValNat 2 m < a := by
+  by_contra! h
+  have hp : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hd : 2^a ∣ m :=
+    (padicValNat_dvd_iff_le (p := 2) hm.ne').2 (by omega)
+  rcases hd with ⟨k, hk⟩
+  have hpow : 2^(a+1) = 2^a*2 := by rw [pow_succ]
+  have hkgt : 1 < k := by
+    by_contra! hklt
+    have hmul : 2^a*k ≤ 2^a*1 := Nat.mul_le_mul_left (2^a) (by omega)
+    omega
+  have hkge : 2 ≤ k := by omega
+  have hmul : 2^(a+1) ≤ 2^a*k := by
+    rw [hpow]
+    exact Nat.mul_le_mul_left (2^a) hkge
+  omega
+
+theorem basin_external_two_adic_supply_two (a basin rest : ℕ)
+    (hbasin : 0 < basin) (hrest : 0 < rest)
+    (hlocal : padicValNat 2 basin < a)
+    (htotal : padicValNat 2 (basin * rest) = a+1) :
+    2 ≤ padicValNat 2 rest := by
+  rw [padicValNat.mul hbasin.ne' hrest.ne'] at htotal
+  omega
+
+#print axioms three_basin_no_large_factor
+#print axioms three_basin_small_factor
+#print axioms basin_two_adic_strict_interval
+#print axioms basin_external_two_adic_supply_two
 end Lemora.Erdos1052

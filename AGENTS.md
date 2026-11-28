@@ -17,6 +17,8 @@
 - Report concise progress, linked commits/CI, and whether human QA is required.
 
 - Low-bandwidth policy: browse first; reuse verified local data, show transfer progress, use bounded retries, and avoid unnecessary full-repo downloads. Do not delete partial user checkouts.
+- Keep all local research in this original checkout at `~/Code/Math/lemora`. Do not create additional research worktrees, repositories, temporary checkouts, or dependency installations. The owner-authorized persistent `~/Code/Math/open-math-agents` fork checkout is the sole separate checkout allowed for verified Left to Solve delivery. Never use `/tmp` or another temporary directory for persistent project work or artifacts.
+- Keep campaigns in separate problem directories within this repository. Coordinate through Git: inspect status and diffs before editing, preserve unrelated or concurrent changes, and never overwrite another agent's work. Reuse this checkout's `.workspace`, Lean installation, and Mathlib cache.
 
 - Prize-focused queue: read research/PRIZE_ROADMAP.md and research/prize-queue.json. When the owner directs queue execution, follow its activation, bounded research, parking and stop rules; keep one active campaign and update queue state alongside STATE.md. A roadmap alone is not authorization to submit, spend money or claim awards; the narrow Left to Solve authorization below applies. Distinguish advertised prizes from actual eligibility and payment.
 

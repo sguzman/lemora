@@ -1,11 +1,21 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "campaign": 3,
   "as_of": "2026-11-28",
   "active": "OeisA308734.conjecture",
   "execution_paused": false,
   "execution_disposition": "sustained-arithmetic-foundation",
-  "policy": "Single sustained target; rotate approaches within it, not candidates. Reserve is not an execution queue. Rank by viable proof mechanisms and available evidence, not prize alone. No external submissions, contact or paid compute. Stop for credible full proof or genuine exhaustion of concrete approaches, not number of turns.",
+  "parallel_campaigns": [
+    {
+      "id": "Erdos1052.erdos_1052",
+      "title": "Unitary perfect numbers: exceptional 3-adic source constraints",
+      "branch": "research/erdos1052-parallel",
+      "status": "active",
+      "authorized_by": "Owner's active-thread research task, 2026-11-28",
+      "evidence": "problems/erdos-1052/NO_THREE_BRANCH.md"
+    }
+  ],
+  "policy": "Keep Sun A308734 as the lead campaign and rotate approaches within it. The owner-authorized Erdős 1052 parallel is recorded separately in parallel_campaigns. Reserve is not an execution queue. Rank by viable proof mechanisms and available evidence, not prize alone. No external submissions, contact or paid compute. Stop for credible full proof or genuine exhaustion of concrete approaches, not number of turns.",
   "items": [
     {
       "rank": 1,

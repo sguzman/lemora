@@ -22,8 +22,10 @@ settle finiteness or infinitude.
   No lease, external submission or paid compute.
 - Subbarao and Warren, Canadian Math. Bull. 9 (1966), 147–153,
   DOI 10.4153/CMB-1966-018-4: reported no odd examples, finite
-  for fixed 2-component or fixed distinct-prime count. Proof
-  audit pending. Wall, DOI 10.4153/CMB-1975-021-9, establishes
+  for fixed 2-component or fixed distinct-prime count. The
+  primary-source theorem scopes and full limiting arguments have been
+  audited; neither gives a bound uniform in its fixed parameter. See
+  `EXCEPTIONAL_BASINS.md`. Wall, DOI 10.4153/CMB-1975-021-9, establishes
   fifth example is next after 87360. OEIS A002827 lists five:
   6,60,90,87360,146361946186458562560000.
 - Wall (1987, 1988) reported sixth example must have odd component
@@ -61,3 +63,96 @@ settle finiteness or infinitude.
    exponents, and 2-adic balance; assess a distinct analytic or
    constructive route with explicit objectives and budgets.
 No full solution. Activated after successful #470(i) final manuscript check; next exact product/valuation verifier.
+
+## Literature audit and basin milestone — 2026-11-27
+
+The Cambridge-hosted primary PDF of Subbarao–Warren (1966) confirms the
+exact scope of its finiteness results: Theorem 3 fixes the exponent in
+`2^m || N`, while Theorem 4 fixes the number of distinct prime factors.
+Neither is uniform in the parameter being fixed. Graham (1989) classifies
+the squarefree odd-part case and does not cover arbitrary repeated odd
+components. See the primary papers at
+[Subbarao–Warren](https://doi.org/10.4153/CMB-1966-018-4) and
+[Graham](https://doi.org/10.1080/00150517.1989.12429544).
+The full limiting subsequence arguments in Theorems 3--4 were checked;
+their exact hypotheses and the non-uniform basin estimate are recorded in
+`EXCEPTIONAL_BASINS.md`.
+
+The exceptional-basin note and draft in `paper/exceptional-basin-reduction.tex`
+record a conditional reconstruction and basin-compression milestone. An earlier
+revision of this note incorrectly downgraded the even-basin external 2-adic
+supply from two units to one. A subsequent exact divisibility check shows
+that this downgrade was incorrect. The strict integer interval `2^a < M_0 < 2^(a+1)` rules out
+`v_2(M_0)=a`: divisibility by `2^a` would give an integer quotient strictly
+between 1 and 2. Thus `v_2(M_0) <= a-1`, and the other basins supply at least
+two 2-adic units. The corrected scalar implication is kernel-checked in
+`Reductions.lean`; basin construction and its product identity remain
+informal. The Rust regression suite passed 18/18 locally. This is partial
+structure, not a finiteness result; novelty is unverified.
+
+Next: look for a uniform constraint on exceptional bases or the even
+component exponent that can combine with the fixed-parameter theorems.
+If no distinct route remains after a bounded pass, reassess whether #1052
+should remain active or be parked.
+
+## No-three branch primary-source audit — 2026-11-27
+
+The E-Periodica volume OCR identifies the author as H. A. M. **Frey** and
+contains his note on page 95. Its readable theorem hypotheses are
+`N=2^m∏p_i^{a_i}` unitary perfect and `(N,3)=1`; it concludes lower bounds
+`m,r ≥ 144` and `N>10^440`. OCR damages the inequality glyphs, but the proof
+passes the bounds beyond 143 and invokes the evenness of `m` and `r` from
+Subbarao--Warren, agreeing with OEIS's “at least 144” transcription. The
+Handbook's `>144` version is not supported by that progression. Exact source,
+transcription limits, and proof outline are in `NO_THREE_BRANCH.md`.
+
+The method does not extend just by splitting off a `3^b` component. Modulo 3,
+when `3∤N`, every odd base `p≡2 (mod 3)` must have even exponent, which gives
+Frey's restricted comparison set (prime bases `1 mod 3` and squares of bases
+`2 mod 3`). When `3|N`, the sum of the component valuations
+`v_3(p_i^{a_i}+1)` equals `v_3(N)`; the positive summands come from
+`p_i≡2 (mod 3)` with odd `a_i`, including the `2^m` component when `m` is
+odd. This permits exactly the component type excluded in the reference set,
+so the cited estimate supplies no lower bound for the 3-divisible branch. It
+is a limitation of that proof, not a theorem that no adapted estimate
+exists. More precisely, LTE gives
+`v_3(N)=[m odd](1+v_3(m))+Σ_{p_i odd, p_i≡2 mod 3, a_i odd}(v_3(p_i+1)+v_3(a_i))`.
+The immediate 2-adic coupling is `|S|≤m+1`, where `S` is the set of odd
+prime-power components in that sum: each contributes at least one to
+`v_2(p_i^{a_i}+1)`, and the full target valuation is
+`m+1=Σ_{p_i odd}v_2(p_i^{a_i}+1)`. These balances connect the branches but
+do not make them uniform in `m`, the odd exponents, or the prime bases. The
+next pass should test whether order/congruence constraints on other prime
+factors of each `p_i^{a_i}+1` sharpen the coupled basin budget. No new
+theorem or novelty claim is made.
+
+Next: test whether order/congruence constraints on other prime factors of
+these 3-sources sharpen the coupled basin budget; otherwise return to the
+general exceptional-set/2-exponent uniformity gap. At this checkpoint no Lean
+formalization was warranted until a sharper lemma was identified.
+
+## Two-basin 3-power rigidity — 2026-11-28
+
+In the relaxed two-exception family `q_0=2^a`, `q_1=3^e`,
+`M_0=3*2^(a-1)`, `M_1=4*3^(e-1)`, the exact basin formula for the
+`3^e` root forces `e=2` and its squarefree basin to be exactly `{5}`.
+The proof splits on `e` parity using the exact 2-adic budget. In the even
+case a single squarefree prime `r` remains, and the formula reduces to
+`(r-3)(3^(e-1)-1)=4`. The arithmetic implications are kernel-checked in
+`Reductions.lean`; `nix develop -c lemora lean
+problems/erdos-1052/Reductions.lean` passed and reported only standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`) or none. The basin
+formula and valuation case split are still informal.
+
+The other basin must then satisfy
+`M_0=(2^a+1)*prod_{s in F_0}(s+1)/s=3*2^(a-1)`. If `a` is odd, exact
+3-adic supply forces `a ≡ 1 (mod 6)`; if `a` is even, exactly one
+squarefree base in `F_0` is `2 (mod 3)` and supplies one factor of 3.
+The `a=1` instance is the known UPN 90; no new example results. For `a>1`
+the squarefree closure remains unresolved. See `THREE_POWER_BASIN.md` for
+the hypotheses, complete proof, formalization limits and open obligations.
+
+Next: analyze the deterministic squarefree closure of `2^a+1` against the
+remaining `M_0` budgets symbolically; retain 90 as a positive control and
+avoid repeating bounded enumeration. This restricted result does not solve
+the finiteness conjecture; novelty is unverified.

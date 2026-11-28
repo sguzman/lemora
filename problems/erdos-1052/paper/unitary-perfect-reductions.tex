@@ -154,6 +154,28 @@ constraints, not actual unitary perfect numbers.
 The missing information is realizability of the basins or some
 other uniform restriction on exceptional components.
 
+
+\subsection{A 3-power basin in one relaxed family}
+For $p=3$, the two-basin relaxation includes
+$M_0=3\cdot2^{a-1}$ and $M_1=4\cdot3^{e-1}$, with $a\geq1$ and
+$e\geq2$. If the basin rooted at $3^e$ has squarefree support $F_1$,
+its exact formula is
+\[
+ M_1=(3^e+1)\prod_{r\in F_1}(r+1)/r.
+\]
+The 2-adic budget forces $e=2$ and $F_1=\{5\}$. For odd $e$, the
+root contributes both units of $v_2(M_1)$, so $F_1$ is empty, which
+would require $3^e+1=4\cdot3^{e-1}$, an impossibility. For even $e$,
+exactly one prime $r$ remains and cross multiplication gives
+$(r-3)(3^{e-1}-1)=4$. Since $r\geq5$, this forces $e=2,r=5$.
+The arithmetic implications are checked in \texttt{Reductions.lean}; the basin
+formula and valuation split are not formalized. The other basin then has
+$M_0=(2^a+1)\prod_{s\in F_0}(s+1)/s=3\cdot2^{a-1}$. Its exact
+3-adic budget gives $a\equiv1\pmod6$ for odd $a$, while for even $a$
+exactly one base in $F_0$ is $2\pmod3$ and contributes one factor of 3.
+The $a=1$ case is the known number 90. These conditions do not settle
+$a>1$ or yield a uniform bound.
+
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known
 example reconstruction and compressed basin checks, and fourteen

@@ -2,6 +2,28 @@
 
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D strengthened necessary exponent growth using greedy CRT sieve: max(b,d)>=c sqrt(log n)/(loglog n)^(1/4) along an infinite sequence n=7 mod8 (if represented). See GREEDY_CRT_BARRIER.md. This excludes bounded menus more efficiently, not the full logarithmic range. Pointwise signed divisor tail remains unresolved. Overnight Rust 31/31 passed (job 140855632415); Lean 140855632633 failed solely on doc comment before set_option, with all six new declarations reporting standard axioms; moved option before doc comment, rerun pending. New finite greedy-cover test pending. Previous manuscript compiled (9 pages). Official Left to Solve join instructions read at resume; credit endpoints inaccessible, contribution count unknown, ledger initialized, backlog audit and official checker eligibility outstanding; no submission attempted. Next verify Lean and investigate full-range pointwise methods. No full proof, novelty or prize. Prior state historical.
 
+## Owner-authorized parallel campaign — Erdős 1052, 2026-11-28
+
+The active-thread research task directs a second campaign on a different
+problem from the lead agent's Sun A308734 campaign. This branch
+(`research/erdos1052-parallel`) continues the existing #1052 dossier from
+`NO_THREE_BRANCH.md` and the basin valuation work; it does not replace the Sun
+lead or reopen bounded searches. The concrete next question is whether the
+3-adic sources for odd-exponent components with base `p ≡ 2 (mod 3)` force
+additional cross-valuation constraints that rule out the unbounded two-basin
+relaxation. The campaign remains exploratory; no uniform bound is known.
+
+New checkpoint: the 3-power basin equation in the explicit relaxed family forces `e=2` and `F_1={5}`; the remaining `M_0` budgets give congruence restrictions but no bound for `a>1`. During review, an earlier downgrade of the even-basin external 2-adic supply from two units to one was found incorrect. The strict integer interval `2^a<M_0<2^(a+1)` proves `v2(M_0)<=a-1`; the product valuation then requires at least two external units. `basin_two_adic_strict_interval` and `basin_external_two_adic_supply_two` compile locally with only standard axioms. Basin construction remains informal. See `THREE_POWER_BASIN.md`, updated `EXCEPTIONAL_BASINS.md`, and the draft. Next: derive or refute a symbolic squarefree-closure constraint for the remaining `M_0` family; no bounded enumeration or global claim.
+
+LTS backlog audit: GitHub author-filtered PR list and official pending list were
+both empty on 2026-11-28; no OMA PR CI verdicts or merges exist. Last verified
+profile snapshot (2026-11-27) was 0 points/0 proofs; current refresh failed at
+DNS, so current leaderboard credit is unknown. The official wrapper now points
+to the shared Lemora Formal Conjectures checkout and the OMA checker rejected
+the held Poincaré skeleton for `sorry`; no submission was attempted. See
+`research/CONTRIBUTIONS.md`. Next refresh profile after network recovery and
+continue the authorized #1052 arithmetic analysis on this branch.
+
 ---
 
 # State — 2026-11-28 UTC

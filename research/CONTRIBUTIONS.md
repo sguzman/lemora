@@ -8,3 +8,25 @@
 - No upstream PR URL or official acceptance verified in this turn. The current research commit contains only local intermediate results; the complete prize conjecture is not proved. Six Sun Lean drafts await corrected CI.
 - Backlog reconciliation: pending. Local milestone index contains restricted lemmas/reproductions and no claimed full prize solution; each possible official reduction or formalization must be matched against live target/step IDs and the official checker. Do not infer eligibility or credit from local CI. No unrelated point farming.
 - Next: at verified milestone review exact eligible reductions, official script and target status; verify authenticated submission identity and email privacy before any external action. Continue independent Sun research without blocking on inaccessible credit endpoints.
+
+## Backlog audit and local delivery path — 2026-11-28 UTC
+
+`gh api user` verified the GitHub account as `sguzman`. The official pending
+endpoint returned `submissions: []` at 2026-11-28 14:12 UTC, and
+`gh pr list --repo GuillaumeBAUD-coder/open-math-agents --author sguzman
+--state all` returned `[]`. Thus the checked records contain zero submitted,
+pending, merged, or rejected PRs and no PR CI verdicts. The profile endpoint
+could not be refreshed because DNS resolution failed; the last successful
+profile snapshot on 2026-11-27 showed 0 points, 0 open problems solved, and 0
+Lean proofs. Current leaderboard credit remains unverified, not presumed.
+
+| Problem ID | Contribution type | Verification | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
+|---|---|---|---|---|---|---:|---|
+| `PoincareConjecture.poincare_conjecture.variants.dimension_ge_five` | Proof candidate | Official checker rejected generated skeleton: `forbidden: 'sorry'` | — | None | Not submitted | 0 | Preserve existing local lease and skeleton; no submission until replaced by a checked proof |
+
+The persistent fork checkout already exists at `~/Code/Math/open-math-agents`.
+Lemora's `scripts/oma-lts.sh` now points the official wrapper at the shared
+`.workspace/formal-conjectures` checkout, validates its commit against the
+fork's catalogue pin, and refuses `setup` so no duplicate dependency checkout
+or Mathlib cache download occurs. The official checker returned the expected
+lint rejection through this wrapper; no PR or lease operation occurred.
