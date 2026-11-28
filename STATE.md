@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 Sun A308734 parked after sustained approach review, no full proof or disproof. Closure and explicit reopening criteria: problems/oeis-308734/CLOSURE.md. Final research head 8fdf24d, 26 commits since selection including policy updates, 36/36 Rust and nine supporting Lean declarations passed in 46154216440; latest manuscript jobs [{"id":141007626945,"name":"latex","status":"completed","conclusion":"success"}]. All files retained, analytical drafts unreviewed, novelty/payout/credit unverified. Campaign 4 Wolfram S-combinator now sole active target per prior owner authorization. W0: sponsor interpretation of ongoing computation, known Waldmann normalizability and Vatan no-K result, very recent public formalization at Forage409/pure-s-combinator-universality-lean4@fd31dfb0f018e41fef08f6d5ddef6344a10d29b1 (Nov 27) verified repository/source, not independently built. Read problems/wolfram-s-combinator/RESEARCH.md; next audit exact controlled universality, trivial-rule controller separation, spurious multiway halts and intrinsic frontier against sponsor criteria. No duplication or external submission; no human action required. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-E rational descent audit: integer-valued rational functions over Q on an entire infinite Cartesian integer grid must be polynomial; universally integral rational fixed norm-change maps reduce to linear similarities and zero additive change. Rational free coordinates with fixed integer smooth roots are equivalent to integral free coordinates, and dividing a smooth integral witness by a common integer denominator only permits powers of two. See RATIONAL_DESCENT_BARRIERS.md. Adaptive/variable-multiplier maps not excluded; no concrete well-founded integral identity found. Previous near-square Rust verifier job 141007164706 passed; Lean and manuscript pending at inspection. Manuscript extended, no new finite test claimed. Next substantive campaign exhaustion review: audit the remaining actual pointwise/positivity/adaptive-identity leads, preserve results and reopen triggers, switch to Wolfram only when credible leads exhausted as owner authorized. No full proof, novelty, prize or official credit verified. Prior state historical.
 
 ---

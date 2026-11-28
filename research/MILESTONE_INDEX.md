@@ -95,3 +95,7 @@ Sun follow-up: [large-prime separation](../problems/oeis-308734/LARGE_PRIME_SEPA
 Sun follow-up: [near-square barriers](../problems/oeis-308734/NEAR_SQUARE_BARRIERS.md), density-zero restriction on small-free-root methods and reduction of polynomial fixed norm changes to linear similarities. No conjecture counterexample or novelty claim.
 
 Sun follow-up: [rational descent barriers](../problems/oeis-308734/RATIONAL_DESCENT_BARRIERS.md), elementary rational-grid lemma and two-square denominator reduction; no claim to classify arbitrary adaptive identities, full formalization and novelty unverified.
+
+## Campaign 3 closure and Campaign 4 activation
+
+[Sun closure](../problems/oeis-308734/CLOSURE.md): 36 Rust tests, nine verified supporting Lean declarations, conditional analytic drafts and restricted barriers. No full proof, novelty or prize. [Wolfram W0](../problems/wolfram-s-combinator/RESEARCH.md): sponsor scope and new prior-art audit, no independent research solution claimed.

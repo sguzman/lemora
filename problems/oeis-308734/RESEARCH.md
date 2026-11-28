@@ -114,3 +114,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Rational descent barriers
 
 [RATIONAL_DESCENT_BARRIERS.md](RATIONAL_DESCENT_BARRIERS.md): universal rational integrality reduces to polynomiality; fixed norm changes reduce to linear similarities. Exact denominator checks and remaining adaptive/variable multiplier limitations. Next exhaustion review.
+
+## Campaign closure
+
+[CLOSURE.md](CLOSURE.md) records the sustained review, verified supporting results and explicit reopening conditions. Parked; not disproved.

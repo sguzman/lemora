@@ -4,8 +4,8 @@
 
 | Rank | Candidate | Listed reward | Decision |
 |---|---|---:|---|
-| 1 | [Sun restricted four squares](https://oeis.org/A308734) | USD 2500 | active |
-| 2 | [S-combinator operational universality](https://www.combinatorprize.org/) | USD 20000 | reserve |
+| 1 | [Sun restricted four squares](https://oeis.org/A308734) | USD 2500 | parked |
+| 2 | [S-combinator operational universality](https://www.combinatorprize.org/) | USD 20000 | active |
 | 3 | [Primitive binary words context-free?](https://prizeproblems.org/problems/165/) | GBP 200 | reserve |
 | 4 | [Divisibility in automatic relations](https://prizeproblems.org/problems/068/) | GBP 50 | reserve |
 | 5 | [Sun 24-conjecture](https://prizeproblems.org/problems/021/) | USD 2400 | reserve |
@@ -51,3 +51,7 @@ Opening: Look for descent or a wholly new uniform representation argument; do no
 - althoefer-collatz-game: Sponsor diary reports Pochuev proof claim; not clean new target.
 
 Source links: https://prizeproblems.org/ ; https://cs.uwaterloo.ca/~shallit/talks.html ; https://arxiv.org/abs/2005.13526 ; https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/306477.lean ; https://openquantumproblems.com/p/E26 ; https://althofer.de/math-with-ai-diary.html ; https://erdosproblems.ai/wiki/problems/divisors/E0143/claims/2026_10_02_apicella . Some indexed pages (OEIS) blocked direct retrieval. No reward currently guaranteed. No activation of backup candidates without reassessment.
+
+## Transition 2026-11-28 UTC
+
+Sun parked after sustained [closure review](../problems/oeis-308734/CLOSURE.md). Wolfram activated under prior owner approval; [W0 audit](../problems/wolfram-s-combinator/RESEARCH.md) prioritizes the recent public formalization and sponsor scope.
