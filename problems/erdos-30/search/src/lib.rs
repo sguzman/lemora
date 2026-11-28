@@ -1,0 +1,86 @@
+pub fn gcd(mut a:usize,mut b:usize)->usize{while b!=0{let r=a%b;a=b;b=r;}a}
+fn mul(x:usize,y:usize,p:usize,f:[usize;3])->usize{
+    let(mut a,mut b)=(x,y);let(mut aa,mut bb)=([0;3],[0;3]);
+    for i in 0..3{aa[i]=a%p;a/=p;bb[i]=b%p;b/=p;}
+    let mut c=[0usize;5];
+    for i in 0..3{for j in 0..3{c[i+j]=(c[i+j]+aa[i]*bb[j])%p;}}
+    for i in (3..=4).rev(){let x=c[i];for j in 0..3{c[i-3+j]=(c[i-3+j]+p-(x*f[j])%p)%p;}}
+    c[0]+p*c[1]+p*p*c[2]
+}
+fn add(x:usize,y:usize,p:usize)->usize{
+    let(mut a,mut b,mut z,mut place)=(x,y,0,1);
+    for _ in 0..3{z+=((a%p+b%p)%p)*place;a/=p;b/=p;place*=p;}z
+}
+fn pow(mut x:usize,mut n:usize,p:usize,f:[usize;3])->usize{
+    let mut z=1;
+    while n>0{if n%2==1{z=mul(z,x,p,f);}x=mul(x,x,p,f);n/=2;}z
+}
+/// Small-prime diagnostic; not intended for large fields.
+pub fn singer(p:usize)->Option<Vec<usize>>{
+    if !(2..=31).contains(&p)||(2..p).any(|d|p%d==0){return None;}
+    let v=p*p*p;let m=p*p+p+1;
+    let f=(0..v).map(|x|[x%p,x/p%p,x/p/p]).find(|f|(0..p).all(|x|(x*x*x+f[2]*x*x+f[1]*x+f[0])%p!=0))?;
+    let g=(2..v).find(|&g|{
+        let mut x=g;for _ in 1..v-1{if x==1{return false;}x=mul(x,g,p,f);}x==1
+    })?;
+    let mut out=Vec::new();let mut x=1;
+    for i in 0..m{
+        let tr=add(add(x,pow(x,p,p,f),p),pow(x,p*p,p,f),p);
+        if tr==0{out.push(i);}x=mul(x,g,p,f);
+    }
+    Some(out)
+}
+pub fn arc_counts(s:&[usize],m:usize,r:usize)->Vec<usize>{
+    assert!(m>0&&r<=m&&s.iter().all(|&x|x<m));
+    let mut b=vec![0usize;m];for &x in s{b[x]+=1;}
+    let mut n=b[..r].iter().sum::<usize>();let mut out=Vec::with_capacity(m);
+    for t in 0..m{out.push(n);n+=b[(t+r)%m];n-=b[t];}out
+}
+#[cfg(test)]
+mod tests{
+    use super::*;
+    #[test]
+    fn field_perfect_differences(){
+        for p in [2,3,5,7,11]{
+            let m=p*p+p+1;let s=singer(p).unwrap();assert_eq!(s.len(),p+1);
+            let mut d=vec![0;m];
+            for &x in &s{for &y in &s{if x!=y{d[(x+m-y)%m]+=1;}}}
+            assert_eq!(d[0],0);assert!(d[1..].iter().all(|&n|n==1));
+        }
+        assert!(singer(4).is_none());
+    }
+    #[test]
+    fn all_arc_moments_and_deficit(){
+        for p in [2,3,5,7]{
+            let m=p*p+p+1;let k=p+1;let s=singer(p).unwrap();
+            let (mi,ki)=(m as i128,k as i128);
+            for a in 1..m{if gcd(a,m)!=1{continue;}
+                let z:Vec<_>=s.iter().map(|&x|a*x%m).collect();
+                for r in 0..=m{
+                    let xs=arc_counts(&z,m,r);let ri=r as i128;
+                    assert_eq!(xs.iter().sum::<usize>(),k*r);
+                    let mut ss=0i128;
+                    for (t,&x) in xs.iter().enumerate(){
+                        assert_eq!(x,z.iter().filter(|&&y|(y+m-t)%m<r).count());
+                        let delta=ki*ri-mi*x as i128;ss+=delta*delta;
+                        if delta<=0{continue;}
+                        assert!(4*delta.pow(3)<=27*ri*mi.pow(3));
+                        let h=(delta/(3*ki)) as usize;
+                        let ys=arc_counts(&z,m,r-h);
+                        for j in 0..=h{assert!(ys[(t+j)%m]<=x);}
+                        let ds=delta-ki*h as i128;
+                        assert!(ds>=0);
+                        assert!((h as i128+1)*ds*ds<=mi*(ki-1)*(r-h) as i128*(m-r+h) as i128);
+                    }
+                    assert_eq!(ss,mi*(ki-1)*ri*(mi-ri));
+                }
+            }
+        }
+    }
+    #[test]
+    fn arc_edges(){
+        assert_eq!(arc_counts(&[0,2],4,0),vec![0;4]);
+        assert_eq!(arc_counts(&[0,2],4,4),vec![2;4]);
+        assert_eq!(arc_counts(&[0,2],4,1),vec![1,0,1,0]);
+    }
+}

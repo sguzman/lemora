@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Derived deterministic Singer omitted-arc deficit delta³<=27R/4 via nested-arc variance; if gap g=k-sqrt(N)>>sqrt(k), no cut/unit multiplier of that order attains sqrt(N)-o(g). Restricted barrier only. See problems/erdos-30/SINGER_ARCS.md. New exact Rust field and arc diagnostics, 3 scalar Lean lemmas and CI pending. Next verify, audit upper smoothing/exponent barriers and alternatives beyond perfect difference trimming. No novelty or prize solution; prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. #708, Shallit #4, #552, #241, #1191(i) parked. #1191 Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed. Closure: problems/erdos-1191/CLOSURE.md. #30 exact two-sided target h(N)=sqrt(N)+O_epsilon(N^epsilon) for all epsilon>0. October/November 2026 coefficient updates (not fully proof-audited) and Singer arc moments recorded in problems/erdos-30/RESEARCH.md. Next implement exact Singer arc controls and assess rare sparse arcs, then audit upper smoothing restrictions and alternative mechanisms for exponent progress. No prize solution, novelty claim or external submission. Prior state historical.
 
 ---
