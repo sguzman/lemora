@@ -189,3 +189,7 @@ First CI 46096625727 failed with Rust E0689 (ambiguous integer type in saturated
 ## #708 adaptive assembly — 2026-11-28 UTC
 
 Read Chen common construction, k-split and hinge duality. Derived sorted capacity criterion floor(M/f_i)>=r+i and gcd reduction. Explicit 11-element example M=60 with 25 atoms satisfies 22-bin adaptive certificate while uniform threshold counts 25. Independent integer calculation passed. Two Rust tests added; CI pending. Next verify and investigate partition/Hall conditions beyond this finite example. No novel theorem or complete prize solution claimed.
+
+## #708 conflict-graph assembly — 2026-11-28 UTC
+
+Seven prior Rust tests passed in run 46096784644. Derived coprime-overlap list-coloring criterion and exact reverse peeling characterization of the sufficient ordering condition; strict 12-input example M=60 with 24 bins passes conflict but fails global distinctness capacity. Three regressions added, CI pending. Next derive useful bin partitions/no-core conditions and test limitations; not a complete conjecture proof or novelty claim.

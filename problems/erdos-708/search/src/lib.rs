@@ -300,3 +300,95 @@ mod assembly_tests{
         }
     }
 }
+
+fn gcd(mut a:usize,mut b:usize)->usize {
+    while b!=0 {let r=a%b;a=b;b=r;} a
+}
+
+/// Reverse degree peeling of the prime-support conflict graph.
+/// None means this sufficient ordering criterion fails, not that a cover fails.
+/// Returned order works for every shift. O(s^2) time and O(s) auxiliary memory.
+pub fn conflict_order(m:usize,bins:&[usize])->Result<Option<Vec<usize>>,Error>{
+    if m==0 || bins.iter().any(|&f|f<2||f>m){return Err(Error::InvalidInput);}
+    let s=bins.len();
+    let mut degree=vec![0usize;s];
+    for i in 0..s{for j in 0..i{if gcd(bins[i],bins[j])>1{
+        degree[i]+=1;degree[j]+=1;
+    }}}
+    let mut live=vec![true;s];let mut order=Vec::with_capacity(s);
+    for _ in 0..s{
+        let Some(i)=(0..s).find(|&i|live[i]&&degree[i]<m/bins[i]) else{return Ok(None)};
+        live[i]=false;order.push(i);
+        for j in 0..s{if live[j]&&gcd(bins[i],bins[j])>1{degree[j]-=1;}}
+    }
+    order.reverse();Ok(Some(order))
+}
+
+/// Assign bins in a certified conflict order; coprime bins may share positions.
+pub fn conflict_assign(m:usize,start:usize,bins:&[usize],order:&[usize])
+    ->Result<Vec<usize>,Error>{
+    if m==0||bins.iter().any(|&f|f<2||f>m)||order.len()!=bins.len()||
+        order.iter().any(|&i|i>=bins.len())||
+        order.iter().collect::<BTreeSet<_>>().len()!=bins.len(){return Err(Error::InvalidInput);}
+    start.checked_add(m).ok_or(Error::Overflow)?;
+    let mut positions=vec![0;bins.len()];
+    for (k,&i) in order.iter().enumerate(){
+        let j=(1..=m).find(|&j|(start+j)%bins[i]==0&&
+            order[..k].iter().all(|&l|positions[l]!=j||gcd(bins[i],bins[l])==1))
+            .ok_or(Error::Infeasible)?;
+        positions[i]=j;
+    }
+    Ok(positions)
+}
+
+#[cfg(test)]
+mod conflict_tests{
+    use super::*;
+    #[test]
+    fn conflict_certificate_strict_example(){
+        let a=[6,10,12,14,15,18,20,21,30,42,55,60];
+        let pairs=[[2,3],[2,5],[4,3],[2,7],[3,5],[2,9],[4,5],[3,7],[6,5],[6,7],[5,11],[12,5]];
+        for (&x,b) in a.iter().zip(pairs){assert_eq!(x,b[0]*b[1]);}
+        let bins:Vec<_>=pairs.into_iter().flatten().collect();
+        let inst=Instance::new(&a).unwrap();
+        assert!(!ordered_bin_bound(60,0,&bins).unwrap());
+        let order=conflict_order(60,&bins).unwrap().unwrap();
+        for l in 0..=500{
+            let positions=conflict_assign(60,l,&bins,&order).unwrap();
+            for i in 0..bins.len(){for j in 0..i{
+                if positions[i]==positions[j]{assert_eq!(gcd(bins[i],bins[j]),1);}
+            }}
+            let selected=positions.into_iter().collect::<BTreeSet<_>>();
+            assert!(selected.len()<=2*a.len());
+            for &(p,d) in &inst.demands{
+                assert!(selected.iter().map(|&j|valuation(l+j,p)).sum::<usize>()>=d);
+            }
+        }
+    }
+    #[test]
+    fn obstruction_and_validation(){
+        assert_eq!(conflict_order(10,&[6,6]).unwrap(),None);
+        assert!(conflict_order(10,&[6,7]).unwrap().is_some());
+        assert_eq!(conflict_order(10,&[11]),Err(Error::InvalidInput));
+        assert_eq!(conflict_assign(10,0,&[6,7],&[0,0]),Err(Error::InvalidInput));
+        assert_eq!(conflict_assign(10,usize::MAX,&[6],&[0]),Err(Error::Overflow));
+    }
+    #[test]
+    fn reverse_peeling_matches_exhaustive_orders(){
+        fn exists(m:usize,b:&[usize],used:&mut Vec<usize>)->bool{
+            if used.len()==b.len(){return true;}
+            for i in 0..b.len(){
+                if !used.contains(&i)&&used.iter().filter(|&&j|gcd(b[i],b[j])>1).count()<m/b[i]{
+                    used.push(i);if exists(m,b,used){return true;}used.pop();
+                }
+            }
+            false
+        }
+        for m in 2..=9{
+            for i in 2..=m{for j in 2..=m{for k in 2..=m{for l in 2..=m{
+                let b=[i,j,k,l];
+                assert_eq!(conflict_order(m,&b).unwrap().is_some(),exists(m,&b,&mut vec![]));
+            }}}}
+        }
+    }
+}
