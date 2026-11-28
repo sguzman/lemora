@@ -127,3 +127,7 @@ Constructed a 23-state regular inductive certificate for the F3 recurrence, rigo
 ## 2026-11-28 UTC — W2-AF review
 
 Derived exact infinite head recurrence and recursive side obligations for F1/F5, with 70 finite identity checks. Code c18b63eea27ad8c618761301b3e377a494dc10f8 plus index correction dd832e5df1d8dbd83c1cdc3aa24ff64f46af074b. Not yet a permanent protection result; do not dispatch as such. Rust execution, Lean formalization, novelty and official submission eligibility unverified. Retain as internal frontier research pending contextual proof.
+
+## 2026-11-28 UTC — W2-AG review
+
+Priority scoped result: exact head-observation characterization of permanent protection via parallel factorization, plus analytical resolution of five remaining frontier candidates. All markings through twelve leaves classified, with F3 previously proved outside B. Code 507824fd47a9ca4f75cc12d7fa74f3cc974c53af; proof and independent finite controls in SYMBOLIC_CERTIFICATION.md. This general characterization is not a terminating decision procedure or full Wolfram prize solution; external prior art (especially head standardization and observation semantics) and novelty require review. Rust execution, Lean formalization and official matched target/lease/checker/submission/credit unverified. Prioritize with W2-AD/AE for local Codex review and eligible scoped submission under official protocol; no actual dispatch claim.
