@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-27",
-  "active": "Erdos1052.erdos_1052",
+  "as_of": "2026-11-28",
+  "active": "Erdos32.erdos_32",
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -166,15 +166,18 @@
         "score": 65,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Multiplicative divisor sums, prime-power constraints, valuation bounds",
       "caveat": "Finiteness question: enumeration alone cannot settle it.",
       "source": "https://lefttosolve.com/p/Erdos1052.erdos_1052",
       "original": "https://www.erdosproblems.com/1052",
       "checked": "2026-11-27",
-      "phase": "preliminary-screening",
+      "phase": "sustained-research",
       "activated": "2026-11-27",
-      "evidence": "problems/erdos-1052/RESEARCH.md"
+      "evidence": "problems/erdos-1052/CAMPAIGN_REVIEW.md",
+      "parked": "2026-11-28",
+      "reason": "No credible uniform-bound route; reconstruction and basin constraints retained, relaxed constraints unbounded; final mathematical and manuscript CI passed.",
+      "revisit": "Realizability obstruction for exceptional basins or uniform exceptional-component bound; relevant new literature."
     },
     {
       "rank": 7,
@@ -198,7 +201,10 @@
       "caveat": "No separate documented reward confirmed; reassess eligibility before activation.",
       "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii",
       "original": "https://www.erdosproblems.com/470",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "phase": "eligibility-deferred",
+      "reason": "No separate documented prize; conditional infinitude known. Retain candidate, defer in prize-priority execution.",
+      "evidence": "problems/erdos-32/RESEARCH.md"
     },
     {
       "rank": 8,
@@ -209,19 +215,23 @@
         "currency": "USD",
         "amount": 50,
         "group": "erdos-32",
-        "status": "advertised_not_guaranteed"
+        "status": "claimed_resolution_pending_audit",
+        "condition": "Reported $50 offer concerns O(log N), not weaker target; October 2026 preprint claims disproof."
       },
       "difficulty": {
         "source": "lefttosolve",
         "score": 69,
         "max": 100
       },
-      "status": "queued",
+      "status": "active",
       "approach": "Covering constructions, sieves, asymptotic estimates",
-      "caveat": "Finite experiments cannot prove the asymptotic target.",
+      "caveat": "October 2026 preprint claims negative O(log N) prize variant; weaker little-o(log^2 N) distinct, no verified separate offer.",
       "source": "https://lefttosolve.com/p/Erdos32.erdos_32",
       "original": "https://www.erdosproblems.com/32",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "phase": "eligibility-frontier-audit",
+      "activated": "2026-11-28",
+      "evidence": "problems/erdos-32/RESEARCH.md"
     },
     {
       "rank": 9,
