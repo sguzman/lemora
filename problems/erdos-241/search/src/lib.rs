@@ -246,3 +246,54 @@ mod block_tests{
         assert_eq!(block_packing_feasible(&[2],1),Err(Error::InvalidInput));
     }
 }
+
+#[cfg(test)]
+mod translated_lift_tests{
+    use super::*;
+    fn b2(a:&[i64])->bool{
+        let mut seen=BTreeSet::new();
+        for (i,&x) in a.iter().enumerate(){for &y in &a[i..]{
+            if !seen.insert(x+y){return false;}
+        }}
+        true
+    }
+    #[test]
+    fn all_small_translated_fiber_pairs(){
+        let mut checked=0;
+        for h in 2..=5usize{
+            for a in 0..h{for b in 0..h{
+                for x in 0..1usize<<h{for y in 0..1usize<<h{
+                    let mut set:Vec<_>=(0..h).filter(|&i|x>>i&1!=0)
+                        .map(|i|(1+(i+a)%h) as i64).collect();
+                    set.extend((0..h).filter(|&i|y>>i&1!=0)
+                        .map(|i|(1+h+(i+b)%h) as i64));
+                    set.sort_unstable();
+                    if b2(&set){
+                        assert!((x&y).count_ones()<=2);
+                        assert!(set.len()<=h+2);
+                        let k=set.len();
+                        assert!(k*k<=h*(k+4));
+                    }
+                    checked+=1;
+                }}
+            }}
+        }
+        assert_eq!(checked,30336);
+    }
+    #[test]
+    fn translated_modular_b3_full_copies_fail(){
+        // {0,1,4} is B3 mod 26: its ten multiset triple sums are distinct.
+        let s=[0usize,1,4];let h=26usize;
+        let mut sums=BTreeSet::new();
+        for i in 0..3{for j in i..3{for k in j..3{
+            assert!(sums.insert((s[i]+s[j]+s[k])%h));
+        }}}
+        for a in 0..h{for b in 0..h{
+            let mut set:Vec<_>=s.iter().map(|&i|(1+(i+a)%h) as i64).collect();
+            set.extend(s.iter().map(|&i|(1+h+(i+b)%h) as i64));
+            set.sort_unstable();
+            assert!(!b2(&set));
+            assert_eq!(is_b3(&set,1000),Ok(false));
+        }}
+    }
+}

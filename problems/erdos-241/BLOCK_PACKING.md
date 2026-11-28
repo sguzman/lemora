@@ -35,3 +35,5 @@ For uniform block sizes k, (1) becomes k+k²(k-1)(b-1/2)<=3H-2, giving a direct 
 ## Verification and next steps
 
 Previous rational peak certificate Rust CI 46099956938 passed all four tests. Added exact block-packing filter with checked u128 arithmetic and exhaustive small-case validation using every B3 subset of [1,12], widths 1..12, checking actual signed-center injection, range, and count; plus explicit filter regression cases. Pending CI. Independent mathematical novelty unverified; no full literature claim. Next examine fixed-number outer blocks and finite-template lifting using finite fields, or alternative discrete constraints that might beat the known upper constant. If no credible asymptotic route emerges, consolidate auxiliary results and park.
+
+CI 46100075087 passed all six tests. Follow-up TRANSLATED_LIFTS.md addresses a fixed number of translated Bose–Chowla fibers, not requiring B3 outer indices.

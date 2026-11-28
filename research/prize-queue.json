@@ -124,14 +124,14 @@
       },
       "source": "https://www.erdosproblems.com/241",
       "formal_target": "FormalConjectures/ErdosProblems/241.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned repeated-multiset B3 target, Bose–Chowla lower 1, Green/White upper; Rechnitzer arXiv:2602.07292 rigorous 128-digit autoconvolution bound yields approx 1.51546117 via existing reduction. Hisatsuga–Miyazaki–Pohoata arXiv:2611.03609 ill-distribution restriction. Full proof audits pending. Signed triple packing recovers known Green bound via integer-width smoothing; weak-limit signed triple domination is a potential extra constraint. No improvement claimed. Residue-conditioned energy adds half the sum of nontrivial fourth powers of residue character masses; attaining true Green energy ceiling forces fixed-modulus equidistribution. No unconditional improvement. Explicit 64-bin rational competitor certifies pointwise signed convolution relaxation P<0.581, hence cannot alone improve upper coefficient below ~1.50991. Compactness criterion P=M iff energy minimizer satisfies global cap. Local signed packing yields K³<=6(1+eta)b²H/eta for b occupied width-H blocks and avg occupancy >=1+eta. Excludes positive density hierarchical B3 outer constructions with b->infinity and nontrivial average inner occupancy.",
+      "frontier": "Pinned repeated-multiset B3 target, Bose–Chowla lower 1, Green/White upper; Rechnitzer arXiv:2602.07292 rigorous 128-digit autoconvolution bound yields approx 1.51546117 via existing reduction. Hisatsuga–Miyazaki–Pohoata arXiv:2611.03609 ill-distribution restriction. Full proof audits pending. Signed triple packing recovers known Green bound via integer-width smoothing; weak-limit signed triple domination is a potential extra constraint. No improvement claimed. Residue-conditioned energy adds half the sum of nontrivial fourth powers of residue character masses; attaining true Green energy ceiling forces fixed-modulus equidistribution. No unconditional improvement. Explicit 64-bin rational competitor certifies pointwise signed convolution relaxation P<0.581, hence cannot alone improve upper coefficient below ~1.50991. Compactness criterion P=M iff energy minimizer satisfies global cap. Local signed packing yields K³<=6(1+eta)b²H/eta for b occupied width-H blocks and avg occupancy >=1+eta. Excludes positive density hierarchical B3 outer constructions with b->infinity and nontrivial average inner occupancy. Same modular template translated into distinct blocks: label overlap <=2 per pair, K<=q+b(b-1), K²<=q(K+2b(b-1)). No improvement over Bose–Chowla coefficient for fixed b with reserved width.",
       "references": [
         "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/241.lean"
       ],
       "first_pass": "Audit Green's combinatorial-to-autoconvolution reduction and White 2024; seek stronger inequalities using B3-specific structure or scalable constructions with constant >1. Finite search only to test mechanisms.",
       "priority_score": 22,
       "evidence": "problems/erdos-241/RESEARCH.md",
-      "phase": "hierarchical-construction-screening"
+      "phase": "translated-template-and-closure-audit"
     },
     {
       "rank": 5,

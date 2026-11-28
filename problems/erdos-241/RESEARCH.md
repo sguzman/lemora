@@ -27,3 +27,7 @@ Read Green Theorem 17 and White transfer explicitly; distinguish known combinato
 ## Local block packing
 
 [BLOCK_PACKING.md](BLOCK_PACKING.md): cross-block cancellation yields exact local bound k_i+k_i T-k_i²(k_i-1)/2<=3H-2. For mean occupancy >=1+eta, K³<=6(1+eta)b²H/eta. Thus hierarchical B3 outer index constructions with unbounded b and mean inner occupancy bounded away from one have normalized density tending to zero. Restricted barrier only. Four Rust tests passed; new block filters pending. Next fixed outer block or other constructions, then reassess.
+
+## Translated template lifts
+
+[TRANSLATED_LIFTS.md](TRANSLATED_LIFTS.md): B2 alone forces at most two common labels between any two translated copies in disjoint integer blocks; K<=q+b(b-1) and K²<=q(K+2b(b-1)). No coefficient gain for fixed b over a common Bose–Chowla template with full reserved width; does not cover genuinely different field directions or other encodings. Six Rust tests passed, two more pending. Next alternative algebraic construction screen and consolidation.
