@@ -278,3 +278,25 @@ derive that profile for arbitrary unitary-perfect numbers, bound `a`, or
 prove finiteness; no novelty or independent-review claim is made. Next, use
 the canonical basin and its odd successor valuations to study the remaining
 odd-`a` profile structurally rather than by bounded enumeration.
+
+## Root quotient fixes the exponent modulo six
+
+Under the same exact two-exception profile, the 3-adic balance theorem gives
+`v₃(2^a+1)=1` and places every residual component base in the class 1 modulo
+3. The stronger residue follows from the root support: every prime divisor
+of `q=(2^a+1)/3` lies in the residual set, and the incoming-valuation budget
+makes `q` squarefree. Thus `q` is the product of distinct residual primes
+and `q ≡ 1 (mod 3)`. Consequently `2^a+1=3q ≡ 3 (mod 9)`. Since powers of
+2 have period six modulo 9 and `a` is odd, the only possible exponent class
+is `a ≡ 1 (mod 6)`.
+
+Lean now composes the canonical residual partition, root-prime support,
+squarefreeness and product residue in
+`exponent_eq_one_mod_six_of_two_exception_profile`. The supporting period
+identity is `two_pow_six_mul_add_mod_nine`. The exact assumptions remain the
+two-exception exponent profile and the global product identity; this does
+not bound `a` or establish finiteness. The pinned Nix Lean compile passed;
+the new declarations use only `propext`, `Classical.choice`, and
+`Quot.sound`, with no `sorryAx`. Next use `a ≡ 1 (mod 6)` together with the
+even-divisor budget to constrain possible successor valuations without
+enumerating seeds.

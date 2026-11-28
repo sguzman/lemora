@@ -2031,6 +2031,123 @@ theorem odd_basin_card_bound_of_two_exception_profile_canonical
     s e a ((2^a+1)/3) ha haOdd hquotient h2mem h3mem hprime h2exp
     h3exp hsimple hidentity
 
+/-- The powers of two modulo nine have period six, expressed in a form
+useful for an exponent split. -/
+theorem two_pow_six_mul_add_mod_nine (k r : ℕ) :
+    2^(6*k+r) % 9 = 2^r % 9 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      have hexp : 6*(k+1)+r = (6*k+r)+6 := by omega
+      rw [hexp, Nat.pow_add, Nat.mul_mod]
+      rw [ih]
+      norm_num
+
+/-- In the exact two-exception profile, the root quotient is a product of
+residual primes, each 1 modulo 3. Its residue forces `a = 1 mod 6`, not
+merely the weaker exclusion `a ≠ 3 mod 6` obtained from the 3-adic valuation
+alone. -/
+theorem exponent_eq_one_mod_six_of_two_exception_profile
+    (s : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
+    (ha : 3 ≤ a) (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2)
+    (hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    a % 6 = 1 := by
+  let basin := s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+  have h5mem : 5 ∈ s :=
+    five_mem_of_two_exception_profile s e h3mem h3exp hprime hidentity
+  have h5exp : e 5 = 1 := by
+    rcases hsimple 5 h5mem with h2 | h3 | h5
+    · norm_num at h2
+    · norm_num at h3
+    · exact h5
+  have hbasinSubset : basin ⊆ s := by
+    intro p hp
+    exact (Finset.mem_filter.mp hp).1
+  have hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5 := by
+    intro p hp
+    exact (Finset.mem_filter.mp hp).2
+  have hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin := by
+    intro p hp
+    by_cases hp2 : p = 2
+    · exact Or.inl hp2
+    · by_cases hp3 : p = 3
+      · exact Or.inr (Or.inl hp3)
+      · by_cases hp5 : p = 5
+        · exact Or.inr (Or.inr (Or.inl hp5))
+        · exact Or.inr (Or.inr (Or.inr
+            (Finset.mem_filter.mpr ⟨hp, ⟨hp2, hp3, hp5⟩⟩)))
+  have hbasinExp : ∀ p ∈ basin, e p = 1 := by
+    intro p hp
+    rcases hsimple p (hbasinSubset hp) with h2 | h3 | h1
+    · exact False.elim ((hdisjoint p hp).1 h2)
+    · exact False.elim ((hdisjoint p hp).2.1 h3)
+    · exact h1
+  have hbasinMod3 : ∀ p ∈ basin, p % 3 = 1 := by
+    intro p hp
+    exact (odd_basin_three_adic_profile_of_component_partition
+      s basin e a haOdd h2mem h3mem h5mem hpartition hbasinSubset hdisjoint
+      hprime h2exp h3exp h5exp hbasinExp hidentity).2 p hp
+  have hrootDiv : 3 ∣ 2^a+1 := by
+    have hpowMod : 2^a % 3 = 2 := by
+      rw [two_pow_mod_three]
+      simp [haOdd]
+    have hrootMod : (2^a+1) % 3 = 0 := by
+      rw [Nat.add_mod, hpowMod]
+    exact Nat.dvd_of_mod_eq_zero hrootMod
+  have hquotient : 3*((2^a+1)/3) = 2^a+1 :=
+    Nat.mul_div_cancel' hrootDiv
+  have hqNe : (2^a+1)/3 ≠ 0 := by
+    have hrootPos : 0 < 2^a+1 := by positivity
+    intro hqZero
+    rw [hqZero] at hquotient
+    omega
+  have hrootSupport := odd_root_quotient_prime_factors_in_residual_basin
+    s basin e a ((2^a+1)/3) hquotient haOdd h2mem h3mem h5mem
+    hpartition hbasinSubset hdisjoint hprime h2exp h3exp h5exp hbasinExp
+    hidentity
+  have hrootSquarefree := odd_root_quotient_squarefree_of_component_partition
+    s basin e a ((2^a+1)/3) hquotient haOdd h2mem h3mem h5mem
+    hpartition hbasinSubset hdisjoint hprime h2exp h3exp h5exp hbasinExp
+    hidentity
+  have hrootProd := prod_primeFactors_eq_self_of_squarefree hqNe hrootSquarefree
+  have hquotientMod3 : ((2^a+1)/3) % 3 = 1 := by
+    have hprodMod := finset_prod_mod_three_one
+      ((2^a+1)/3).primeFactors (by
+        intro p hp
+        exact hbasinMod3 p (hrootSupport hp))
+    rw [hrootProd] at hprodMod
+    exact hprodMod
+  have hqForm : (2^a+1)/3 = 3*((2^a+1)/3/3)+1 := by
+    have hmoddiv := Nat.mod_add_div ((2^a+1)/3) 3
+    rw [hquotientMod3] at hmoddiv
+    omega
+  have hrootMod9 : (2^a+1) % 9 = 3 := by
+    rw [← hquotient, hqForm]
+    omega
+  have hpowMod9 : 2^a % 9 = 2^(a%6) % 9 := by
+    have haDecomp : a = 6*(a/6) + a%6 := by omega
+    calc
+      2^a % 9 = 2^(6*(a/6)+a%6) % 9 :=
+        congrArg (fun n => 2^n % 9) haDecomp
+      _ = 2^(a%6) % 9 :=
+        two_pow_six_mul_add_mod_nine (a/6) (a%6)
+  have hrootMod9' : ((2^a % 9)+1) % 9 = 3 := by
+    simpa [Nat.add_mod] using hrootMod9
+  have haRemLt : a%6 < 6 := Nat.mod_lt _ (by norm_num)
+  have haRemOdd : a%6 = 1 ∨ a%6 = 3 ∨ a%6 = 5 := by
+    omega
+  rcases haRemOdd with h1 | h3 | h5
+  · exact h1
+  · rw [hpowMod9, h3] at hrootMod9'
+    norm_num at hrootMod9'
+  · rw [hpowMod9, h5] at hrootMod9'
+    norm_num at hrootMod9'
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
@@ -2081,4 +2198,6 @@ theorem odd_basin_card_bound_of_two_exception_profile_canonical
 #print axioms nat_two_adic_factorization
 #print axioms odd_basin_card_bound_of_two_exception_profile_with_quotient
 #print axioms odd_basin_card_bound_of_two_exception_profile_canonical
+#print axioms two_pow_six_mul_add_mod_nine
+#print axioms exponent_eq_one_mod_six_of_two_exception_profile
 end Lemora.Erdos1052

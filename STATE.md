@@ -25,6 +25,23 @@ and Bootstrap run [46198735665](https://github.com/sguzman/lemora/actions/runs/4
 all completed successfully. The separate untracked
 `problems/erdos-1052/search/target/` artifact remains preserved.
 
+## #1052 root quotient residue milestone — 2026-11-28
+
+Under the exact two-exception exponent profile, the canonical odd root
+quotient `q=(2^a+1)/3` is squarefree and supported on residual primes that are
+all 1 modulo 3. Hence `q≡1 mod 3`, so `2^a+1≡3 mod 9`; periodicity of powers
+of 2 modulo 9 then forces `a≡1 mod 6`. The complete argument is formalized in
+`exponent_eq_one_mod_six_of_two_exception_profile`, with
+`two_pow_six_mul_add_mod_nine` for the period calculation. The pinned local
+Lean compile passed; the new declarations use only standard axioms and no
+`sorryAx`. This remains conditional on the unproved two-exception profile
+and gives no bound on `a` or finiteness. Live LTS recheck at 23:21 UTC again
+found no pending submissions and no author PR; the profile still shows one
+problem taken and no checked proof. The new result remains ineligible as a
+proof/reduction, so no external action was taken. Next combine `a≡1 mod 6`
+with the exact successor valuation budget to seek an `a`-independent
+restriction, without bounded seed enumeration.
+
 ## Current Left to Solve audit — 2026-11-28 20:40–20:43 UTC
 
 This refresh supersedes the older delivery snapshots below. GitHub CLI is

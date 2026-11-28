@@ -328,3 +328,20 @@ assumed profile. Novelty and independent review remain outstanding. Next,
 investigate whether the exact identity can rule out or constrain the remaining
 odd-`a` profile itself, beginning with the forced residue classes in
 `2^a+1` and their successor closure; avoid another bounded seed search.
+
+## The root quotient forces `a = 1 mod 6`
+
+For the exact two-exception profile, the prime factors of
+`q=(2^a+1)/3` all lie in the canonical residual basin. Incoming-valuation
+balance makes `q` squarefree, and the 3-adic profile puts each residual prime
+in the class 1 modulo 3. Therefore `q ≡ 1 (mod 3)`, so
+`2^a+1 = 3q ≡ 3 (mod 9)`. The period of powers of two modulo 9 is six;
+among odd exponent residues, only `a ≡ 1 (mod 6)` gives this root residue.
+
+`exponent_eq_one_mod_six_of_two_exception_profile` now formalizes this chain
+from the exact product identity, without a separate partition or quotient
+factorization hypothesis. It is conditional on the same explicit exponent
+profile and does not bound `a`. The pinned Nix Lean compile passed; both new
+declarations use only `propext`, `Classical.choice`, and `Quot.sound`, with no
+`sorryAx`. The next question is whether this exponent class combines with
+successor valuation budgets to force an `a`-independent restriction.

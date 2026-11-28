@@ -325,6 +325,25 @@ two-exception profile itself; it does not derive that profile for arbitrary
 unitary-perfect numbers, bound $a$, or prove finiteness. The profile's
 novelty and independent review are unresolved.
 
+The same hypotheses fix the exponent modulo six. Write
+\[
+  q=\frac{2^a+1}{3}.
+\]
+The 3-adic balance gives $v_3(2^a+1)=1$ and places every residual prime
+base in the class $1\pmod 3$. Every prime factor of $q$ is one of those
+residual bases, and the incoming-valuation budget makes $q$ squarefree.
+Consequently $q$ is the product of distinct primes congruent to $1\pmod 3$,
+so $q\equiv1\pmod3$ and
+\[
+  2^a+1=3q\equiv3\pmod9.
+\]
+The powers of $2$ modulo $9$ have period six. Since $a$ is odd, this forces
+$a\equiv1\pmod6$. Lean formalizes the period reduction and the complete
+profile-to-residue argument in
+\texttt{exponent\_eq\_one\_mod\_six\_of\_two\_exception\_profile}.
+This remains conditional on the two-exception profile and gives no uniform
+bound on $a$.
+
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known
 example reconstruction and compressed basin checks, and fourteen
