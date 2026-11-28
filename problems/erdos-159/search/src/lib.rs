@@ -114,4 +114,68 @@ mod tests {
         assert!(!c4_by_walk(&triangle));
         assert_eq!(alpha(&triangle,7),1);
     }
+
+    #[test]
+    fn maximum_independent_exchange_controls() {
+        for n in 1usize..=6 {
+            let all=(1u64<<n)-1;
+            for mask in 0..(1u64<<(n*(n-1)/2)) {
+                let a=graph(n,mask);
+                if c4_by_codegree(&a) {continue;}
+                let k=alpha(&a,all);
+                for i in 1..=all {
+                    if i.count_ones()!=k || alpha(&a,i)!=k {continue;}
+                    for r in 1..=k {
+                        let mut b=0u64;
+                        for v in 0..n {
+                            if i&(1<<v)==0 && (a[v]&i).count_ones()==r {b|=1<<v;}
+                        }
+                        let m=b.count_ones();
+                        let mut e0=0u32;
+                        let mut e1=0u32;
+                        for v in 0..n {
+                            if b&(1<<v)==0 {continue;}
+                            assert!((a[v]&b).count_ones()*r<=k);
+                            for u in v+1..n {
+                                if b&(1<<u)==0 || !adjacent(&a,v,u) {continue;}
+                                match (a[v]&a[u]&i).count_ones() {
+                                    0=>e0+=1,
+                                    1=>e1+=1,
+                                    _=>panic!("multiple shared I-neighbors"),
+                                }
+                            }
+                        }
+                        assert!(2*e1<=r*m);
+                        assert!(2*r*(e0+e1)<=k*m);
+                        if r==1 {assert!(m<=2*k);}
+                        if r==2 {assert!(m*m<=4*k*k*k);}
+                        let mut sub=i;
+                        let mut sum_w=0u32;
+                        let mut sum_e=0u32;
+                        let mut sum_s=0u32;
+                        loop {
+                            let mut w=0u64;
+                            for v in 0..n {
+                                if b&(1<<v)!=0 && a[v]&i&!sub==0 {w|=1<<v;}
+                            }
+                            let edges=(0..n).filter(|&v|w&(1<<v)!=0)
+                                .map(|v|(a[v]&w).count_ones()).sum::<u32>()/2;
+                            assert!(alpha(&a,w)<=sub.count_ones());
+                            assert!(w.count_ones()<=sub.count_ones()+edges);
+                            sum_w+=w.count_ones();sum_e+=edges;sum_s+=sub.count_ones();
+                            if sub==0 {break;}
+                            sub=(sub-1)&i;
+                        }
+                        assert_eq!(sum_w,m*(1u32<<(k-r)));
+                        let mut expected_edges=0;
+                        if e0>0 {assert!(k>=2*r);expected_edges+=e0*(1u32<<(k-2*r));}
+                        if e1>0 {assert!(k+1>=2*r);expected_edges+=e1*(1u32<<(k+1-2*r));}
+                        assert_eq!(sum_e,expected_edges);
+                        assert_eq!(sum_s,k*(1u32<<(k-1)));
+                        assert!(sum_w<=sum_e+sum_s);
+                    }
+                }
+            }
+        }
+    }
 }

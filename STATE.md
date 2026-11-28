@@ -66,3 +66,7 @@ Pinned target and original reward polarity aligned. Live target inaccessible; or
 ## #159 structural checkpoint — 2026-11-28 UTC
 
 Derived classical logarithmic upper bound using the published sparse-neighborhood coloring theorem (not a reconstruction of original unpublished proof). Recorded neighborhood union lemma and its square-root barrier. Added dependency-free Rust exhaustive controls through six vertices and two Lean candidate lemmas, with path-scoped CI. Verification pending. Next: inspect #159 CI, repair any failures, investigate coordinated choices across neighborhoods / incidence geometry. See problems/erdos-159/STRUCTURAL_CONTROLS.md. No original asymptotic bound.
+
+## #159 multiplicity exchange — 2026-11-28 UTC
+
+Rust initial CI 46091971008 verifier job 140814721043 passed 2 tests on 33867 graphs (8597 C4-free). Lean pending at start. Derived informal restricted exchange estimate m_r=O_r(k^(2-1/r)), especially m_2<=2k^(3/2), for vertices with exactly r neighbors in a maximum independent set. See EXCHANGE_MULTIPLICITY.md; new exact expectation controls committed, CI pending. No uniform bound on increasing multiplicity or novelty claim. Next verify both CI runs, investigate mixed-class exchange and high-multiplicity barrier.
