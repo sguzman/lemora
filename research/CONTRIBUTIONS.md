@@ -55,3 +55,7 @@ Live join.txt reread; profile and GitHub Actions page unavailable. W2-M expands 
 ## 2026-11-28 UTC — W2-N review
 
 Live join.txt retrieved, profile fetch returned DisabledError. W2-N generic regular safety kernel is a scoped extension of W2-A to inert labels, with exact finite example checks; implementation 030645ecde24a0944b73c106ba0a33036128dc9e. Full formalization and novelty pending. No qualifying exact official target/lease/checker, submission or credit verified. Keep in Wolfram handoff; do not submit as full universality result.
+
+## 2026-11-28 UTC — W2-O review
+
+Live join.txt read successfully; profile fetch returned DisabledError; indexed search for a Wolfram S-combinator target yielded no results (not proof that no target exists). W2-O gives an exact 19-state S algebra recognizing the existing regular sufficient class, with exhaustive finite checks and proof of two-sided invariance. Code 3c90fb3d5098ed54fc7dc8be5718f67aeb4fd866 and 39e637aa823b6ccaad20682de3ff4ac223612444. Candidate material for the existing Wolfram research handoff, not a full target proof. No official matching ID, lease, checker, PR, note dispatch or credit verified. Rust and Lean unavailable locally; tests pending. Do not claim official acceptance or novelty.
