@@ -111,3 +111,7 @@ Final manuscript CI 46092893378 and prior extension CI 46092805746 both succeede
 ## #86 odd-square checkpoint — 2026-11-28 UTC
 
 Updated frontier with Wang arXiv:2611.14906 (Nov 11), reported g(9)=1532 and asymptotically sharp odd-square construction; abstract inspected, full proof not audited. Added dependency-free exact cube/face verifier, gauge enumeration and signed-field controls, three Lean supporting candidates and scoped CI. Classical spectral bound documented in ODD_SQUARE_CONTROLS.md. Verification pending. Next check CI and derive even-square defect budget; no novel result or full solution.
+
+## #86 signed-field defect checkpoint — 2026-11-28 UTC
+
+Derived exact identity sum_x(2d(x)-n)^2=nv+8(F0+F4-F2opp), where F2opp counts opposite-two squares. For square-free graphs density <=1/2+(1/2)sqrt(1/n+(1-1/n)(p0-p2opp)); excess density epsilon forces positive empty-over-opposite defect gap. This is a restricted implication, not a proof the gap vanishes. Documented in SQUARE_DEFECTS.md; added exact Q3 mask regressions and scalar Lean candidate. Initial CI 46093144413 was still in progress when inspected; new CI pending. Next inspect both runs and test local constraints on the gap or relaxation barrier, then product constructions. No new asymptotic unrestricted result.

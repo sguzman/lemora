@@ -19,6 +19,15 @@ theorem spectral_density (m e v n : ℝ)
   rw [← he]
   exact h
 
+theorem defect_budget (n v m e f0 fo : ℝ)
+    (h : (4*m-2*e)^2 ≤ v*(n*v+8*(f0-fo)))
+    (hv : 0 ≤ v) (ho : 0 ≤ fo) :
+    (4*m-2*e)^2 ≤ v*(n*v+8*f0) := by
+  calc
+    (4*m-2*e)^2 ≤ v*(n*v+8*(f0-fo)) := h
+    _ ≤ v*(n*v+8*f0) := mul_le_mul_of_nonneg_left (by linarith) hv
+
+#print axioms defect_budget
 #print axioms face_budget
 #print axioms square_sign
 #print axioms spectral_density

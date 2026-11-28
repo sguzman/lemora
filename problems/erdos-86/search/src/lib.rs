@@ -125,4 +125,36 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn exact_square_defect_identity(){
+        let n=3;
+        let c=Cube::new(n);
+        let v=1usize<<n;
+        for mask in 0..1usize<<c.edges.len(){
+            let selected=(0..c.edges.len()).map(|e|mask&(1<<e)!=0).collect::<Vec<_>>();
+            let sign=selected.iter().map(|&b|if b {1}else{-1}).collect::<Vec<i64>>();
+            let f=c.counts(&selected);
+            let mut opposite=0i64;
+            for face in &c.faces {
+                let chosen=face.iter().filter(|&&e|selected[e]).copied().collect::<Vec<_>>();
+                if chosen.len()==2 {
+                    let (a,b)=c.edges[chosen[0]];
+                    let (x,y)=c.edges[chosen[1]];
+                    if a!=x && a!=y && b!=x && b!=y {opposite+=1;}
+                }
+            }
+            let field=c.apply(&sign,&vec![1;v]);
+            let m=mask.count_ones() as i64;
+            let sum=field.iter().sum::<i64>();
+            let norm=field.iter().map(|x|x*x).sum::<i64>();
+            assert_eq!(sum,4*m-2*c.edges.len() as i64);
+            assert_eq!(norm,(n*v) as i64+8*(f[0] as i64+f[4] as i64-opposite));
+            assert!(sum*sum<=v as i64*norm);
+            assert_eq!((f[0]+f[2]+f[4])%2,0);
+            if f[4]==0 {
+                assert!(sum*sum<=v as i64*((n*v) as i64+8*f[0] as i64));
+            }
+        }
+    }
 }
