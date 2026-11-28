@@ -380,4 +380,42 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn quadratic_isotropic_grid_controls() {
+        for p in [3u32,5] {
+            for n in [3u32,4] {
+                let q=p.pow(n);
+                let digits=|mut x:u32| -> Vec<u32> {
+                    (0..n).map(|_|{let d=x%p;x/=p;d}).collect()
+                };
+                let vecs=(0..q).map(digits).collect::<Vec<_>>();
+                // Every diagonal scalar form, including degenerate forms.
+                for coeff in &vecs {
+                    let value=|x:&[u32]| coeff.iter().zip(x)
+                        .map(|(a,b)|a*b*b).sum::<u32>()%p;
+                    let u=vecs.iter().skip(1).find(|u|value(u)==0)
+                        .expect("isotropic vector in dimension >=3");
+                    for t in 0..p {
+                        let x=u.iter().map(|x|t*x%p).collect::<Vec<_>>();
+                        assert_eq!(value(&x),0);
+                    }
+                }
+                // Q(x)=(sum x_i^2,0,...,0); ell selects first coordinate.
+                // One line suffices in dimensions 3 and 4.
+                let u=vecs.iter().skip(1)
+                    .find(|x|x.iter().map(|a|a*a).sum::<u32>()%p==0).unwrap();
+                for t in 0..p {for s in 0..p {
+                    let v=u.iter().map(|x|(t+s)*x%p).collect::<Vec<_>>();
+                    assert_eq!(v.iter().map(|x|x*x).sum::<u32>()%p,0);
+                }}
+                // T={1,...,(p-1)/2}: exact certificate for every y+w.
+                for y in 1..=(p-1)/2 {for w in 1..=(p-1)/2 {
+                    assert_ne!((y+w)%p,0);
+                }}
+                let size=p*(q/p)*((p-1)/2);
+                assert!(81u128*(size as u128).pow(4)>=(q as u128).pow(5));
+            }
+        }
+    }
 }

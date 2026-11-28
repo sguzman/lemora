@@ -82,3 +82,7 @@ Mixed Rust job 140815576433 (46092241619) succeeded by job status; Lean reruns s
 ## #159 construction route — 2026-11-28 UTC
 
 Rust run 46092351413 verifier job 140815929649 passed 7 tests; ER_2, ER_3, ER_5 exact alpha 3,5,10 with 9,23,235 nodes. Run 46092118171 both jobs passed. Later Lean reruns pending when last inspected. CONSTRUCTION_BARRIERS.md audits Wigderson's corrected parabola graph proposal (known Tait grid obstruction), records exact planar-function matrix-square identity, spectral ceiling and a fixed integer polynomial grid obstruction. No universal improvement or novelty claim. Next investigate nonquadratic/variable-degree possibilities or structural upper-bound route, then consolidate manuscript and campaign review. No redundant finite sweeps.
+
+## #159 quadratic-map obstruction — 2026-11-28 UTC
+
+Derived informal uniform alpha>=b*N^(5/8) for full sum graphs of arbitrary affine quadratic maps over odd-characteristic finite fields, including DO planar functions. Uses scalar quadratic form totally isotropic subspace, special n=2 and prime-field cases. Does not cover induced subgraphs or nonquadratic maps; no full #159 solution or novelty claim. QUADRATIC_OBSTRUCTION.md records proof and limited prior-art check; added finite arithmetic controls, CI pending. Next verify controls, consolidate manuscript (including exchange and construction results), and assess nonquadratic routes. Latest previously observed verifier 7/7, original two Lean lemmas passed; later Lean rerun pending at start.
