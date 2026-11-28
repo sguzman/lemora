@@ -39,3 +39,7 @@ Re-read https://lefttosolve.com/join.txt; account page still unavailable. W2-I p
 ## 2026-11-28 UTC — W2-J review
 
 Decorated infinite tower protection criterion documented in SYMBOLIC_CERTIFICATION.md; independent finite controls passed 775 marked pairs, Rust and Lean CI unverified. Add to the Wolfram candidate package for local Codex to check against official problem/step and note protocol; no exact target/lease, official checker, PR, note or credit verified. Do not submit as general universality proof.
+
+## 2026-11-28 UTC — W2-K review
+
+Complete-development exposure semidecision is a scoped application of standard orthogonal rewriting; 3,998 independent finite checks passed, full triangle proof informal, new Rust and Lean CI not verified. No full Wolfram proof or matched official target, lease, checker, dispatch or credit established. Retain with the Wolfram candidate handoff for local Codex; do not claim novelty or submit as a complete solution.
