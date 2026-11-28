@@ -20,3 +20,6 @@ Tait and Timmons, Independent sets in polarity graphs, SIAM J. Discrete Math. 30
 
 ## Disposition
 Recommend parking when final manuscript verification passes. Existing routes produce restricted results but no credible present route to a universal power saving or asymptotic disproof. Revisit on a uniform high-multiplicity exchange breakthrough, new CM/Sidon construction or structural theorem, or evidence of a genuinely novel restricted theorem worth fuller formalization. This is not exhaustion or abandonment. Next queue candidate #86, after verification and formal state transition.
+
+## Final closure
+Final attribution revision CI 46092893378 succeeded; prior extension CI 46092805746 also succeeded. Campaign parked; queue advanced to #86. No external submission.

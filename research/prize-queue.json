@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "active": "Erdos159.erdos_159",
+  "active": "Erdos86.erdos_86",
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -252,15 +252,18 @@
         "score": 71,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Extremal graph constructions and independence bounds",
       "caveat": "Asymptotic power saving; no finite witness suffices. Original $100 offer for proof or disproof verified from extracted 1978 text; payout unverified; live target inaccessible.",
       "source": "https://lefttosolve.com/p/Erdos159.erdos_159",
       "original": "https://www.erdosproblems.com/159",
       "checked": "2026-11-28",
-      "phase": "preliminary-screening",
+      "phase": "sustained-research",
       "activated": "2026-11-28",
-      "evidence": "problems/erdos-159/RESEARCH.md"
+      "evidence": "problems/erdos-159/CAMPAIGN_REVIEW.md",
+      "parked": "2026-11-28",
+      "reason": "Restricted exchange, quadratic and bounded-degree obstructions documented; no credible universal proof or disproof route. Final Rust/Lean/manuscript CI passed; novelty unconfirmed.",
+      "revisit": "Uniform high-multiplicity exchange breakthrough, new CM/Sidon construction or structural theorem, or novel restricted theorem with credible fuller formalization."
     },
     {
       "rank": 10,
@@ -278,12 +281,15 @@
         "score": 72,
         "max": 100
       },
-      "status": "queued",
+      "status": "active",
       "approach": "Symmetry-reduced cube search, product constructions, extremal inequalities",
-      "caveat": "Finite density records are not an asymptotic resolution.",
+      "caveat": "Asymptotic density target. Original offer wording not independently verified; several mathematical papers report $100 for solution. Live Left to Solve inaccessible. Recent finite constructions and odd-square subclass results must not be mistaken for resolution.",
       "source": "https://lefttosolve.com/p/Erdos86.erdos_86",
       "original": "https://www.erdosproblems.com/86",
-      "checked": "2026-11-27"
+      "checked": "2026-11-28",
+      "phase": "preliminary-screening",
+      "activated": "2026-11-28",
+      "evidence": "problems/erdos-86/RESEARCH.md"
     }
   ],
   "hold": [
