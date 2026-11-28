@@ -225,3 +225,7 @@ Three-page manuscript compiled in 46097477187; previous Bruhat Rust suite 21/21 
 ## #708 asymptotic surrogate barrier — 2026-11-28 UTC
 
 Proved additive grouping with any bounded group size cannot certify universal 2n: A_n={3i+1:1<=i<=n}, M=3n+1, sum_p c_p/n diverges via c_p>=floor(n/p)-M/[p(p-1)] and Euler prime reciprocal divergence. Optimized capped pair bound eventually equals M. This is a method obstruction, not a conjecture counterexample. No new code or tests in this pass. Next bounded structural pass on common selected union/complement valuation surplus, then reassess #708; retain prior restricted theorem and manuscript. See SURROGATE_BARRIER.md.
+
+## #708 shared-block repair — 2026-11-28 UTC
+
+Proved uniform bound min(M,k+E_A(k)) from per-power positive discrepancy and prime-by-prime repair of a common block. For bounded disjoint unions of primitive progressions at M=O(n), gives n+o(n), including the additive grouping barrier family. Two Rust regressions added, pending CI. No full general bound or credible extension to arbitrary high discrepancy; next verify and consolidate notes, park #708 with concrete revisit triggers, proceed to next ranked candidate. No novelty or award claim.

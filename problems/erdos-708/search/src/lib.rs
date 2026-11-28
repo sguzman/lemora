@@ -888,3 +888,101 @@ mod surrogate_tests{
         assert_eq!(surrogate_pair_bound(&[6,10],0),Err(Error::Budget));
     }
 }
+
+/// Block plus independent prime repairs. Result is a valid cover, not an optimum.
+/// Use any initial k positions, then add largest available valuations for each
+/// deficit; already selected positions count toward every later demand.
+pub fn block_repair(a:&Instance,start:usize,k:usize)->Result<Vec<usize>,Error>{
+    if k>a.m{return Err(Error::InvalidInput);}
+    start.checked_add(a.m).ok_or(Error::Overflow)?;
+    let cols=a.direct_columns(start)?;
+    let mut selected=vec![false;a.m];
+    selected[..k].fill(true);
+    for (i,&(_,d)) in a.demands.iter().enumerate(){
+        let mut sum=cols.iter().zip(&selected).filter(|(_,s)|**s)
+            .fold(0usize,|s,(v,_)|s.saturating_add(v[i]));
+        if sum>=d{continue;}
+        let mut candidates:Vec<_>=(0..a.m).filter(|&j|!selected[j]&&cols[j][i]>0).collect();
+        candidates.sort_unstable_by(|&j,&l|cols[l][i].cmp(&cols[j][i]).then(j.cmp(&l)));
+        for j in candidates{
+            if sum>=d{break;}
+            selected[j]=true;
+            sum=sum.saturating_add(cols[j][i]);
+        }
+        if sum<d{return Err(Error::Infeasible);}
+    }
+    Ok(selected.into_iter().enumerate().filter_map(|(j,s)|s.then_some(j+1)).collect())
+}
+
+/// Uniform bound via counts of input multiples above the guaranteed block counts.
+/// The sum of positive per-power discrepancies bounds the sum of valuation
+/// deficits; no assumption that valuations at different primes are independent.
+pub fn discrepancy_bound(a:&[usize],k:usize)->Result<usize,Error>{
+    let inst=Instance::new(a)?;
+    if k>inst.m{return Err(Error::InvalidInput);}
+    let mut cost=k;
+    for &(p,_) in &inst.demands{
+        let mut q=p;
+        loop{
+            let count=a.iter().filter(|&&x|x%q==0).count();
+            cost=cost.checked_add(count.saturating_sub(k/q)).ok_or(Error::Overflow)?;
+            if q>inst.m/p{break;}
+            q*=p;
+        }
+    }
+    Ok(cost.min(inst.m))
+}
+#[cfg(test)]
+mod block_repair_tests{
+    use super::*;
+    #[test]
+    fn primitive_progression_uniform_bound(){
+        let mut checked=0;
+        for (first,step) in [(2,1),(4,3),(5,4),(7,6),(11,10)]{
+            for n in 2..=20{
+                let a:Vec<_>=(0..n).map(|i|first+i*step).collect();
+                let inst=Instance::new(&a).unwrap();
+                let mut powers=0;
+                for &(p,_) in &inst.demands{
+                    let mut q=p;
+                    loop{
+                        powers+=1;
+                        assert!(a.iter().filter(|&&x|x%q==0).count()<=n/q+1);
+                        if q>inst.m/p{break;}q*=p;
+                    }
+                }
+                let bound=discrepancy_bound(&a,n).unwrap();
+                assert!(bound<=n+powers);
+                for l in 0..=30{
+                    let selected=block_repair(&inst,l,n).unwrap();
+                    assert!(selected.len()<=bound);
+                    for &(p,d) in &inst.demands{
+                        assert!(selected.iter().map(|&j|valuation(l+j,p)).sum::<usize>()>=d);
+                    }
+                    checked+=1;
+                }
+            }
+        }
+        assert_eq!(checked,2945);
+    }
+    #[test]
+    fn general_discrepancy_repair_control(){
+        for mask in 1usize..1<<7{
+            let a:Vec<_>=(2..=8).filter(|&x|mask>>(x-2)&1!=0).collect();
+            let inst=Instance::new(&a).unwrap();
+            for k in 0..=inst.m{
+                let bound=discrepancy_bound(&a,k).unwrap();
+                for l in 0..=8{
+                    let pos=block_repair(&inst,l,k).unwrap();
+                    assert!(pos.len()<=bound);
+                    for &(p,d) in &inst.demands{
+                        assert!(pos.iter().map(|&j|valuation(l+j,p)).sum::<usize>()>=d);
+                    }
+                }
+            }
+        }
+        let a=Instance::new(&[6,10]).unwrap();
+        assert_eq!(block_repair(&a,usize::MAX,2),Err(Error::Overflow));
+        assert_eq!(block_repair(&a,0,11),Err(Error::InvalidInput));
+    }
+}

@@ -27,7 +27,7 @@
       },
       "source": "https://www.erdosproblems.com/708",
       "formal_target": null,
-      "frontier": "Chen 12n (reported kernel proof), Bergström <8.83n asymptotic claim, November 27 abstract claims near-dense and quadratic regimes; all require appropriate proof audit. Intermediate regime roughly 2.0001n<M<n² is primary target, conditional on latest claims. Lemora exact two-prime integer dominance proof draft; additive bounded-group surrogate route asymptotically obstructed even at M=3n+1. Investigate shared union/complement surplus.",
+      "frontier": "Chen 12n (reported kernel proof), Bergström <8.83n asymptotic claim, November 27 abstract claims near-dense and quadratic regimes; all require appropriate proof audit. Intermediate regime roughly 2.0001n<M<n² is primary target, conditional on latest claims. Lemora exact two-prime integer dominance proof draft; additive bounded-group surrogate route asymptotically obstructed even at M=3n+1. Investigate shared union/complement surplus. Shared block repair gives n+o(n) for bounded unions of primitive progressions with M=O(n), but no control of arbitrary high-discrepancy inputs.",
       "references": [
         "https://erdosproblems.ai/problems/708",
         "https://github.com/chy4pro/erdos-708-explicit-upper-bounds",
@@ -36,7 +36,7 @@
       ],
       "first_pass": "Audit exact historical at-most statement and new claims; reconstruct valuation-cover/hall reductions, target dense M<8n^3 and asymptotic (2+o(1))n. Avoid duplicating finite records. No pinned Lean file (404); state local exact target after source audit.",
       "priority_score": 29,
-      "phase": "common-cover structural screening",
+      "phase": "closure-verification",
       "evidence": "problems/erdos-708/RESEARCH.md"
     },
     {
