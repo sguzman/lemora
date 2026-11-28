@@ -91,3 +91,17 @@ Next: look for a uniform constraint on exceptional bases or the even
 component exponent that can combine with the fixed-parameter theorems.
 If no distinct route remains after a bounded pass, reassess whether #1052
 should remain active or be parked.
+
+## No-three branch bibliography lead — 2026-11-27
+
+OEIS A002827 and a handbook search result attribute a strong reported lower
+bound to Frei/Frey for hypothetical unitary perfect numbers not divisible
+by 3: exponent of 2 and odd-prime count above roughly 144, and size above
+`10^440`. The original source was not located, and the secondary records
+disagree on strict versus non-strict endpoints. See
+`NO_THREE_BRANCH.md`; do not rely on the statement until its citation and
+hypotheses are checked. Even if verified, it only narrows `3 ∤ N` and gives
+no upper bound, so it does not approach finiteness by itself. The immediate
+research step is to trace the reference and test whether its proof method
+extends to the `3 | N` branch; otherwise return to the basin-uniformity
+question. No result or novelty claim is made.
