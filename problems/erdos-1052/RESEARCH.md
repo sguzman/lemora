@@ -175,8 +175,10 @@ prime or contain a prime `19 mod 24`. Its root primes multiply to `3 mod 8`
 and each has odd successor valuation, hence their residues lie in
 `{1,5,7} mod 8` and include both a `5` and a `7`. Those two roots contribute
 at least four units to the total `a-1`, giving the necessary size bound
-`|F_0| <= a-3`. The finite-product step is proved in the manuscript note
-but is not yet Lean-formalized. This gives a factorization filter, not a
-uniform bound or a solution; novelty is unverified. Next: formalize the
-finite-product residue argument and test whether the forced root classes
-propagate through the deterministic closure beyond this local budget.
+`|F_0| <= a-3`. The generic finite-product step is Lean-checked by
+`finset_prod_mod_eight_three_support`; matching the actual basin root support
+to this Finset and transferring the valuation sum remain informal. This gives
+a factorization filter, not a uniform bound or a solution; novelty is
+unverified. Next: formalize that basin-to-Finset bridge and test whether the
+forced root classes propagate through deterministic closure beyond the local
+budget.

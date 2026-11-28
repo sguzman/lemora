@@ -300,9 +300,76 @@ theorem no_successor_cofactor_at_residue_nineteen (p b m : ℕ)
   have hp8 : p % 8 = 3 := by omega
   exact successor_modular_closure_obstruction p b m hp3 hp8 hm3 hm2 hfactor
 
+theorem finset_prod_mod_eight_one_five (s : Finset ℕ)
+    (hclass : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 5) :
+    (∏ p ∈ s, p) % 8 = 1 ∨ (∏ p ∈ s, p) % 8 = 5 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    have hA := hclass a (by simp)
+    have hS : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 5 := by
+      intro p hp
+      exact hclass p (by simp [hp])
+    obtain hprod | hprod := ih hS
+    · rcases hA with h1 | h5
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h1, hprod]
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h5, hprod]
+    · rcases hA with h1 | h5
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h1, hprod]
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h5, hprod]
+
+theorem finset_prod_mod_eight_one_seven (s : Finset ℕ)
+    (hclass : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 7) :
+    (∏ p ∈ s, p) % 8 = 1 ∨ (∏ p ∈ s, p) % 8 = 7 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    have hA := hclass a (by simp)
+    have hS : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 7 := by
+      intro p hp
+      exact hclass p (by simp [hp])
+    obtain hprod | hprod := ih hS
+    · rcases hA with h1 | h7
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h1, hprod]
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h7, hprod]
+    · rcases hA with h1 | h7
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h1, hprod]
+      · norm_num [Finset.prod_insert ha, Nat.mul_mod, h7, hprod]
+
+theorem finset_prod_mod_eight_three_support (s : Finset ℕ)
+    (hclass : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 5 ∨ p % 8 = 7)
+    (hprod : (∏ p ∈ s, p) % 8 = 3) :
+    (∃ p ∈ s, p % 8 = 5) ∧ (∃ p ∈ s, p % 8 = 7) := by
+  constructor
+  · by_contra hnot
+    push Not at hnot
+    have hclass' : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 7 := by
+      intro p hp
+      rcases hclass p hp with h1 | h5 | h7
+      · exact Or.inl h1
+      · exact False.elim (hnot p hp h5)
+      · exact Or.inr h7
+    have hres := finset_prod_mod_eight_one_seven s hclass'
+    rcases hres with h1 | h7 <;> omega
+  · by_contra hnot
+    push Not at hnot
+    have hclass' : ∀ p ∈ s, p % 8 = 1 ∨ p % 8 = 5 := by
+      intro p hp
+      rcases hclass p hp with h1 | h5 | h7
+      · exact Or.inl h1
+      · exact Or.inr h5
+      · exact False.elim (hnot p hp h7)
+    have hres := finset_prod_mod_eight_one_five s hclass'
+    rcases hres with h1 | h5 <;> omega
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
 #print axioms successor_modular_closure_obstruction
 #print axioms no_successor_cofactor_at_residue_nineteen
+#print axioms finset_prod_mod_eight_one_five
+#print axioms finset_prod_mod_eight_one_seven
+#print axioms finset_prod_mod_eight_three_support
 end Lemora.Erdos1052
