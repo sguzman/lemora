@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-K: complete-development trajectory cofinal for symbolic S via parallel triangle property; persistent exposure reachable iff witnessed on that single trajectory, with no normalization premise. This is a semidecision only. Independent JS 3,238 templates / 3,998 parallel pairs, zero failures. Rust implementation 43796036cd62288c1d1728ebba78a96b47e23ce4, three new tests; six supporting Lean drafts 1ec297613c1ad00e2b83ad567cbcfe67659173f8. CI audit extended; push CI not independently verified. Full triangle/cofinality proof informal, standard technique acknowledged, novelty unknown. Next build exact multi-constant finite-algebra safety certificates and investigate completeness on infinite symbolic domains. Contribution ledger: no verified official match/dispatch. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-J: exact protection-only classification for decorated infinite Zachos configurations: holes in the active pair eventually expose; holes confined to frozen tower siblings never expose. JS independent finite controls 775 marked pairs of tower levels 0..2, all exposed within 14 steps. Rust classifier and two tests committed 1a61426fd2b2c386ac3d5f4af4f7689986bae82c. Four Lean drafts of unsafe persistence/common descendant criterion committed 09bb4f2086294655088024b88b991e3fb4673c10, CI axiom checks added d81a4402c9bd8b8e542df1aad285417e8e696213. CI connector returned empty PR-triggered run lists for prior commits, so W2-G onward Rust/Lean status remains unverified. Next verify actual push CI if accessible, extend protection-only decision to broader active skeletons (fair reduction or finite-state mark tracking); full decorated theorem informal, novelty unknown. No official target/lease/checker match or submission verified; existing Codex dispatch ledger updated. Prior state historical.
 
 ---
