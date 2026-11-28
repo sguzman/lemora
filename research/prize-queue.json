@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "active": null,
+  "active": "Erdos159.erdos_159",
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -244,19 +244,23 @@
         "currency": "USD",
         "amount": 100,
         "group": "erdos-159",
-        "status": "advertised_not_guaranteed"
+        "status": "advertised_not_guaranteed",
+        "condition": "Original Erdős 1978 p.34 equation (5): proof or disproof; payment availability unverified."
       },
       "difficulty": {
         "source": "lefttosolve",
         "score": 71,
         "max": 100
       },
-      "status": "queued",
+      "status": "active",
       "approach": "Extremal graph constructions and independence bounds",
-      "caveat": "Asymptotic result; require a rigorous exponent improvement.",
+      "caveat": "Asymptotic power saving; no finite witness suffices. Original $100 offer for proof or disproof verified from extracted 1978 text; payout unverified; live target inaccessible.",
       "source": "https://lefttosolve.com/p/Erdos159.erdos_159",
       "original": "https://www.erdosproblems.com/159",
-      "checked": "2026-11-27"
+      "checked": "2026-11-28",
+      "phase": "preliminary-screening",
+      "activated": "2026-11-28",
+      "evidence": "problems/erdos-159/RESEARCH.md"
     },
     {
       "rank": 10,
