@@ -104,3 +104,5 @@ Primary discovery: https://lefttosolve.com/prizes, https://erdos.vercel.app/, ht
 
 
 2026-11-28 UTC: Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed. #241 parked with [closure](../problems/erdos-241/CLOSURE.md). #1191(i) activated after pinned target and indexed source screening. Exact historical proof and prize scope pending. Next short-difference packing and scale-energy audit.
+
+2026-11-28 UTC: #30 pre-screened while #1191 final CI pending. October/November 2026 coefficient updates and exact Singer arc moments documented in [dossier](../problems/erdos-30/RESEARCH.md). No activation yet.

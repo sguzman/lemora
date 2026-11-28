@@ -185,12 +185,14 @@
       },
       "source": "https://www.erdosproblems.com/30",
       "formal_target": "FormalConjectures/ErdosProblems/30.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned target h(N)=sqrt(N)+O_epsilon(N^epsilon) for every epsilon>0; both lower and upper error matter. Pinned record upper sqrt(N)+0.98183N^(1/4)+O(1). Recheck newer results.",
+      "frontier": "Pinned target h(N)=sqrt(N)+O_epsilon(N^epsilon) for every epsilon>0; both lower and upper error matter. Pinned record upper sqrt(N)+0.98183N^(1/4)+O(1). Recheck newer results. October 26 COT26 arXiv:2610.36207: explicit 0.945, asymptotic 0.94304; November certificate 0.9428095 and claimed smoothing barrier 2sqrt(2)/3 tracked at Tao constants 5a, not proof-audited. Lower construction prime-gap loss O(N^0.2625) via BHP. Exact Singer cyclic arc moments provide initial construction diagnostic; no exponent improvement.",
       "references": [
         "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB30%C2%BB/"
       ],
       "first_pass": "Audit upper and lower directions separately, modern diameter inequalities, and possible structured families. Avoid spending effort solely on the N^(1/4) constant unless there is a route to exponent progress.",
-      "priority_score": 15
+      "priority_score": 15,
+      "phase": "prescreened-awaiting-activation",
+      "evidence": "problems/erdos-30/RESEARCH.md"
     }
   ],
   "reserve": [
