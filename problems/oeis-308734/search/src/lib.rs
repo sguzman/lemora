@@ -190,3 +190,46 @@ mod simultaneous_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod third_base_tests {
+    fn powmod(mut a:u64,mut n:u64,m:u64)->u64{
+        let mut r=1%m;a%=m;while n>0{
+            if n%2==1{r=(r as u128*a as u128%m as u128) as u64;}
+            a=(a as u128*a as u128%m as u128) as u64;n/=2;
+        }r
+    }
+    fn gcd(mut a:u64,mut b:u64)->u64{while b!=0{let r=a%b;a=b;b=r;}a}
+    #[test]
+    fn flexible_two_adic_patterns(){
+        for h in 3..=8 {
+            let m=1u64<<h;let mut two=vec![false;m as usize];
+            for x in 0..m{for y in 0..m{two[((x*x+y*y)%m) as usize]=true;}}
+            for r in 1..m {
+                if r%4==0{continue;}
+                if r%8==7 {
+                    for z in [0u64,1,4]{assert!(!two[((r+m-z)%m) as usize]);}
+                    assert!(two[((r+m-2)%m) as usize]);
+                }else{
+                    let fixed=if r%4==1{0}else{1};
+                    assert!(two[((r+m-fixed)%m) as usize]);
+                }
+            }
+        }
+    }
+    #[test]
+    fn canonical_exponent_period(){
+        for m in 2..=200u64 {
+            let phi=(1..=m).filter(|&x|gcd(x,m)==1).count() as u64;
+            for base in [4u64,9,25]{
+                let p=if base==4{2}else if base==9{3}else{5};
+                let(mut t,mut n)=(0,m);while n%p==0{n/=p;t+=1;}
+                for e in 0..=500{
+                    let f=if e<t{e}else{t+(e-t)%phi};
+                    assert!(f<=t+phi-1);
+                    assert_eq!(powmod(base,e,m),powmod(base,f,m));
+                }
+            }
+        }
+    }
+}

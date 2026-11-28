@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M2-A refined simultaneous-local theorem: a free base-2 exponent except primitive 7 mod8, repeated triple-Wieferich primes are then the only exceptions to this sufficient condition. Fixed prior nonunit base 25 preservation detail at p=5. Canonical local exponents <=max(h,e3,e5)+phi(M)-1, insufficient for size-limited integer representations. See THIRD_BASE.md. Two Rust controls added; CI pending. Next targeted short-exponent avoidance/order coverage, then multiplicative four-square transformations and analytic branch. No global proof, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next after exhaustion only. Initial foundation CI 46102859555 passed; local arithmetic CI 46102974480 running at inspection. Derived simultaneous local solvability theorem for moduli without repeated inert primes simultaneously Wieferich to bases 3 and 5, via increasing-prime exponent lifting. See SIMULTANEOUS_LOCAL.md. Two Rust diagnostics added, CI pending. Next examine exceptional prime conditions and quantitative exponent cost; then algebraic branch. No global integer solution or novelty claim. Prior state historical.
 
 ---

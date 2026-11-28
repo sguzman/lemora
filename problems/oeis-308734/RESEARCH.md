@@ -34,3 +34,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Simultaneous local lifting
 
 [SIMULTANEOUS_LOCAL.md](SIMULTANEOUS_LOCAL.md): simultaneous composite coverage under explicit repeated-prime exception; principal-unit induction. Not global solvability. Next exceptional prime and exponent cost analysis.
+
+## Third-base refinement
+
+[THIRD_BASE.md](THIRD_BASE.md): free base-2 exponent under explicit 2-adic condition; triple-Wieferich exceptions then suffice, canonical exponent budget, limits of local sieve. Next short-exponent coverage and algebraic transformations.
