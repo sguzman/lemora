@@ -229,3 +229,7 @@ Proved additive grouping with any bounded group size cannot certify universal 2n
 ## #708 shared-block repair — 2026-11-28 UTC
 
 Proved uniform bound min(M,k+E_A(k)) from per-power positive discrepancy and prime-by-prime repair of a common block. For bounded disjoint unions of primitive progressions at M=O(n), gives n+o(n), including the additive grouping barrier family. Two Rust regressions added, pending CI. No full general bound or credible extension to arbitrary high discrepancy; next verify and consolidate notes, park #708 with concrete revisit triggers, proceed to next ranked candidate. No novelty or award claim.
+
+## #708 closure and Shallit #4 screening — 2026-11-28 UTC
+
+Final shared-block CI 46097871981 not fully verified; follow up before considering verification closed. Last fully completed run 46097688551 passed (25 Rust tests and 7 supporting Lean lemmas). Closure note and revisit triggers persisted. Shallit official £50 slide and sponsor partial-progress update checked; Nicol's indexed lower bound Omega(log L/(log log L)^2) recorded, full text unavailable directly. #708 remains active for verification only; next confirm final CI, park and activate Shallit #4 (dossier ready). No complete prize solution or award.

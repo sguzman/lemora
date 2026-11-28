@@ -20,4 +20,8 @@ Strongest candidate for further independent review: #128 certificate refinement,
 ## Campaign 2 — #708
 
 - [Integer two-prime dominance manuscript](../problems/erdos-708/paper/integer-two-prime-dominance.tex): exact 2n restricted to four primes with arbitrary exponents, via classical Bruhat rank order; informal full argument, supporting Lean only, novelty and independent review pending. Build run 46097477187 succeeded (3 pages).
-- [Three-prime obstruction](../problems/erdos-708/THREE_PRIME_BARRIER.md): concrete n=5, M=15 interval with exact cover 6 disproves direct three-prime integer dominance. Not a counterexample to 2n. Exact JS enumeration and elementary proof; Rust regression pending.
+- [Three-prime obstruction](../problems/erdos-708/THREE_PRIME_BARRIER.md): concrete n=5, M=15 interval with exact cover 6 disproves direct three-prime integer dominance. Not a counterexample to 2n. Exact JS enumeration and elementary proof; Rust regression passed in run 46097592645.
+
+- [Additive grouping obstruction](../problems/erdos-708/SURROGATE_BARRIER.md): rigorous asymptotic failure of bounded-size additive grouping, not a conjecture counterexample.
+- [Shared-block repair](../problems/erdos-708/SHARED_BLOCK_REPAIR.md): uniform discrepancy bound, restricted n+o(n) result. Final shared-block CI 46097871981 not fully verified; follow up before considering verification closed. Last fully completed run 46097688551 passed (25 Rust tests and 7 supporting Lean lemmas).
+- [#708 closure and revisit triggers](../problems/erdos-708/CLOSURE.md).

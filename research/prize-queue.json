@@ -37,7 +37,10 @@
       "first_pass": "Audit exact historical at-most statement and new claims; reconstruct valuation-cover/hall reductions, target dense M<8n^3 and asymptotic (2+o(1))n. Avoid duplicating finite records. No pinned Lean file (404); state local exact target after source audit.",
       "priority_score": 29,
       "phase": "closure-verification",
-      "evidence": "problems/erdos-708/RESEARCH.md"
+      "evidence": "problems/erdos-708/RESEARCH.md",
+      "closure": "problems/erdos-708/CLOSURE.md",
+      "revisit": "Specific simultaneous high-discrepancy repair, union-size control, verified intermediate-density literature, or new asymptotic construction. Do not repeat disproved triple dominance or bounded additive grouping.",
+      "verification": "Final shared-block CI 46097871981 not fully verified; follow up before considering verification closed. Last fully completed run 46097688551 passed (25 Rust tests and 7 supporting Lean lemmas)."
     },
     {
       "rank": 2,
@@ -57,13 +60,15 @@
       },
       "source": "https://cs.uwaterloo.ca/~shallit/talks.html",
       "formal_target": null,
-      "frontier": "Sponsor records John Nicol's partial result (arXiv:2608.30928); direct abstract unavailable in search. Historical £50 listing.",
+      "frontier": "Sponsor confirms partial progress by Nicol (2026-08-31); indexed theorem gives Omega(log L/(log log L)^2) at all sufficiently large exact lengths. Full paper audit pending.",
       "references": [
         "https://prizeproblems.org/problems/121/",
         "https://arxiv.org/abs/2608.30928"
       ],
       "first_pass": "Read original 2014 problem slides and Nicol preprint; check exact requested ratio, award coverage and current record. Enumerate canonical DFA/NFA only for diagnostic bounds; seek structural separation family or asymptotic inequality. No external contact.",
-      "priority_score": 26
+      "priority_score": 26,
+      "evidence": "problems/shallit-4/RESEARCH.md",
+      "phase": "screened-ready"
     },
     {
       "rank": 3,
