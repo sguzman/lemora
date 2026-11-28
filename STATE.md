@@ -285,3 +285,7 @@ Five Rust tests passed in 46099181556. Eberhard–Manners projective-plane chara
 ## #552 polarity extension and consolidation — 2026-11-28 UTC
 
 Seven Rust tests passed 46099300926. Intact polarity core allows <=2 old neighbors per new vertex (missing codegree graph bipartite), forcing t>= (delta-2)(delta-3)+1. Allowing e original edge deletions, e>=t L(L-2)/(8q) for L=delta-sqrt(t)-1>=2, from same-part neighbor pair packing. New two Rust tests (including 65,536 Fano edit/addition controls), three supporting scalar Lean lemmas and consolidated LaTeX manuscript. Pending CI. Next verify and reassess; park absent credible new global route. No full prize result, novelty or award.
+
+## #552 closure and #241 screening — 2026-11-28 UTC
+
+Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed. Closure/revisit triggers saved. #241 dossier pinned exact repeated-multiset B3 target and screened Rechnitzer 2026 autoconvolution (upper approx 1.51546117), November ill-distribution theorem. #552 active for final verification only; next confirm remaining CI and activate #241. No prize solution or novelty claim.

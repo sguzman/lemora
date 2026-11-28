@@ -37,3 +37,5 @@ Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three
 ## Campaign 2 — #552
 
 - [Degree and construction barriers manuscript](../problems/erdos-552/paper/degree-and-construction-barriers.tex): degree reformulation, spectral constraints, induced polarity deletion and extension barriers, modular parity. No global result; Rust, scalar Lean and manuscript CI pending. Novelty unverified.
+
+#552 closure: Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed. [Revisit conditions](../problems/erdos-552/CLOSURE.md).

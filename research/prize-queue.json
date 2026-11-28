@@ -100,7 +100,10 @@
       "first_pass": "Use C4-free maximum-minimum-degree equivalence, polarity/projective-plane constructions, degree constraints and integer rounding; seek infinite families or bounded-deficit obstruction, not just exact finite values.",
       "priority_score": 23,
       "evidence": "problems/erdos-552/RESEARCH.md",
-      "phase": "closure-verification"
+      "phase": "closure-verification",
+      "closure": "problems/erdos-552/CLOSURE.md",
+      "verification": "Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed.",
+      "revisit": "Credible arbitrary-order near-optimal C4-free construction, constant-deficit modular Sidon construction, stronger general stability or arithmetic obstruction beyond restricted polarity and sum models."
     },
     {
       "rank": 4,
@@ -121,12 +124,14 @@
       },
       "source": "https://www.erdosproblems.com/241",
       "formal_target": "FormalConjectures/ErdosProblems/241.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned theorem f(N)~N^(1/3); Bose–Chowla lower bound and Green/White upper constant about 1.5155. Recheck latest record.",
+      "frontier": "Pinned repeated-multiset B3 target, Bose–Chowla lower 1, Green/White upper; Rechnitzer arXiv:2602.07292 rigorous 128-digit autoconvolution bound yields approx 1.51546117 via existing reduction. Hisatsuga–Miyazaki–Pohoata arXiv:2611.03609 ill-distribution restriction. Full proof audits pending.",
       "references": [
         "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/241.lean"
       ],
       "first_pass": "Audit Green's combinatorial-to-autoconvolution reduction and White 2024; seek stronger inequalities using B3-specific structure or scalable constructions with constant >1. Finite search only to test mechanisms.",
-      "priority_score": 22
+      "priority_score": 22,
+      "evidence": "problems/erdos-241/RESEARCH.md",
+      "phase": "screened-ready"
     },
     {
       "rank": 5,
