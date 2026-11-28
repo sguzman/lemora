@@ -122,3 +122,9 @@ valid as `sguzman`, but the token still lacks the `user` scope, so the email
 privacy setting remains unavailable for verification. Defer requesting that
 scope until an eligible proof is ready for its first PR; no submission is
 currently blocked by this because there is no checker-passing candidate.
+
+The wrapper guard was exercised with the already existing fork branch
+`oma/smooth-poincare-other-cases-r1-20261127`. It exited 2 with the expected
+refusal before invoking the official submission path; no lease, check or PR
+action occurred. The shared Formal Conjectures path and pin were printed and
+matched during this check.

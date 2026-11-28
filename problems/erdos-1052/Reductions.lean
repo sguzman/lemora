@@ -492,6 +492,72 @@ theorem padicValNat_prod_eq_sum {α : Type*} [DecidableEq α]
     rw [Finset.prod_insert ha, padicValNat.mul hfa htail, ih hzeroTail,
       Finset.sum_insert ha]
 
+/-- The exact compressed product identity for a basin rooted at `2^a+1`
+forces the sum of successor 2-adic valuations to be `a-1`. The graph
+argument still has to establish this product identity for an actual basin. -/
+theorem compressed_basin_identity_implies_v2_sum
+    (a : ℕ) (basin : Finset ℕ) (ha : 1 ≤ a)
+    (hodd : ∀ p ∈ basin, p % 2 = 1)
+    (hcompressed : (2^a+1) * (∏ p ∈ basin, (p+1)) =
+      (3 * 2^(a-1)) * (∏ p ∈ basin, p)) :
+    (∑ p ∈ basin, padicValNat 2 (p+1)) = a-1 := by
+  haveI : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hpow : 2^a = 2 * 2^(a-1) := by
+    calc
+      2^a = 2^((a-1)+1) := by congr 1; omega
+      _ = 2^(a-1) * 2 := by rw [pow_succ]
+      _ = 2 * 2^(a-1) := by omega
+  have hrootOdd : (2^a+1) % 2 = 1 := by
+    rw [hpow]
+    norm_num [Nat.add_mod, Nat.mul_mod]
+  have hrootNe : 2^a+1 ≠ 0 := by omega
+  have hrootVal : padicValNat 2 (2^a+1) = 0 := by
+    apply padicValNat.eq_zero_of_not_dvd
+    intro hdvd
+    have hzero := Nat.mod_eq_zero_of_dvd hdvd
+    omega
+  have hsuccZero : ∀ p ∈ basin, p+1 ≠ 0 := by
+    intro p hp
+    omega
+  have hbaseZero : ∀ p ∈ basin, p ≠ 0 := by
+    intro p hp
+    have hpOdd := hodd p hp
+    omega
+  have hsuccProductNe : (∏ p ∈ basin, (p+1)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr hsuccZero
+  have hbaseProductNe : (∏ p ∈ basin, p) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr hbaseZero
+  have hsuccVal := padicValNat_prod_eq_sum basin (fun p => p+1) 2
+    hsuccZero
+  have hbaseVal := padicValNat_prod_eq_sum basin (fun p => p) 2 hbaseZero
+  have hbaseSum : (∑ p ∈ basin, padicValNat 2 p) = 0 := by
+    apply Finset.sum_eq_zero
+    intro p hp
+    have hpOdd := hodd p hp
+    apply padicValNat.eq_zero_of_not_dvd
+    intro hdvd
+    have hzero := Nat.mod_eq_zero_of_dvd hdvd
+    omega
+  have hthreeVal : padicValNat 2 3 = 0 := by
+    apply padicValNat.eq_zero_of_not_dvd
+    norm_num
+  have hthreePowVal : padicValNat 2 (3 * 2^(a-1)) = a-1 := by
+    rw [padicValNat.mul (by norm_num : 3 ≠ 0)
+      (pow_ne_zero _ (by norm_num : (2 : ℕ) ≠ 0)), hthreeVal,
+      padicValNat.prime_pow]
+    simp
+  have hrightVal :
+      padicValNat 2 ((3 * 2^(a-1)) * (∏ p ∈ basin, p)) = a-1 := by
+    rw [padicValNat.mul
+      (mul_ne_zero (by norm_num : 3 ≠ 0)
+        (pow_ne_zero _ (by norm_num : (2 : ℕ) ≠ 0))) hbaseProductNe,
+      hbaseVal, hthreePowVal, hbaseSum]
+    simp
+  have hval := congrArg (padicValNat 2) hcompressed
+  rw [padicValNat.mul hrootNe hsuccProductNe, hrootVal, hsuccVal] at hval
+  rw [hrightVal] at hval
+  omega
+
 /-- Applying a prime valuation to the exact unitary-perfect product identity
 balances incoming successor valuations against the component product. -/
 theorem unitary_product_identity_valuation_balance {α : Type*}
@@ -1088,4 +1154,5 @@ theorem odd_basin_card_bound_of_two_exception_profile
 #print axioms finset_root_residues_imply_basin_size_bound
 #print axioms odd_basin_card_bound_of_closed_profile
 #print axioms odd_basin_card_bound_of_child_profile
+#print axioms compressed_basin_identity_implies_v2_sum
 end Lemora.Erdos1052

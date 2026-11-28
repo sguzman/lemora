@@ -221,6 +221,14 @@ basin sum; neither has yet been derived from the actual unitary-perfect
 component graph. The bound therefore remains conditional, and no uniform
 bound or finiteness result follows.
 
+The valuation-sum endpoint is now isolated as
+`compressed_basin_identity_implies_v2_sum`. For an odd finite basin, the
+conditional compressed equation
+`(2^a+1) ∏(p+1) = 3·2^(a-1) ∏p` implies
+`∑ v₂(p+1)=a-1`; the proof applies `v₂` and cancels the odd factors. This
+does not derive that compressed equation from the actual component graph, so
+the exact-sum obligation remains open at the graph level.
+
 ## Status and next test
 
 This narrows the explicit two-basin relaxation to a forced $3^2$-to-5
