@@ -38,9 +38,14 @@ Lean compile passed; the new declarations use only standard axioms and no
 and gives no bound on `a` or finiteness. Live LTS recheck at 23:21 UTC again
 found no pending submissions and no author PR; the profile still shows one
 problem taken and no checked proof. The new result remains ineligible as a
-proof/reduction, so no external action was taken. Next combine `a≡1 mod 6`
-with the exact successor valuation budget to seek an `a`-independent
-restriction, without bounded seed enumeration.
+proof/reduction, so no external action was taken. Commit
+`b41a91e3343cd258c48684b985a6dadf2387ba99` is pushed and remote-verified;
+Erdős 1052 [46201506169](https://github.com/sguzman/lemora/actions/runs/46201506169),
+Research manuscripts [46201506197](https://github.com/sguzman/lemora/actions/runs/46201506197),
+and Bootstrap [46201506191](https://github.com/sguzman/lemora/actions/runs/46201506191)
+all passed. Next combine `a≡1 mod 6` with the exact successor valuation
+budget to seek an `a`-independent restriction, without bounded seed
+enumeration.
 
 ## Current Left to Solve audit — 2026-11-28 20:40–20:43 UTC
 

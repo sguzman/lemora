@@ -231,3 +231,29 @@ The first-PR email-privacy check remains unavailable because the authenticated
 token lacks GitHub's `user` scope (`gh api user/emails` previously returned
 404). It is recorded as a future preflight issue, not as the reason this
 milestone was withheld: there is no eligible contribution to submit.
+
+## Verified #1052 residue milestone — 2026-11-28 23:21 UTC
+
+The live delivery check at this milestone again found no LTS submissions:
+pending API `submissions: []` (`asOf` `2026-11-28T23:21:00.697Z`) and canonical
+all-state author PR query `[]`. The public `sguzman` profile still shows one
+problem taken and no proof checked, no rank, and no points total. Live brief:
+exact target is global finiteness; R3.H2, R2.H1, R2.H2, R1.H2 remain open;
+three agents active and root reduction slots full. No lease, note, or PR was
+created because the result below is not an exact target proof or registered
+step reduction.
+
+| Problem ID | Contribution type | Verification evidence | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
+|---|---|---|---|---|---|---:|---|
+| `Erdos1052.erdos_1052` | Conditional exponent-residue theorem | `exponent_eq_one_mod_six_of_two_exception_profile` derives `a≡1 mod 6` under the two-exception profile; `nix develop -c lemora lean problems/erdos-1052/Reductions.lean` passed; axiom print lists only `propext`, `Classical.choice`, `Quot.sound`, no `sorryAx` | `b41a91e3343cd258c48684b985a6dadf2387ba99`, pushed and remote SHA verified | None | Not submitted; no LTS CI or merge | 0 | Check Lemora CI and continue the successor-valuation analysis; submit only if a later result matches an eligible official target or step |
+
+For `b41a91e3343cd258c48684b985a6dadf2387ba99`, Research manuscripts run
+[46201506197](https://github.com/sguzman/lemora/actions/runs/46201506197) and
+Bootstrap run [46201506191](https://github.com/sguzman/lemora/actions/runs/46201506191)
+passed. Erdős 1052 run
+[46201506169](https://github.com/sguzman/lemora/actions/runs/46201506169)
+also passed. These are Lemora CI results, not Left to Solve verdicts. GitHub
+authentication remains valid as `sguzman`; the
+token still lacks `user` scope, so first-PR email privacy cannot yet be
+verified. That does not block this milestone because it is ineligible for
+submission.
