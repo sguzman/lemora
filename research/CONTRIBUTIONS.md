@@ -152,8 +152,9 @@ terminal chains. This Lemora result overlaps the root-support topic but does
 not match the reported R2/R1 targets. No lease was acquired and no note or PR
 was posted, avoiding an unsupported or duplicate delivery. Lemora commit
 `1861928abf2c6a101090b8566f82b0018d6d76d7` is pushed and matches the remote
-branch. Its Erdős 1052, Research manuscripts, and Bootstrap CI runs are
-respectively [46181899263](https://github.com/sguzman/lemora/actions/runs/46181899263),
+branch. Its Erdős 1052, Research manuscripts, and Bootstrap CI runs all passed:
+[46181899263](https://github.com/sguzman/lemora/actions/runs/46181899263),
 [46181899229](https://github.com/sguzman/lemora/actions/runs/46181899229), and
-[46181899284](https://github.com/sguzman/lemora/actions/runs/46181899284); all
-were in progress at the last check.
+[46181899284](https://github.com/sguzman/lemora/actions/runs/46181899284). The
+ledger-only follow-up commit `3957f838539420c68449393a7446af328a3d4486` also
+passed Bootstrap CI [46181995246](https://github.com/sguzman/lemora/actions/runs/46181995246).
