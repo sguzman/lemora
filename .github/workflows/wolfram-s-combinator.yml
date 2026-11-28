@@ -9,6 +9,15 @@ on:
       - '.github/workflows/wolfram-s-combinator.yml'
       - 'flake.nix'
       - 'flake.lock'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'problems/wolfram-s-combinator/**'
+      - 'config/**'
+      - 'scripts/lemora.sh'
+      - '.github/workflows/wolfram-s-combinator.yml'
+      - 'flake.nix'
+      - 'flake.lock'
   workflow_dispatch:
 permissions:
   contents: read
