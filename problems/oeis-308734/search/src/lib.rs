@@ -160,3 +160,33 @@ mod arithmetic_tests{
         }
     }
 }
+
+#[cfg(test)]
+mod simultaneous_tests {
+    fn powmod(mut a:u64,mut n:u64,m:u64)->u64{
+        let mut r=1%m;a%=m;while n>0{
+            if n%2==1{r=(r as u128*a as u128%m as u128) as u64;}
+            a=(a as u128*a as u128%m as u128) as u64;n/=2;
+        }r
+    }
+    fn prime(p:u64)->bool{p>=2&&(2..=super::isqrt(p)).all(|d|p%d!=0)}
+    #[test]
+    fn simultaneous_wieferich_screen(){
+        for p in (7..=100000u64).step_by(4).filter(|&p|prime(p)){
+            assert!(powmod(3,p-1,p*p)!=1||powmod(5,p-1,p*p)!=1,"exception {p}");
+        }
+    }
+    #[test]
+    fn principal_unit_lifting(){
+        for p in [3u64,7,11,19,23,31]{
+            let base=[9,25].into_iter().find(|&b|b%p!=0&&powmod(b,p-1,p*p)!=1).unwrap();
+            for e in 2..=3 {
+                let m=p.pow(e);let q=powmod(base,8*(p-1),m);
+                let mut seen=vec![false;m as usize];let mut r=1;
+                for _ in 0..p.pow(e-1){assert_eq!(r%p,1);assert!(!seen[r as usize]);seen[r as usize]=true;r=r*q%m;}
+                assert_eq!(r,1);
+                for x in 0..m{assert_eq!(seen[x as usize],x%p==1);}
+            }
+        }
+    }
+}

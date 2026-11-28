@@ -30,3 +30,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## M2-A checkpoint
 
 [Local arithmetic](LOCAL_ARITHMETIC.md): quantified exponent growth obstruction, every prime power locally solvable, exact composite-modulus diagnostic. New tests pending. Next common-exponent local theorem; no implication of global integer solvability.
+
+## Simultaneous local lifting
+
+[SIMULTANEOUS_LOCAL.md](SIMULTANEOUS_LOCAL.md): simultaneous composite coverage under explicit repeated-prime exception; principal-unit induction. Not global solvability. Next exceptional prime and exponent cost analysis.

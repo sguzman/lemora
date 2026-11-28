@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next after exhaustion only. Initial foundation CI 46102859555 passed; local arithmetic CI 46102974480 running at inspection. Derived simultaneous local solvability theorem for moduli without repeated inert primes simultaneously Wieferich to bases 3 and 5, via increasing-prime exponent lifting. See SIMULTANEOUS_LOCAL.md. Two Rust diagnostics added, CI pending. Next examine exceptional prime conditions and quantitative exponent cost; then algebraic branch. No global integer solution or novelty claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active: Sun A308734, sustained; Wolfram next only after exhaustion. M1 Rust verifier 140849005022 passed; Lean pending at inspection. M2-A quantified CRT exponent lower bound along an unbounded sequence, and proved every individual prime power locally solvable. Exact composite-modulus closure diagnostic: 19 selected moduli full in JS; Rust regression pending. See problems/oeis-308734/LOCAL_ARITHMETIC.md. Next verify CI, pursue simultaneous-local exponent coupling (all composite moduli or counterexample), then stronger variable-exponent mechanisms and algebraic/analytic branches. No novelty claim, full proof, prize payout or submission. Prior state historical.
 
 ---
