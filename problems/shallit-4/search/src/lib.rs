@@ -328,3 +328,61 @@ mod rank_tests{
         assert_eq!(minimum_rank_word(3,&[],100).unwrap(),(vec![],3));
     }
 }
+
+/// Pattern-occurrence automaton: state i<m stores longest matching
+/// prefix length, state m is absorbing. All states participate in rank.
+pub fn substring_generators(pattern:&[u8],alphabet:usize)->Result<Vec<Vec<usize>>,Error>{
+    if pattern.is_empty()||alphabet==0||alphabet>256||
+        pattern.iter().any(|&c|c as usize>=alphabet){return Err(Error::InvalidInput);}
+    let m=pattern.len();
+    let mut g=vec![vec![m;m+1];alphabet];
+    for i in 0..m{for a in 0..alphabet{
+        let mut text=pattern[..i].to_vec();text.push(a as u8);
+        g[a][i]=(0..=text.len().min(m)).rev()
+            .find(|&j|text.ends_with(&pattern[..j])).unwrap();
+    }}
+    Ok(g)
+}
+#[cfg(test)]
+mod universal_suffix_tests{
+    use super::*;
+    fn words(n:usize)->impl Iterator<Item=Vec<u8>>{
+        (0..1usize<<n).map(move |m|(0..n).map(|i|((m>>i)&1) as u8).collect())
+    }
+    fn rank(g:&[Vec<usize>],w:&[u8])->usize{
+        let mut image:Vec<_>=(0..g[0].len()).collect();
+        for &a in w{
+            for x in &mut image{*x=g[a as usize][*x];}
+            image.sort_unstable();image.dedup();
+        }
+        image.len()
+    }
+    #[test]
+    fn reset_iff_pattern_occurs(){
+        let mut checked=0;
+        for m in 1..=4{for p in words(m){
+            let g=substring_generators(&p,2).unwrap();
+            assert_eq!(rank(&g,&p),1);
+            for n in 0..=8{for w in words(n){
+                assert_eq!(rank(&g,&w)==1,w.windows(m).any(|s|s==p));
+                checked+=1;
+            }}
+        }}
+        assert_eq!(checked,15330);
+    }
+    #[test]
+    fn delimiter_block_lower_bound(){
+        // All unconstrained binary payloads of length 5 are legal
+        // bad blocks for a language requiring '#'; '@' is letter 3.
+        for p in words(3){
+            let g=substring_generators(&p,4).unwrap();
+            let mut payload=p.clone();payload.resize(5,1);
+            let mut block=vec![3];block.extend(payload);
+            assert_eq!(rank(&g,&block),1);
+            for w in words(5){
+                let mut word=vec![3];word.extend(&w);
+                assert_eq!(rank(&g,&word)==1,w.windows(3).any(|s|s==p));
+            }
+        }
+    }
+}

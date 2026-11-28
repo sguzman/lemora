@@ -19,3 +19,5 @@ The proof in POLYNOMIAL_REPLACEMENT.md modifies just one block of z: keep all ot
 Prior CI 46098318522 passed seven Rust tests, including fiber and replacement controls. New dependency-free pair-graph reverse BFS computes a minimum rank word for explicitly supplied generators, with budget and no partial optimum. Regression compares against independent subset BFS on all 729 ordered pairs of transformations on three states. CI pending. The budget counts generated graph edges and subsequent pair checks/image updates, not precise runtime or memory. No full Lean theorem.
 
 Next: examine whether the universal rank suffix can exploit the particular replacement alphabet, or prove a barrier for universal suffix methods. Focus on the actual common word rather than further improvements to individual reset thresholds. If no credible asymptotic gain, preserve auxiliary results in a manuscript and rotate. 
+
+Follow-up: UNIVERSAL_SUFFIX_BARRIER.md gives an exponential lower bound for universal minimum-rank words over the full legal block alphabet using prefix-pattern detectors. Does not exclude exp(O(N)) or restricted R'.

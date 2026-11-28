@@ -30,3 +30,7 @@ Recovered indexed Nicol section 5 Lemmas 8,9,11–13. [POLYNOMIAL_REPLACEMENT.md
 ## Rank suffix audit
 
 Recovered Lemmas 10–11 in indexed full text. [COMMON_RANK_SUFFIX.md](COMMON_RANK_SUFFIX.md): standard pair compression gives cubic individual min-rank words; replacement witness alphabet can be restricted to polynomial size. Universal suffix still enumerates tables, so no asymptotic H improvement. Seven previous Rust tests passed; new pair graph regression pending.
+
+## Universal suffix barrier
+
+[UNIVERSAL_SUFFIX_BARRIER.md](UNIVERSAL_SUFFIX_BARRIER.md) proves a universal N-state min-rank word must have length >=2^(N-1)+N-2 (binary substring detector family), also for Nicol's full block alphabet if |z|>=N-1. It excludes polynomial full-alphabet suffixes but not exp(O(N)), nor the restricted alphabet. New two Rust regressions pending. No improved full prize bound or novelty claim.

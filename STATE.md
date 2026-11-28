@@ -251,3 +251,7 @@ Initial 5 Rust tests passed 46098211757. New informal auxiliary theorem: O(N log
 ## Shallit #4 rank suffix audit — 2026-11-28 UTC
 
 Seven Rust tests passed in 46098318522. Recovered exact Lemmas 10–11 (indexed mirror). Cubic per-table rank compression via unordered pair graph, polynomial replacement alphabet (all single-block variants), new Rust minimum-rank routine and subset-BFS oracle over 729 generator pairs. CI pending. Universal suffix still exp(O(N log N)), no improvement to prize lower bound. Next seek simultaneous suffix mechanism or concrete limitation; no novelty/award claim.
+
+## Shallit #4 universal suffix barrier — 2026-11-28 UTC
+
+Prefix-pattern absorbing detector family forces every universal min-rank word to contain all length-(N-1) binary patterns. Full Nicol legal-block alphabet inherits exponential lower bound (not restricted R', not a barrier to exp(O(N))). Two regressions added: 15,330 substring cases and delimiter controls. Next verify CI, investigate avoiding universal minimum rank or short merge-pair description, consolidate manuscript/Lean and reassess. No full H improvement or novelty claim.
