@@ -43,3 +43,7 @@ Decorated infinite tower protection criterion documented in SYMBOLIC_CERTIFICATI
 ## 2026-11-28 UTC — W2-K review
 
 Complete-development exposure semidecision is a scoped application of standard orthogonal rewriting; 3,998 independent finite checks passed, full triangle proof informal, new Rust and Lean CI not verified. No full Wolfram proof or matched official target, lease, checker, dispatch or credit established. Retain with the Wolfram candidate handoff for local Codex; do not claim novelty or submit as a complete solution.
+
+## 2026-11-28 UTC — W2-L review
+
+W2-L seven-leaf probe theorem is a substantive scoped result for regularity and linear-time decidability of finite protected closure, using Waldmann's published normalization table; 20,134 independent finite comparisons, zero discrepancies. Code 48aa93f3f7d3bf44089b7c8375689b4f2fce925f; proof in SYMBOLIC_CERTIFICATION.md. Prior theorem acknowledged, novelty and full formalization not verified; four Rust tests pending CI. Prioritize this for the existing Wolfram handoff if local Codex finds a matching official note or subgoal. No official target, lease, checker result, dispatch, PR or credit verified; not a full prize solution.
