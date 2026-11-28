@@ -136,4 +136,27 @@ theorem basin_no_full_self_supply (q m k : ℕ)
   omega
 
 #print axioms basin_no_full_self_supply
+
+/-- A basin integer below 2^(a+1) has 2-adic valuation at most a. -/
+theorem basin_two_adic_local_bound (a m : ℕ) (hm : 0 < m)
+    (hbound : m < 2^(a+1)) : padicValNat 2 m ≤ a := by
+  by_contra! h
+  have hp : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hd : 2^(a+1) ∣ m :=
+    (padicValNat_dvd_iff_le (p := 2) hm.ne').2 (by omega)
+  have hl : 2^(a+1) ≤ m := Nat.le_of_dvd hm hd
+  omega
+
+/-- If the full product has valuation a+1 and one basin supplies at most a,
+the remaining basins collectively supply at least one factor of 2. -/
+theorem basin_external_two_adic_supply (a basin rest : ℕ)
+    (hbasin : 0 < basin) (hrest : 0 < rest)
+    (hlocal : padicValNat 2 basin ≤ a)
+    (htotal : padicValNat 2 (basin * rest) = a+1) :
+    1 ≤ padicValNat 2 rest := by
+  rw [padicValNat.mul hbasin.ne' hrest.ne'] at htotal
+  omega
+
+#print axioms basin_two_adic_local_bound
+#print axioms basin_external_two_adic_supply
 end Lemora.Erdos1052

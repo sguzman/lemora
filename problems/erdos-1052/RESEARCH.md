@@ -22,8 +22,9 @@ settle finiteness or infinitude.
   No lease, external submission or paid compute.
 - Subbarao and Warren, Canadian Math. Bull. 9 (1966), 147–153,
   DOI 10.4153/CMB-1966-018-4: reported no odd examples, finite
-  for fixed 2-component or fixed distinct-prime count. Proof
-  audit pending. Wall, DOI 10.4153/CMB-1975-021-9, establishes
+  for fixed 2-component or fixed distinct-prime count. The
+  primary-source theorem scopes are confirmed; detailed proof
+  audit remains pending. Wall, DOI 10.4153/CMB-1975-021-9, establishes
   fifth example is next after 87360. OEIS A002827 lists five:
   6,60,90,87360,146361946186458562560000.
 - Wall (1987, 1988) reported sixth example must have odd component
@@ -61,3 +62,28 @@ settle finiteness or infinitude.
    exponents, and 2-adic balance; assess a distinct analytic or
    constructive route with explicit objectives and budgets.
 No full solution. Activated after successful #470(i) final manuscript check; next exact product/valuation verifier.
+
+## Literature audit and basin milestone — 2026-11-27
+
+The Cambridge-hosted primary PDF of Subbarao–Warren (1966) confirms the
+exact scope of its finiteness results: Theorem 3 fixes the exponent in
+`2^m || N`, while Theorem 4 fixes the number of distinct prime factors.
+Neither is uniform in the parameter being fixed. Graham (1989) classifies
+the squarefree odd-part case and does not cover arbitrary repeated odd
+components. See the primary papers at
+[Subbarao–Warren](https://doi.org/10.4153/CMB-1966-018-4) and
+[Graham](https://doi.org/10.1080/00150517.1989.12429544).
+
+The exceptional-basin note and draft in `paper/exceptional-basin-reduction.tex`
+record a conditional reconstruction and basin-compression milestone. During
+review, the claim that the even basin needs two external 2-valuations was
+found too strong: `M_0 < 2^(a+1)` only gives `v_2(M_0) <= a`, so the other
+basins collectively supply at least one. This corrected scalar consequence
+is kernel-checked in `Reductions.lean`; the basin partition and its product
+identity remain informal. The Rust regression suite passed 18/18 locally.
+This is partial structure, not a finiteness result; novelty is unverified.
+
+Next: inspect the extraction and limiting arguments in Subbarao–Warren
+Theorems 3–4 for any uniform parameter that can be forced by the basin
+constraints. If no such bridge emerges, document why and reassess whether
+#1052 should remain active or be parked.

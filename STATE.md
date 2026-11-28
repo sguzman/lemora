@@ -42,3 +42,11 @@ Owner's local log confirms Formal Conjectures and Lean 4.33.1 (544 MiB) installe
 ## Local setup verified — 2026-11-27 18:31 CST
 
 Owner terminal transcript confirms all nine pinned Lake dependencies were reused, Lean/Lake 4.33.1 reused, and Mathlib decompressed 8,689 already-cached files with zero downloads. Cache command completed successfully; core Lean smoke reported no axioms and Mathlib smoke reported only `propext`. Local setup acceptance passed on the owner's EndeavourOS host. Keep `.workspace/` and the Mathlib cache intact; no further setup required for these pins. Full upstream submission verification, other platforms and byte-level Git transfer resumption remain outside this verification. Research queue unchanged.
+
+## Research continuation — 2026-11-27
+
+- Continued the active #1052 campaign from its basin-compression milestone. Review found and corrected an overstatement: the even basin's strict bound gives at most `a` factors of 2, hence the other basins collectively contribute at least one to the total target `a+1`.
+- Added `basin_two_adic_local_bound` and `basin_external_two_adic_supply` to `problems/erdos-1052/Reductions.lean`. `nix develop -c lemora lean problems/erdos-1052/Reductions.lean` completed successfully; all printed axioms are Mathlib/Lean standard axioms (`propext`, `Quot.sound`, `Classical.choice`). The basin decomposition/product is still not formalized.
+- Fresh local Rust run: `nix develop .#search -c cargo test --locked --release --manifest-path problems/erdos-1052/search/Cargo.toml` — 18 passed, 0 failed. No CI run was performed.
+- The manuscript source is saved at `problems/erdos-1052/paper/exceptional-basin-reduction.tex`; it is a draft, not compiled in this turn. The offline Nix paper-shell check could not reach the Lix daemon socket in this execution context; no dependencies were downloaded.
+- Primary-source reread confirms Subbarao–Warren Theorem 3 fixes the 2-component exponent and Theorem 4 fixes the number of prime factors; neither gives a uniform bound. Next: test whether basin constraints force a parameter uniform enough to strengthen either theorem, then reassess whether #1052 remains active or should be parked. No full solution, novelty claim, or submission.

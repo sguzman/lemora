@@ -17,8 +17,11 @@ each basin is a proper subset, so
 Thus q_i does not divide M_i. In particular its own prime
 valuation in M_i is at most e_i-1. Every odd exceptional
 base requires at least one incoming unit valuation from
-another basin; the even component requires at least two
-because its target is a+1. The compressed directed graph,
+another basin. For the even component q_0=2^a, the strict
+bound M_0<2q_0=2^(a+1) gives v_2(M_0)≤a, while the full
+product has 2-adic valuation a+1. Thus the other basins
+collectively supply at least one 2-adic valuation. The
+compressed directed graph,
 ignoring self loops, remains strongly connected by the
 original cut result. With one exceptional component the
 strict upper bound is replaced by equality M_0=2*q_0.
@@ -37,13 +40,17 @@ basin construction still must be imposed.
 
 Rust regression checks compressed product, support, and
 strict intervals on five known UPNs. Prior reconstruction
-CI passed 17 Rust tests (46085608472). Prior cut Lean
-140793592615 failed due to typeclass inference in
-mul_lt_mul_right; this commit replaces the problematic
-cancellation calls with explicit contradictions using
-multiplication by a nonnegative factor, already used in
-other lemmas. New CI pending. No global bound or novelty
-claim. Next: consolidate partial results and the failed
-global-bound approaches in a LaTeX technical manuscript;
-park if no credible further approach exists. Do not
-recycle limited experiments as a global solution.
+CI passed 17 Rust tests (46085608472); a fresh local
+Nix-pinned run passed all 18 tests in the current tree.
+The local Lean compile also passed after adding scalar
+lemmas that formalize the 2-adic deduction above. Its
+axiom report contains only `propext`, `Quot.sound`, and
+`Classical.choice`; the basin construction and product
+identity are not formalized. No new CI run or global bound
+is claimed. The accompanying LaTeX draft now records this
+milestone and the corrected supply count; compilation is
+still pending. Novelty is unverified. Next: audit the
+fixed-exponent and fixed-component proofs against the
+primary literature, then determine whether either admits
+a uniform strengthening. Do not recycle limited
+experiments as a global solution.
