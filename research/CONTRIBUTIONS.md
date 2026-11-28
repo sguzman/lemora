@@ -71,3 +71,7 @@ Origin-exposure projection theorem and DAG algorithm (0f7f076d6182e3fd5802b1c602
 ## 2026-11-28 UTC — W2-R review
 
 Substantive negative result against our own candidate certificate: explicit permanently protected nine-leaf term rejected by the 19-state C recognizer, using attributed Waldmann QQQ criterion (Dance of the Starlings, Theorem 4) and contextual shielding proof. Code 650fb3aebba24e9ae6988c67f59be5b3820bee43; proof and bounded search evidence in SYMBOLIC_CERTIFICATION.md. Prioritize in Wolfram handoff as a scoped obstruction, not a prize solution; external novelty and full formalization unverified, Rust tests not executed. No official task/lease/checker, dispatch, PR or credit confirmed. Do not claim official acceptance.
+
+## 2026-11-28 UTC — W2-S review
+
+Head-shield extension of the regular safety class, with exact finite kernel and 134 additional certificates in the bounded comparison. Code d9bbec4e15126a3858d636db9b4601ba23dd2645; proof and counts in SYMBOLIC_CERTIFICATION.md. Builds on attributed Waldmann QQQ prior art; scoped extension and obstruction repair, not a full universality proof. Rust tests and full formalization pending. Retain in Wolfram contribution handoff; no official target/lease/checker, submission, PR or credit verified.
