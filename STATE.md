@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next after genuine exhaustion. Local lifting CI 46103066954 passed, third-base verifier passed (full Lean pending). M2-A sharpened CRT exponent lower bound on n=7 mod8 to Omega(sqrt(log n/loglog n)) along a sequence, and recorded weak short-window order criterion. M3-B classified universal fixed integer linear similarities preserving assigned smooth-root types on all inputs: norm multiplier must be 4^j. See PRIMITIVE_AND_LINEAR.md. Added two Rust controls, pending CI. Next investigate adaptive coordinate assignments and special-subclass multiplicative identities; later analytic sparse-shift branch. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M2-A refined simultaneous-local theorem: a free base-2 exponent except primitive 7 mod8, repeated triple-Wieferich primes are then the only exceptions to this sufficient condition. Fixed prior nonunit base 25 preservation detail at p=5. Canonical local exponents <=max(h,e3,e5)+phi(M)-1, insufficient for size-limited integer representations. See THIRD_BASE.md. Two Rust controls added; CI pending. Next targeted short-exponent avoidance/order coverage, then multiplicative four-square transformations and analytic branch. No global proof, novelty, prize or submission. Prior state historical.
 
 ---

@@ -38,3 +38,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Third-base refinement
 
 [THIRD_BASE.md](THIRD_BASE.md): free base-2 exponent under explicit 2-adic condition; triple-Wieferich exceptions then suffice, canonical exponent budget, limits of local sieve. Next short-exponent coverage and algebraic transformations.
+
+## Primitive exponents and algebraic branch
+
+[PRIMITIVE_AND_LINEAR.md](PRIMITIVE_AND_LINEAR.md): sharper CRT exponent lower bound on n=7 mod8, short-window order bound, fixed universal linear similarity classification. Next adaptive coordinate and special-subclass transformations. New tests pending.

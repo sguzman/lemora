@@ -233,3 +233,38 @@ mod third_base_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod short_exponent_tests {
+    #[test]
+    fn primitive_seven_patterns(){
+        for a in 0..=6u32{for c in 0..=6u32{
+            let u=4u64.pow(a)%8;let v=4u64.pow(c)%8;
+            let feasible=(0..8u64).any(|x|(0..8u64).any(|y|(u+v+x*x+y*y)%8==7));
+            assert_eq!(feasible,matches!((a,c),(0,0)|(1,0)|(0,1)));
+        }}
+    }
+    #[test]
+    fn short_window_order_bound(){
+        for p in [7usize,11,19,23,31,43]{
+            let order=|base:usize|{
+                let mut z=base%p;let mut h=1;
+                while z!=1{z=z*base%p;h+=1;}h
+            };
+            let (r,s)=(order(9),order(25));
+            for l in [1usize,2,5,12,24]{
+                let bound=l*((l+r-1)/r).min((l+s-1)/s);
+                for a in 0..=1{for c in 0..=1{
+                    let mut hist=vec![0usize;p];
+                    let mut u=4usize.pow(a)%p;
+                    for _ in 0..l{
+                        let mut v=4usize.pow(c)%p;
+                        for _ in 0..l{hist[(u+v)%p]+=1;v=v*25%p;}
+                        u=u*9%p;
+                    }
+                    assert!(hist.iter().all(|&n|n<=bound));
+                }}
+            }
+        }
+    }
+}
