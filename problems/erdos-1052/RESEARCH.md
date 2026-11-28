@@ -249,4 +249,8 @@ Those two remaining basin obligations have not been derived from an actual
 unitary-perfect component graph, so this is still not an actual-basin bound
 or a uniform finiteness result. The next step is to derive child closure and
 the exact basin sum from the compressed graph/product identity, or identify
-which precise graph claim fails. Novelty is unverified.
+which precise graph claim fails. The updated `Reductions.lean` passed the
+local Nix Lean compile with only standard axioms. For commit
+`505826bddefc0a97067e3e0affcd6e75014dc43c`, Erdős 1052 CI
+(46168490224), Research manuscripts CI (46168490395), and Bootstrap CI
+(46168490292) all passed. Novelty is unverified.
