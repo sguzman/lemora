@@ -640,3 +640,38 @@ mod common_cutoff_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod greedy_crt_tests {
+    #[test]
+    fn greedy_cover_and_individual_completion(){
+        use std::collections::BTreeSet;
+        let mut shifts=BTreeSet::new();
+        for (a,c) in [(0u32,0u32),(1,0),(0,1)]{
+            for b in 0..=3{for d in 0..=3{
+                shifts.insert(4u64.pow(a)*9u64.pow(b)+4u64.pow(c)*25u64.pow(d));
+            }}
+        }
+        let mut remaining=shifts.iter().copied().collect::<Vec<_>>();
+        let mut constraints=Vec::new();
+        for p in [3u64,7,11,19,23]{
+            let q=p*p;
+            let covers=|r:u64,s:u64|{let diff=(r+q-s%q)%q;diff!=0&&diff%p==0};
+            let (r,count)=(0..q).map(|r|(r,remaining.iter().filter(|&&s|covers(r,s)).count()))
+                .max_by_key(|x|x.1).unwrap();
+            assert!(count as u64*q>=remaining.len() as u64*(p-1));
+            remaining.retain(|&s|!covers(r,s));constraints.push((p,r));
+        }
+        fn prime(p:u64)->bool{p>=2&&(2..).take_while(|d|d*d<=p).all(|d|p%d!=0)}
+        let mut next=31;
+        for s in remaining{
+            while next%4!=3||!prime(next){next+=1;}
+            constraints.push((next,(s+next)%(next*next)));next+=1;
+        }
+        assert!(constraints.iter().all(|&(p,_)|p%4==3&&prime(p)));
+        assert_eq!(constraints.iter().map(|&(p,_)|p).collect::<BTreeSet<_>>().len(),constraints.len());
+        for s in shifts{assert!(constraints.iter().any(|&(p,r)|{
+            let q=p*p;let diff=(r+q-s%q)%q;diff!=0&&diff%p==0
+        }));}
+    }
+}

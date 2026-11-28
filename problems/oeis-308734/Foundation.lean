@@ -53,9 +53,9 @@ theorem square_residues_eight (u : ℕ) :
   generalize he : u % 8 = t at *
   interval_cases t <;> decide
 
+set_option maxHeartbeats 1000000 in
 /-- In a four-square representation of a number congruent to seven modulo eight,
     neither restricted square can be zero modulo eight, nor can both be four. -/
-set_option maxHeartbeats 1000000 in
 theorem seven_square_pattern (u v x y : ℕ)
     (h : (u^2 + v^2 + x^2 + y^2) % 8 = 7) :
     (u^2 % 8 = 1 ∨ u^2 % 8 = 4) ∧

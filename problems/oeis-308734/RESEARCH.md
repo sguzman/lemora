@@ -94,3 +94,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Pointwise character sum
 
 [POINTWISE_CHARACTER_SUM.md](POINTWISE_CHARACTER_SUM.md): exact uniform common-cutoff character identity with bounded error and small-modulus orbit approximation. The signed tail remains uncontrolled. Lean elementary reductions extended, CI pending.
+
+## Greedy CRT exponent barrier
+
+[GREEDY_CRT_BARRIER.md](GREEDY_CRT_BARRIER.md): stronger necessary exponent growth on a sequence via greedy inert-prime covering. Not a pointwise existence proof. Lean syntax corrected; CI pending.

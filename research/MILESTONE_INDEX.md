@@ -85,3 +85,5 @@ Sun follow-up: [isolated order factors](../problems/oeis-308734/ISOLATED_ORDER_F
 Sun follow-up: [non-isolated order factors](../problems/oeis-308734/NONISOLATED_ORDER_FACTORS.md). Conditional posterior ratio bound with inert deletions and independently integrated split distortion; no general positivity claim, full formalization and novelty outstanding.
 
 Sun follow-up: [pointwise character sum](../problems/oeis-308734/POINTWISE_CHARACTER_SUM.md), bounded-error uniform character reduction; no signed-tail lower bound. Six supporting elementary Lean drafts, axiom audit pending. Novelty and full proof unverified.
+
+Sun follow-up: [greedy CRT barrier](../problems/oeis-308734/GREEDY_CRT_BARRIER.md), strengthened necessary exponent growth, informal proof using Mertens in progression, finite regression pending; no novelty or full proof.

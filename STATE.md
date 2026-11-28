@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D strengthened necessary exponent growth using greedy CRT sieve: max(b,d)>=c sqrt(log n)/(loglog n)^(1/4) along an infinite sequence n=7 mod8 (if represented). See GREEDY_CRT_BARRIER.md. This excludes bounded menus more efficiently, not the full logarithmic range. Pointwise signed divisor tail remains unresolved. Overnight Rust 31/31 passed (job 140855632415); Lean 140855632633 failed solely on doc comment before set_option, with all six new declarations reporting standard axioms; moved option before doc comment, rerun pending. New finite greedy-cover test pending. Previous manuscript compiled (9 pages). Official Left to Solve join instructions read at resume; credit endpoints inaccessible, contribution count unknown, ledger initialized, backlog audit and official checker eligibility outstanding; no submission attempted. Next verify Lean and investigate full-range pointwise methods. No full proof, novelty or prize. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D exact pointwise common-cutoff character formula with O(1) boundary error, uniform small-denominator orbit approximation O(KD²/log n), exact inert-prime cutoff sqrt(n/kappa). Signed divisor tail is the concrete pointwise gap; no density argument closes it. See POINTWISE_CHARACTER_SUM.md. Added Lean drafts primitive_complete, square_residues_eight, seven_square_pattern, high_two_exponent_zero, positive_two_exponent_four_dvd, restricted_seven_exponents; explicit CI axiom audit pending. Previous full CI 46104735682 and manuscript 46104735713 passed; latest prior CI was in progress at inspection. Added finite common-cutoff test. Next verify Lean and pursue uniform signed-tail bound or a specific obstruction. No full solution, novelty, prize or submission. Prior state historical.
 
 ---
