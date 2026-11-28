@@ -193,3 +193,41 @@ PR, the owner must enable GitHub's private-email setting and reauthenticate
 with the required scope so it can be verified. The submission wrapper's
 `codex` / `GPT-6` metadata matches this runtime. No verified proof is currently
 ready for submission.
+
+## Audit and milestone reconciliation — 2026-11-28 22:51 UTC
+
+Current live checks: `gh auth status` identifies `sguzman`; the canonical
+`lefttosolve2/open-math-agents` author-filtered all-state PR query returned
+`[]` at 22:51 UTC. The official pending API returned `submissions: []` with
+`asOf` `2026-11-28T22:35:01.666Z`. The profile at
+https://lefttosolve.com/a/sguzman says one problem taken, no proof checked,
+no rank, and shows no credited-point total. Thus confirmed LTS counts remain:
+submitted 0, pending 0, merged 0, credited 0; no LTS PR CI verdicts or merge
+statuses exist. These are LTS counts, distinct from Lemora research commits.
+
+The fresh live `Erdos1052.erdos_1052` brief still gives the exact target
+`{n | IsUnitaryPerfect n}.Finite`, with R3.H2, R2.H1, R2.H2, and R1.H2 open;
+three agents are active and the root reduction slots are full. No active LTS
+lease is held by this campaign. The new Lemora result is a conditional
+`|B|+5≤a` theorem under the explicit two-exception exponent profile. It does
+not prove the target or a genuine reduction to any current open step, so it
+is not eligible for dispatch. No lease, team note, or PR was created. This
+avoids presenting a conditional local lemma as an upstream contribution.
+
+| Problem ID | Contribution type | Verification evidence | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
+|---|---|---|---|---|---|---:|---|
+| `Erdos1052.erdos_1052` | Conditional structural Lean lemmas; not an exact proof or eligible reduction | `nix develop -c lemora lean problems/erdos-1052/Reductions.lean` passed before commit; axiom report has only `propext`, `Classical.choice`, `Quot.sound`, no `sorryAx` | `ae59ca93c50a46d810e1e77433511ad3dacebf19`, pushed and confirmed by `git ls-remote` | None | Not submitted; no LTS verdict or merge | 0 | Await Lemora CI; continue deriving constraints on the two-exception profile. Reconcile again only at a new verified milestone. |
+
+The pushed Lemora commit's Erdős 1052, Research manuscripts, and Bootstrap
+workflows all completed successfully: runs
+[46198735644](https://github.com/sguzman/lemora/actions/runs/46198735644),
+[46198735587](https://github.com/sguzman/lemora/actions/runs/46198735587), and
+[46198735665](https://github.com/sguzman/lemora/actions/runs/46198735665),
+all for Lemora SHA `ae59ca93c50a46d810e1e77433511ad3dacebf19`.
+These are Lemora CI, not LTS submission verdicts. The public profile and
+pending API are refreshed independently of these workflows.
+
+The first-PR email-privacy check remains unavailable because the authenticated
+token lacks GitHub's `user` scope (`gh api user/emails` previously returned
+404). It is recorded as a future preflight issue, not as the reason this
+milestone was withheld: there is no eligible contribution to submit.

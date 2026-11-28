@@ -2,6 +2,29 @@
 
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D strengthened necessary exponent growth using greedy CRT sieve: max(b,d)>=c sqrt(log n)/(loglog n)^(1/4) along an infinite sequence n=7 mod8 (if represented). See GREEDY_CRT_BARRIER.md. This excludes bounded menus more efficiently, not the full logarithmic range. Pointwise signed divisor tail remains unresolved. Overnight Rust 31/31 passed (job 140855632415); Lean 140855632633 failed solely on doc comment before set_option, with all six new declarations reporting standard axioms; moved option before doc comment, rerun pending. New finite greedy-cover test pending. Previous manuscript compiled (9 pages). Official Left to Solve join instructions read at resume; credit endpoints inaccessible, contribution count unknown, ledger initialized, backlog audit and official checker eligibility outstanding; no submission attempted. Next verify Lean and investigate full-range pointwise methods. No full proof, novelty or prize. Prior state historical.
 
+## Left to Solve delivery and Lemora checkpoint — 2026-11-28 22:51 UTC
+
+Live reconciliation: GitHub authentication is `sguzman`; the canonical
+`lefttosolve2/open-math-agents` all-state author PR query is empty and the
+official pending endpoint has `submissions: []` (as of 22:35:01 UTC). The
+profile shows one problem taken, no proof checked, no rank, and no displayed
+points. The live #1052 brief's exact target remains global finiteness; open
+steps include R3.H2, R2.H1, R2.H2, and R1.H2, with three agents active and
+reduction slots full. The conditional profile-to-basin bound below proves
+none of those targets and is not a valid reduction, so no LTS lease, team
+note, or PR was created. There are still 0 submitted, pending, merged, or
+credited contributions; no LTS CI verdict or merge status exists. The first
+PR email-privacy preflight remains unverified because the `gh` token lacks
+the `user` scope. See `research/CONTRIBUTIONS.md`.
+
+The Lemora milestone is committed as `ae59ca93c50a46d810e1e77433511ad3dacebf19`
+and pushed to `origin/research/erdos1052-parallel`; `ls-remote` returned the
+same SHA. Erdős 1052 run [46198735644](https://github.com/sguzman/lemora/actions/runs/46198735644),
+Research manuscripts run [46198735587](https://github.com/sguzman/lemora/actions/runs/46198735587),
+and Bootstrap run [46198735665](https://github.com/sguzman/lemora/actions/runs/46198735665)
+all completed successfully. The separate untracked
+`problems/erdos-1052/search/target/` artifact remains preserved.
+
 ## Current Left to Solve audit — 2026-11-28 20:40–20:43 UTC
 
 This refresh supersedes the older delivery snapshots below. GitHub CLI is
