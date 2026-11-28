@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-G: finite protected symbolic closure is decidable via erasure to S and Waldmann's normalization theorem (weak=strong), no cycles and finite branching; protection alone for nonnormalizing erasures remains open. Implemented general Rust symbolic closure explorer and conditional exact future-state union (Complete/Unsafe/Budget), not total normalization precheck. See SYMBOLIC_CERTIFICATION.md. W2-F verifier 141012318724 and manuscript 141012318610 passed, Lean 141012318533 pending at inspection. Added five Rust tests and two supporting Lean drafts, updated manuscript. Next integrate exact published normalization grammar; investigate infinite protected skeletons with active-region holes. No general universality, prize, novelty or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-F protected-hole symbolic skeleton theorem: exact descendant-state sets by union over protected symbolic descendants with independently reduced hole occurrences. Finite protected closure gives regular domain construction and exact safety languages. Specialized two-phase head activation S(SS)yz with y,z arity<=1 now implemented; root contraction creates another active root, then frozen skeleton. See PROTECTED_SKELETONS.md. W2-E Rust 31/31 passed (141011772199), W2-D Lean 24 passed; W2-E Lean and manuscript pending at inspection. Three new Rust tests, three Lean drafts, manuscript updated. General explorer not implemented and full automata proof informal. Next bounded symbolic explorer, then unbounded protected skeletons/function-position interaction. No novelty, general universality, prize or official credit verified. Prior state historical.
 
 ---

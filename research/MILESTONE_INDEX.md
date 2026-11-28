@@ -115,3 +115,5 @@ Wolfram W2-D: [tower configuration safety](../problems/wolfram-s-combinator/ZACH
 Wolfram W2-E: [compositional domains](../problems/wolfram-s-combinator/COMPOSITIONAL_DOMAINS.md), restricted exact regular backward-event languages with guarded duplication; supporting verification pending, no general universality or novelty claim.
 
 Wolfram W2-F: [protected skeletons](../problems/wolfram-s-combinator/PROTECTED_SKELETONS.md), exact conditional symbolic projection theorem and regular-domain extension, specialized head activation solver. Novelty and general reachability unverified.
+
+Wolfram W2-G: [symbolic certification](../problems/wolfram-s-combinator/SYMBOLIC_CERTIFICATION.md), exact finite protected closure criterion using prior normalization theorem and implemented budgeted explorer. No general event decision or novelty claim.
