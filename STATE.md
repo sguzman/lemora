@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-CH: PR #13 merged 1a403430b54af86fd791a5e99ee7842301c6de6c after two CI runs 46180632110/46180625492 both Lean and verifier passed. Lean audit 156 declarations, zero forbidden; main source matches tested head. Seven original residuals formally protected in Lean: T1,T2,T3,T4,T6,T7,T14; all fourteen computationally certified. Paper updated 0e7227ed197071c6fe2ec841f38717bf5168f652 and contribution ledger 5cc4283fbb1d3ff7886336596b93f9bbef3449e2. PR #14 final seven formal proofs T5,T8,T9,T10–T13, head a59820a62c6759e7d7ca1d22a9a45391e67ca30d, runs [{"id":46202281179,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46202281198,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46202276461,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46202276459,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Next verify batch3 and merge after 173 clean audit outputs; then update final paper/counts and assess official submission eligibility. No more auto-continue scripts or browser UI automation. No general decision/prize claim; official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-CE: PR #12 run 46179387185 passed both jobs, 148 Lean audit outputs zero forbidden. T1,T2,T7 original seed protection kernel checked with propext, Classical.choice, Quot.sound; all three entry paths axiom-free, two certificates only propext. Merged f5b2d0b2fd0ac6fd7e4f2bd09d71009e2b3e598a; main Foundation matches tested head. Four of fourteen residual original seed proofs formally verified (all fourteen independently computationally certified). Staged PR #13 https://github.com/sguzman/lemora/pull/13 batch 2 (T3,T4,T6), source 0160d6918e227e85110801b4ca31dda2809259f9, head 92353efc3107cd39367d6278d249f46f1880c571, expected 156 audits, CI pending. Workflow verified contains new audit: true. Next check batch 2; then integrate remaining three families T5,T8/T9,T10–T13 (17 further audit entries) using Frontier13Draft.lean.txt. Manuscript confluence build 46179601891 success, no visual QA. Official eligibility/credit unresolved, no general decision or prize claim. Prior state historical.
 
 ---
