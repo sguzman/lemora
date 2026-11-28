@@ -2935,3 +2935,38 @@ mod t14_grammar_tests{
         assert!(!c.algebra.accept[c.eval(&u).unwrap()]);
     }
 }
+
+
+/// Extend the original unified seed by the independently sound T14 grammar.
+pub fn t14_extended_certificate(cap:usize)->Result<Option<SymbolicAlgebra>,Error>{
+    let Some(u)=unified_frontier_certificate(cap)? else{return Ok(None);};
+    let Some(t)=t14_observation_grammar(cap)? else{return Ok(None);};
+    let t=t.quotient()?;
+    materialize_symbolic(vec![(u.algebra.leaf,t.algebra.leaf),(u.hole_states[0],t.hole_states[0])],
+        cap,|l,r|(u.algebra.delta[l.0][r.0],t.algebra.delta[l.1][r.1]),
+        |v|u.algebra.accept[v.0]||t.algebra.accept[v.1])
+}
+
+#[cfg(test)]
+mod t14_extended_tests{
+    use super::*;
+    #[test] fn exact_extended_compositional_certificate(){
+        let u=t14_extended_certificate(1000).unwrap().unwrap();
+        assert_eq!(u.algebra.accept.len(),93);
+        let u=u.quotient().unwrap();
+        assert_eq!(u.algebra.accept.len(),93);
+        let audit=u.observation_audit().unwrap();
+        assert_eq!((audit.head_crossings,audit.argument_crossings,audit.bad_accepting),(0,0,0));
+        let c=u.compositional_closure(1000).unwrap().unwrap();
+        assert_eq!(c.algebra.accept.len(),107);
+        let c=c.quotient().unwrap();
+        assert_eq!(c.algebra.accept.len(),65);
+        assert_eq!(c.algebra.accept.iter().filter(|&&b|b).count(),64);
+        let v=node(Template::S,node(Template::S,Template::S));
+        let t=node(node(node(node(Template::S,node(Template::S,v.clone())),
+            node(Template::S,v.clone())),v),Template::Hole(0));
+        assert!(!c.algebra.accept[c.eval(&t).unwrap()]);
+        let reduct=t.contract(&symbolic_head_address(&t).unwrap(),100).unwrap();
+        assert!(c.algebra.accept[c.eval(&reduct).unwrap()]);
+    }
+}
