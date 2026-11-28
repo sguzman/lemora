@@ -254,3 +254,27 @@ local Nix Lean compile with only standard axioms. For commit
 `505826bddefc0a97067e3e0affcd6e75014dc43c`, Erdős 1052 CI
 (46168490224), Research manuscripts CI (46168490395), and Bootstrap CI
 (46168490292) all passed. Novelty is unverified.
+
+## Canonical profile-to-basin bound — 2026-11-28
+
+The full partition assumption can be removed under the explicit two-exception
+exponent profile. Let `s` be a finite set of prime bases satisfying
+`∏(p^e+1)=2∏p^e`, with `2,3 ∈ s`, `e(2)=a`, `e(3)=2`, `a≥3` odd, and every
+other base having exponent one. The identity forces `5 ∈ s`, since
+`5 | 3²+1` and an odd prime divisor of any successor must divide the
+component product. The residual set is `s` minus `{2,3,5}`, and Lean proves
+`|B|+5≤a` without assuming a component partition, child closure, root
+factorization, or arbitrary `p+1=2^b m` witnesses. The latter are chosen
+canonically using `b=v₂(p+1)` and its odd quotient.
+
+The exact declarations are `prime_dvd_successor_is_component_base`,
+`five_mem_of_two_exception_profile`, `nat_two_adic_factorization`, and
+`odd_basin_card_bound_of_two_exception_profile_canonical`. A fresh pinned
+Nix run of `nix develop -c lemora lean
+problems/erdos-1052/Reductions.lean` passed. The new declarations use only
+`propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx` appears. The
+result still assumes the two-exception exponent profile itself. It does not
+derive that profile for arbitrary unitary-perfect numbers, bound `a`, or
+prove finiteness; no novelty or independent-review claim is made. Next, use
+the canonical basin and its odd successor valuations to study the remaining
+odd-`a` profile structurally rather than by bounded enumeration.

@@ -47,6 +47,22 @@ New checkpoint: the 3-power basin equation in the explicit relaxed family forces
 
 Update 2026-11-28 UTC: existence and uniqueness of incoming parents are now both kernel-checked for odd exponent-one components. Root disjointness and cofactor support classification are also derived from the exact global identity under the explicit 2/3-exception profile. `odd_basin_card_bound_of_two_exception_profile` composes them into the conditional `basin.card+5<=a` theorem; it no longer assumes cofactor squarefreeness or root disjointness. The remaining basin-specific bridge obligations are child closure within the basin and the exact valuation sum, alongside the explicitly stated component/root profile hypotheses in the theorem. The local pinned Lean compile passed with only standard axioms. Although the local LaTeX shell could not start because the Lix daemon socket was unavailable, remote Research manuscripts CI passed. For commit `505826bddefc0a97067e3e0affcd6e75014dc43c`, Erdős 1052 CI [46168490224](https://github.com/sguzman/lemora/actions/runs/46168490224), Research manuscripts CI [46168490395](https://github.com/sguzman/lemora/actions/runs/46168490395), and Bootstrap CI [46168490292](https://github.com/sguzman/lemora/actions/runs/46168490292) all passed. See `THREE_POWER_BASIN.md` for exact hypotheses and formalization evidence.
 
+## #1052 canonical profile-to-basin bridge — 2026-11-28
+
+The complete `{2,3,5} ∪ basin` partition is now derived from the assumed
+two-exception exponent profile: the product identity forces `5` as a factor
+of `3²+1`, and the residual set is defined as the component bases outside
+`{2,3,5}`. Canonical 2-adic factorization removes arbitrary odd-cofactor
+witnesses. `odd_basin_card_bound_of_two_exception_profile_canonical` proves
+`|B|+5≤a` for odd `a≥3`. `nix develop -c lemora lean
+problems/erdos-1052/Reductions.lean` passed; the new declarations use only
+`propext`, `Classical.choice`, and `Quot.sound`, with no `sorryAx`. This still
+assumes the two-exception profile itself and gives no uniform bound on `a` or
+finiteness result. The LaTeX and milestone notes are updated; manuscript CI
+is pending for the next push. Next formalize the mod-9/root-support
+constraints on this canonical profile and use them to seek a contradiction
+or an `a`-independent restriction, not another bounded search.
+
 The conditional child-profile checkpoint is commit `73574d91c03f8811b7d9c686c0763c35111a496e`, pushed and verified on `origin/research/erdos1052-parallel`. Local Nix Lean compilation passed with no `sorryAx`; the new declarations use only standard axioms. Bootstrap run [46164179986](https://github.com/sguzman/lemora/actions/runs/46164179986), Research manuscripts run [46164179985](https://github.com/sguzman/lemora/actions/runs/46164179985), and Erdős 1052 run [46164180019](https://github.com/sguzman/lemora/actions/runs/46164180019) all passed.
 
 LTS backlog refresh 2026-11-28 15:42 UTC supersedes the earlier audit: public author-filtered PR queries and the official pending API are empty; no PR CI verdicts, merges, or credited points are evidenced. The profile shows one Poincare dimension-ge-five item taken and zero checked proofs/solved problems. Lemora has no exact OMA proof or disproof candidates; the held generated skeleton is rejected by the official checker for `sorry` and remains unsubmitted. GitHub CLI now reports the stored `sguzman` token invalid, and email privacy cannot be checked without the `user` scope. Next delivery prerequisite: owner reauthenticates as `sguzman` and verifies email privacy; then check an eligible exact proof with official metadata before any submission. Full evidence: `research/CONTRIBUTIONS.md`.

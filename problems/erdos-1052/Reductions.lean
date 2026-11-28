@@ -1210,6 +1210,84 @@ theorem odd_basin_children_stay_in_residual_partition
       (hbasinSubset hp) h3mem (hdisjoint p hp).2.1 h5DivParent h5DivThree)
   · exact hrBasin
 
+/-- A finite product of factors that are 1 modulo 3 is itself 1 modulo 3. -/
+theorem finset_prod_mod_three_one (t : Finset ℕ)
+    (hclass : ∀ p ∈ t, p % 3 = 1) :
+    (∏ p ∈ t, p) % 3 = 1 := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp
+  | @insert p t hp ih =>
+      rw [Finset.prod_insert hp, Nat.mul_mod]
+      have hclassRest : ∀ q ∈ t, q % 3 = 1 := by
+        intro q hq
+        exact hclass q (by simp [hq])
+      rw [hclass p (by simp), ih hclassRest]
+
+/-- In the complete two-exception partition, every odd cofactor of a
+residual successor is 1 modulo 3. Its prime factors stay in the basin, and
+the incoming-unit identity makes the cofactor squarefree, so its residue is
+the product of distinct basin primes. -/
+theorem odd_basin_cofactor_one_mod_three
+    (s basin : Finset ℕ) (e b m : ℕ → ℕ) (p : ℕ)
+    (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ r ∈ s, r = 2 ∨ r = 3 ∨ r = 5 ∨ r ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ r ∈ basin, r ≠ 2 ∧ r ≠ 3 ∧ r ≠ 5)
+    (hprime : ∀ r ∈ s, Nat.Prime r)
+    (h3exp : e 3 = 2) (h5exp : e 5 = 1)
+    (hbasinExp : ∀ r ∈ basin, e r = 1)
+    (hbasinMod3 : ∀ r ∈ basin, r % 3 = 1)
+    (hmOdd : ∀ r ∈ basin, m r % 2 = 1)
+    (hfactor : ∀ r ∈ basin, 2^(b r) * m r = r ^ e r + 1)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r))
+    (hp : p ∈ basin) :
+    m p % 3 = 1 := by
+  have hfactorSimple : ∀ r ∈ basin, 2^(b r) * m r = r+1 := by
+    intro r hr
+    simpa [hbasinExp r hr] using hfactor r hr
+  have hchildren := odd_basin_children_stay_in_residual_partition
+    s basin e b m h3mem h5mem hpartition hbasinSubset hdisjoint hprime
+    h3exp h5exp hbasinExp hbasinMod3 hmOdd hfactorSimple hidentity
+  have hmNe : m p ≠ 0 := by
+    have hm := hmOdd p hp
+    omega
+  have hmDivSucc : m p ∣ p+1 := by
+    refine ⟨2^(b p), ?_⟩
+    have hfactor' := hfactor p hp
+    simpa [hbasinExp p hp, Nat.mul_comm] using hfactor'.symm
+  have hpSuccNotThree : ¬ 3 ∣ p+1 := by
+    intro hdvd
+    have hmodzero := Nat.mod_eq_zero_of_dvd hdvd
+    have hpmod := hbasinMod3 p hp
+    have hmod : (p+1) % 3 = 2 := by simp [Nat.add_mod, hpmod]
+    omega
+  have hmNotThree : ¬ 3 ∣ m p := by
+    intro hdvd
+    exact hpSuccNotThree (dvd_trans hdvd hmDivSucc)
+  have hsimple : ∀ r ∈ s, r = 2 ∨ r = 3 ∨ e r = 1 := by
+    intro r hr
+    rcases hpartition r hr with h2 | h3 | h5 | hrBasin
+    · exact Or.inl h2
+    · exact Or.inr (Or.inl h3)
+    · subst r
+      exact Or.inr (Or.inr h5exp)
+    · exact Or.inr (Or.inr (hbasinExp r hrBasin))
+  have hchildrenClass := odd_cofactor_children_classified_of_two_exception_identity
+    s e p (b p) (m p) (hbasinSubset hp) hprime hidentity (hmOdd p hp)
+    (by intro hz; exact hmNotThree (Nat.dvd_of_mod_eq_zero hz))
+    (by simpa [hbasinExp p hp] using hfactor p hp) hsimple
+  have hcofactorSquarefree := odd_cofactor_squarefree_of_incoming_balance
+    s e p (b p) (m p) (hbasinSubset hp) hprime hidentity (hmOdd p hp)
+    (by simpa [hbasinExp p hp] using hfactor p hp) hchildrenClass
+  have hprodEq := prod_primeFactors_eq_self_of_squarefree hmNe hcofactorSquarefree
+  have hprodMod := finset_prod_mod_three_one (m p).primeFactors (by
+    intro r hr
+    exact hbasinMod3 r (hchildren p hp hr))
+  rw [hprodEq] at hprodMod
+  exact hprodMod
+
 /-- Under the complete two-exception partition, every prime divisor of the
 odd root quotient `(2^a+1)/3` belongs to the residual basin. The exact
 3-adic valuation excludes another factor of 3, while the global
@@ -1674,6 +1752,285 @@ theorem odd_basin_card_bound_of_two_exception_profile
     hrootProd hrootsInBasin hodd hp3 hm2 hm3 hfactorSimple hcofactorSquarefree
     hchildrenInBasin hchildrenDisjointRoots htotal
 
+/-- The complete two-exception component partition derives the hypotheses of
+the conditional odd-basin size bound: the exact valuation sum, all required
+residues, child closure, and the root quotient's squarefree product. Only the
+actual component partition and the elementary odd-cofactor factorizations
+remain explicit assumptions. -/
+theorem odd_basin_card_bound_of_component_partition
+    (s basin : Finset ℕ) (e b m : ℕ → ℕ) (a q : ℕ)
+    (ha : 3 ≤ a) (haOdd : a % 2 = 1)
+    (hquotient : 3*q = 2^a+1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2) (h5exp : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hmOdd : ∀ p ∈ basin, m p % 2 = 1)
+    (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p ^ e p + 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    basin.card + 5 ≤ a := by
+  have hodd : ∀ p ∈ basin, p % 2 = 1 := by
+    intro p hp
+    have hpPrime := hprime p (hbasinSubset hp)
+    have hpNeTwo := (hdisjoint p hp).1
+    have hpModLt := Nat.mod_lt p (by norm_num : 0 < 2)
+    have hpCases : p % 2 = 0 ∨ p % 2 = 1 := by omega
+    rcases hpCases with hp0 | hp1
+    · have hpDvdTwo : 2 ∣ p := Nat.dvd_of_mod_eq_zero hp0
+      have hpEqTwo := hpPrime.dvd_iff_eq (by norm_num : 2 ≠ 1) |>.mp hpDvdTwo
+      exact False.elim (hpNeTwo hpEqTwo)
+    · exact hp1
+  have hbasinThreeProfile := odd_basin_three_adic_profile_of_component_partition
+    s basin e a haOdd h2mem h3mem h5mem hpartition hbasinSubset hdisjoint
+    hprime h2exp h3exp h5exp hbasinExp hidentity
+  have hbasinMod3 : ∀ p ∈ basin, p % 3 = 1 := hbasinThreeProfile.2
+  have hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1 := by
+    intro p hp
+    rcases hpartition p hp with hp2 | hp3 | hp5 | hpBasin
+    · exact Or.inl hp2
+    · exact Or.inr (Or.inl hp3)
+    · subst p
+      exact Or.inr (Or.inr h5exp)
+    · exact Or.inr (Or.inr (hbasinExp p hpBasin))
+  have hrootsInBasin : q.primeFactors ⊆ basin :=
+    odd_root_quotient_prime_factors_in_residual_basin s basin e a q
+      hquotient haOdd h2mem h3mem h5mem hpartition hbasinSubset hdisjoint
+      hprime h2exp h3exp h5exp hbasinExp hidentity
+  have hqNe : q ≠ 0 := by
+    have hpowPos : 0 < 2^a := Nat.pow_pos (by norm_num)
+    omega
+  have hrootSquarefree := odd_root_quotient_squarefree_of_component_partition
+    s basin e a q hquotient haOdd h2mem h3mem h5mem hpartition hbasinSubset
+    hdisjoint hprime h2exp h3exp h5exp hbasinExp hidentity
+  have hrootProduct := prod_primeFactors_eq_self_of_squarefree hqNe hrootSquarefree
+  have htotal := odd_basin_v2_sum_of_component_partition s basin e a (by omega)
+    h2mem h3mem h5mem hpartition hbasinSubset hdisjoint hodd hprime
+    h2exp h3exp h5exp hbasinExp hidentity
+  have hfactorSimple : ∀ p ∈ basin, 2^(b p) * m p = p+1 := by
+    intro p hp
+    simpa [hbasinExp p hp] using hfactor p hp
+  have hchildren := odd_basin_children_stay_in_residual_partition
+    s basin e b m h3mem h5mem hpartition hbasinSubset hdisjoint hprime
+    h3exp h5exp hbasinExp hbasinMod3 hmOdd hfactorSimple hidentity
+  have hmThree : ∀ p ∈ basin, m p % 3 = 1 := by
+    intro p hp
+    exact odd_basin_cofactor_one_mod_three s basin e b m p h3mem h5mem
+      hpartition hbasinSubset hdisjoint hprime h3exp h5exp hbasinExp
+      hbasinMod3 hmOdd hfactor hidentity hp
+  exact odd_basin_card_bound_of_two_exception_profile s basin q.primeFactors
+    e b m a q ha hquotient hrootProduct hrootsInBasin hbasinSubset hprime
+    hidentity hsimple hodd hbasinMod3 hmOdd hmThree hfactor hchildren htotal
+    h2mem h2exp
+
+/-- An odd prime divisor of a component successor must itself be a component
+base. This is the basic support propagation forced by the global product
+identity. -/
+theorem prime_dvd_successor_is_component_base
+    (s : Finset ℕ) (e : ℕ → ℕ) (parent r : ℕ)
+    (hparent : parent ∈ s) (hprime : ∀ q ∈ s, Nat.Prime q)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q))
+    (hrPrime : Nat.Prime r) (hrNeTwo : r ≠ 2)
+    (hdiv : r ∣ parent ^ e parent + 1) : r ∈ s := by
+  have hrDvdSuccessorProduct : r ∣ ∏ q ∈ s, (q ^ e q + 1) :=
+    dvd_trans hdiv (Finset.dvd_prod_of_mem _ hparent)
+  have hrDvdIdentityRhs : r ∣ 2 * (∏ q ∈ s, q ^ e q) := by
+    rw [← hidentity]
+    exact hrDvdSuccessorProduct
+  have hrNotDvdTwo : ¬ r ∣ 2 := by
+    intro hdvd
+    have hle := Nat.le_of_dvd (by norm_num : 0 < 2) hdvd
+    have hge := hrPrime.two_le
+    exact hrNeTwo (by omega)
+  have hrDvdComponentProduct : r ∣ ∏ q ∈ s, q ^ e q := by
+    rcases (Nat.Prime.dvd_mul hrPrime).mp hrDvdIdentityRhs with htwo | hprod
+    · exact False.elim (hrNotDvdTwo htwo)
+    · exact hprod
+  obtain ⟨q, hq, hrDvdPow⟩ :=
+    (hrPrime.prime.dvd_finsetProd_iff (fun q => q ^ e q)).mp
+      hrDvdComponentProduct
+  have hrEqQ : r = q :=
+    Nat.prime_eq_prime_of_dvd_pow hrPrime (hprime q hq) hrDvdPow
+  simpa [hrEqQ] using hq
+
+/-- In the two-exception exponent profile with the 3-component equal to 9,
+the global identity forces 5 to be a component: it is the odd prime factor
+of 3^2+1. -/
+theorem five_mem_of_two_exception_profile
+    (s : Finset ℕ) (e : ℕ → ℕ)
+    (h3mem : 3 ∈ s) (h3exp : e 3 = 2)
+    (hprime : ∀ q ∈ s, Nat.Prime q)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q)) : 5 ∈ s := by
+  have hfivePrime : Nat.Prime 5 := by norm_num
+  have hfiveDiv : 5 ∣ 3 ^ e 3 + 1 := by rw [h3exp]; norm_num
+  exact prime_dvd_successor_is_component_base s e 3 5 h3mem hprime
+    hidentity hfivePrime (by norm_num) hfiveDiv
+
+/-- Once the exact two-exception exponent profile is known, the residual
+basin can be defined canonically as all component bases outside {2,3,5}.
+The global identity supplies 5 from the successor of 3, so the component
+partition needed by the conditional basin bound is no longer an independent
+assumption. -/
+theorem odd_basin_card_bound_of_two_exception_profile_with_factorizations
+    (s : Finset ℕ) (e b m : ℕ → ℕ) (a q : ℕ)
+    (ha : 3 ≤ a) (haOdd : a % 2 = 1)
+    (hquotient : 3*q = 2^a+1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2)
+    (hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1)
+    (hmOdd : ∀ p ∈ s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5),
+      m p % 2 = 1)
+    (hfactor : ∀ p ∈ s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5),
+      2^(b p) * m p = p ^ e p + 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    (s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)).card + 5 ≤ a := by
+  let basin := s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+  have h5mem : 5 ∈ s :=
+    five_mem_of_two_exception_profile s e h3mem h3exp hprime hidentity
+  have h5exp : e 5 = 1 := by
+    rcases hsimple 5 h5mem with h2 | h3 | h1
+    · norm_num at h2
+    · norm_num at h3
+    · exact h1
+  have hbasinSubset : basin ⊆ s := by
+    intro p hp
+    exact (Finset.mem_filter.mp hp).1
+  have hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5 := by
+    intro p hp
+    exact (Finset.mem_filter.mp hp).2
+  have hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin := by
+    intro p hp
+    by_cases hp2 : p = 2
+    · exact Or.inl hp2
+    · by_cases hp3 : p = 3
+      · exact Or.inr (Or.inl hp3)
+      · by_cases hp5 : p = 5
+        · exact Or.inr (Or.inr (Or.inl hp5))
+        · exact Or.inr (Or.inr (Or.inr
+            (Finset.mem_filter.mpr ⟨hp, ⟨hp2, hp3, hp5⟩⟩)))
+  have hbasinExp : ∀ p ∈ basin, e p = 1 := by
+    intro p hp
+    rcases hsimple p (hbasinSubset hp) with h2 | h3 | h1
+    · exact False.elim ((hdisjoint p hp).1 h2)
+    · exact False.elim ((hdisjoint p hp).2.1 h3)
+    · exact h1
+  have hmOdd' : ∀ p ∈ basin, m p % 2 = 1 := by
+    intro p hp
+    exact hmOdd p (by simpa [basin] using hp)
+  have hfactor' : ∀ p ∈ basin, 2^(b p) * m p = p ^ e p + 1 := by
+    intro p hp
+    exact hfactor p (by simpa [basin] using hp)
+  have hbound := odd_basin_card_bound_of_component_partition s basin e b m a q
+    ha haOdd hquotient h2mem h3mem h5mem hpartition hbasinSubset hdisjoint
+    hprime h2exp h3exp h5exp hbasinExp hmOdd' hfactor' hidentity
+  simpa [basin] using hbound
+
+/-- Every nonzero natural number has a canonical odd part after removing its
+full power of two. -/
+theorem nat_two_adic_factorization (n : ℕ) (hn : n ≠ 0) :
+    2^(padicValNat 2 n) * (n / 2^(padicValNat 2 n)) = n ∧
+      (n / 2^(padicValNat 2 n)) % 2 = 1 := by
+  haveI : Fact (Nat.Prime 2) := ⟨by norm_num⟩
+  let b := padicValNat 2 n
+  let m := n / 2^b
+  have hdiv : 2^b ∣ n :=
+    (padicValNat_dvd_iff_le (p := 2) hn).2 le_rfl
+  have hfactor : 2^b * m = n := by
+    dsimp [m]
+    exact Nat.mul_div_cancel' hdiv
+  have hmNe : m ≠ 0 := by
+    intro hm
+    rw [hm] at hfactor
+    simp at hfactor
+    exact hn hfactor.symm
+  have hmVal : padicValNat 2 m = 0 := by
+    dsimp [m, b]
+    rw [padicValNat.div_pow hdiv]
+    exact Nat.sub_self _
+  have hnotdvd : ¬ 2 ∣ m := by
+    intro hmdiv
+    have hlow : 1 ≤ padicValNat 2 m :=
+      (padicValNat_dvd_iff_le (p := 2) hmNe).1 (by simpa using hmdiv)
+    rw [hmVal] at hlow
+    omega
+  have hmodNe : m % 2 ≠ 0 := by
+    intro hzero
+    exact hnotdvd (Nat.dvd_of_mod_eq_zero hzero)
+  have hmodCases := Nat.mod_two_eq_zero_or_one m
+  constructor
+  · simpa [b, m] using hfactor
+  · rcases hmodCases with hzero | hone
+    · exact False.elim (hmodNe hzero)
+    · exact hone
+
+/-- Under the two-exception exponent profile, the canonical residual set
+outside {2,3,5} satisfies the conditional basin bound. All successor
+factorizations are chosen from the 2-adic valuation, so they are not extra
+existence assumptions. The profile itself is still assumed. -/
+theorem odd_basin_card_bound_of_two_exception_profile_with_quotient
+    (s : Finset ℕ) (e : ℕ → ℕ) (a q : ℕ)
+    (ha : 3 ≤ a) (haOdd : a % 2 = 1)
+    (hquotient : 3*q = 2^a+1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2)
+    (hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    (s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)).card + 5 ≤ a := by
+  let basin := s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+  let b := fun p => padicValNat 2 (p+1)
+  let m := fun p => (p+1) / 2^(b p)
+  have hmOdd : ∀ p ∈ basin, m p % 2 = 1 := by
+    intro p hp
+    have hpNonzero : p+1 ≠ 0 := by omega
+    have hcanon := nat_two_adic_factorization (p+1) hpNonzero
+    simpa [basin, b, m] using hcanon.2
+  have hfactor : ∀ p ∈ basin, 2^(b p) * m p = p ^ e p + 1 := by
+    intro p hp
+    have hpNonzero : p+1 ≠ 0 := by omega
+    have hcanon := nat_two_adic_factorization (p+1) hpNonzero
+    have he := hsimple p ((Finset.mem_filter.mp hp).1)
+    rcases he with hp2 | hp3 | heOne
+    · exact False.elim ((Finset.mem_filter.mp hp).2.1 hp2)
+    · exact False.elim ((Finset.mem_filter.mp hp).2.2.1 hp3)
+    · simpa [b, m, heOne, pow_one] using hcanon.1
+  have hbound := odd_basin_card_bound_of_two_exception_profile_with_factorizations
+    s e b m a q ha haOdd hquotient h2mem h3mem hprime h2exp h3exp hsimple
+    hmOdd hfactor hidentity
+  simpa [basin] using hbound
+
+/-- Canonical specialization of the odd-basin bound: for an odd exponent
+`a`, the quotient `(2^a+1)/3` is defined by exact divisibility, and the
+successor cofactors use their canonical 2-adic valuations. Only the explicit
+two-exception exponent profile remains as a structural hypothesis. -/
+theorem odd_basin_card_bound_of_two_exception_profile_canonical
+    (s : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
+    (ha : 3 ≤ a) (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2)
+    (hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    (s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)).card + 5 ≤ a := by
+  have hpowMod : 2^a % 3 = 2 := by
+    simpa [haOdd] using two_pow_mod_three a
+  have hrootMod : (2^a+1) % 3 = 0 := by
+    simp [Nat.add_mod, hpowMod]
+  have hquotient : 3 * ((2^a+1)/3) = 2^a+1 :=
+    Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hrootMod)
+  exact odd_basin_card_bound_of_two_exception_profile_with_quotient
+    s e a ((2^a+1)/3) ha haOdd hquotient h2mem h3mem hprime h2exp
+    h3exp hsimple hidentity
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
@@ -1713,6 +2070,15 @@ theorem odd_basin_card_bound_of_two_exception_profile
 #print axioms odd_basin_three_adic_profile_of_component_partition
 #print axioms odd_basin_one_mod_three_of_component_partition
 #print axioms odd_basin_children_stay_in_residual_partition
+#print axioms finset_prod_mod_three_one
+#print axioms odd_basin_cofactor_one_mod_three
 #print axioms odd_root_quotient_prime_factors_in_residual_basin
 #print axioms odd_root_quotient_squarefree_of_component_partition
+#print axioms odd_basin_card_bound_of_component_partition
+#print axioms prime_dvd_successor_is_component_base
+#print axioms five_mem_of_two_exception_profile
+#print axioms odd_basin_card_bound_of_two_exception_profile_with_factorizations
+#print axioms nat_two_adic_factorization
+#print axioms odd_basin_card_bound_of_two_exception_profile_with_quotient
+#print axioms odd_basin_card_bound_of_two_exception_profile_canonical
 end Lemora.Erdos1052

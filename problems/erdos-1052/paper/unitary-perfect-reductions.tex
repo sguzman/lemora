@@ -283,6 +283,48 @@ on the complete component partition and exponent profile. It does not derive
 that partition for an actual unitary-perfect number; the resulting basin
 bound is still conditional and yields no uniform bound on $a$.
 
+\subsection{Canonical residual set under the two-exception profile}
+
+The complete partition need not be supplied separately once the exact
+two-exception exponent profile is assumed. Let $S$ be a finite set of prime
+bases with exponent map $e$, and suppose
+\[
+  \prod_{p\in S}(p^{e(p)}+1)=2\prod_{p\in S}p^{e(p)},
+  \qquad 2,3\in S,\quad e(2)=a,\quad e(3)=2,
+\]
+where $a\geq3$ is odd and every $p\in S$ is either $2$, $3$, or has
+exponent one. The identity forces $5\in S$: since $5\mid 3^2+1$, it
+divides the product of successor factors; it does not divide $2$, so it must
+divide the component product and hence equal one of its prime bases. The
+profile gives $e(5)=1$. Define
+\[
+  B=\{p\in S:p\notin\{2,3,5\}\}.
+\]
+The partition $S=\{2,3,5\}\sqcup B$ and all residual exponent-one facts now
+follow directly, rather than being separate assumptions.
+
+For each $p\in B$, take the canonical factorization
+\[
+  p+1=2^{v_2(p+1)}\frac{p+1}{2^{v_2(p+1)}};
+\]
+the second factor is odd by maximality of $v_2$. Thus the profile theorem
+needs neither arbitrary successor-factorization witnesses nor a separately
+specified basin partition. Lean's
+\texttt{odd\_basin\_card\_bound\_of\_two\_exception\_profile\_canonical}
+proves
+\[
+  |B|+5\leq a.
+\]
+The support and decomposition steps are checked in
+\texttt{prime\_dvd\_successor\_is\_component\_base},
+\texttt{five\_mem\_of\_two\_exception\_profile}, and
+\texttt{nat\_two\_adic\_factorization}. A pinned local Lean run reports
+only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} for these declarations. This remains conditional on the
+two-exception profile itself; it does not derive that profile for arbitrary
+unitary-perfect numbers, bound $a$, or prove finiteness. The profile's
+novelty and independent review are unresolved.
+
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known
 example reconstruction and compressed basin checks, and fourteen
