@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AW: recovered successful manuscript push CI through repository Actions run collection (previous PR-only workflow lookup missed it). Research manuscripts run 46166404198 at 522584e9d5e8afcb46b1e11384715449a846d037, latex job 141044795203, both pdflatex passes succeeded; final regular-separators.pdf 23 pages, 264207 bytes. Artifact lemora-research-drafts 15271817055 available, not expired. Main manuscript blob 87f02aaef3765ba1f1cec530353ba5dd06e3dc4e identical to compiled revision. Second pass has six overfull hbox warnings (largest 96.60333pt at lines 267–268); no unresolved citation warnings in final pass. Publication visual QA not performed. Corrected PR #5 CI 46167872561 Rust job 141049359661 success; Lean job 141049359382 in_progress (no final verdict). Next inspect corrected Lean results and merge only after clean 88-output audit, then integrate and verify staged head-kernel provenance proof. Update manuscript after kernel milestone. No official target/lease/credit or external submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AV: PR #5 initial run 46166979705 Rust 141046583187 passed 104 tests, zero failed, one ignored; Lean 141046583487 failed solely at Foundation.lean:1451 gSummary_accept (maximum recursion depth). Ten of 13 new declarations emitted clean axiom results including gFastJoin_correct, gSummaryOp_checked, gSummaryOp_hom, and both projection/evaluation chains. Remaining three (gSummary_accept, g_high_level_correspondence, f3_no_g_compositional_descendant) affected by sorryAx from the failed finite acceptance check. All 88 axiom outputs emitted; do not claim successful overall verification. Corrected acceptance check to fin_cases x <;> decide under scoped maxRecDepth 100000 / maxHeartbeats 0; branch commit 8de003585e6a881e8985cfcefdd09937e4276b73, remote source verified. Latest head CI []. Next inspect corrected head CI, verify all axioms, merge only after clean results. HeadKernelProvenanceDraft.lean.txt remains staged, uncompiled; manuscript compilation and official eligibility/credit still outstanding. No external submission. Prior state historical.
 
 ---
