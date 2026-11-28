@@ -173,3 +173,7 @@ Finite product F intersect complement G proves F3 non-entry without infinite rec
 Corrected PR #3 run 46165079479 Rust job 141040688901 passed 103 tests including finite F3 exclusion product; Lean job 141040689171 in progress. Staged literal G-table exclusion proof draft (not compiled) in ExclusionDraft.lean.txt at dfe8fffc859923eddc074c444b5c47bf8174dbae. Full G correspondence and kernel proof remain pending. No new official target, lease, submission or credit evidence.
 
 W2-AP final verification: corrected PR #3 run 46165079479 passed both jobs, 103 Rust tests, 66 Lean axiom outputs, no forbidden axioms. f3_permanently_protected depends only on propext. Merged b5e7983b7753ac73d5035fbfc0fcd86b7bf99ef5, main source/workflow blobs match tested head. Exclusion proof draft remains uncompiled and G correspondence pending. No upstream delivery confirmed.
+
+## 2026-11-28 UTC — W2-AQ
+
+Internal PR #4 integrates formal exclusion proof against literal G table and eight additional axiom checks. Exact cross-language Rust correspondence regression compares literal Lean table with original materialized G by synchronous state-pair closure; code cbc4bc81851218157f877bca0fd8ecc10c60a5b3. Current head CI pending. No full high-level G correspondence in Lean yet; no upstream submission evidence.
