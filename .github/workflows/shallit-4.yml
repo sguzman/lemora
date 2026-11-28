@@ -1,0 +1,20 @@
+name: Shallit 4
+on:
+  push:
+    paths:
+      - 'problems/shallit-4/search/**'
+      - '.github/workflows/shallit-4.yml'
+      - 'flake.nix'
+      - 'flake.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Exact binary word-separation diagnostics
+        run: nix develop .#search -c cargo test --locked --release --manifest-path problems/shallit-4/search/Cargo.toml

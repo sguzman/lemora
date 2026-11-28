@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 active: shallit-2014-4 (rank 2, historical £50). #708 parked with 27 Rust tests, seven supporting Lean lemmas and compiled three-page manuscript; full theorem-level Lean/novelty pending, unrestricted prize unsolved. See problems/erdos-708/CLOSURE.md for revisit triggers. Shallit dossier problems/shallit-4/RESEARCH.md: Nicol directional NFA convention (one initial, partial transitions, epsilon-free), exact-length lower Omega(log L/(log log L)^2), exponential-in-q gap verified in indexed §4.2, full reversal construction not audited. Chase upper O(L^(1/3) log^7 L), elementary H upper O(L^(1/3) log^6 L) recorded, no novelty claim. Next implement bounded transition-only exact diagnostics with directional witnesses, inspect proof length bottleneck and seek structural improvement. Read AGENTS.md and research/RESEARCH_POLICY.md. No external submission/contact, prize claim or paid compute. Prior entries below historical.
+Campaign 2 active: shallit-2014-4 (rank 2, historical £50). #708 parked with 27 Rust tests, seven supporting Lean lemmas and compiled three-page manuscript; full theorem-level Lean/novelty pending, unrestricted prize unsolved. See problems/erdos-708/CLOSURE.md for revisit triggers. Shallit dossier problems/shallit-4/RESEARCH.md: Nicol directional NFA convention (one initial, partial transitions, epsilon-free), exact-length lower Omega(log L/(log log L)^2), exponential-in-q gap verified in indexed §4.2, full reversal construction not audited. Chase upper O(L^(1/3) log^7 L), elementary H upper O(L^(1/3) log^6 L) recorded, no novelty claim. Implemented bounded exact labeled transition-table search, directional singleton-final witnesses and five regression tests in problems/shallit-4/search; Nix CI pending. Next verify CI, inspect Nicol's proof length bottleneck and seek structural improvement. Read AGENTS.md and research/RESEARCH_POLICY.md. No external submission/contact, prize claim or paid compute. Prior entries below historical.
 
 ---
 
@@ -239,3 +239,7 @@ Proved uniform bound min(M,k+E_A(k)) from per-power positive discrepancy and pri
 ## #708 closure and Shallit #4 screening — 2026-11-28 UTC
 
 Final shared-block CI 46097871981 not fully verified; follow up before considering verification closed. Last fully completed run 46097688551 passed (25 Rust tests and 7 supporting Lean lemmas). Closure note and revisit triggers persisted. Shallit official £50 slide and sponsor partial-progress update checked; Nicol's indexed lower bound Omega(log L/(log log L)^2) recorded, full text unavailable directly. #708 remains active for verification only; next confirm final CI, park and activate Shallit #4 (dossier ready). No complete prize solution or award.
+
+## Shallit #4 diagnostic verifier — 2026-11-28 UTC
+
+Dependency-free Rust exact_size/minimum, complete DFA and partial epsilon-free NFA with initial zero; accepting witness and explicit table budget, independent accepting-set oracle (1,240 cases), reversal and directional controls. New CI pending. No research bound claimed. Next verify and audit construction.
