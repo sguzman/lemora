@@ -2885,3 +2885,53 @@ mod compact_head_predecessor_tests{
         assert!(c.algebra.accept[c.eval(&next).unwrap()]);
     }
 }
+
+
+/// W2-BO: bottom-up membership for the mutually recursive T14 grammar.
+/// R ::= X | V R | A; A ::= R R | S S R A | S A A;
+/// E ::= A H | E E; X = S V V, V = S(SS).
+pub fn t14_observation_grammar(cap:usize)->Result<Option<SymbolicAlgebra>,Error>{
+    const PURE:u16=1;const H:u16=2;const S:u16=4;const B:u16=8;
+    const V:u16=16;const SV:u16=32;const X:u16=64;const R:u16=128;
+    const A:u16=256;const BR:u16=512;const SA:u16=1024;const E:u16=2048;
+    let has=|m:u16,b:u16|m&b!=0;
+    materialize_symbolic(vec![PURE|S,H],cap,|&l,&r|{
+        let mut m=0;
+        if has(l,PURE)&&has(r,PURE){m|=PURE;}
+        if has(l,S)&&has(r,S){m|=B;}
+        if has(l,S)&&has(r,B){m|=V;}
+        if has(l,S)&&has(r,V){m|=SV;}
+        if has(l,SV)&&has(r,V){m|=X|R;}
+        if has(l,V)&&has(r,R){m|=R;}
+        if has(l,B)&&has(r,R){m|=BR;}
+        if has(l,S)&&has(r,A){m|=SA;}
+        if (has(l,R)&&has(r,R))||(has(l,BR)&&has(r,A))||(has(l,SA)&&has(r,A)){m|=A|R;}
+        if (has(l,A)&&has(r,H))||(has(l,E)&&has(r,E)){m|=E;}
+        m
+    },|&m|has(m,PURE|H|E))
+}
+
+#[cfg(test)]
+mod t14_grammar_tests{
+    use super::*;
+    use Template::{S,Hole};
+    #[test] fn exact_t14_observation_grammar(){
+        let a=t14_observation_grammar(100).unwrap().unwrap();
+        assert_eq!(a.algebra.accept.len(),13);
+        assert_eq!(a.algebra.accept.iter().filter(|&&b|b).count(),12);
+        assert_eq!(a.observation_audit(),Ok(ObservationAudit{
+            head_pairs:6,argument_pairs:50,head_crossings:0,argument_crossings:0,bad_accepting:0}));
+        let m=a.quotient().unwrap();
+        assert_eq!(m.algebra.accept.len(),11);
+        assert_eq!(m.observation_audit(),Ok(ObservationAudit{
+            head_pairs:6,argument_pairs:41,head_crossings:0,argument_crossings:0,bad_accepting:0}));
+        let v=node(S,node(S,S));
+        let t=node(node(node(node(S,node(S,v.clone())),node(S,v.clone())),v),Hole(0));
+        assert_eq!(t.leaves().unwrap(),13);
+        let u=t.contract(&symbolic_head_address(&t).unwrap(),100).unwrap();
+        assert!(m.algebra.accept[m.eval(&u).unwrap()]);
+        let base=unified_frontier_certificate(1000).unwrap().unwrap();
+        let c=base.compositional_closure(1000).unwrap().unwrap().quotient().unwrap();
+        assert!(!c.algebra.accept[c.eval(&u).unwrap()]);
+    }
+}
