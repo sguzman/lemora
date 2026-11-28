@@ -75,3 +75,7 @@ Substantive negative result against our own candidate certificate: explicit perm
 ## 2026-11-28 UTC — W2-S review
 
 Head-shield extension of the regular safety class, with exact finite kernel and 134 additional certificates in the bounded comparison. Code d9bbec4e15126a3858d636db9b4601ba23dd2645; proof and counts in SYMBOLIC_CERTIFICATION.md. Builds on attributed Waldmann QQQ prior art; scoped extension and obstruction repair, not a full universality proof. Rust tests and full formalization pending. Retain in Wolfram contribution handoff; no official target/lease/checker, submission, PR or credit verified.
+
+## 2026-11-28 UTC — W2-T review
+
+Two more exact counterexamples to initial recognition by G and a generic exact regular bounded-preimage construction, with independent finite checks, code c53df6292e8061ff2e45f9b91d01d1bbcbe7382d. Add to scoped Wolfram handoff as a certificate extension, not a complete universality proof. Full Lean formalization, Rust execution and novelty pending. No official matched target, lease, checker, submission, PR or credit verified; no claim of official acceptance.
