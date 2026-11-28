@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AM: refreshed official Left to Solve join.txt and current upstream tools/oma.sh, confirmed exact registered target/leased team step required for proofs/notes; no matching Wolfram S-combinator target found in site indexed search or upstream code/PR search (not proof of absence). Site /api/problems?q=Wolfram, q=combinator, /a/sguzman and /api/pending inaccessible here; upstream author:sguzman PR search returned zero results, credit unknown. Official target, lease, checker and email privacy cannot be verified here; no external action taken. Named local Codex dispatch owner with exact verified theorem and bounded query/check instructions in contribution ledger. Started separate internal draft PR #2 https://github.com/sguzman/lemora/pull/2, branch verify/wolfram-frontier, head 81f3fbd8aae2430613d3994d76cc84499a14718b, to run opt-in exhaustive Rust test exhaustive_eleven_twelve_origin_frontier against W2-AC recorded counts. Do not merge expensive trigger into routine CI. Next fetch PR head workflow runs and inspect verifier results; retain ordinary 102/102 passing and 60/60 Lean baseline. No new official submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AL: verified corrected internal PR #1 run 46163889271. Rust job 141037029429 SUCCESS: 102 passed, 0 failed, 1 intentionally ignored exhaustive regression. Lean job 141037029687 SUCCESS: all 60 axiom outputs, no forbidden axioms, only propext, Quot.sound, Classical.choice across the file. parallel_head_factor and observation_parallel_closed axiom-free; observation_safe_iff_permanently_protected depends only on propext. Verified PR head bb82696d31c13c4364b13bb9d9f7f062cf584180 merged as 73191583c5fec3a73871c1f2902e41bf1355fbae; main Foundation.lean, symbolic.rs and workflow blob SHAs match tested head. Formal observation equivalence now kernel checked. Analytical F3 exclusion, frontier classification and novelty not fully Lean formalized; ignored exhaustive Rust regression has not run. Next actively reconcile official Left to Solve target/lease/checker and prepare eligible scoped contribution, then run opt-in frontier regression or formalize F3 recurrence. Do not claim prize solution, novelty or official credit without evidence. No upstream submission verified.
 
 ---
