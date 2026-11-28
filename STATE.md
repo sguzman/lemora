@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AR: PR #4 run 46165583309 Rust job 141042267511 SUCCESS: 104 passed, zero failed, one deliberately ignored (previously passed separately); exact literal_lean_g_table_recognizes_materialized_g passed. Lean job 141042267280 still running on costly 60-state cubic audit. Optimized exclusion proof on same branch: the product F projection is uniquely consistent on all 60 realized states; F3 table states {16,19,20} form a closed core under already kernel-verified F3 relation, and exactly product states {53,56,57} map into core, each projecting to rejected G state 3. Thus only two 60x60 homomorphism checks, core closure on 23x23, disjointness on 60, and seed acceptance are needed; no cubic product relation audit. Code 83c192c1af8a293ad56b35e9bfa5f2445d7e146c, updated CI audit 75 names ae8fd0059e44beb3fd5c69223832522566e863da. Latest head pending CI. Older run may finish but latest optimized head must be checked before merge. Rust exact correspondence is verified; Lean full high-level G definition is not formalized. Next retrieve latest PR head runs and inspect axiom results, merge if clean. No new official submission/credit evidence.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AQ: internal PR #4 https://github.com/sguzman/lemora/pull/4 on verify/wolfram-exclusion integrates ExclusionDraft.lean.txt into Foundation.lean (94385f14bc74c35fafb37ff9a0045ec07b8912ca), with finite root/context/projection checks sliced by outer index via fin_cases and ordinary decide. CI audit extended to 74 declarations (470ac25eaeea190c3b3216dd5d6015f2d65c949a). Added exact Rust language-equivalence test literal_lean_g_table_recognizes_materialized_g comparing literal 26-state Lean G table against original 225-state compositional materialization, using reachable synchronous pairs (not bounded input enumeration); head cbc4bc81851218157f877bca0fd8ecc10c60a5b3. Initial PR run 46165549667 was in progress before Rust correspondence change; latest head run pending lookup. Next poll current head CI, repair errors, merge verified changes, distinguish cross-language exact Rust correspondence from Lean-only theorem against literal G table. No official submission or credit verified. Prior state historical.
 
 ---
