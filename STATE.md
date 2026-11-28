@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-A: exact existential one-step finite-algebra pair saturation (shared duplicated z-state), exact regular forward-closure test, sound negative certificates; product refinement proves existence of such a certificate iff regular inductive separator exists. Unbounded S regular-event decidability remains unresolved: no general separator-completeness theorem. Concrete three-state diagonal counterexample and parity false-positive diagnostic. Waldmann 2000 Theorems 55–56 and deterministic diagonal backward closure inspected in full extracted text; PDF screenshots blocked 403. Genet 2018 general completion prior art noted. Initial Rust job 141008979510 passed 12/12; Lean 141008979809 pending at inspection. Four new Rust tests, three Lean drafts, first LaTeX draft pending CI. See REGULAR_SEPARATORS.md. Next investigate constructive separator families or obstruction to regular separability, not generic completion assumptions. No novelty, prize or official contribution credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W1 independent Rust and Lean model committed: exact address contraction, five fixed orders, size-preflight and budget-aware fixed-target BFS, separate leaf-split automaton closure. Twelve Rust tests and ten supporting Lean declarations drafted; CI pending, no verification claimed. See problems/wolfram-s-combinator/REWRITE_MODEL.md. Corrected stale top-level active/campaign queue fields from transition. Next verify CI and study regular-event automata for S, especially duplicated-argument correlation; audit Waldmann prior art. No full prize solution or official credit verified. Prior state historical.
 
 ---

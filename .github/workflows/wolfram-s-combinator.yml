@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           nix develop -c lemora lean problems/wolfram-s-combinator/Foundation.lean | tee pure-s-axioms.txt
-          for theorem in leaves_pos root_leaf_delta step_leaves_mono steps_leaves_mono intermediate_bound split_adds_one splits_trans splits_left splits_right split_leaf_reaches_all; do grep -q "Lemora.PureS.$theorem" pure-s-axioms.txt; done
+          for theorem in leaves_pos root_leaf_delta step_leaves_mono steps_leaves_mono intermediate_bound split_adds_one splits_trans splits_left splits_right split_leaf_reaches_all state_step_sound state_step_complete regular_invariant; do grep -q "Lemora.PureS.$theorem" pure-s-axioms.txt; done
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' pure-s-axioms.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:

@@ -103,3 +103,5 @@ Sun follow-up: [rational descent barriers](../problems/oeis-308734/RATIONAL_DESC
 Wolfram W0: [controller audit](../problems/wolfram-s-combinator/CONTROLLER_AUDIT.md), exact source boundaries and elementary leaf-split regular-event / bounded-size S reachability deductions. No original prize solution or novelty claim; independent source build outstanding.
 
 Wolfram W1: [independent rewrite model](../problems/wolfram-s-combinator/REWRITE_MODEL.md), twelve Rust tests and ten Lean drafts pending CI. Infrastructure, no novelty or prize claim.
+
+Wolfram W2-A: [regular separator certificates](../problems/wolfram-s-combinator/REGULAR_SEPARATORS.md), [manuscript](../problems/wolfram-s-combinator/paper/regular-separators.tex). Exact finite-algebra one-step analysis, no general reachability decision or novelty claim; new CI pending.
