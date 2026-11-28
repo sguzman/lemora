@@ -22,3 +22,7 @@ M3 — Global route competition. A: residue/valuation covering and finite induct
 M4 — Proof and validation. Seek uniform result over all n>1 or a valid effective reduction to an independently verified finite range. No probabilistic heuristic, unverified arithmetic identity, unsupported assumption or finite sample counts as proof. Formalize complete arguments where possible; manuscript, independent checks and novelty assessment. Stop for credible complete prize solution, or when no concrete viable branch remains; do not manufacture further work.
 
 First action on continue: M0 full literature and exact target audit, then M1 elementary descent and exact oracle. No research claim or external submission yet.
+
+## M0 / M1 checkpoint
+
+[Foundation](FOUNDATION.md): preprint theorem and cutoff audit, four-adic descent, finite-menu CRT obstruction. Initial exact Rust oracle and Lean arithmetic pending CI. Next verify and study variable-exponent arithmetic; no automatic rotation.

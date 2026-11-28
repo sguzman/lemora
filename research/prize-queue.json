@@ -4,7 +4,7 @@
   "as_of": "2026-11-28",
   "active": "OeisA308734.conjecture",
   "execution_paused": false,
-  "execution_disposition": "single-problem-foundation-audit",
+  "execution_disposition": "sustained-arithmetic-foundation",
   "policy": "Single sustained target; rotate approaches within it, not candidates. Reserve is not an execution queue. Rank by viable proof mechanisms and available evidence, not prize alone. No external submissions, contact or paid compute. Stop for credible full proof or genuine exhaustion of concrete approaches, not number of turns.",
   "items": [
     {
@@ -12,7 +12,7 @@
       "id": "OeisA308734.conjecture",
       "title": "Sun restricted four squares",
       "status": "active",
-      "phase": "foundation-audit",
+      "phase": "M1-exact-infrastructure",
       "reward": {
         "currency": "USD",
         "amount": 2500,
@@ -20,7 +20,7 @@
       },
       "source": "https://oeis.org/A308734",
       "formal_target": "FormalConjectures/OEIS/308734.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned and current main exact statement identical, research open at inspection; author records verification through 1.6e11 (reported 2022). Banerjee 2024 partial results on restricted prime factors do not establish exact conjecture from abstract; full proof audit required.",
+      "frontier": "Pinned and current main exact statement identical, research open at inspection; author records verification through 1.6e11 (reported 2022). Banerjee 2024 partial results on restricted prime factors do not establish exact conjecture from abstract; full proof audit required. Preprint theorem/cutoff audit confirms almost-prime relaxation, not exact smoothness. Elementary four-adic reduction; CRT obstruction to every finite menu of fixed shifts even on n=1 mod4. Exact Rust oracle and three Lean lemmas pending.",
       "first_pass": "Audit Banerjee and original prize; formalize four-adic descent, exact two-square predicate, smooth-power representation oracle; map local obstructions and decide viable global route; no duplicate massive finite scan.",
       "evidence": "problems/oeis-308734/RESEARCH.md"
     },
@@ -28,7 +28,7 @@
       "rank": 2,
       "id": "wolfram-s-combinator",
       "title": "S-combinator operational universality",
-      "status": "reserve",
+      "status": "next-reserve",
       "reward": {
         "currency": "USD",
         "amount": 20000,
@@ -36,7 +36,7 @@
       },
       "source": "https://www.combinatorprize.org/",
       "frontier": "Official challenge still displayed. Vatan arXiv:2210.12893 revision March 2026 argues K is not expressible by S alone; distinguish combinatory completeness from operational simulation intended by sponsor. Not an independently adjudicated prize solution.",
-      "first_pass": "Define encoding/decoding and simulation criterion, audit termination decidability and Vatan; exact rewrite engine and invariants only after scope confirmed."
+      "first_pass": "Define encoding/decoding and simulation criterion, audit termination decidability and Vatan; exact rewrite engine and invariants only after scope confirmed. Owner explicitly authorized transition only after credible Sun leads exhausted."
     },
     {
       "rank": 3,

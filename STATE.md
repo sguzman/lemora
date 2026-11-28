@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active: Sun A308734, sustained one-problem research. Owner explicitly approved exhausting credible Sun leads before moving to Wolfram S-combinator. M0 source audit: Banerjee preprint theorem statements and sieve cutoff proof sections inspected; published full text blocked, full independent proof audit outstanding. Almost-prime result does not solve exact smoothness. Elementary four-adic reduction and CRT finite-menu obstruction recorded in FOUNDATION.md. M1 initial exact Rust representation/certificate library and three Lean arithmetic lemmas, CI pending. Next verify tests and formal proofs, then M2 quantify finite-menu obstruction and explore variable-exponent congruence constraints. No new full proof or novelty claim, no prize payout or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 selected single sustained primary target OeisA308734.conjecture (Sun restricted four squares; historical $2500 offer, payout unverified). Exact pinned/current main target identical and marked open. Campaigns 1 and 2 archived, all prior results preserved. New shortlist in research/PRIZE_ROADMAP.md and research/prize-queue.json; four backups reserve only. Changed strategy from rapid screening to one problem, multiple technical approaches. Milestone tree in problems/oeis-308734/RESEARCH.md; next M0 audit Banerjee 2024 and Sun source then M1 exact Rust oracle and Lean descent. No new proof or experiment claimed on selection. No external contact, paid compute or submission. Stop for credible full solution or true lack of actionable approaches. Prior state historical.
 
 ---
