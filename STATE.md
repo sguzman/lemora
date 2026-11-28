@@ -17,6 +17,8 @@ New checkpoint: the 3-power basin equation in the explicit relaxed family forces
 
 LTS backlog refresh 2026-11-28 15:42 UTC supersedes the earlier audit: public author-filtered PR queries and the official pending API are empty; no PR CI verdicts, merges, or credited points are evidenced. The profile shows one Poincare dimension-ge-five item taken and zero checked proofs/solved problems. Lemora has no exact OMA proof or disproof candidates; the held generated skeleton is rejected by the official checker for `sorry` and remains unsubmitted. GitHub CLI now reports the stored `sguzman` token invalid, and email privacy cannot be checked without the `user` scope. Next delivery prerequisite: owner reauthenticates as `sguzman` and verifies email privacy; then check an eligible exact proof with official metadata before any submission. Full evidence: `research/CONTRIBUTIONS.md`.
 
+The audit ledger and this state refresh were committed as `103533cd9f971fe81485067abd3d1fb940b6674b`, pushed to `origin/research/erdos1052-parallel`, and verified at the remote. Bootstrap CI run [46162813316](https://github.com/sguzman/lemora/actions/runs/46162813316) passed, including the wrapper syntax check and exact-toolchain smoke test.
+
 Lemora checkpoint `f907e761c4ad6cd442e2330be289f008ab3c77b4` is pushed to `origin/research/erdos1052-parallel` and verified by `ls-remote`. GitHub workflows succeeded: Erdos 1052 run 46157375017, Research manuscripts 46157374964, Bootstrap 46157374970. The local Lean axiom audit and CI cover scalar arithmetic helpers only; the basin construction remains informal. Next: symbolic squarefree-closure analysis of the remaining `M_0` family.
 
 ---
