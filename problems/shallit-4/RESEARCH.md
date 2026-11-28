@@ -22,3 +22,7 @@ Next implement budgeted exact transition-table enumeration and validate conventi
 ## Exact diagnostic implementation — 2026-11-28 UTC
 
 Dependency-free Rust crate search/ enumerates labeled transition tables in mixed radix, start state zero. Complete DFA rows are singleton bitsets; partial NFA rows arbitrary bitsets. The directional test is R_w minus R_x nonempty; a singleton accepting state suffices. Exhaustion at each smaller size certifies minimality; budget exhaustion returns Error::Budget, never a lower bound. No claim that enumeration is isomorphism-canonical; it is exhaustive labeled enumeration with fixed start. State bound limited by machine-word bitset width; realistic exhaustive NFA tests limited to tiny k. Independent boolean-vector/full-final-set oracle tests 1,240 small comparisons, also reversal invariance and DFA symmetry, asymmetry example 00 vs 01, budget and witness validity. CI queued after commit. This is infrastructure, not a new research bound. Next audit Nicol construction and seek length savings; if unavailable, analyze structural restricted models independently.
+
+## Replacement compression
+
+Recovered indexed Nicol section 5 Lemmas 8,9,11–13. [POLYNOMIAL_REPLACEMENT.md](POLYNOMIAL_REPLACEMENT.md) proves an O(N log³ N)-length universal replacement word via fiber counting and greedy averaging, replacing Lemma 9's enumeration-length construction. No improvement to full H(L) yet; common rank suffix remains bottleneck. Initial 5/5 tests passed; two new regressions queued. Novelty and full proof formalization pending.

@@ -184,3 +184,65 @@ mod tests{
         assert!(!good.accepts(&[0]).unwrap());assert!(good.accepts(&[1]).unwrap());
     }
 }
+
+#[cfg(test)]
+mod replacement_tests{
+    // Letters 0,1 encode Nicol's 1,2; 2 encodes #, 3 encodes @.
+    fn apply(t:&[usize],mut p:usize,w:&[usize])->usize{
+        for &a in w{p=t[4*p+a];}p
+    }
+    fn bits(s:usize,k:usize)->Vec<usize>{(0..k).map(|i|s>>i&1).collect()}
+    fn eligible(map:&[usize],k:usize)->usize{
+        (0..1<<k).filter(|&s|(0..1<<k).any(|t|map[s]==map[t]&&(t&!s)!=0)).count()
+    }
+    #[test]
+    fn fiber_bound_exhaustive(){
+        let k=3;
+        for code in 0..65536usize{
+            let map:Vec<_>=(0..8).map(|i|(code>>(2*i))&3).collect();
+            assert!(eligible(&map,k)>=4);
+        }
+    }
+    fn block(s:usize,k:usize,ell:usize)->Vec<usize>{
+        let mut x=bits(s,k);x.extend(std::iter::repeat(1).take(ell));x.push(2);x
+    }
+    #[test]
+    fn greedy_replacement_n2(){
+        let k=3;let tables:Vec<Vec<usize>>=(0..256).map(|t|bits(t,8)).collect();
+        let mut triples=vec![];
+        for d in 0..256{for p in 0..2{for q in 0..2{triples.push((d,p,q));}}}
+        let mut witness=vec![None;triples.len()];
+        let mut prefix=vec![];let mut rounds=0;
+        while witness.iter().any(Option::is_none){
+            let remaining=witness.iter().filter(|x|x.is_none()).count();
+            let maps:Vec<Vec<(usize,usize)>>=triples.iter().map(|&(d,p,q)|{
+                let t=&tables[d];let p=apply(t,p,&prefix);let q=apply(t,q,&prefix);
+                (0..1<<k).map(|s|{let x=bits(s,k);(apply(t,p,&x),apply(t,q,&x))}).collect()
+            }).collect();
+            let mut best=vec![];let mut chosen=(0,0);
+            for ell in 0..k{for s in 0..1<<k{
+                if s>>ell&1!=0{continue;}
+                let wins:Vec<_>=maps.iter().enumerate().filter_map(|(i,m)|{
+                    if witness[i].is_some(){return None;}
+                    (0..1<<k).find(|&t|t>>ell&1!=0&&m[s]==m[t]).map(|t|(i,t))
+                }).collect();
+                if wins.len()>best.len(){best=wins;chosen=(s,ell);}
+            }}
+            assert!(best.len()*k>=remaining);
+            let (s,ell)=chosen;let offset=prefix.len();
+            for (i,t) in best{witness[i]=Some((offset,block(t,k,ell)));}
+            prefix.extend(block(s,k,ell));rounds+=1;
+            assert!(rounds<=25);
+        }
+        for (i,&(d,p,q)) in triples.iter().enumerate(){
+            let (offset,y)=witness[i].as_ref().unwrap();
+            let mut h=prefix.clone();h[*offset..*offset+y.len()].copy_from_slice(y);
+            assert_ne!(prefix,h);
+            assert_eq!(y[y.len()-1-k],1);
+            assert_eq!(prefix[*offset+y.len()-1-k],0);
+            assert_eq!(apply(&tables[d],p,&prefix),apply(&tables[d],p,&h));
+            assert_eq!(apply(&tables[d],q,&prefix),apply(&tables[d],q,&h));
+        }
+        println!("N=2 universal replacement: {rounds} blocks, {} letters, {} triples",prefix.len(),triples.len());
+    }
+}
