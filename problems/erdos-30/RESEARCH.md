@@ -30,3 +30,7 @@ Next: audit upper smoothing limitations and lower construction hypotheses, devel
 ## Cyclic slack and interval lifts
 
 [CYCLIC_SLACK.md](CYCLIC_SLACK.md): extended deficit bound to nonperfect cyclic Sidon sets, restricted trimming obstruction under small unused-residue slack, exact collision/hole identity for interval lifts. Two new finite controls pending. No general exponent improvement.
+
+## Collision averaging and consolidation
+
+[COLLISION_AVERAGE.md](COLLISION_AVERAGE.md): macroscopic cyclic collision law and positive-fraction deletion barrier; rare modulus regime unresolved. [Manuscript](paper/trimming-and-smoothing.tex) consolidates restricted construction and scalar barriers. Final CI pending.

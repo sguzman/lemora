@@ -178,3 +178,28 @@ mod cyclic_slack_tests{
         }
     }
 }
+
+#[cfg(test)]
+mod collision_average_tests {
+    #[test]
+    fn exact_convolution_counts_modular_collisions(){
+        for n in 2..=11usize {
+            for mask in 1..(1usize<<n) {
+                let a:Vec<_>=(0..n).filter(|&i|mask>>i&1!=0).collect();
+                let mut d=vec![0usize;n];let mut sidon=true;
+                for (i,&x) in a.iter().enumerate(){for &y in &a[..i]{
+                    d[x-y]+=1;if d[x-y]>1{sidon=false;}
+                }}
+                if !sidon{continue;}
+                let mut conv=vec![0usize;2*n-1];
+                for i in 1..n{for j in 1..n{conv[i+j]+=d[i]*d[j];}}
+                assert_eq!(conv.iter().sum::<usize>(),d.iter().sum::<usize>().pow(2));
+                for m in n..2*n-1 {
+                    let mut residues=vec![0usize;m];
+                    for &x in &a{for &y in &a{if x!=y{residues[(x+m-y)%m]+=1;}}}
+                    assert_eq!(conv[m],residues.iter().filter(|&&v|v==2).count());
+                }
+            }
+        }
+    }
+}

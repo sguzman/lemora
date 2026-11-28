@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer CI 46101908976 passed 3 Rust and 3 scalar Lean lemmas, standard axioms only; smoothing verifier 46101986449 passed 5 Rust tests. Cyclic slack CI pending at inspection. Derived macroscopic cyclic collision average for asymptotically optimal interval Sidon families: positive fraction of moduli in [N,(1+eta)N] require Omega(k) deletion; no control of rare or shrinking modulus windows. See COLLISION_AVERAGE.md. Consolidated manuscript and collision-convolution test, final CI pending. Next verify and park if no credible exponent mechanism, then review the completed Campaign 2 queue and stop if no concrete actionable opening remains. No unconditional exponent improvement, novelty, prize solution or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer containment and scalar smoothing barriers; previous Rust verifier jobs 46101908976 and 46101986449 passed, full Lean pending at inspection. Generalized cyclic arc variance/deficit bound with slack t and extended restricted large-gap trimming barrier to t=o(min(kg,k²/g)). Exact collision/hole accounting for interval lifts. See problems/erdos-30/CYCLIC_SLACK.md. Two finite regressions added; new CI pending. Next verify and reassess asymptotic routes, consolidate manuscript and park absent credible opening. No unconditional improvement, novelty or prize solution. Prior state historical.
 
 ---

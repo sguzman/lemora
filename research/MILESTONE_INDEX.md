@@ -53,3 +53,7 @@ Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three
 - [Conditional stability and localization manuscript](../problems/erdos-1191/paper/stability-and-localization.tex): conditional residue, location and clique results; independent-model obstruction, no unconditional improvement. Original Rust and scalar Lean passed; final CI pending.
 
 #1191 final verification: Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed. [Closure](../problems/erdos-1191/CLOSURE.md). Conditional results only; novelty and full analytical formalization outstanding.
+
+## Campaign 2 — #30
+
+- [Trimming and scalar smoothing manuscript](../problems/erdos-30/paper/trimming-and-smoothing.tex): cyclic arc deficit bounds, nonperfect slack extension, scalar defect identity and relaxation barrier, macroscopic modular collision averaging. No unconditional exponent improvement. Final CI pending.
