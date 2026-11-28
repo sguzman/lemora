@@ -2,11 +2,11 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64 and #470(i) parked; #1052 active. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 eligibility/frontier audit active; #470(ii) deferred for prize priority. Owner directed queue execution on 2026-11-27.
 
 ## Execution resumed — 2026-11-27
 
-Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64 and #470(i) have since been parked; #1052 is active. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 is active for eligibility/frontier audit. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
 
 ## Current checkpoint
 
@@ -15,7 +15,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Erdős #647, #7, #128, #64 and #470(i) parked under authorized queue rotation; #1052 active for mathematical screening; no lease acquired, no external submission.
+- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 active for eligibility/frontier audit; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
@@ -26,8 +26,8 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
-5. Active #1052: final mathematical CI 46085740932 passed both jobs (18 Rust tests; 14 supporting Lean lemmas, only standard axioms or none). Consolidated LaTeX draft in problems/erdos-1052/paper/unitary-perfect-reductions.tex (commit 9b16675dae9993e8df2c0055af9713c768e7b681); manuscript build pending verification. No absolute bound or full solution. Campaign review completed (problems/erdos-1052/CAMPAIGN_REVIEW.md, commit 306747d9833dddeb1505fd73b2c43428cc0a27b7); recommends parking once manuscript verification is complete. Next: check manuscript CI 46091488308, record result, park #1052 and activate next eligible queue item under policy.
-6. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
+5. #1052 parked: final mathematical CI 46085740932 and manuscript CI 46091488308 both passed; 18 Rust tests, 14 supporting Lean lemmas. See problems/erdos-1052/CAMPAIGN_REVIEW.md.
+6. #470(ii) deferred for prize priority (no separate documented offer). Active #32 eligibility/frontier audit: pinned main little-o(log^2 N) target distinct from $50 O(log N) variant; October 2026 Radomskii preprint claims disproof of latter. Next inspect cited large-shift lemma and its proof, check independent reception and eligibility. See problems/erdos-32/RESEARCH.md. If claim stands and no verified separate prize, defer and move to #159 audit. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 
@@ -50,3 +50,7 @@ Run 46085740932 at e5e4a4688f18c6d43bde2b1f2d1cf7f37d52d7cd passed. Lean job 140
 ## #1052 campaign review — 2026-11-28 UTC
 
 Primary Subbarao–Warren 1966 paper inspected, including Lemma 1, remark (3.6), and Theorems 3–4. Exact parity budget and fixed-count/fixed-even-exponent finiteness are classical. No uniform bound or credible remaining route identified. Campaign review preserves explicit relaxed-basin counterfamily and revisit triggers. Manuscript run 46091488308 last observed in progress; #1052 remains active until verified. No owner action required.
+
+## Campaign transition — 2026-11-28 UTC
+
+#1052 manuscript CI 46091488308 succeeded; parked with campaign review. #470(ii) remains queued but deferred for prize priority (reported $10 concerns part i). #32 active only for eligibility/frontier audit, not an assertion of prize availability. Ruzsa 1998 Theorem 1 gives density-one, not eventual coverage; Radomskii arXiv:2610.14127 claims negative O(log N) result and leaves little-o(log^2 N) open. Imported large-shift lemma and independent reception need audit. Live target pages inaccessible; no lease or submission. Audit dossier commit ad36466a90d2de58f6aac81c8752ff324db476a3, queue commit 7055af6bffb770c6b86db118a060181af43d1efe.
