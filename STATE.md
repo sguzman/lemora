@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W0 controller audit at pinned Forage409 fd31dfb0: inspected actual pfSelectAddress/pfSelect/PFTrace, halt/readback, trivial-rule controller theorem and shortcut monograph sections. Selected trace equivalence not unrestricted reachability. Independent elementary results: unrestricted leaf splitting regular-event reachability decidable by bottom-up possible-state closure; finite/bounded accepted-size pure-S event reachability decidable by nondecreasing leaf count. Unbounded regular-event S and ordinary fixed-order dynamics remain unresolved; no independent competitor kernel replay, committee adjudication, or novelty/prize claim. See problems/wolfram-s-combinator/CONTROLLER_AUDIT.md. Next W1 independent minimal Rust/Lean rewriting model and exact bounded reachability, leaf-split regular-event reference control; W2 pursue substantive detector reachability or fixed-order compiler. No external submission, no human action required. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 Sun A308734 parked after sustained approach review, no full proof or disproof. Closure and explicit reopening criteria: problems/oeis-308734/CLOSURE.md. Final research head 8fdf24d, 26 commits since selection including policy updates, 36/36 Rust and nine supporting Lean declarations passed in 46154216440; latest manuscript jobs [{"id":141007626945,"name":"latex","status":"completed","conclusion":"success"}]. All files retained, analytical drafts unreviewed, novelty/payout/credit unverified. Campaign 4 Wolfram S-combinator now sole active target per prior owner authorization. W0: sponsor interpretation of ongoing computation, known Waldmann normalizability and Vatan no-K result, very recent public formalization at Forage409/pure-s-combinator-universality-lean4@fd31dfb0f018e41fef08f6d5ddef6344a10d29b1 (Nov 27) verified repository/source, not independently built. Read problems/wolfram-s-combinator/RESEARCH.md; next audit exact controlled universality, trivial-rule controller separation, spurious multiway halts and intrinsic frontier against sponsor criteria. No duplication or external submission; no human action required. Prior state historical.
 
 ---

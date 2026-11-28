@@ -35,9 +35,9 @@
         "status": "live_sponsor_rules_checked"
       },
       "source": "https://www.combinatorprize.org/",
-      "frontier": "Official challenge still displayed. Vatan arXiv:2210.12893 revision March 2026 argues K is not expressible by S alone; distinguish combinatory completeness from operational simulation intended by sponsor. Not an independently adjudicated prize solution. 2026-11-28 sponsor scope reconfirmed. Recent public Forage409 repository pinned fd31dfb0f018e41fef08f6d5ddef6344a10d29b1 claims extensive controlled universality and intrinsic barriers; exact headline statements inspected, independent verification and committee adjudication unknown. Audit control-vs-intrinsic separation before original construction.",
+      "frontier": "Official challenge still displayed. Vatan arXiv:2210.12893 revision March 2026 argues K is not expressible by S alone; distinguish combinatory completeness from operational simulation intended by sponsor. Not an independently adjudicated prize solution. 2026-11-28 sponsor scope reconfirmed. Recent public Forage409 repository pinned fd31dfb0f018e41fef08f6d5ddef6344a10d29b1 claims extensive controlled universality and intrinsic barriers; exact headline statements inspected, independent verification and committee adjudication unknown. Audit control-vs-intrinsic separation before original construction. W0 pinned source audit confirms selected PFTrace vs unrestricted contextual reachability, data-aware pfReadState/pfDecideAction, regular root halt and readback; trivial-rule controlled universality is source claim. Independently derived decidability of unrestricted leaf-split regular-event reachability and bounded-size S event reachability. Unbounded regular-event S and standard fixed-order frontier unresolved. Next independent Rust/Lean model and reference controls.",
       "first_pass": "Define encoding/decoding and simulation criterion, audit termination decidability and Vatan; exact rewrite engine and invariants only after scope confirmed. Owner explicitly authorized transition only after credible Sun leads exhausted.",
-      "phase": "W0-prior-art-controlled-vs-intrinsic",
+      "phase": "W1-independent-rewrite-model",
       "evidence": "problems/wolfram-s-combinator/RESEARCH.md"
     },
     {
