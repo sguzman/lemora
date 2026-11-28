@@ -79,3 +79,7 @@ Head-shield extension of the regular safety class, with exact finite kernel and 
 ## 2026-11-28 UTC — W2-T review
 
 Two more exact counterexamples to initial recognition by G and a generic exact regular bounded-preimage construction, with independent finite checks, code c53df6292e8061ff2e45f9b91d01d1bbcbe7382d. Add to scoped Wolfram handoff as a certificate extension, not a complete universality proof. Full Lean formalization, Rust execution and novelty pending. No official matched target, lease, checker, submission, PR or credit verified; no claim of official acceptance.
+
+## 2026-11-28 UTC — W2-U review
+
+Exact materialization and minimization of bounded preimage recognizers, with strict first extension and explicit state-budget limit on second. Code d51cb6f9e674fba72ca15eb4538de30a90806936, independent counts and proof in SYMBOLIC_CERTIFICATION.md. Scoped computational result; not a complete prize solution. No full formalization, Rust test execution, novelty or official matching target/lease/checker/submission/credit verified. Retain in Wolfram handoff.
