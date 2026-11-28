@@ -558,6 +558,148 @@ theorem compressed_basin_identity_implies_v2_sum
   rw [hrightVal] at hval
   omega
 
+/-- If the full component set is the two exceptional bases 2 and 3, the
+simple 3-basin node 5, and an odd residual basin, global 2-adic balance
+forces the residual basin's exact successor-valuation budget. This isolates
+the graph partition still needed in the actual component system. -/
+theorem odd_basin_v2_sum_of_component_partition
+    (s basin : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
+    (ha : 1 ≤ a)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hodd : ∀ p ∈ basin, p % 2 = 1)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2 : e 2 = a) (h3 : e 3 = 2) (h5 : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    (∑ p ∈ basin, padicValNat 2 (p+1)) = a-1 := by
+  haveI : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have h2notB : 2 ∉ basin := by
+    intro hp
+    exact (hdisjoint 2 hp).1 rfl
+  have h3notB : 3 ∉ basin := by
+    intro hp
+    exact (hdisjoint 3 hp).2.1 rfl
+  have h5notB : 5 ∉ basin := by
+    intro hp
+    exact (hdisjoint 5 hp).2.2 rfl
+  have h3not : 3 ∉ insert 5 basin := by simp [h3notB]
+  have h2not : 2 ∉ insert 3 (insert 5 basin) := by
+    simp [h2notB, h3notB, h5notB]
+  have hs : s = insert 2 (insert 3 (insert 5 basin)) := by
+    ext p
+    constructor
+    · intro hp
+      rcases hpartition p hp with hp2 | hp3 | hp5 | hpB
+      · subst p
+        simp
+      · subst p
+        simp [h2notB, h5notB]
+      · subst p
+        simp [h2notB, h3notB]
+      · simp [h2notB, h3notB, h5notB, hpB]
+    · intro hp
+      simp only [Finset.mem_insert] at hp
+      rcases hp with hp2 | hp3 | hp5 | hpB
+      · subst p
+        exact h2mem
+      · subst p
+        exact h3mem
+      · subst p
+        exact h5mem
+      · exact hbasinSubset hpB
+  have hleft := padicValNat_prod_eq_sum s
+    (fun p => p ^ e p + 1) 2 (by intro p hp; omega)
+  have hright := padicValNat_prod_eq_sum s
+    (fun p => p ^ e p) 2 (by
+      intro p hp
+      exact pow_ne_zero _ (hprime p hp).ne_zero)
+  have hprodNe : (∏ p ∈ s, p ^ e p) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr (by
+      intro p hp
+      exact pow_ne_zero _ (hprime p hp).ne_zero)
+  have hbalance := congrArg (padicValNat 2) hidentity
+  rw [hleft, padicValNat.mul (by norm_num) hprodNe, hright] at hbalance
+  rw [hs] at hbalance
+  simp only [Finset.sum_insert h2not, Finset.sum_insert h3not,
+    Finset.sum_insert h5notB] at hbalance
+  have hrootVal : padicValNat 2 (2^a+1) = 0 := by
+    have hpow : 2^a = 2 * 2^(a-1) := by
+      calc
+        2^a = 2^((a-1)+1) := by congr 1; omega
+        _ = 2^(a-1) * 2 := by rw [pow_succ]
+        _ = 2 * 2^(a-1) := by omega
+    have hoddRoot : (2^a+1) % 2 = 1 := by
+      rw [hpow]
+      norm_num [Nat.add_mod, Nat.mul_mod]
+    apply padicValNat.eq_zero_of_not_dvd
+    intro hdvd
+    have hzero := Nat.mod_eq_zero_of_dvd hdvd
+    omega
+  have hvalTen : padicValNat 2 10 = 1 := by
+    have hpos : 10 ≠ 0 := by norm_num
+    have hdiv : 2^1 ∣ 10 := by norm_num
+    have hge := (padicValNat_dvd_iff_le (p := 2) hpos).1 hdiv
+    have hnotfour : ¬ 2^2 ∣ 10 := by norm_num
+    have hlt : padicValNat 2 10 < 2 := by
+      by_contra h
+      have hle : 2 ≤ padicValNat 2 10 := by omega
+      have hdvd := (padicValNat_dvd_iff_le (p := 2) hpos).2 hle
+      exact hnotfour hdvd
+    omega
+  have hvalSix : padicValNat 2 6 = 1 := by
+    have hpos : 6 ≠ 0 := by norm_num
+    have hdiv : 2^1 ∣ 6 := by norm_num
+    have hge := (padicValNat_dvd_iff_le (p := 2) hpos).1 hdiv
+    have hnotfour : ¬ 2^2 ∣ 6 := by norm_num
+    have hlt : padicValNat 2 6 < 2 := by
+      by_contra h
+      have hle : 2 ≤ padicValNat 2 6 := by omega
+      have hdvd := (padicValNat_dvd_iff_le (p := 2) hpos).2 hle
+      exact hnotfour hdvd
+    omega
+  have hleft2 : padicValNat 2 (2 ^ e 2 + 1) = 0 := by
+    simpa [h2] using hrootVal
+  have hleft3 : padicValNat 2 (3 ^ e 3 + 1) = 1 := by
+    rw [h3]
+    norm_num at hvalTen ⊢
+    exact hvalTen
+  have hleft5 : padicValNat 2 (5 ^ e 5 + 1) = 1 := by
+    rw [h5, pow_one]
+    norm_num at hvalSix ⊢
+    exact hvalSix
+  have hright2 : padicValNat 2 (2 ^ e 2) = a := by
+    rw [h2, padicValNat.prime_pow]
+  have hright3 : padicValNat 2 (3 ^ e 3) = 0 := by
+    rw [h3]
+    apply padicValNat.eq_zero_of_not_dvd
+    norm_num
+  have hright5 : padicValNat 2 (5 ^ e 5) = 0 := by
+    rw [h5]
+    apply padicValNat.eq_zero_of_not_dvd
+    norm_num
+  have hleftB : (∑ p ∈ basin, padicValNat 2 (p ^ e p + 1)) =
+      ∑ p ∈ basin, padicValNat 2 (p+1) := by
+    apply Finset.sum_congr rfl
+    intro p hp
+    rw [hbasinExp p hp, pow_one]
+  have hrightB : (∑ p ∈ basin, padicValNat 2 (p ^ e p)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro p hp
+    rw [hbasinExp p hp, pow_one]
+    apply padicValNat.eq_zero_of_not_dvd
+    intro hdvd
+    have hzero := Nat.mod_eq_zero_of_dvd hdvd
+    have hpOdd := hodd p hp
+    omega
+  have htwoVal : padicValNat 2 2 = 1 := by norm_num
+  rw [hleft2, hleft3, hleft5, hleftB, htwoVal, hright2, hright3,
+    hright5, hrightB] at hbalance
+  omega
+
 /-- Applying a prime valuation to the exact unitary-perfect product identity
 balances incoming successor valuations against the component product. -/
 theorem unitary_product_identity_valuation_balance {α : Type*}
@@ -1155,4 +1297,5 @@ theorem odd_basin_card_bound_of_two_exception_profile
 #print axioms odd_basin_card_bound_of_closed_profile
 #print axioms odd_basin_card_bound_of_child_profile
 #print axioms compressed_basin_identity_implies_v2_sum
+#print axioms odd_basin_v2_sum_of_component_partition
 end Lemora.Erdos1052

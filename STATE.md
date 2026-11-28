@@ -10,6 +10,8 @@ LTS delivery refresh 2026-11-28 17:11 UTC: live pending API and author-filtered 
 
 Erdős 1052 bridge step: added `compressed_basin_identity_implies_v2_sum`, proving that the expected compressed identity `(2^a+1)∏(p+1)=3·2^(a-1)∏p` for an odd finite basin implies the exact valuation budget `∑v₂(p+1)=a-1`. `nix develop -c lemora lean problems/erdos-1052/Reductions.lean` passes after the addition; the remaining task is deriving that compressed identity and child closure from the actual component graph. This is a conditional bridge lemma, not an actual-basin or uniform bound.
 
+Follow-up #1052 formalization: `odd_basin_v2_sum_of_component_partition` now derives the same exact 2-adic basin budget directly from the full product identity, conditional on the complete component partition `{2,3,5} ∪ basin`, exponent profile `a,2,1,1`, and oddness of the residual basin. The local Lean compile passes with only standard axioms. This avoids assuming the compressed identity, but does not establish the component partition or the remaining residue/closure hypotheses from the actual graph. Next derive those graph facts for odd `a`; no actual-basin bound or finiteness claim follows yet.
+
 Delivery guard QA: `nix develop -c scripts/oma-lts.sh submit smooth-poincare-other-cases-r1-20261127` exited 2 as intended because the existing fork branch was found; it stopped before invoking the official submission path. Shared Formal Conjectures resolved to the existing checkout and exact pinned commit. No lease or PR action occurred.
 
 ## Owner-authorized parallel campaign — Erdős 1052, 2026-11-28
