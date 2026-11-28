@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-V: contextual-implication preorder compresses exact reflexive preimage summaries by retaining maximal representatives of successor-state sets, while original state and short head spine remain exact. Independent JS from committed tables: G minimum 26 states; first compressed preimage 776 raw vs 1,379 uncompressed, minimum 57; second compressed preimage 3,494 raw, minimum 166. Both 57- and 166-state automata have exactly five rejecting-to-accepting contextual pairs; strict extensions G0 < G1 < G2 < G3 proved (G3 not materialized). Concrete nine-leaf boundary witnesses extracted for G1 and G2, see SYMBOLIC_CERTIFICATION.md. Generic Rust preorder, compressed_reflexive_preimage and backward_crossings committed 6287618143306a1a7bd9e439059d0746a599498f; two tests unexecuted. Next investigate whether strict growth persists for all k by parameterized delaying families or a stable alternative regular certificate; avoid escalating explicit materialization without reason. General protection decision, novelty, full Lean formalization, CI and official contribution eligibility unresolved. No new official submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-U: materialized G head-shield automaton: 225 reachable states (189 accepting), minimized to 26 by contextual congruence (refinement 12,23,26,26); exact contextual relation contains five rejecting-to-accepting pairs. First reflexive preimage G union Pre(G): 1,379 reachable states (1,277 accepting), minimized to 57 (28,50,57,57); strict inclusion proved by exact reachable summaries. Second preimage exceeded 1,500-state cap; no stabilization conclusion. Generic materialization/preimage/quotient/backward_closed implemented d51cb6f9e674fba72ca15eb4538de30a90806936, two Rust tests unexecuted. Independent small multi-label materialization 81 states; all 3,873 templates and 432 contextual contractions agree with concrete successor-state sets. Next determine strictness of second extension via exact 57-state pair relation, investigate sparse/on-demand or symbolic subset compression before attempting much larger explicit automata. No unbounded regularity, general protection decision, novelty, formalization, current CI or official contribution eligibility verified. Prior state historical.
 
 ---
