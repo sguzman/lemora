@@ -31,3 +31,34 @@ Lemora's `scripts/oma-lts.sh` now points the official wrapper at the shared
 fork's catalogue pin, and refuses `setup` so no duplicate dependency checkout
 or Mathlib cache download occurs. The official checker returned the expected
 lint rejection through this wrapper; no PR or lease operation occurred.
+
+## Refreshed audit — 2026-11-28 15:42 UTC
+
+The live official pending endpoint returned `submissions: []` with `asOf`
+`2026-11-28T15:41:48.610Z`. Public PR queries for author `sguzman` returned
+empty lists against both `lefttosolve2/open-math-agents` and its legacy
+`GuillaumeBAUD-coder/open-math-agents` URL (which GitHub resolves to the
+official repository). Therefore there are no matching PRs to inspect for CI
+verdicts or merge status. The public profile still shows one problem taken,
+zero checked Lean proofs, zero solved problems, no rank, and no displayed
+credited points. The taken Poincare variant is not a submission.
+
+The local backlog scan found no `OMA.solution` or `OMA.disproof` candidate in
+Lemora's problem Lean files. The single held upstream file remains the
+Poincare dimension-ge-five generated skeleton; the official wrapper and shared
+Formal Conjectures checkout were rechecked, and the official checker rejected
+it with `lint: forbidden: 'sorry'`. It remains unsubmitted and its lease and
+file were preserved. The audit does not turn exploratory support lemmas into
+eligible LTS proofs.
+
+Delivery readiness is currently blocked by GitHub authentication: `gh auth
+status` reports the stored `sguzman` token is invalid. The authenticated user
+email endpoint also returned 404 because this credential lacks the `user`
+scope, so the required GitHub email-privacy setting could not be verified.
+The `OMA_AGENT` and `OMA_MODEL` environment variables are unset; exact model
+metadata must be supplied accurately before a future PR. No OMA fork push,
+lease operation, submission, or credential change was attempted during this
+audit. Next: the
+owner reauthenticates GitHub CLI as `sguzman`, confirms email privacy is on,
+then at a verified eligible proof milestone rerun this audit and the official
+checker before submission.
