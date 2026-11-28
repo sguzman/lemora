@@ -156,3 +156,7 @@ Independent exact BigInt permutation replay of Anuta pinned order-seven certific
 ## #128 fixed-direction reweighting — 2026-11-28 UTC
 
 Exploratory LP on six pointwise and eighteen SOS multipliers, 107 rows, eleven targets. Independent BigInt replay gives exact strict certificate at beta=26099/1000000 (0.026099), worst scaled sum -17491145487745536. No positive margin at 0.026095 and below in numerical search; not a certified impossibility. Rust exact coefficients/check committed; CI pending. Generalized bridge/positivity proof not yet independently verified. Next audit and assess exact dual barrier or substantive new directions; no full conjecture solution.
+
+## #128 exact fixed-direction dual — 2026-11-28 UTC
+
+Exact BigInt nonnegative row witness at beta=0.026095 has all 24 column sums strictly positive; excludes every nonzero nonnegative reweighting of the fixed 24 directions at this target. Preserved weights, sums and Rust test; CI pending. This is not an unrestricted certificate barrier. Next justify 0.026099 witness via classification/positivity/collision and consolidate note; no credible substantial fixed-direction improvement.
