@@ -135,3 +135,7 @@ REGULAR_UNIONS.md extends random internal-edge restrictions to arbitrary vertex-
 ## #86 manuscript checkpoint — 2026-11-28 UTC
 
 Latest regular-union verifier run 46093594533 passed nine tests. Consolidated signed-field defects, local-statistics barrier, two-palette theorem, arbitrary-palette and regular-union restrictions, high/low inequality into paper/hypercube-defects-and-lifts.tex. Explicitly corrected previous face_budget scalar lemma (old implication did not express the actual density bound) to use separate selected and total edge counts with positive face multiplicity. New Lean and manuscript CI pending. No full theorem formally verified; no novelty claim. Next inspect CI, fix any failures, audit prior art and prepare campaign review if no credible general route. No external submission.
+
+## #86 campaign review — 2026-11-28 UTC
+
+CAMPAIGN_REVIEW.md records informal proof audit, scope boundaries, and limited prior-art search. Classical odd-square results credited to earlier work via Minamoto v5. No universal theorem, fixed-gap construction, or novelty claim. Nine-test Rust regression passed. Final corrected-Lean CI 46093697628 and manuscript CI 46093697621 must be verified before parking. Then perform initial-queue reassessment under roadmap. No external submission or new scope.
