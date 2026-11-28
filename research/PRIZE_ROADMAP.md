@@ -8,7 +8,7 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 |---:|---|---:|---:|---|
 | 1 | [#647 — Divisor counts](https://lefttosolve.com/p/Erdos647.erdos_647) | £25 | 60/100 | parked |
 | 2 | [#7 — Odd covering systems](https://lefttosolve.com/p/Erdos7.erdos_7) | $25 | 61/100 | parked |
-| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | active; frontier audit |
+| 3 | [#128 — Triangle-free graphs and sparse half-sets](https://lefttosolve.com/p/Erdos128.erdos_128) | $250 | 65/100 | parked; reassessment complete |
 | 4 | [#64 — Power-of-two cycle lengths](https://lefttosolve.com/p/Erdos64.erdos_64) | $1000 | 68/100 | parked |
 | 5 | [#470 — Odd weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i) | $10 | 65/100 | parked |
 | 6 | [#1052 — Unitary perfect numbers](https://lefttosolve.com/p/Erdos1052.erdos_1052) | $10 | 65/100 | parked |
@@ -125,3 +125,5 @@ See [RESEARCH_POLICY.md](RESEARCH_POLICY.md) for the owner's clarification on br
 2026-11-28 UTC: #86 parked after final mathematical CI 46093697628 and manuscript CI 46093697621 passed. See [campaign review](../problems/erdos-86/CAMPAIGN_REVIEW.md). Initial queue screened: eight parked, two eligibility-deferred, zero active. Next reassess recorded revisit triggers before selecting any further campaign; stop if none is credible.
 
 2026-11-28 UTC: [Queue reassessment](QUEUE_REASSESSMENT.md) complete. #128 reactivated for bounded audit of newly identified Nov 26 exact order-seven certificate claiming 0.0261 bound, not full solution. See [frontier dossier](../problems/erdos-128/FRONTIER_REASSESSMENT.md). Other dispositions unchanged.
+
+2026-11-28 UTC: #128 bounded reassessment closed after exact certificate and classification tests and manuscript build. Initial queue complete, no active campaign. See [milestone index](MILESTONE_INDEX.md). No full prize solution. Preserve revisit triggers; no further automatic research within approved scope.

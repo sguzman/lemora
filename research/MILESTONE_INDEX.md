@@ -1,0 +1,18 @@
+# Research milestone and manuscript index
+
+2026-11-28 UTC. Initial ten-candidate queue and bounded reassessment complete. Eight parked, two eligibility-deferred. No full prize solution or award. Drafts are internal AI-assisted notes, not peer-reviewed publications. All eight LaTeX sources compiled in [manuscript CI 46094408968](https://github.com/sguzman/lemora/actions/runs/46094408968).
+
+| Problem | Retained milestone / manuscript | Evidence and scope |
+|---|---|---|
+| #647 | [Constructive audit](../problems/erdos-647/CONSTRUCTIVE_AUDIT.md) | Prime-cofactor window; no full-tail guarantee |
+| #7 | [Composite fibers](../problems/erdos-7/COMPOSITE_FIBERS.md) | Necessary CRT capacity bounds; no covering or nonexistence result |
+| #128 | [Fixed-direction certificate](../problems/erdos-128/paper/fixed-direction-certificate.tex) | Exact 0.026099 candidate universal upper bound; rigorous finite reweighting barrier at 0.026095; 44 Rust tests including full seven-vertex classification. Proof draft informal; Anuta attribution, novelty unconfirmed |
+| #128 | [One exception](../problems/erdos-128/paper/one-exception.tex), [two exceptions](../problems/erdos-128/paper/two-exceptions.tex) | Petersen reproduction notes, subsumed by Razborov |
+| #64 | [Interval-score](../problems/erdos-64/paper/interval-score.tex) | Restricted gadget/ring exclusions, 26 Rust tests, 15 supporting Lean lemmas; no general theorem |
+| #470(i) | [Odd core extensions](../problems/erdos-470/paper/odd-core-extensions.tex) | Fixed-base and excess reductions, 15 Rust tests, 10 scalar Lean lemmas; no odd weird example |
+| #1052 | [Unitary perfect reductions](../problems/erdos-1052/paper/unitary-perfect-reductions.tex) | Squarefree completion and basin constraints, 18 Rust tests, 14 supporting Lean lemmas; no finiteness proof |
+| #470(ii), #32 | [Eligibility audit](../problems/erdos-32/RESEARCH.md) | No independently verified available prize on the unresolved variants |
+| #159 | [Ramsey exchange and quadratic](../problems/erdos-159/paper/ramsey-exchange-quadratic.tex) | Restricted exchange and algebraic constructions; eight Rust tests, five supporting Lean lemmas; no universal power saving |
+| #86 | [Hypercube defects and lifts](../problems/erdos-86/paper/hypercube-defects-and-lifts.tex) | Restricted lift obstructions; nine Rust tests and four supporting Lean lemmas; no general density theorem |
+
+Strongest candidate for further independent review: #128 certificate refinement, because it includes an exact finite certificate, exhaustive classification, and an explicit mathematical argument. Its improvement is marginal, its numerical directions are attributed to Anuta, and the complete graph theorem has not been Lean-checked. Do not treat compilation or finite tests as peer review or proof of novelty. Other manuscripts are restricted/reproduction notes. Revisit triggers remain in prize-queue.json. No new research scope, external submissions, paid compute or prize claims.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "active": "Erdos128.erdos_128",
+  "active": null,
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -78,16 +78,16 @@
         "score": 65,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Graph blow-ups, optimization of sparse half-sets, SAT/ILP, structural bounds",
       "caveat": "A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.",
       "source": "https://lefttosolve.com/p/Erdos128.erdos_128",
       "original": "https://www.erdosproblems.com/128",
       "checked": "2026-11-27",
-      "phase": "frontier-reassessment",
-      "parked": "2026-11-27",
-      "reason": "New-to-this-campaign November 26 Anuta order-seven exact flag-algebra certificate claims unconditional 0.0261 bound; inspect proof and determine whether a tractable new certificate direction exists.",
-      "revisit": "An analytic degree-two universal inequality, substantially reduced exact cone certificate, or prior-art-confirmed uncovered family with credible proof plan.",
+      "phase": "frontier-reassessment-complete",
+      "parked": "2026-11-28",
+      "reason": "Replayed Anuta's order-seven certificate; exact reweighting at 0.026099 and 0.026095 fixed-direction dual barrier, full graph proof draft and exhaustive classification passed; no credible route to 0.02 with this basis. Novelty and full Lean formalization unverified.",
+      "revisit": "New flag directions or tractable stronger pointwise inequalities, credible SDP certificate strategy, analytic degree-two universal inequality, or verified relevant literature.",
       "evidence": "problems/erdos-128/FRONTIER_REASSESSMENT.md",
       "reactivated": "2026-11-28"
     },
@@ -309,5 +309,6 @@
       "source": "https://lefttosolve.com/p/erdos-634"
     }
   ],
-  "execution_paused": false
+  "execution_paused": true,
+  "execution_disposition": "initial-queue-and-bounded-reassessment-complete"
 }

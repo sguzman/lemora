@@ -2,11 +2,11 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 and #470(ii) deferred for prize priority; #159 parked; #86 parked; initial queue reassessed; #128 active for bounded frontier audit. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 and #470(ii) deferred for prize priority; #159 parked; #86 parked; initial queue and bounded reassessment complete; all campaigns parked or eligibility-deferred. Owner directed queue execution on 2026-11-27.
 
 ## Execution resumed — 2026-11-27
 
-Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 audit completed and deferred; #159 parked; #86 parked; initial queue reassessed; #128 active for bounded frontier audit. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 audit completed and deferred; #159 parked; #86 parked; initial queue and bounded reassessment complete; all campaigns parked or eligibility-deferred. Owner explicitly resumed. Queue execution_paused=true; initial queue and bounded reassessment complete.
 
 ## Current checkpoint
 
@@ -15,7 +15,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 deferred; #159 parked; #86 parked; initial queue reassessed; #128 active for bounded frontier audit; no lease acquired, no external submission.
+- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 deferred; #159 parked; #86 parked; initial queue and bounded reassessment complete; all campaigns parked or eligibility-deferred; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
@@ -29,7 +29,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 5. #1052 parked: final mathematical CI 46085740932 and manuscript CI 46091488308 both passed; 18 Rust tests, 14 supporting Lean lemmas. See problems/erdos-1052/CAMPAIGN_REVIEW.md.
 6. #159 parked: final mathematical CI 46092623376 and manuscript CI 46092893378 passed, eight Rust tests and five Lean lemmas. See problems/erdos-159/CAMPAIGN_REVIEW.md.
 7. #86 parked: final mathematical CI 46093697628 and manuscript CI 46093697621 passed; nine Rust tests, four supporting Lean lemmas with standard axioms only. See problems/erdos-86/CAMPAIGN_REVIEW.md.
-8. Initial queue screened and reassessed. #128 reactivated for bounded audit of Nov 26 external 0.0261 certificate; seven parked, two eligibility-deferred. See research/QUEUE_REASSESSMENT.md and problems/erdos-128/FRONTIER_REASSESSMENT.md. Next inspect pointwise inequality and certificate; stop if no credible new route. No external submissions or costs without approval.
+8. Queue screening and bounded reassessment complete. #128 reparked after exact certificate refinement and dual barrier; all ten dispositions recorded. No active work within approved scope. See research/MILESTONE_INDEX.md. Revisit only on credible new evidence or owner-directed scope.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 
@@ -164,3 +164,10 @@ Exact BigInt nonnegative row witness at beta=0.026095 has all 24 column sums str
 ## #128 generalized certificate proof — 2026-11-28 UTC
 
 Draft paper/fixed-direction-certificate.tex derives generalized fractional-half positivity and asymptotic collision contradiction with exact reweighted certificate; adds exhaustive 2^21 labeled graph classification regression. Pending classification, manuscript and final mathematical CI. This is a computer-assisted restricted frontier improvement candidate, not a full prize solution. Next verify compilation/tests and correct any issues, then conclude bounded reassessment if no credible larger advance. No independent novelty or complete Lean proof.
+
+## Final authorized queue closure — 2026-11-28 UTC
+
+## Closure — 2026-11-28 UTC
+
+Final Rust verifier job 140822361208, run 46094409002, passed all 44 tests (40 existing and four certificate tests); the exhaustive test compared the union of 107 distinct orbits with all 2^21 labeled graphs. Manuscript workflow 46094408968 completed successfully; fixed-direction-certificate.pdf compiled to three pages, as did the seven other retained manuscript sources. latest unchanged Lean rerun success. Earlier run 46094295993 passed both jobs, but these Lean checks concern prior scalar exchange lemmas, not the new full theorem. The direct proof draft supplies fractional-half rounding, positivity and collision limit; no immediate error found in informal audit. No independent mathematical review, full Lean proof or verified novelty. The candidate coefficient 0.026099 is a tiny improvement on the attributed 0.0261 certificate, not a solution of 0.02. Exact dual witness excludes fixed-direction reweightings at 0.026095. No credible substantive route beyond this basis identified. Repark #128, close the bounded reassessment and stop the authorized queue; further research requires a new actionable trigger or user-directed scope. All artifacts remain in the repository.
+Research index: research/MILESTONE_INDEX.md. Eight parked, two eligibility-deferred, no active campaign; no full prize solution or award.
