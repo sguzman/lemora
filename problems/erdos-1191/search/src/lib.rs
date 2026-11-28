@@ -181,3 +181,32 @@ mod triangle_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod clique_tests {
+    fn choose(n:usize,k:usize)->usize{
+        if k>n{return 0;}
+        (0..k).fold(1usize,|a,i|a*(n-i)/(i+1))
+    }
+    #[test]
+    fn expanded_window_incidence(){
+        for mask in 0..(1u32<<8){
+            let a:Vec<i64>=(1..=8).filter(|&i|mask&(1<<(i-1))!=0).collect();
+            for h in 1..=4{
+                let k=3*h;
+                for m in 3..=4{
+                    for (l,u) in [(1,5),(3,9)]{
+                        let mut count=0;
+                        for s in 0..(1usize<<a.len()){
+                            if s.count_ones() as usize!=m{continue;}
+                            let b:Vec<i64>=a.iter().enumerate().filter(|(i,_)|s&(1<<i)!=0).map(|(_,x)|*x).collect();
+                            if l<=b[0]&&b[0]<u&&b[m-1]-b[0]<=2*h{count+=1;}
+                        }
+                        let incidences:usize=(l-k..u).map(|t|choose(a.iter().filter(|&&x|t<x&&x<=t+k).count(),m)).sum();
+                        assert!(h as usize*count<=incidences);
+                    }
+                }
+            }
+        }
+    }
+}

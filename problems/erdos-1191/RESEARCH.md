@@ -23,3 +23,7 @@ Reconstruct classical short-difference packing and scale-energy bound. For any c
 ## Shared-endpoint triangles
 
 [TRIANGLES.md](TRIANGLES.md): saturation forces polynomially many actual comparable-gap triangles; independent endpoint model reproduces marginals but fails triangle consistency almost surely along dyadic scales. Does not exclude correlations. New finite regression pending.
+
+## Clique assessment and consolidation
+
+[CLIQUES.md](CLIQUES.md): conditional upper and lower local clique estimates are compatible; no correlated endpoint obstruction. [Manuscript](paper/stability-and-localization.tex) consolidates all results. New clique regression and manuscript CI pending.

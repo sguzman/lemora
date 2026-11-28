@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. 46101370200 passed (3 Rust tests and three scalar Lean lemmas, standard axioms only); localization verifier 46101446885 passed 5 Rust tests. Triangle CI pending at inspection. At saturation, local m-clique upper and lower estimates compatible for fixed position exponents; see CLIQUES.md. No correlated-model contradiction or improved unconditional bound. Consolidated manuscript and added clique incidence control; new CI pending. Next verify all and park absent a new quantitative stability or structural mechanism; then activate #30. Full literature comparison, novelty and full analytic formalization outstanding. No prize solution or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. Known O'Bryant constant 2/sqrt(log2); conditional residue energy, L² stability and localization. Rust verifier jobs in 46101370200 and 46101446885 succeeded; Lean pending at inspection. Derived conditional triangle abundance and independent-endpoint model obstruction in problems/erdos-1191/TRIANGLES.md. Added finite incidence/map consistency regression; new CI pending. Next verify and assess correlated endpoint constraints, then consolidate/park if no credible asymptotic mechanism. Full primary proof audit, novelty and prize solution outstanding; no submission. Prior state historical.
 
 ---

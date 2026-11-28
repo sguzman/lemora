@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\C}{2/\sqrt{\log 2}}
+\title{Conditional stability and localization for thick infinite Sidon sets}
+\author{Lemora research notes (AI-assisted draft)}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a sliding-window derivation of the known upper bound
+$\C$ for the normalized lower density of an infinite Sidon set.
+At hypothetical attainment we derive residue stability, a conditional
+joint law for short differences and endpoint locations, and local
+clique constraints. Independent difference assignments fail the
+triangle constraint. The correlated case remains unresolved.
+No improvement of the known bound or novelty claim is made.
+\end{abstract}
+\section{Energy and stability}
+Let $A\subset\mathbb N$ be an infinite Sidon set, with distinct
+positive differences, and write $A(x)=|A\cap[1,x]|$.
+O'Bryant's preprint \cite{ob} gives the upper bound
+$C=\C$ for $c=\liminf_{x\to\infty} A(x)\sqrt{\log x/x}$.
+We reconstruct this bound for Sidon sets and record conditional
+consequences. The cited abstract has been checked, but a full
+comparison with the primary proof is outstanding.
+
+For integer $H,T\ge1$, let $n(t)=|A\cap(t,t+H]|$ for $0\le t<T$.
+A positive difference $d<H$ occurs in at most $H-d$ windows,
+so $\sum_t n(t)(n(t)-1)\le H(H-1)$.
+If $n_i(t)$ counts the residue class $i$ modulo $r$, then
+\[
+ r\sum_{t,i} n_i(t)(n_i(t)-1)
+ \le 2r\sum_{j\ge1,\;rj<H}(H-rj)\le H^2.
+\]
+The last inequality is the right-endpoint rectangle bound for
+the integral of the decreasing function $(H-x)_+$.
+Since $\sum_i n_i=n$, this yields
+\begin{equation}
+ \sum_t n(t)^2+
+ r\sum_{t,i}(n_i(t)-n(t)/r)^2\le H^2+r\sum_t n(t).
+ \label{eq:energy}
+\end{equation}
+Put $a=H(\log H)^4$, $T=\lfloor H^2/(\log H)^4\rfloor$,
+$f_H(x)=n(\lfloor x\rfloor)/H$ on $[0,T)$, and $B_H(x)=\int_0^x f_H$.
+Difference counting gives $A(y)=O(\sqrt y)$ and
+$\sum_t n(t)\le HA(T+H)=o(H^2)$. Hence for fixed $r$,
+\[
+ \|f_H\|_2^2+V_r(H)\le1+o(1),\qquad
+ V_r(H)=\frac r{H^2}\sum_{t,i}(n_i(t)-n(t)/r)^2.
+\]
+For integer $x\le T$, summing the windows gives
+$B_H(x)=H^{-1}\sum_{j=1}^H[A(x+j-1)-A(j-1)]
+\ge A(x)-A(H)$. For any $0<c'<c$, the same estimate with
+$\lfloor x\rfloor$, and the strict lower-density margin, give
+$B_H(x)\ge g(x)=c'\sqrt{x/\log x}$ uniformly on $[a,T]$ for large
+$H$, since $A(H)=o(\sqrt{a/\log a})$.
+Let $w_{c',H}$ be $g'$ on $[a,T]$ and $g'(a)$ on $[0,a]$.
+This weight is nonnegative and nonincreasing for large $H$.
+Integration by parts gives
+\[
+ \langle f_H,w_{c',H}\rangle
+ \ge g(a)g'(a)+\int_a^T g'(x)^2\,dx.
+\]
+The endpoint terms are $O(1/\log a)$ and
+$\int_a^T g'^2\to (c'^2/4)\log 2$.
+The same limit holds for $\|w_{c',H}\|_2^2$.
+Cauchy--Schwarz now gives $c'\le C$, hence $c\le C$.
+
+\begin{proposition}
+If $c=C$, then for every fixed $r$,
+$V_r(H)\to0$ and $\|f_H-w_{C,H}\|_2\to0$.
+\end{proposition}
+Indeed the inner product lower bound for all $c'<C$ and
+linearity of $w$ in its coefficient imply
+$\liminf\langle f_H,w_{C,H}\rangle\ge1$.
+Both squared norms have limsup at most one.
+The squared distance tends to zero, and \eqref{eq:energy}
+forces the residue penalty to vanish.
+\section{Localization of differences}
+Assume $c=C$ throughout the rest of the note.
+For a realized positive difference $d$ let $b(d)$ be its unique
+smaller endpoint.
+\begin{proposition}
+For $0<\alpha<\beta$ and $1<u<v<2$,
+\[
+ \frac1H\#\{d:\alpha H<d\le\beta H,\ H^u\le b(d)<H^v\}
+ \longrightarrow(\beta-\alpha)\frac{\log(v/u)}{\log2}.
+\]
+\end{proposition}
+Write $F=\log(v/u)/\log2$, $L=\lceil H^u\rceil$, $U=\lceil H^v\rceil$.
+For $K=\lfloor\lambda H\rfloor$, $\lambda>0$ fixed, stability
+implies that the squared energy of $f_K$ on either
+$[L,U-K)$ or $[L-K,U)$ tends to $F$: the squared-energy
+difference from $g'^2$ tends to zero by Cauchy--Schwarz,
+and integration of $g'^2$ gives $F$.
+The diagonal term is at most $A(U+K)/K=o(1)$ after normalization.
+The number of starts containing a pair with smaller endpoint $b$
+and gap $d<K$ is $K-d$. The first interval of starts counts
+only pairs with $L\le b<U$, while the second counts all such
+pairs of gap below $K$. Squeezing therefore gives
+\[
+ K^{-2}2\sum_{L\le b(d)<U}(K-d)_+\longrightarrow F.
+\]
+The measures $\mu_H=H^{-1}\sum_{L\le b(d)<U}\delta_{d/H}$
+have uniformly bounded mass on compact intervals. Any vague
+subsequential limit $\mu$ is dominated by Lebesgue measure
+by difference uniqueness. The displayed limit implies
+$\int(\lambda-s)_+\,d\mu(s)=F\lambda^2/2$ for every $\lambda>0$.
+Differentiating (the limit has no atoms) gives
+$\mu([0,\lambda])=F\lambda$. Thus all subsequential limits
+are $F\,ds$, proving the assertion.
+Letting $\alpha\downarrow0$, $u\downarrow1$, $v\uparrow2$ also
+shows that the set of realized positive differences has density one.
+
+\section{Clique consistency}
+For fixed $m\ge3$ consider the $m$ disjoint windows
+$(t+2jH,t+(2j+1)H]$, $0\le j<m$, with $H^u\le t<H^v$.
+On this band each normalized count is $o(1)$ in $L^2$ distance
+from $g'$ (now with coefficient $C$), by translation of the
+stability estimate and uniform slow variation of $g'$.
+The union of bad regions where one count is below $Hg'/2$
+has $g'^2$ mass $o(1)$, whereas total $g'^2$ mass tends to $F>0$.
+The integral of the product of counts is at least
+$(H/2)^m\int_{\rm good}g'^m$.
+On the band $g'\gg (H^v\log H)^{-1/2}$.
+Each chosen subset is counted at most $H$ times.
+Thus there are at least
+\[
+ \Omega_{m,u,v}\!\left(
+ H^{m-1-(m-2)v/2}(\log H)^{-(m-2)/2}\right)
+\]
+distinct $m$-point subsets of diameter at most $(2m-1)H$
+with smaller endpoint in the band enlarged by $H$.
+
+Conversely for fixed $D>0$, every such subset of diameter
+at most $DH$ is contained in at least $H$ windows of length
+$K=\lceil DH\rceil+H$ on an expanded band.
+Their number is at most $H^{-1}\sum_t n_K(t)^m$.
+Distinct differences imply $f_K=O(H^{-1/2})$ uniformly.
+On the expanded band $g'=o(H^{-1/2})$ uniformly
+and $\|f_K-g'\|_2=o(1)$. Consequently
+\[
+ \int f_K^m\le 2^{m-1}\int(g'^m+|f_K-g'|^m)
+ =o(H^{-(m-2)/2}).
+\]
+This bounds the number of subsets by $o(H^{m/2})$.
+For fixed $v>1$ the lower exponent is strictly below $m/2$,
+so the two estimates do not contradict one another.
+
+\section{An independent-model obstruction}
+Assign each integer $d\ge2$ an independent integer label
+$b(d)\in[d,d^2]$ with probability proportional to $1/(b\log b)$.
+The normalization tends to $\log2$ by integral comparison.
+For each fixed difference and position band in the localization
+proposition the expected normalized count has the required limit,
+and its variance is $O(1/H)$ by independence. Along dyadic
+$H$ the normalized count converges almost surely for each
+fixed band.
+But a triangle of distinct adjacent gaps $d,e$ requires
+$b(d)=b(d+e)$ and $b(e)=b(d+e)+d$.
+When $d,e,d+e$ lie in $[H,5H]$, each label has maximum atom
+$O(1/(H\log H))$. Conditioning on $b(d+e)$, the joint
+probability of the two identities is $O(1/(H^2\log^2 H))$.
+There are $O(H^2)$ candidate gap pairs, so the expected
+triangle count is $O(1/\log^2 H)$. Along dyadic $H$,
+Markov and Borel--Cantelli imply eventually no such triangles.
+This contradicts the necessary clique lower bound for $m=3$,
+not the existence of a Sidon set: the independent assignment
+is only a marginal model. Correlated assignments are not excluded.
+\section{Scope and reproducibility}
+The finite Rust controls in \texttt{problems/erdos-1191/search}
+test window energies, triangular transforms, endpoint identities
+and clique incidence bounds. Run
+\texttt{nix develop .\#search -c cargo test --locked}
+from the repository with the appropriate manifest path.
+\texttt{Energy.lean} checks supporting scalar inequalities only;
+no full analytic argument is kernel-checked.
+The conditional results require exact attainment of the known
+constant; the prize asks for a zero liminf for all infinite
+Sidon sets. No solution or improved unconditional constant is
+claimed. Full literature and independent proof review remain
+necessary before publication.
+\begin{thebibliography}{9}
+\bibitem{ob} K. O'Bryant, preprint on the thickness of infinite
+Sidon sets, 2026, \url{https://arxiv.org/abs/2606.28651}.
+\bibitem{erdos} Erd\H{o}s problem 1191, \url{https://www.erdosproblems.com/1191}.
+\end{thebibliography}
+\end{document}
