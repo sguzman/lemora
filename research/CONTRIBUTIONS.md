@@ -103,3 +103,7 @@ Second alternating regular safety extension materialized by independent finite s
 ## 2026-11-28 UTC — W2-Z review
 
 Exact base substitution-closure audit and analytical equality of the two unbounded certificate unions, with concrete J2/J3 separator. Code 23d2c4fca4e7ad16babfd181faef95adf5b77a1f; proof and independent finite product results in SYMBOLIC_CERTIFICATION.md. Scoped intermediate result, not a general universality or safety decision. Rust execution, Lean formalization, external novelty, official target/lease/checker, dispatch, PR and credit unverified. Retain in existing Wolfram handoff.
+
+## 2026-11-28 UTC — W2-AA review
+
+Single-origin reduction for the unbounded safety certificate language B, based on exact 136-triple G audit and protected projection/lifting, confluence, and forward closure. Regularity and decidability reduce to the single-mark restriction. Code 5266f6dde5bfa95f00285cf485d6b0704789e4ab; proof and independent finite counts in SYMBOLIC_CERTIFICATION.md. Scoped intermediate contribution, not a full prize solution. Rust execution, Lean formalization, external novelty and official matched target/lease/checker/submission/credit remain unverified. Retain in Wolfram handoff.
