@@ -131,3 +131,7 @@ Derived exact infinite head recurrence and recursive side obligations for F1/F5,
 ## 2026-11-28 UTC — W2-AG review
 
 Priority scoped result: exact head-observation characterization of permanent protection via parallel factorization, plus analytical resolution of five remaining frontier candidates. All markings through twelve leaves classified, with F3 previously proved outside B. Code 507824fd47a9ca4f75cc12d7fa74f3cc974c53af; proof and independent finite controls in SYMBOLIC_CERTIFICATION.md. This general characterization is not a terminating decision procedure or full Wolfram prize solution; external prior art (especially head standardization and observation semantics) and novelty require review. Rust execution, Lean formalization and official matched target/lease/checker/submission/credit unverified. Prioritize with W2-AD/AE for local Codex review and eligible scoped submission under official protocol; no actual dispatch claim.
+
+## 2026-11-28 UTC — W2-AH review
+
+24-state regular observation-closed certificate for generalized independent towers, with exact audit of head steps, spine descent and applied-hole heads. Ordinary contextual closure fails, so safety relies on W2-AG rather than ordinary inductiveness. Code 8f763183bb9b4990fffb52b41b5caa139533c3bf; proof and counts in SYMBOLIC_CERTIFICATION.md. Include with W2-AG scoped handoff. Rust execution, Lean formalization, novelty, official target/lease/checker/submission/credit unverified. No full prize solution or actual dispatch claim.
