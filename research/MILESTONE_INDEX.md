@@ -179,3 +179,5 @@ Wolfram W2-AL: verified full observation equivalence (Lean 60/60 axiom audit, no
 Wolfram W2-AN: [exhaustive Rust CI](https://github.com/sguzman/lemora/actions/runs/46164309258) reproduced all W2-AC counts and six residual origins; internal PR #2 closed unmerged. Generic symbolic certificate and explicit F3 protection proof drafted, [verification PR #3](https://github.com/sguzman/lemora/pull/3) pending. F3 exclusion not yet formalized.
 
 Wolfram W2-AO: exact finite F3 exclusion product, 60 reachable states /55 contextual pairs, 3 accepting pairs, zero crossings; 23-state minimum. Rust regression committed; F3 Lean certificate construction checked, final seed elaboration fix pending CI. [Proof notes](../problems/wolfram-s-combinator/SYMBOLIC_CERTIFICATION.md#w2-ao--finite-product-exclusion).
+
+Wolfram W2-AP: [CI run](https://github.com/sguzman/lemora/actions/runs/46165079479) passed 103 Rust tests and 66 Lean axiom checks. F3 permanent protection kernel verified (propext only), [merged](https://github.com/sguzman/lemora/commit/b5e7983b7753ac73d5035fbfc0fcd86b7bf99ef5). Exclusion proof draft staged but not compiled.
