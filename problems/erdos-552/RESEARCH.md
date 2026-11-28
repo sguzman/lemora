@@ -30,3 +30,7 @@ Audit finite-geometry constructions and prime-gap losses in the known lower boun
 ## Modular parity and literature screening
 
 [MODULAR_PARITY.md](MODULAR_PARITY.md): Eberhard–Manners dense Sidon geometry is conjectural. Exact character identity and involution force maximal size k to fail at m=k(k-1)+2 for k=4j²+1. This rules out only the elementary maximal size, not bounded deficit. Five Rust tests passed; two new parity regressions pending. Next bounded non-sum construction screen, then consolidate/reassess. No full #552 result.
+
+## Polarity extension and consolidation
+
+[POLARITY_EXTENSION.md](POLARITY_EXTENSION.md): intact core permits <=2 old neighbors per added vertex; for t additions and e original edge deletions, e>=tL(L-2)/(8q), L=delta-sqrt(t)-1>=2. This restricts near-optimal extensions, not arbitrary graphs. Seven Rust tests passed; new two tests, three scalar Lean lemmas and consolidated manuscript pending CI. No credible global asymptotic route established. Next verify, reassess, and park unless a specific new mechanism emerges.

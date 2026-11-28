@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order and codegree diagnostics passed 4/4 Rust tests. Cyclic sum graph CI passed 5/5. Derived exact modular parity obstruction and screened dense Sidon literature; new tests pending. Next examine non-sum construction and consolidate; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
+Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order and codegree diagnostics passed 4/4 Rust tests. Cyclic sum graph CI passed 5/5. Parity CI passed 7/7. Derived intact polarity extension and edge-edit barrier; consolidated manuscript and scalar Lean, new CI pending. Next verify and reassess; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
 
 ---
 
@@ -281,3 +281,7 @@ Four Rust tests passed 46099084393. Derived strict modular Sidon necessity for l
 ## #552 modular parity — 2026-11-28 UTC
 
 Five Rust tests passed in 46099181556. Eberhard–Manners projective-plane characterization remains conjectural. For even m, order-two character and missing involution give parity square obstruction: at m=k(k-1)+2 with k=4j²+1, no strict modular Sidon set of size k. Infinite one-unit obstruction only; no unbounded deficit. Two new Rust regressions pending. Next investigate non-sum graph construction or regularization, then consolidate and reassess. No prize or novelty claim.
+
+## #552 polarity extension and consolidation — 2026-11-28 UTC
+
+Seven Rust tests passed 46099300926. Intact polarity core allows <=2 old neighbors per new vertex (missing codegree graph bipartite), forcing t>= (delta-2)(delta-3)+1. Allowing e original edge deletions, e>=t L(L-2)/(8q) for L=delta-sqrt(t)-1>=2, from same-part neighbor pair packing. New two Rust tests (including 65,536 Fano edit/addition controls), three supporting scalar Lean lemmas and consolidated LaTeX manuscript. Pending CI. Next verify and reassess; park absent credible new global route. No full prize result, novelty or award.

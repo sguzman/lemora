@@ -239,3 +239,77 @@ mod parity_tests {
         assert!(!parity_feasible(22,5));
     }
 }
+
+#[cfg(test)]
+mod extension_tests {
+    use super::*;
+    fn simple(q:usize)->(Vec<Vec<bool>>,Vec<bool>){
+        let g=Polarity::new(q,100000).unwrap();
+        let abs:Vec<_>=(0..g.rows.len()).map(|i|g.rows[i][i]).collect();
+        let mut a=g.rows;
+        for (i,row) in a.iter_mut().enumerate(){row[i]=false;}
+        (a,abs)
+    }
+    fn common(a:&[Vec<bool>],i:usize,j:usize)->usize{
+        a[i].iter().zip(&a[j]).filter(|(x,y)|**x&&**y).count()
+    }
+    fn one_vertex_valid(a:&[Vec<bool>],s:&[usize])->bool{
+        for (i,&x) in s.iter().enumerate(){for &y in &s[..i]{
+            if common(a,x,y)>0{return false;}
+        }}
+        true
+    }
+    #[test]
+    fn polarity_missing_pairs_bipartite_and_extensions(){
+        for q in [2,3,5]{
+            let (a,u)=simple(q);let n=a.len();
+            for i in 0..n{for j in 0..i{
+                assert_eq!(common(&a,i,j)==0,a[i][j]&&(u[i]!=u[j]));
+                assert!(!(a[i][j]&&u[i]&&u[j]));
+            }}
+            if q<=3{
+                for mask in 1usize..1<<n{
+                    let s:Vec<_>=(0..n).filter(|&i|mask>>i&1!=0).collect();
+                    if one_vertex_valid(&a,&s){assert!(s.len()<=2);}
+                }
+            }else{
+                for i in 0..n{for j in 0..i{for k in 0..j{
+                    assert!(!one_vertex_valid(&a,&[i,j,k]));
+                }}}
+            }
+        }
+    }
+    #[test]
+    fn edge_edit_budget_all_fano_subgraphs(){
+        let (core,u)=simple(2);let n=core.len();
+        let edges:Vec<_>=(0..n).flat_map(|i|(0..i).map(move |j|(i,j)))
+            .filter(|&(i,j)|core[i][j]).collect();
+        let mut checks=0;
+        for deleted in 0usize..1<<edges.len(){
+            let mut a=core.clone();
+            for (k,&(i,j)) in edges.iter().enumerate(){if deleted>>k&1!=0{a[i][j]=false;a[j][i]=false;}}
+            let lost=(0..n).flat_map(|i|(0..i).map(move |j|(i,j)))
+                .filter(|&(i,j)|u[i]==u[j]&&common(&a,i,j)==0).count();
+            let budget=4*deleted.count_ones() as usize;
+            assert!(lost<=budget);
+            for mask in 0usize..1<<n{
+                let s:Vec<_>=(0..n).filter(|&i|mask>>i&1!=0).collect();
+                let mut g=a.clone();
+                for (i,row) in g.iter_mut().enumerate(){row.push(mask>>i&1!=0);}
+                let mut row:Vec<_>=(0..n).map(|i|mask>>i&1!=0).collect();row.push(false);g.push(row);
+                let valid=one_vertex_valid(&a,&s);
+                assert_eq!(valid,codegree_certificate(&g).is_some());
+                if valid{
+                    let x=s.iter().filter(|&&i|u[i]).count();let y=s.len()-x;
+                    let pairs=x*x.saturating_sub(1)/2+y*y.saturating_sub(1)/2;
+                    assert!(pairs<=lost);
+                    let c=s.len();
+                    if c>=2{assert!(c*(c-2)<=4*budget);}
+                }
+                checks+=1;
+            }
+        }
+        assert_eq!(checks,(1usize<<edges.len())*(1usize<<n));
+        assert_eq!(checks,65536);
+    }
+}

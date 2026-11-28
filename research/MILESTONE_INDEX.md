@@ -33,3 +33,7 @@ Strongest candidate for further independent review: #128 certificate refinement,
 Shallit closure: Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280). [Revisit conditions](../problems/shallit-4/CLOSURE.md). No full ratio improvement.
 
 Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). Parked.
+
+## Campaign 2 — #552
+
+- [Degree and construction barriers manuscript](../problems/erdos-552/paper/degree-and-construction-barriers.tex): degree reformulation, spectral constraints, induced polarity deletion and extension barriers, modular parity. No global result; Rust, scalar Lean and manuscript CI pending. Novelty unverified.

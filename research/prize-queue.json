@@ -93,14 +93,14 @@
       },
       "source": "https://www.erdosproblems.com/552",
       "formal_target": "FormalConjectures/ErdosProblems/552.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Recent reported finite value 46 does not resolve unbounded deficit. Exact pinned second question: for all c>0 infinitely many n satisfy R(C4,S_n)<=n+sqrt(n)-c. Derived induced-polarity deletion obstruction via standard spectral identity; does not bound all C4-free graphs. General codegree spectral concentration; cyclic sum-graph converse when doubling image >2|S| and quotient autocorrelation filter. Uniform modular Sidon deficit would refute #552 within restricted construction family. Exact order-two character parity obstruction excludes maximal modular Sidon size at infinitely many moduli, not unbounded size deficit. General dense Sidon structure remains conjectural.",
+      "frontier": "Recent reported finite value 46 does not resolve unbounded deficit. Exact pinned second question: for all c>0 infinitely many n satisfy R(C4,S_n)<=n+sqrt(n)-c. Derived induced-polarity deletion obstruction via standard spectral identity; does not bound all C4-free graphs. General codegree spectral concentration; cyclic sum-graph converse when doubling image >2|S| and quotient autocorrelation filter. Uniform modular Sidon deficit would refute #552 within restricted construction family. Exact order-two character parity obstruction excludes maximal modular Sidon size at infinitely many moduli, not unbounded size deficit. General dense Sidon structure remains conjectural. Intact polarity core extension obstruction and quantitative edge deletion cost e>=tL(L-2)/(8q); no global construction or obstruction.",
       "references": [
         "https://erdosproblemaday.com/day/552-c4-star-46-vertex-witness"
       ],
       "first_pass": "Use C4-free maximum-minimum-degree equivalence, polarity/projective-plane constructions, degree constraints and integer rounding; seek infinite families or bounded-deficit obstruction, not just exact finite values.",
       "priority_score": 23,
       "evidence": "problems/erdos-552/RESEARCH.md",
-      "phase": "non-sum-construction-screening"
+      "phase": "closure-verification"
     },
     {
       "rank": 4,
