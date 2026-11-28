@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-CC: updated manuscript to include kernel-verified generic observation certificates, complete-development confluence and backward protection, original T14 theorem and 140 clean audit outputs; paper commit b58ee0f073e47f0482453bb4102405b151685051 verified, build pending. Updated contribution ledger c9b5a089b0baa484ff45a873bc63e56cde73ba57. PR #12 first D batch at 3d39c2e1e1a0e916e70f91efb2db7f5140cffb57, run 46179387185 jobs [{"id":141085273633,"name":"lean","status":"in_progress","conclusion":null},{"id":141085273974,"name":"verifier","status":"completed","conclusion":"success"}]. Next check batch 1 and paper, integrate additional five family tables after first batch verifies; no general decision, prize solution or external novelty claim, official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-CB: PR #11 corrected confluence run 46178116994 passed both jobs; Lean 141081333130 140 audit outputs, zero forbidden; symbolic_steps_confluent, permanently_protected_predecessor and t14_seed_protected depend only on propext, Classical.choice, Quot.sound. Merged 24c69580f220474d29291f6b3340db7092715d17; main tested blobs [{"path":"problems/wolfram-s-combinator/Foundation.lean","match":true},{"path":".github/workflows/wolfram-s-combinator.yml","match":true}]. PR #12 draft https://github.com/sguzman/lemora/pull/12 batch 1 of D-family tables: T1,T7,T2 with 2 minimized 24-state certificates and six entry/protected proofs, source 94c131d73f7236467ceefa505066d6024a79727a, head 3d39c2e1e1a0e916e70f91efb2db7f5140cffb57, expected 148 audit outputs, CI pending. Remaining five family definitions and ten case proofs in Frontier13Draft.lean.txt. Next check batch1, then stage additional batches preserving prior checks; update manuscript/official handoff on verified milestone. No general decision or prize claim, official eligibility unresolved. Prior state historical.
 
 ---
