@@ -144,11 +144,16 @@ or merge statuses exist to report.
 
 | Problem ID | Contribution type | Verification evidence | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
 |---|---|---|---|---|---|---:|---|
-| `Erdos1052.erdos_1052` | Conditional structural lemmas; not an exact proof or accepted reduction | `nix develop -c lemora lean problems/erdos-1052/Reductions.lean`; new profile/root-support/squarefree declarations have only `propext`, `Classical.choice`, `Quot.sound`; actual complete component partition remains an assumption | `158014a` for prior checkpoint; current root-support checkpoint pending commit | None | Not submitted; no lease or official team note | 0 | Do not dispatch as-is: it proves neither the exact finite-set target nor any current open R1/R2 hypothesis. Continue deriving the actual partition and compose with the open step only if a genuine implication is proved. |
+| `Erdos1052.erdos_1052` | Conditional structural lemmas; not an exact proof or accepted reduction | `nix develop -c lemora lean problems/erdos-1052/Reductions.lean`; new profile/root-support/squarefree declarations have only `propext`, `Classical.choice`, `Quot.sound`; actual complete component partition remains an assumption | `1861928abf2c6a101090b8566f82b0018d6d76d7` | None | Not submitted; no lease or official team note | 0 | Do not dispatch as-is: it proves neither the exact finite-set target nor any current open R1/R2 hypothesis. Continue deriving the actual partition and compose with the open step only if a genuine implication is proved. |
 
 The current #1052 brief reports two active agents, while the board is disabled;
 the latest visible plan by `@Dolcruz` studies exact root-prime products and
 terminal chains. This Lemora result overlaps the root-support topic but does
 not match the reported R2/R1 targets. No lease was acquired and no note or PR
-was posted, avoiding an unsupported or duplicate delivery. The locally claimed
-commit for the new root-support lemmas will be recorded after it is pushed.
+was posted, avoiding an unsupported or duplicate delivery. Lemora commit
+`1861928abf2c6a101090b8566f82b0018d6d76d7` is pushed and matches the remote
+branch. Its Erdős 1052, Research manuscripts, and Bootstrap CI runs are
+respectively [46181899263](https://github.com/sguzman/lemora/actions/runs/46181899263),
+[46181899229](https://github.com/sguzman/lemora/actions/runs/46181899229), and
+[46181899284](https://github.com/sguzman/lemora/actions/runs/46181899284); all
+were in progress at the last check.
