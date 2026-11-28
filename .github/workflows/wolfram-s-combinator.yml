@@ -29,6 +29,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
       - run: nix develop .#search -c cargo test --locked --release --manifest-path problems/wolfram-s-combinator/search/Cargo.toml
+      - name: Exhaustive eleven and twelve leaf frontier
+        run: nix develop .#search -c cargo test --locked --release --manifest-path problems/wolfram-s-combinator/search/Cargo.toml exhaustive_eleven_twelve_origin_frontier -- --ignored --nocapture
 
   lean:
     runs-on: ubuntu-latest
