@@ -65,3 +65,70 @@ mod tests {
         assert_eq!(checked,8318);
     }
 }
+
+/// Exact codegree certificate for a simple C4-free graph.
+/// None means malformed adjacency or a pair with two common neighbors.
+pub fn codegree_certificate(a:&[Vec<bool>])->Option<(Vec<usize>,Vec<usize>,u128)>{
+    let m=a.len();
+    if m==0||a.iter().any(|r|r.len()!=m){return None;}
+    let d:Vec<_>=a.iter().map(|r|r.iter().filter(|&&x|x).count()).collect();
+    let delta=*d.iter().min()?;
+    let mut missing=vec![0usize;m];
+    for i in 0..m{
+        if a[i][i]{return None;}
+        for j in i+1..m{
+            if a[i][j]!=a[j][i]{return None;}
+            match a[i].iter().zip(&a[j]).filter(|(x,y)|**x&&**y).count(){
+                0=>{missing[i]+=1;missing[j]+=1;},
+                1=>{},
+                _=>return None,
+            }
+        }
+    }
+    let norm=d.iter().map(|&x|((x-delta) as u128).pow(2)).sum::<u128>()
+        +missing.iter().map(|&x|x as u128).sum::<u128>();
+    Some((d,missing,norm))
+}
+#[cfg(test)]
+mod deficiency_tests {
+    use super::*;
+    #[test]
+    fn all_simple_graphs_on_five_vertices(){
+        let m=5usize;let mut accepted=0;
+        for mask in 0..1usize<<10{
+            let mut a=vec![vec![false;m];m];let mut bit=0;
+            for i in 0..m{for j in i+1..m{a[i][j]=mask>>bit&1!=0;a[j][i]=a[i][j];bit+=1;}}
+            let cycle=(0..m).any(|i|(0..m).any(|j|(0..m).any(|k|(0..m).any(|l|
+                i!=j&&i!=k&&i!=l&&j!=k&&j!=l&&k!=l&&a[i][j]&&a[j][k]&&a[k][l]&&a[l][i]))));
+            let cert=codegree_certificate(&a);assert_eq!(cert.is_some(),!cycle);
+            if let Some((d,b,norm))=cert{
+                accepted+=1;
+                let delta=*d.iter().min().unwrap();
+                let mut direct=0u128;
+                for i in 0..m{
+                    let two_steps=(0..m).filter(|&j|a[i][j]).map(|j|d[j]-1).sum::<usize>();
+                    assert_eq!(b[i],m-1-two_steps);
+                    if delta>=1{assert!(d[i]*(delta-1)<=m-1);}
+                    for j in 0..m{
+                        let entry=a[i].iter().zip(&a[j]).filter(|(x,y)|**x&&**y).count() as i128
+                            -1-if i==j{delta as i128-1}else{0};
+                        direct+=(entry*entry) as u128;
+                    }
+                }
+                assert_eq!(norm,direct);
+            }
+        }
+        assert!(accepted>0&&accepted<1024);
+    }
+    #[test]
+    fn polarity_missing_codegrees(){
+        for q in [2,3,5,7]{
+            let g=Polarity::new(q,100000).unwrap();
+            let mut a=g.rows.clone();
+            for (i,row) in a.iter_mut().enumerate(){row[i]=false;}
+            let (d,b,_)=codegree_certificate(&a).unwrap();
+            assert!(d.iter().all(|&x|x==q||x==q+1));
+            assert!(b.iter().all(|&x|x<=q+1));
+        }
+    }
+}

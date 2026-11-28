@@ -18,3 +18,7 @@ Audit finite-geometry constructions and prime-gap losses in the known lower boun
 ## Active campaign
 
 [POLARITY_DELETION.md](POLARITY_DELETION.md) derives the standard spectral identity's consequence: induced polarity graphs retaining at least half the plane and constant degree deficit can delete only O(q) vertices. Prime-gap interpolation by arbitrary large deletion fails within this family; not a global nonexistence result. New Rust controls pending. Next investigate general near-regular codegree constraints and stability applicability.
+
+## General structural constraints
+
+[CODEGREE_DEFICIENCY.md](CODEGREE_DEFICIENCY.md) derives exact A²=J+diag(d-1)-B, bounded degree spread, O(sqrt(m)) maximum missing-codegree degree and nonleading squared eigenvalue concentration under constant minimum-degree deficit. Existing stability theorems found require special orders and much smaller edge deficit, so no polarity conclusion. New Rust regressions pending. Next examine constraints on B or independent constructions; no prize result.

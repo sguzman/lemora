@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order Rust graph diagnostic and 8,318 subset spectral checks pending CI. Next check CI, audit stability hypotheses and derive general local codegree constraints; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
+Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order Rust graph diagnostic and 8,318 subset spectral checks pending CI. Derived general codegree deficiency and spectral concentration; new tests pending. Next examine B constraints or non-polarity construction; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
 
 ---
 
@@ -269,3 +269,7 @@ Refined auxiliary replacement to O(N log² N) using constant >=1/8 fraction of g
 ## Shallit closure and #552 screening — 2026-11-28 UTC
 
 Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280). No credible remaining direct asymptotic improvement; closure and revisit conditions preserved. #552 pinned theorem inspected; exact equivalence with unbounded sqrt(m)-f(m), where f=max min degree of C4-free graphs, derived; historical $100 prize applies to asymptotic question only. Shallit active for final verification only; next confirm remaining CI and activate #552. No full prize solution, novelty or award.
+
+## #552 general codegree constraints — 2026-11-28 UTC
+
+For C4-free simple A, A²=J+diag(d-1)-B (missing codegree graph). Constant min-degree deficit implies degree spread O(1), B max degree O(sqrt(m)), all nonleading eigenvalues O(m^1/4), and O(sqrt(m)/epsilon²) exceptions to squared eigenvalue concentration at delta-1 via rank-one interlacing. Known polarity stability hypotheses too narrow (indexed source audit). Two tests added: exhaustive 1,024 graphs on five vertices and polarity controls. Next verify CI and investigate B algebra or alternate construction. No global Ramsey result or novelty claim.
