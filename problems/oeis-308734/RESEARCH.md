@@ -74,3 +74,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Polynomial-collapse alternative
 
 [POLYNOMIAL_COLLAPSE.md](POLYNOMIAL_COLLAPSE.md): all-prime variance bound, second-likelihood martingale, posterior distortion and order estimates. Positivity reduced to excluding finite zero updates and polynomial subsequential collapse.
+
+## Conditional density one
+
+[CONDITIONAL_DENSITY_ONE.md](CONDITIONAL_DENSITY_ONE.md): conditional tail, quiet prime-size interval argument and super-polynomial extinction barrier. Reciprocal summability of exceptional inert primes suffices on finite-survival paths; absence gives density one on 7 mod8. Hypotheses unproved. Next exceptional-prime bypass and literature audit.

@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C conditional density-one theorem: conditional absolute variance tail O(A_p/(sqrt(p)log p)) and quiet multiplicative intervals force eventual super-polynomial collapse on any surviving extinction path; truncated log-loss estimate implies infinitely many severe updates at exceptional inert double-Wieferich primes. If their reciprocal sum converges, all finite-survival paths are positive a.e.; if absent, relative-density-one Sun existence on 7 mod8. Neither prime hypothesis nor exceptional finite zeros resolved. See CONDITIONAL_DENSITY_ONE.md. Corrected Rust verifier 140853278320 passed; Lean pending at inspection; previous failed run superseded. Manuscript extended. Next audit prime-distribution inputs and bypass exceptional primes via alternate shift families; retain pointwise global gap. No unconditional density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C all-prime relative collision variance formula (no Wieferich hypothesis); second-likelihood martingale pathwise A_p=O(log p), posterior Cauchy bound, small-order prime reciprocal summability. Derived polynomial-collapse alternative: if F=0 and no finite update vanishes, limsup -log z_<p/log p>=1/4. See POLYNOMIAL_COLLAPSE.md. Prior posterior collision CI jobs [[{"id":140852697239,"name":"verifier","status":"completed","conclusion":"failure"},{"id":140852697352,"name":"lean","status":"in_progress","conclusion":null}],[{"id":140852697318,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Previous verifier failed solely on prime_local_update_exact: the test's expected lifted count missed a factor p (each mod-p pair has p² lifts). Corrected expected normalization; 746 independent JS finite checks passed. Prior manuscript compiled (5 pages). New CI pending; manuscript extended. Next exclude collapse with a genuine lower bound/stopping argument or compare parity branches, and handle finite zeros. No density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
 
 ---

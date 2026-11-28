@@ -75,3 +75,5 @@ Sun follow-up: [cylinder coverage](../problems/oeis-308734/CYLINDER_COVERAGE.md)
 Sun follow-up: [posterior collisions](../problems/oeis-308734/POSTERIOR_COLLISIONS.md), exact relative update and sufficient positivity criterion. Summability and exceptional-prime handling unproved; full formalization and novelty outstanding.
 
 Sun follow-up: [polynomial collapse](../problems/oeis-308734/POLYNOMIAL_COLLAPSE.md). All-prime collision bound and necessary extinction alternative; no density-one proof. Full analytic formalization and novelty outstanding.
+
+Sun A308734 follow-up: [conditional density-one theorem](../problems/oeis-308734/CONDITIONAL_DENSITY_ONE.md). Surviving extinction requires infinitely many severe drops at exceptional inert double-Wieferich primes. Absence of these primes implies relative-density-one existence on 7 mod8. Explicit unproved hypothesis; no pointwise solution, independent review, full Lean proof or novelty confirmation. Manuscript extended.
