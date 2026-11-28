@@ -47,3 +47,7 @@ Complete-development exposure semidecision is a scoped application of standard o
 ## 2026-11-28 UTC — W2-L review
 
 W2-L seven-leaf probe theorem is a substantive scoped result for regularity and linear-time decidability of finite protected closure, using Waldmann's published normalization table; 20,134 independent finite comparisons, zero discrepancies. Code 48aa93f3f7d3bf44089b7c8375689b4f2fce925f; proof in SYMBOLIC_CERTIFICATION.md. Prior theorem acknowledged, novelty and full formalization not verified; four Rust tests pending CI. Prioritize this for the existing Wolfram handoff if local Codex finds a matching official note or subgoal. No official target, lease, checker result, dispatch, PR or credit verified; not a full prize solution.
+
+## 2026-11-28 UTC — W2-M review
+
+Live join.txt reread; profile and GitHub Actions page unavailable. W2-M expands the scoped W2-L theorem to arbitrary finite protected skeleton substitution of certified infinite components (code 0a2200d75659e9ec2142cd53d2d3996ae9969fbb). Independent finite checks and explicit strict-domain witness verified; Rust CI and full formalization pending. Add to prioritized Wolfram candidate package for local Codex; no official matching target/lease, checker, note, PR or credit verified. Not a full prize solution.
