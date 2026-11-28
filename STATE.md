@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order Rust graph diagnostic and 8,318 subset spectral checks pending CI. Next check CI, audit stability hypotheses and derive general local codegree constraints; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: shallit-2014-4 (rank 2, historical £50). #708 parked with 27 Rust tests, seven supporting Lean lemmas and compiled three-page manuscript; full theorem-level Lean/novelty pending, unrestricted prize unsolved. See problems/erdos-708/CLOSURE.md for revisit triggers. Shallit dossier problems/shallit-4/RESEARCH.md: Nicol directional NFA convention (one initial, partial transitions, epsilon-free), exact-length lower Omega(log L/(log log L)^2), exponential-in-q gap verified in indexed §4.2, full reversal construction not audited. Chase upper O(L^(1/3) log^7 L), elementary H upper O(L^(1/3) log^6 L) recorded, no novelty claim. Implemented bounded exact labeled transition-table search, directional singleton-final witnesses and five regression tests in problems/shallit-4/search; Nix CI passed 5/5. Recovered Nicol Lemma 9 and derived polynomial universal replacement word O(N log³N), with seven Rust tests passed. Audited Lemmas 10–11, reduced individual rank words to cubic block count and restricted replacement alphabet to polynomial size. Rank regression passed. Derived O(N log² N) refined replacement and exponential full-suffix obstruction; manuscript, one Rust regression and three supporting Lean lemmas added. Next verify and reassess campaign; overall lower bound unchanged. Read AGENTS.md and research/RESEARCH_POLICY.md. No external submission/contact, prize claim or paid compute. Prior entries below historical.
 
 ---

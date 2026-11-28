@@ -14,3 +14,7 @@ The prize question is equivalent to unbounded deficit sqrt(m)-f(m) along a seque
 
 ## Next research
 Audit finite-geometry constructions and prime-gap losses in the known lower bound; investigate whether C4-free near-regular graphs of arbitrary orders with minimum degree sqrt(m)-O(1) can be constructed, or prove unbounded deficit via necessary structural constraints. Do not mistake edge-count bounds or missing prime powers for a proof of nonexistence. Explore local codegree deficiency, polarity graph deletions, and degree/integer feasibility as possible leads; finite search only for diagnostics. Exact pinned target remains open, no claim of reward or originality.
+
+## Active campaign
+
+[POLARITY_DELETION.md](POLARITY_DELETION.md) derives the standard spectral identity's consequence: induced polarity graphs retaining at least half the plane and constant degree deficit can delete only O(q) vertices. Prime-gap interpolation by arbitrary large deletion fails within this family; not a global nonexistence result. New Rust controls pending. Next investigate general near-regular codegree constraints and stability applicability.

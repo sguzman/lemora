@@ -2,7 +2,7 @@
   "schema_version": 2,
   "campaign": 2,
   "as_of": "2026-11-28",
-  "active": "shallit-2014-4",
+  "active": "Erdos552.erdos_552.parts.ii",
   "execution_paused": false,
   "execution_disposition": "screening-ready",
   "policy": "Rank concrete openings above headline rewards. Priority score 4*opening+3*tractability+2*frontier+eligibility (0..3 each). Reward is tie-break/secondary consideration, not expected income. Validate each primary statement, current frontier, offer polarity and payout terms at activation. One active campaign. No external submissions, contacts or paid compute. Preserve old queue archived; stop if no actionable directions remain.",
@@ -51,7 +51,7 @@
         "amount": 50,
         "status": "source_stated_reconfirm"
       },
-      "status": "active",
+      "status": "parked",
       "score": {
         "opening": 3,
         "tractability": 3,
@@ -68,9 +68,9 @@
       "first_pass": "Read original 2014 problem slides and Nicol preprint; check exact requested ratio, award coverage and current record. Enumerate canonical DFA/NFA only for diagnostic bounds; seek structural separation family or asymptotic inequality. No external contact.",
       "priority_score": 26,
       "evidence": "problems/shallit-4/RESEARCH.md",
-      "phase": "closure-verification",
+      "phase": "parked",
       "closure": "problems/shallit-4/CLOSURE.md",
-      "verification": "Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280).",
+      "verification": "Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages).",
       "revisit": "Single-exponential common suffix, weaker saturation property sufficient for powers, or different short hard-pair construction."
     },
     {
@@ -84,7 +84,7 @@
         "status": "historical_offer_unverified_payout",
         "condition": "Proof or disproof of second (infinite deficit) question only"
       },
-      "status": "queued",
+      "status": "active",
       "score": {
         "opening": 2,
         "tractability": 3,
@@ -93,14 +93,14 @@
       },
       "source": "https://www.erdosproblems.com/552",
       "formal_target": "FormalConjectures/ErdosProblems/552.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Recent reported finite value 46 does not resolve unbounded deficit. Exact pinned second question: for all c>0 infinitely many n satisfy R(C4,S_n)<=n+sqrt(n)-c.",
+      "frontier": "Recent reported finite value 46 does not resolve unbounded deficit. Exact pinned second question: for all c>0 infinitely many n satisfy R(C4,S_n)<=n+sqrt(n)-c. Derived induced-polarity deletion obstruction via standard spectral identity; does not bound all C4-free graphs.",
       "references": [
         "https://erdosproblemaday.com/day/552-c4-star-46-vertex-witness"
       ],
       "first_pass": "Use C4-free maximum-minimum-degree equivalence, polarity/projective-plane constructions, degree constraints and integer rounding; seek infinite families or bounded-deficit obstruction, not just exact finite values.",
       "priority_score": 23,
       "evidence": "problems/erdos-552/RESEARCH.md",
-      "phase": "screened-ready"
+      "phase": "polarity-deletion-and-structural-audit"
     },
     {
       "rank": 4,

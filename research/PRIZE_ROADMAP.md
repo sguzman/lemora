@@ -95,3 +95,5 @@ Primary discovery: https://lefttosolve.com/prizes, https://erdos.vercel.app/, ht
 2026-11-28 UTC: Final CI 46097871981 passed: 27 Rust tests and 7 supporting Lean lemmas, all with standard axioms only. #708 parked with concrete revisit triggers; Shallit #4 active. Directional NFA convention and exact-length gap audited from indexed Nicol sections; full diagonalization proof remains to inspect. Elementary determinization/Chase upper consequence recorded, not a new claim.
 
 2026-11-28 UTC: Shallit auxiliary results consolidated, Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280). #552 screened with exact minimum-degree reformulation in problems/erdos-552/RESEARCH.md. Activate after final Shallit verification.
+
+2026-11-28 UTC: Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). Shallit parked; #552 activated. Polarity deletion obstruction and prime-order Rust diagnostic added; general degree problem remains open.

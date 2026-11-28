@@ -31,3 +31,5 @@ Strongest candidate for further independent review: #128 certificate refinement,
 - [Replacement and rank manuscript](../problems/shallit-4/paper/replacement-and-rank.tex): polynomial auxiliary replacement O(N log²N), standard individual rank compression, exponential lower bound for full universal suffix. No improvement to full separation ratio; Rust/Lean/manuscript CI pending. Novelty unverified.
 
 Shallit closure: Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280). [Revisit conditions](../problems/shallit-4/CLOSURE.md). No full ratio improvement.
+
+Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). Parked.
