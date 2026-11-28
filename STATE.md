@@ -209,3 +209,7 @@ Implemented variable-exponent weighted pair bound. Independent exact JS integer-
 ## #708 integer dominance proof draft — 2026-11-28 UTC
 
 Abstract bivariate upper-right count dominance implies integer selected-subset sum dominance via sentinel padding, canonical rank lift with ties, classical Bruhat rank criterion and inversion-removing swaps. Applied to valuation counts of p^a q^b, removes rounding loss and proves exact 2n for arbitrary exponents on <=4 primes, informally. Independent JS checks 50,267 comparable multiset pairs for rank lift. Full Lean and independent review pending, novelty unknown; unrestricted conjecture remains open. Next verify prior CI and constructive exchange replay, update pair bound and manuscript; examine larger support. See INTEGER_DOMINANCE.md.
+
+## #708 manuscript and constructive Bruhat audit — 2026-11-28 UTC
+
+Previous full CI passed (19 Rust, 3 scalar Lean). Added constructive replay for 50,267 comparable four-pair multisets with all 16 subsets, exact integer matching bound, four scalar Lean helpers, LaTeX manuscript integer-two-prime-dominance.tex. Prior art index suggests overlap for fractional two-prime hinge; integer theorem novelty unverified. New CI pending. Next verify and investigate larger support/higher-dimensional counterexamples. No complete prize solution.

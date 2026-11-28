@@ -578,7 +578,15 @@ mod two_prime_tests {
 
 /// The proven two-prime LP/rounding bound. Match disjoint prime pairs,
 /// saving max(0, cooccurrence-1) per pair. Does not compute an interval cover.
-pub fn variable_pair_bound(a:&[usize],mut work:usize)->Result<(usize,Vec<(usize,usize)>),Error>{
+pub fn variable_pair_bound(a:&[usize],work:usize)->Result<(usize,Vec<(usize,usize)>),Error>{
+    pair_bound(a,work,1)
+}
+
+/// Exact integer two-prime dominance bound; see INTEGER_DOMINANCE.md.
+pub fn integer_pair_bound(a:&[usize],work:usize)->Result<(usize,Vec<(usize,usize)>),Error>{
+    pair_bound(a,work,0)
+}
+fn pair_bound(a:&[usize],mut work:usize,penalty:usize)->Result<(usize,Vec<(usize,usize)>),Error>{
     let inst=Instance::new(a)?;
     let p:Vec<_>=inst.demands.iter().map(|&(p,_)|p).collect();
     if p.len()>20{return Err(Error::Budget);}
@@ -590,7 +598,7 @@ pub fn variable_pair_bound(a:&[usize],mut work:usize)->Result<(usize,Vec<(usize,
             w[i][j]+=1;w[j][i]+=1;
         }}
     }
-    for row in &mut w{for x in row{*x=x.saturating_sub(1);}}
+    for row in &mut w{for x in row{*x=x.saturating_sub(penalty);}}
     fn solve(mask:u32,w:&[Vec<usize>],memo:&mut BTreeMap<u32,(usize,Option<usize>)>,work:&mut usize)->Result<usize,Error>{
         if mask==0{return Ok(0);}
         if let Some(&(v,_))=memo.get(&mask){return Ok(v);}
@@ -665,5 +673,99 @@ mod integer_frontier_tests{
         }
         assert_eq!(variable_pair_bound(&a,0),Err(Error::Budget));
         assert_eq!(variable_pair_bound(&[2,2],100),Err(Error::InvalidInput));
+    }
+}
+
+#[cfg(test)]
+mod bruhat_tests{
+    use super::*;
+    type P=(i32,i32);
+    fn lift(a:&[P],b:&[P])->(Vec<i32>,Vec<i32>,Vec<usize>){
+        let mut v=a.to_vec();
+        for &(x,y) in b{v.push((x,-1));v.push((-1,y));}
+        v.sort_unstable();
+        let x=v.iter().map(|p|p.0).collect::<Vec<_>>();
+        let mut ix:Vec<_>=(0..v.len()).collect();ix.sort_unstable_by_key(|&i|(v[i].1,i));
+        let y=ix.iter().map(|&i|v[i].1).collect::<Vec<_>>();
+        let mut w=vec![0;v.len()];
+        for (j,&i) in ix.iter().enumerate(){w[i]=j;}
+        (x,y,w)
+    }
+    fn ranks(w:&[usize])->Vec<i32>{
+        let n=w.len();let mut r=vec![0;n*n];
+        for i in 0..n{for j in 0..n{
+            r[i*n+j]=if i==0{0}else{r[(i-1)*n+j]}+i32::from(w[i]<=j);
+        }}
+        r
+    }
+    fn sums(x:&[i32],y:&[i32],w:&[usize],mask:usize)->(i32,i32){
+        let mut s=(0,0);
+        for i in 0..w.len(){if mask>>i&1!=0{
+            assert!(x[i]>=0&&y[w[i]]>=0);
+            s.0+=x[i];s.1+=y[w[i]];
+        }}
+        s
+    }
+    fn replay(a:&[P],b:&[P]){
+        let (x,y,mut w)=lift(a,b);let (xx,yy,v)=lift(b,a);
+        assert_eq!(x,xx);assert_eq!(y,yy);
+        let n=w.len();let mut r=ranks(&w);let t=ranks(&v);
+        assert!(r.iter().zip(&t).all(|(a,b)|a<=b));
+        let real:Vec<_>=(0..n).filter(|&i|x[i]>=0&&y[w[i]]>=0).collect();
+        let mut selections:Vec<_>=(0usize..1<<real.len()).map(|s|{
+            let mask=real.iter().enumerate().filter(|&(i,_)|s>>i&1!=0).fold(0usize,|v,(_,&i)|v|(1<<i));
+            (mask,sums(&x,&y,&w,mask))
+        }).collect();
+        let mut steps=0;
+        while w!=v{
+            let mut chosen=None;
+            'find:for i in 0..n{for j in i+1..n{
+                if w[i]<=w[j]{continue;}
+                if (i..j).all(|k|(w[j]..w[i]).all(|l|r[k*n+l]<t[k*n+l])){
+                    chosen=Some((i,j));break 'find;
+                }
+            }}
+            let (i,j)=chosen.expect("Bruhat rank step exists");
+            for k in i..j{for l in w[j]..w[i]{r[k*n+l]+=1;}}
+            w.swap(i,j);
+            for (mask,original) in &mut selections{
+                if *mask>>i&1!=0&&*mask>>j&1==0{*mask^=(1<<i)|(1<<j);}
+                let now=sums(&x,&y,&w,*mask);assert!(now.0>=original.0&&now.1>=original.1);
+                *original=now;
+            }
+            assert_eq!((0..n).filter(|&i|x[i]>=0&&y[w[i]]>=0).count(),a.len());
+            steps+=1;assert!(steps<=n*(n-1)/2);
+        }
+        assert_eq!(r,t);
+        let mut decoded:Vec<_>=(0..n).filter(|&i|x[i]>=0&&y[w[i]]>=0).map(|i|(x[i],y[w[i]])).collect();
+        decoded.sort_unstable();let mut target=b.to_vec();target.sort_unstable();
+        assert_eq!(decoded,target);
+    }
+    #[test]
+    fn exhaustive_small_bruhat_exchange(){
+        fn gen(left:usize,start:usize,v:&mut Vec<P>,out:&mut Vec<Vec<P>>){
+            if left==0{out.push(v.clone());return;}
+            for i in start..9{v.push(((i/3) as i32,(i%3) as i32));gen(left-1,i,v,out);v.pop();}
+        }
+        let mut lists=vec![];gen(4,0,&mut vec![],&mut lists);
+        let counts:Vec<Vec<_>>=lists.iter().map(|a|(0..9).map(|i|a.iter().filter(|&&(x,y)|x>=i/3&&y>=i%3).count()).collect()).collect();
+        let mut tested=0;
+        for (i,a) in lists.iter().enumerate(){for (j,b) in lists.iter().enumerate(){
+            if counts[i].iter().zip(&counts[j]).all(|(x,y)|x<=y){replay(a,b);tested+=1;}
+        }}
+        assert_eq!((lists.len(),tested),(495,50267));
+    }
+    #[test]
+    fn exact_pair_bound_controls(){
+        let a=[6,12,18,30,45,60,90,150];
+        let (b,_)=integer_pair_bound(&a,1000).unwrap();
+        let (old,_)=variable_pair_bound(&a,1000).unwrap();
+        assert!(b<old);
+        let inst=Instance::new(&a).unwrap();
+        let d:Vec<_>=inst.demands.iter().map(|&(_,v)|v).collect();
+        for l in 0..=20{
+            assert!(min_cover(&inst.direct_columns(l).unwrap(),&d,&mut 10000000).unwrap()<=b);
+        }
+        assert_eq!(integer_pair_bound(&[2,2],100),Err(Error::InvalidInput));
     }
 }
