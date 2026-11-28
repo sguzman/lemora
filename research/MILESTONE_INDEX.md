@@ -111,3 +111,5 @@ Wolfram W2-B: [bounded slices](../problems/wolfram-s-combinator/BOUNDED_SLICES.m
 Wolfram W2-C: [Zachos regular events](../problems/wolfram-s-combinator/ZACHOS_EVENTS.md), exact finite-macro-state algorithm for a unique infinite orbit. Prior orbit formula acknowledged; no general universality or novelty claim, supporting CI pending.
 
 Wolfram W2-D: [tower configuration safety](../problems/wolfram-s-combinator/ZACHOS_CONFIGURATIONS.md), effective regular safety languages and complete separators on an infinite regular domain. Prior orbit attributed, general reachability and novelty unverified.
+
+Wolfram W2-E: [compositional domains](../problems/wolfram-s-combinator/COMPOSITIONAL_DOMAINS.md), restricted exact regular backward-event languages with guarded duplication; supporting verification pending, no general universality or novelty claim.

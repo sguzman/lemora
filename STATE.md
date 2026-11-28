@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-E compositional regular domain D with arbitrary independent active components and nested guarded duplication of nonnormalizing terms: D includes K, S, S u, S u v, S S y z for y=S or S a, all child configurations in D. Exact future-state set for guarded duplicator is union of pre-root states and independently reduced post-root copies. Relative backward-event and safe languages effectively regular, separator completeness on D, not arbitrary pure S or fixed scheduling. See COMPOSITIONAL_DOMAINS.md. Previous corrected Rust 27/27 passed (141011309598); W2-C Lean 21 declarations passed; W2-D Lean/manuscript pending at inspection. Four new Rust tests, five Lean drafts, manuscript extension pending. Next investigate head activation with spine-one first argument and phase closure. No novelty, general universality, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-D regular backward-event language on entire tower configuration family K: active pair T_k T_l and arbitrary frozen S T_r wrappers, unique redex/forward closure. Exact finite bottom-up future-state summary implies effective regular safety language and separator completeness for all inputs in K, not arbitrary S. See ZACHOS_CONFIGURATIONS.md. Rust on-demand evaluator (not full materialized automaton), 4 new tests, 3 Lean structural drafts. W2-C Rust failed E0282 missing closure argument types, fixed this commit; prior 20/20 Rust and 15 Lean verified; W2-C Lean/manuscript pending at inspection. Updated manuscript. Next extend to independent products under frozen contexts then investigate interacting redexes. No general universality, novelty, full formalization, prize or credit. Prior state historical.
 
 ---
