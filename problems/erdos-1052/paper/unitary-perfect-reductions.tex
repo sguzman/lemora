@@ -228,15 +228,40 @@ $\prod_i(q_i+1)=2\prod_iq_i$ balances the total incoming successor
 valuation with $v_p(2)$ and the component-side valuation. In a finite set of
 distinct prime bases, an odd exponent-one component therefore has total
 incoming valuation one. Each parent that contains it contributes exactly
-one, and two distinct parents are impossible. Lean formalizes these facts
-as \texttt{unitary\_product\_identity\_valuation\_balance},
+one, and two distinct parents are impossible. Total incoming valuation one
+also forces existence of a parent, so every odd exponent-one component has
+exactly one predecessor in the full graph. Lean formalizes these facts as
+\texttt{unitary\_product\_identity\_valuation\_balance},
 \texttt{squarefree\_component\_incoming\_valuation\_sum}, and
-\texttt{squarefree\_component\_has\_unique\_incoming\_parent}.
+\texttt{squarefree\_component\_has\_unique\_incoming\_parent}, and
+\texttt{squarefree\_component\_has\_incoming\_parent}.
 \texttt{odd\_cofactor\_squarefree\_of\_incoming\_balance} then proves the
 odd cofactor squarefree once all its prime factors are classified as
-exponent-one component bases. Applying this profile to the actual
-two-exception basin, identifying those factors as same-basin vertices,
-proving root disjointness, and recovering the exact basin sum remain open.
+exponent-one component bases. This support classification can itself be
+derived in the two-exception profile. Suppose the finite set of component
+bases consists of primes, each either $2$, $3$, or exponent one, and
+$2^b m=p^e+1$ with $m$ odd and $m\equiv1\pmod3$. Every prime factor of $m$
+divides one successor factor, hence the product of successors. The exact
+unitary-perfect identity forces that prime to divide the component product,
+so it equals one of the component bases. It cannot be $2$ or $3$ by its
+divisibility into $m$ and the two residue conditions. Thus it is an
+exponent-one base. Lean checks this as
+\texttt{odd\_cofactor\_children\_classified\_of\_two\_exception\_identity};
+combining it with incoming balance yields
+\texttt{odd\_cofactor\_squarefree\_of\_two\_exception\_identity}.
+
+The same incoming-unit rule proves root disjointness: a prime child of an
+odd-basin parent cannot also divide $2^a+1$, since then it would receive
+incoming valuation from both that parent and the component with base $2$.
+This is formalized by
+\texttt{odd\_cofactor\_children\_disjoint\_from\_two\_root\_support}.
+The combined theorem
+\texttt{odd\_basin\_card\_bound\_of\_two\_exception\_profile} proves the
+conditional bound $|F_0|+5\leq a$ from the global product identity and the
+two-exception profile, deriving squarefreeness and root disjointness. It
+still assumes that every child stays in the basin and that the exact basin
+valuation sum is $a-1$. Deriving these from the actual component graph and
+compressed identity remains open; no actual-basin or uniform bound follows.
 
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known

@@ -612,6 +612,30 @@ theorem squarefree_component_has_unique_incoming_parent
     simp [Finset.sum_add_distrib, hq₁, hq₂]
   omega
 
+/-- Every odd exponent-one component has an incoming successor divisibility
+edge, since the exact valuation balance assigns it one unit in total. -/
+theorem squarefree_component_has_incoming_parent
+    (s : Finset ℕ) (p : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
+    (hp : p ∈ s) (hprime : ∀ q ∈ s, Nat.Prime q)
+    (he : e p = 1) (hp2 : p ≠ 2)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q)) :
+    ∃ q ∈ s, p ∣ q ^ e q + 1 := by
+  have hsum := squarefree_component_incoming_valuation_sum s p e
+    hp hprime he hp2 hidentity
+  by_contra hnone
+  have hzero : ∀ q ∈ s, padicValNat p (q ^ e q + 1) = 0 := by
+    intro q hq
+    apply padicValNat.eq_zero_of_not_dvd
+    intro hdvd
+    exact hnone ⟨q, hq, hdvd⟩
+  have hsumZero :
+      (∑ q ∈ s, padicValNat p (q ^ e q + 1)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro q hq
+    exact hzero q hq
+  omega
+
 theorem odd_cofactor_squarefree_of_incoming_balance
     (s : Finset ℕ) (e : ℕ → ℕ) (parent b m : ℕ)
     (hparent : parent ∈ s)
@@ -656,6 +680,133 @@ theorem odd_cofactor_squarefree_of_incoming_balance
   have hsuccNe : parent ^ e parent + 1 ≠ 0 := by omega
   have hvalLarge := (padicValNat_dvd_iff_le (p := r) hsuccNe).1 hrSquareSucc
   omega
+
+/-- In the two-exception profile with exceptional bases 2 and 3, every
+prime factor of an odd cofactor that is 1 modulo 3 must be one of the
+exponent-one component bases. The exact global product identity supplies
+the needed support classification. -/
+theorem odd_cofactor_children_classified_of_two_exception_identity
+    (s : Finset ℕ) (e : ℕ → ℕ) (parent b m : ℕ)
+    (hparent : parent ∈ s)
+    (hprime : ∀ q ∈ s, Nat.Prime q)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q))
+    (hmOdd : m % 2 = 1) (hm3 : m % 3 = 1)
+    (hfactor : 2^b * m = parent ^ e parent + 1)
+    (hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1) :
+    ∀ r ∈ m.primeFactors, r ∈ s ∧ e r = 1 := by
+  intro r hr
+  have hmNe : m ≠ 0 := by omega
+  have hrPrime : Nat.Prime r := Nat.prime_of_mem_primeFactors hr
+  have hrDvdM : r ∣ m := (Nat.mem_primeFactors_of_ne_zero hmNe).mp hr |>.2
+  have hrNeTwo : r ≠ 2 := by
+    intro hrEq
+    subst r
+    have hmMod := Nat.mod_eq_zero_of_dvd hrDvdM
+    omega
+  have hrNeThree : r ≠ 3 := by
+    intro hrEq
+    subst r
+    have hmMod := Nat.mod_eq_zero_of_dvd hrDvdM
+    omega
+  have hrNotDvdTwo : ¬ r ∣ 2 := by
+    intro hdvd
+    have hle := Nat.le_of_dvd (by norm_num) hdvd
+    have hge := hrPrime.two_le
+    exact hrNeTwo (by omega)
+  have hrNotDvdThree : ¬ r ∣ 3 := by
+    intro hdvd
+    have hle := Nat.le_of_dvd (by norm_num) hdvd
+    have hge := hrPrime.two_le
+    rcases (show r = 2 ∨ r = 3 by omega) with heq | heq
+    · exact hrNeTwo heq
+    · exact hrNeThree heq
+  have hmDvdSucc : m ∣ parent ^ e parent + 1 := by
+    refine ⟨2^b, ?_⟩
+    simpa [Nat.mul_comm] using hfactor.symm
+  have hrDvdSucc : r ∣ parent ^ e parent + 1 := dvd_trans hrDvdM hmDvdSucc
+  have hrDvdSuccessorProduct : r ∣ ∏ q ∈ s, (q ^ e q + 1) :=
+    dvd_trans hrDvdSucc (Finset.dvd_prod_of_mem _ hparent)
+  have hrDvdIdentityRhs : r ∣ 2 * (∏ q ∈ s, q ^ e q) := by
+    rw [← hidentity]
+    exact hrDvdSuccessorProduct
+  have hrDvdComponentProduct : r ∣ ∏ q ∈ s, q ^ e q := by
+    rcases (Nat.Prime.dvd_mul hrPrime).mp hrDvdIdentityRhs with h2 | hprod
+    · exact False.elim (hrNotDvdTwo h2)
+    · exact hprod
+  obtain ⟨q, hq, hrDvdPow⟩ :=
+    (hrPrime.prime.dvd_finsetProd_iff (fun q => q ^ e q)).mp hrDvdComponentProduct
+  have hrEqQ : r = q :=
+    Nat.prime_eq_prime_of_dvd_pow hrPrime (hprime q hq) hrDvdPow
+  have hrMem : r ∈ s := by simpa [hrEqQ] using hq
+  have hrSimple := hsimple r hrMem
+  rcases hrSimple with hr2 | hr3 | hre
+  · exact False.elim (hrNeTwo hr2)
+  · exact False.elim (hrNeThree hr3)
+  · exact ⟨hrMem, hre⟩
+
+/-- The previous support classification plus the incoming valuation budget
+proves squarefreeness of the odd cofactor in the relaxed 2/3-exception
+profile. Same-basin membership is still a separate graph obligation. -/
+theorem odd_cofactor_squarefree_of_two_exception_identity
+    (s : Finset ℕ) (e : ℕ → ℕ) (parent b m : ℕ)
+    (hparent : parent ∈ s)
+    (hprime : ∀ q ∈ s, Nat.Prime q)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q))
+    (hmOdd : m % 2 = 1) (hm3 : m % 3 = 1)
+    (hfactor : 2^b * m = parent ^ e parent + 1)
+    (hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1) :
+    Squarefree m := by
+  apply odd_cofactor_squarefree_of_incoming_balance s e parent b m
+    hparent hprime hidentity hmOdd hfactor
+  exact odd_cofactor_children_classified_of_two_exception_identity
+    s e parent b m hparent hprime hidentity hmOdd hm3 hfactor hsimple
+
+/-- In the two-exception profile, a prime child of an odd-basin node cannot
+also be a root prime supplied by the exceptional component with base 2:
+the global incoming-unit budget would give it two distinct parents. -/
+theorem odd_cofactor_children_disjoint_from_two_root_support
+    (s roots : Finset ℕ) (e : ℕ → ℕ) (parent b m a : ℕ)
+    (hparent : parent ∈ s)
+    (hprime : ∀ q ∈ s, Nat.Prime q)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q))
+    (hmOdd : m % 2 = 1) (hm3 : m % 3 = 1)
+    (hfactor : 2^b * m = parent ^ e parent + 1)
+    (hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1)
+    (hparentOdd : parent % 2 = 1)
+    (hrootBase : 2 ∈ s) (hrootExp : e 2 = a)
+    (hrootSupport : ∀ p ∈ roots, p ∣ 2^a + 1) :
+    ∀ p ∈ m.primeFactors, p ∉ roots := by
+  intro p hp hroot
+  have hchildren := odd_cofactor_children_classified_of_two_exception_identity
+    s e parent b m hparent hprime hidentity hmOdd hm3 hfactor hsimple
+  obtain ⟨hpMem, hpExp⟩ := hchildren p hp
+  have hpPrime : Nat.Prime p := Nat.prime_of_mem_primeFactors hp
+  have hpNeTwo : p ≠ 2 := by
+    intro hpEq
+    subst p
+    have hmNe : m ≠ 0 := by omega
+    have hdiv : 2 ∣ m := (Nat.mem_primeFactors_of_ne_zero hmNe).mp hp |>.2
+    have hmod := Nat.mod_eq_zero_of_dvd hdiv
+    omega
+  have hpDvdM : p ∣ m := by
+    have hmNe : m ≠ 0 := by omega
+    exact (Nat.mem_primeFactors_of_ne_zero hmNe).mp hp |>.2
+  have hmDvdSucc : m ∣ parent ^ e parent + 1 := by
+    refine ⟨2^b, ?_⟩
+    simpa [Nat.mul_comm] using hfactor.symm
+  have hpDvdParentSucc : p ∣ parent ^ e parent + 1 :=
+    dvd_trans hpDvdM hmDvdSucc
+  have hpDvdRootSucc : p ∣ 2 ^ e 2 + 1 := by
+    rw [hrootExp]
+    exact hrootSupport p hroot
+  haveI : Fact p.Prime := ⟨hpPrime⟩
+  exact squarefree_component_has_unique_incoming_parent s p parent 2 e
+    hpMem hprime hpExp hpNeTwo hidentity hparent hrootBase
+    (by intro heq; subst parent; norm_num at hparentOdd)
+    hpDvdParentSucc hpDvdRootSucc
 
 theorem finset_sum_ge_card_plus_two {α : Type} [DecidableEq α]
     (s : Finset α) (f : α → ℕ) (t : α) (ht : t ∈ s)
@@ -849,6 +1000,60 @@ theorem odd_basin_card_bound_of_child_profile
     hr7large hularge
   omega
 
+/-- The odd-basin size bound needs only successor closure, the exact basin
+valuation sum, and the root quotient equation once the global component
+identity and the 2/3 exceptional-base profile are available. Cofactor
+squarefreeness and child/root disjointness are derived here. -/
+theorem odd_basin_card_bound_of_two_exception_profile
+    (s basin roots : Finset ℕ) (e b m : ℕ → ℕ) (a q : ℕ)
+    (ha : 3 ≤ a) (hq : 3*q = 2^a+1)
+    (hrootProd : (∏ p ∈ roots, p) = q)
+    (hrootsInBasin : roots ⊆ basin) (hbasinInComponents : basin ⊆ s)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p))
+    (hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1)
+    (hodd : ∀ p ∈ basin, p % 2 = 1)
+    (hp3 : ∀ p ∈ basin, p % 3 = 1)
+    (hm2 : ∀ p ∈ basin, m p % 2 = 1)
+    (hm3 : ∀ p ∈ basin, m p % 3 = 1)
+    (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p ^ e p + 1)
+    (hchildrenInBasin : ∀ p ∈ basin, (m p).primeFactors ⊆ basin)
+    (htotal : (∑ p ∈ basin, padicValNat 2 (p+1)) = a-1)
+    (hrootBase : 2 ∈ s) (hrootExp : e 2 = a) :
+    basin.card + 5 ≤ a := by
+  have hqDvd : q ∣ 2^a+1 := by
+    refine ⟨3, ?_⟩
+    simpa [Nat.mul_comm] using hq.symm
+  have hrootSupport : ∀ p ∈ roots, p ∣ 2^a+1 := by
+    intro p hp
+    have hpDvdProd : p ∣ ∏ r ∈ roots, r := Finset.dvd_prod_of_mem _ hp
+    rw [hrootProd] at hpDvdProd
+    exact dvd_trans hpDvdProd hqDvd
+  have hcofactorSquarefree : ∀ p ∈ basin, Squarefree (m p) := by
+    intro p hp
+    exact odd_cofactor_squarefree_of_two_exception_identity
+      s e p (b p) (m p) (hbasinInComponents hp) hprime hidentity
+      (hm2 p hp) (hm3 p hp) (hfactor p hp) hsimple
+  have hchildrenDisjointRoots : ∀ p ∈ basin,
+      ∀ u ∈ (m p).primeFactors, u ∉ roots := by
+    intro p hp u hu
+    exact odd_cofactor_children_disjoint_from_two_root_support
+      s roots e p (b p) (m p) a (hbasinInComponents hp) hprime hidentity
+      (hm2 p hp) (hm3 p hp) (hfactor p hp) hsimple (hodd p hp)
+      hrootBase hrootExp hrootSupport u hu
+  have hfactorSimple : ∀ p ∈ basin, 2^(b p) * m p = p+1 := by
+    intro p hp
+    rcases hsimple p (hbasinInComponents hp) with hp2 | hp3exception | he
+    · have hmod := hodd p hp
+      omega
+    · have hmod := hp3 p hp
+      omega
+    · simpa [he] using hfactor p hp
+  exact odd_basin_card_bound_of_child_profile a q basin roots b m ha hq
+    hrootProd hrootsInBasin hodd hp3 hm2 hm3 hfactorSimple hcofactorSquarefree
+    hchildrenInBasin hchildrenDisjointRoots htotal
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
@@ -872,7 +1077,12 @@ theorem odd_basin_card_bound_of_child_profile
 #print axioms squarefree_component_parent_valuation_le_one
 #print axioms squarefree_component_parent_factor_valuation_eq_one
 #print axioms squarefree_component_has_unique_incoming_parent
+#print axioms squarefree_component_has_incoming_parent
 #print axioms odd_cofactor_squarefree_of_incoming_balance
+#print axioms odd_cofactor_children_classified_of_two_exception_identity
+#print axioms odd_cofactor_squarefree_of_two_exception_identity
+#print axioms odd_cofactor_children_disjoint_from_two_root_support
+#print axioms odd_basin_card_bound_of_two_exception_profile
 #print axioms finset_sum_ge_card_plus_two
 #print axioms finset_sum_ge_card_plus_four
 #print axioms finset_root_residues_imply_basin_size_bound

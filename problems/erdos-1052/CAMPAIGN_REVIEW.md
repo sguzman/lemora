@@ -19,3 +19,9 @@ A fixed count bound or fixed even-exponent bound would suffice by the 1966 resul
 
 ## Disposition
 Parked following successful manuscript build verification. Sustained campaign has no presently credible global-bound route; this is not a claim of exhaustion. Revisit if a realizability obstruction for exceptional basins (especially two exceptional components), a uniform bound on exceptional seeds/count, a verified new cyclotomic or smoothness theorem linking to all UPNs, or relevant new literature becomes available. Preserve all artifacts. No further blind bounded sweeps.
+
+## Resumed campaign checkpoint — 2026-11-28 UTC
+
+The subsequent basin campaign has formalized the exact global incoming-valuation identity and unique-parent rule. New declarations in `Reductions.lean` show that, under the 2/3-exception profile, each prime factor of an odd cofactor congruent to 1 modulo 3 is an exponent-one component base; this yields cofactor squarefreeness. They also prove that no such child can lie in the root support of `2^a+1`, since it would have two distinct parents. These steps compose into a conditional `basin.card+5≤a` profile theorem.
+
+The result still assumes child closure within the basin and the exact basin valuation sum `a-1`. Therefore the actual two-exception basin is not yet shown to obey this bound, and the fixed-support or global finiteness gap remains. The campaign is active again under the owner's sustained-research instruction. Next: derive basin closure and the exact sum from the directed component graph and compressed product identity, or isolate a precise obstruction. Novelty remains unverified.

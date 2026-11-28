@@ -221,16 +221,32 @@ exponents and `p` is an odd exponent-one base, the RHS is one. Lean checks
 successor containing `p` contributes valuation exactly one and that two
 distinct parents cannot both contain `p`:
 `squarefree_component_parent_factor_valuation_eq_one` and
-`squarefree_component_has_unique_incoming_parent`.
+`squarefree_component_has_unique_incoming_parent`. The total of one also
+forces an incoming edge, formalized by
+`squarefree_component_has_incoming_parent`; together these prove that every
+odd exponent-one component has exactly one predecessor in the full graph.
 `odd_cofactor_squarefree_of_incoming_balance` further shows that an odd
 cofactor is squarefree once every prime in its support is classified as an
 exponent-one component base.
 
-This formally supports the unique-parent step in the forest picture, but it
-does not yet instantiate the two-exception basin. The remaining bridge is to
-encode the actual component bases/exponents and show the selected cofactor's
-support consists of exponent-one bases in the same basin, establish root
-disjointness, and derive the exact 2-adic basin sum. The stronger `a-5` bound
-remains conditional until then. Next: formalize that finite component
-profile and connect its parent relation to the basin rooted at `2^a+1`; no
-global finiteness claim.
+This formally supports the unique-parent step in the forest picture. A new
+two-exception bridge removes two assumptions from the earlier child-profile
+bound. Under the exact global identity, prime component bases, and the
+classification that each base is 2, 3, or exponent one,
+`odd_cofactor_children_classified_of_two_exception_identity` proves every
+prime factor of an odd cofactor congruent to 1 modulo 3 is an exponent-one
+component base. The incoming-valuation balance then proves
+`odd_cofactor_squarefree_of_two_exception_identity`. Also,
+`odd_cofactor_children_disjoint_from_two_root_support` rules out a child
+dividing both an odd-basin successor and `2^a+1`, because that would give the
+exponent-one child two distinct parents.
+
+These facts are composed in `odd_basin_card_bound_of_two_exception_profile`:
+the conditional `basin.card + 5 ≤ a` now assumes child closure and the exact
+2-adic basin sum, while deriving cofactor squarefreeness and root
+disjointness from the global product identity and 2/3-exception profile.
+Those two remaining basin obligations have not been derived from an actual
+unitary-perfect component graph, so this is still not an actual-basin bound
+or a uniform finiteness result. The next step is to derive child closure and
+the exact basin sum from the compressed graph/product identity, or identify
+which precise graph claim fails. Novelty is unverified.
