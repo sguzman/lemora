@@ -249,4 +249,135 @@ mod tests {
             assert!((1u128<<(r+1))<=k);
         }
     }
+
+    // Exact include/exclude search, with a matching upper bound and explicit cap.
+    fn maximum_independent(a: &[u64], cap: u64) -> Option<(u64,u64)> {
+        fn visit(a:&[u64], rem:u64, chosen:u64, best:&mut u64, nodes:&mut u64, cap:u64)->bool {
+            *nodes+=1;
+            if *nodes>cap {return false;}
+            if chosen.count_ones()+rem.count_ones()<=best.count_ones(){return true;}
+            let mut unmatched=rem;
+            let mut pairs=0;
+            while unmatched!=0 {
+                let v=unmatched.trailing_zeros() as usize;
+                unmatched&=!(1<<v);
+                let nb=a[v]&unmatched;
+                if nb!=0 {
+                    unmatched&=!(1<<nb.trailing_zeros());
+                    pairs+=1;
+                }
+            }
+            if chosen.count_ones()+rem.count_ones()-pairs<=best.count_ones(){return true;}
+            let pivot=(0..a.len()).filter(|&v|rem&(1<<v)!=0)
+                .max_by_key(|&v|(a[v]&rem).count_ones());
+            match pivot {
+                None=>{if chosen.count_ones()>best.count_ones(){*best=chosen;} true}
+                Some(v) if a[v]&rem==0=>{
+                    let cand=chosen|rem;
+                    if cand.count_ones()>best.count_ones(){*best=cand;}
+                    true
+                }
+                Some(v)=>{
+                    let bit=1u64<<v;
+                    visit(a,rem&!bit&!a[v],chosen|bit,best,nodes,cap)
+                        && visit(a,rem&!bit,chosen,best,nodes,cap)
+                }
+            }
+        }
+        let mut best=0;
+        let mut nodes=0;
+        let all=(1u64<<a.len())-1;
+        if visit(a,all,0,&mut best,&mut nodes,cap){Some((best,nodes))}else{None}
+    }
+    fn polarity(q:u32)->Vec<u64>{
+        let mut pts=Vec::new();
+        for x in 0..q {for y in 0..q {pts.push([1,x,y]);}}
+        for y in 0..q {pts.push([0,1,y]);}
+        pts.push([0,0,1]);
+        let mut a=vec![0u64;pts.len()];
+        for i in 0..pts.len(){
+            for j in i+1..pts.len(){
+                let dot=(0..3).map(|k|pts[i][k]*pts[j][k]).sum::<u32>();
+                if dot%q==0 {a[i]|=1<<j;a[j]|=1<<i;}
+            }
+        }
+        a
+    }
+    #[test]
+    fn polarity_and_local_incidence(){
+        for q in [2,3,5]{
+            let a=polarity(q);
+            let n=a.len();
+            assert_eq!(n as u32,q*q+q+1);
+            assert!(!c4_by_codegree(&a));
+            assert!(a.iter().all(|x|x.count_ones()==q||x.count_ones()==q+1));
+            let (i,nodes)=maximum_independent(&a,2_000_000).expect("exact search cap");
+            assert!((0..n).all(|v|i&(1<<v)==0 || a[v]&i==0));
+            if n<=13 {assert_eq!(i.count_ones(),alpha(&a,(1<<n)-1));}
+            let b=((1u64<<n)-1)^i;
+            for center in 0..n{
+                if i&(1<<center)==0{continue;}
+                let bi=a[center]&b;
+                let sum=(0..n).filter(|&v|bi&(1<<v)!=0)
+                    .map(|v|(a[v]&b).count_ones()).sum::<u32>();
+                assert!(sum<=b.count_ones());
+                for v in 0..n{
+                    if b&(1<<v)!=0{assert!((a[v]&bi).count_ones()<=1);}
+                }
+            }
+            println!("ER_{q}: n={n}, alpha={}, nodes={nodes}",i.count_ones());
+        }
+    }
+    #[test]
+    fn nonuniform_exchange_controls(){
+        for n in 1usize..=6 {
+            let all=(1u64<<n)-1;
+            for mask in 0..(1u64<<(n*(n-1)/2)){
+                let a=graph(n,mask);
+                if c4_by_codegree(&a){continue;}
+                let (i,_)=maximum_independent(&a,10000).unwrap();
+                assert_eq!(i.count_ones(),alpha(&a,all));
+                let b=all^i;
+                let weight=|sub:u64| -> u64 {
+                    (0..n).filter(|&v|i&(1<<v)!=0).map(|v|{
+                        let p=if v%2==0{1}else{3};
+                        if sub&(1<<v)!=0{p}else{4-p}
+                    }).product()
+                };
+                let mass=|required:u64| -> u64 {
+                    (0..n).filter(|&v|i&(1<<v)!=0).map(|v|{
+                        if required&(1<<v)==0{4}else if v%2==0{1}else{3}
+                    }).product()
+                };
+                let mut ew=0;
+                let mut ee=0;
+                for v in 0..n{
+                    if b&(1<<v)==0{continue;}
+                    ew+=mass(a[v]&i);
+                    for u in v+1..n{
+                        if b&(1<<u)!=0&&adjacent(&a,v,u){ee+=mass((a[v]|a[u])&i);}
+                    }
+                }
+                let mut sub=i;
+                let (mut sw,mut se,mut ss)=(0u64,0u64,0u64);
+                loop {
+                    let mut w=0u64;
+                    for v in 0..n{
+                        if b&(1<<v)!=0&&a[v]&i&!sub==0{w|=1<<v;}
+                    }
+                    let e=(0..n).filter(|&v|w&(1<<v)!=0)
+                        .map(|v|(a[v]&w).count_ones()).sum::<u32>()/2;
+                    let z=weight(sub);
+                    sw+=z*w.count_ones() as u64;
+                    se+=z*e as u64;
+                    ss+=z*sub.count_ones() as u64;
+                    if sub==0{break;}
+                    sub=(sub-1)&i;
+                }
+                assert_eq!(sw,ew);
+                assert_eq!(se,ee);
+                assert!(sw<=ss+se);
+            }
+        }
+    }
 }

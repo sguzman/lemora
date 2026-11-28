@@ -74,3 +74,7 @@ Rust initial CI 46091971008 verifier job 140814721043 passed 2 tests on 33867 gr
 ## #159 mixed exchange — 2026-11-28 UTC
 
 Initial CI 46091971008 both jobs passed; two supporting Lean lemmas have only standard axioms. Expanded Rust run 46092118171 job 140815192016 passed 3 tests; its Lean job pending when checked. MIXED_EXCHANGE.md derives mixed-class expectation and conditional Caro-Wei/Jensen inequality, then gives explicit scalar relaxation k=r*2^r, m=2^(2r-2), d=2^(r-2) satisfying whole-population inequalities for all p; not a realizable graph. Shows these aggregate bounds permit classical logarithmic scale. Added exact mixed expectation and family regression tests; new CI pending. Next check CI and investigate localized incidence structure/nonuniform exchange or geometric constructions. No full result or novelty claim.
+
+## #159 local incidence — 2026-11-28 UTC
+
+Mixed Rust job 140815576433 (46092241619) succeeded by job status; Lean reruns still pending when inspected. Derived local incidence matching/degree budgets and nonuniform exchange inequalities (informal). Added exact finite polarity graph controls q=2,3,5 with bounded certified maximum-independent-set search and weighted subset regressions. See problems/erdos-159/LOCAL_INCIDENCE.md. New CI pending. Next check results and evaluate local geometry or construction/disproof route. No new asymptotic bound.
