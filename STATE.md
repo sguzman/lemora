@@ -27,7 +27,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
 5. #1052 parked: final mathematical CI 46085740932 and manuscript CI 46091488308 both passed; 18 Rust tests, 14 supporting Lean lemmas. See problems/erdos-1052/CAMPAIGN_REVIEW.md.
-6. #470(ii) and #32 deferred for prize priority. Active #159: original $100 offer for proof/disproof located in Erdős 1978 p.34; Verstraete 2025 reports open, bounds Omega(t^(3/2)/log t) and O(t^2/log^2 t). See problems/erdos-159/RESEARCH.md. Next: audit classical upper-bound proof; implement bounded Rust graph controls and supporting Lean reductions. No external submissions or costs without approval.
+6. #470(ii) and #32 deferred for prize priority. Active #159: mathematical CI 46092623376 passed 8 Rust tests and five Lean supporting lemmas (standard axiom audit). Final manuscript attribution and campaign review committed; next verify final manuscript run, then park #159 if successful and audit #86. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 
@@ -98,3 +98,7 @@ HEREDITARY_OBSTRUCTION.md derives informal alpha(G[U])>=|U|/(6*q^(3/4)) for indu
 ## #159 manuscript extension — 2026-11-28 UTC
 
 Run 46092524943 both jobs passed, Rust 8/8. Five-lemma run 46092623376 verifier passed, Lean pending at inspection; first manuscript run 46092623357 pending. Extended HEREDITARY_OBSTRUCTION.md with fixed-exponent monomial and bounded ordinary polynomial degree independent rectangles via a power basis. This covers fixed Coulter–Matthews index at prime extension degrees, not jointly growing index and degree. Added dense induced and nonquadratic restricted results to manuscript. No credible remaining general route identified at this checkpoint; next check five-lemma CI and latest manuscript CI, audit proofs/novelty boundaries and prepare campaign review for parking if no new credible route. No external submission or full solution.
+
+## #159 final review — 2026-11-28 UTC
+
+CAMPAIGN_REVIEW.md records proof/scope audit and verified five-lemma CI. Tait–Timmons 2016 Theorem 1.1 and section 2 directly overlap subfield rectangle construction; credit added to manuscript and notes. Full restricted proofs remain informal and novelty unconfirmed. Final manuscript revision updates verification evidence and prior art. New manuscript CI pending; do not park until verified. Next #86 activation audit after closure.

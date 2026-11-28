@@ -37,3 +37,7 @@ More generally remove the constant term from a polynomial of ordinary degree D (
 ## Remaining obstacle and disposition
 
 The two usable CM reductions (bounded exponent and subfields of bounded index) are not exhaustive. E.g. prime n and growing odd i coprime to n satisfy neither. The scalar quadratic isotropic argument does not extend merely from f being planar or even. The spectral certificate gives an upper bound of order q^(3/2), not the near-q upper bound needed for a disproof. No credible new route to a universal exponent improvement or a near-square-root construction identified in this screening. Consolidate and verify manuscript; assess parking rather than run redundant finite sweeps. Novelty is unconfirmed and the full Erdős conjecture remains unresolved.
+
+## Prior-art correction — 2026-11-28 UTC
+
+Tait and Timmons, Independent sets in polarity graphs, SIAM J. Discrete Math. 30 (2016), DOI 10.1137/16M1057656, https://arxiv.org/abs/1601.05058, Theorem 1.1 and proof (preprint pp.3,5) inspected directly. Their affine adjacency is the same sum graph; their quadratic-extension subfield rectangle uses opposite-pair representatives and is the same mechanism, with stronger constant in that case. Credit is required; bounded-index extension is elementary. Their conjecture for general polarity graphs provides relevant context. No novelty claim for any of our restricted variants.

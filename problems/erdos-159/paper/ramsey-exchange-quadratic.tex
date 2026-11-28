@@ -209,6 +209,9 @@ nonquadratic planar functions over $\mathbb F_{3^n}$ at publication.
 This is not a classification of all possible planar functions.
 For any monomial of positive exponent and coefficient one, a proper
 subfield $K\subset\mathbb F_q$ is closed under the monomial.
+This is the subfield rectangle mechanism of Tait and Timmons
+\cite{tait}, Theorem 1.1 and its proof, for quadratic extensions;
+we record its direct bounded-index extension, not a novelty claim.
 A linear functional annihilating $K$ then gives an independent
 rectangle $K\times\ell^{-1}(T)$ of size at least $q|K|/3$.
 Subfields of bounded index give a fixed power saving.
@@ -247,9 +250,11 @@ numbers of orthogonal polarity graphs of orders $7,13,31$ were
 $3,5,10$, respectively. The eight-test run
 \href{https://github.com/sguzman/lemora/actions/runs/46092524943}{46092524943}
 passed its verifier job. These checks are finite regression evidence.
-The two earlier supporting Lean lemmas passed the axiom audit.
-Additional rectangle and dimension arithmetic lemmas are submitted
-to CI; their outcome is pending at the time of this draft. The
+Five supporting Lean lemmas (common-neighbor uniqueness, degree budget,
+rectangle certificate, rectangle cardinality, and dimension arithmetic)
+passed in run
+\href{https://github.com/sguzman/lemora/actions/runs/46092623376}{46092623376}.
+The axiom audit found only standard Lean axioms, no \texttt{sorryAx}. The
 quadratic-form decomposition, exchange estimates and complete
 restricted theorem have not been formally verified in Lean.
 No full prize solution, novel publication claim, or payout is asserted.
@@ -263,6 +268,9 @@ Coloring graphs with sparse neighborhoods, J. Combin. Theory Ser. B
 \bibitem{wig} Y. Wigderson, Paley-like graphs for the Ramsey number
 $r(C_4,K_t)$, corrected preprint,
 \url{https://arxiv.org/abs/2108.08753}.
+\bibitem{tait} M. Tait and C. Timmons, Independent sets in polarity
+graphs, SIAM J. Discrete Math. 30 (2016).
+\url{https://doi.org/10.1137/16M1057656}.
 \bibitem{planar} Andreoli et al., On a classification of planar functions
 in characteristic three, Cryptography and Communications 17 (2025),
 823--853. \url{https://doi.org/10.1007/s12095-025-00781-y}.
