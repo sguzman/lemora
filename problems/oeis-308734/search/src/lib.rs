@@ -554,3 +554,32 @@ mod three_exponent_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod isolated_factor_tests {
+    fn pow(mut x:usize,mut e:usize,p:usize)->usize{
+        let mut z=1;
+        while e!=0{if e%2==1{z=z*x%p;}x=x*x%p;e/=2;}
+        z
+    }
+    #[test]
+    fn exponential_line_fibers(){
+        for (p,r) in [(7usize,3usize),(11,5),(23,11),(47,23)]{
+            assert_eq!(pow(9%p,r,p),1);
+            assert_eq!(pow(25%p,r,p),1);
+            assert_ne!(9%p,1);assert_ne!(25%p,1);
+            for a in [1usize,4%p,9%p]{for b in [1usize,4%p,9%p]{
+                if a==0||b==0{continue;}
+                for e in 0..r{for f in 0..r{
+                    if e==0&&f==0{continue;}
+                    let mut hist=vec![0usize;p];
+                    for j in 0..r{
+                        let t=(a*pow(9%p,e*j%r,p)+b*pow(25%p,f*j%r,p))%p;
+                        hist[t]+=1;
+                    }
+                    assert!(hist.iter().all(|&m|m*m<=m+r-1),"p={p} e={e} f={f}");
+                }}
+            }}
+        }
+    }
+}

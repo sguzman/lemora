@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next after credible exhaustion only. M3-C isolated order-factor theorem: exact affine-line posterior conditioning yields max atom O(r^-1/2) and R_p>=1/3 for inert primes whose two base orders share an isolated prime factor of valuation one (including safe primes), regardless of Wieferich status. See ISOLATED_ORDER_FACTORS.md. Conditional density-one argument now only requires control of simultaneous Wieferich inert primes without isolated factors. No unconditional distribution theorem or density-one proof. Previous Rust verifier 140854238878 and manuscript 140854238922 passed; previous Lean pending at inspection. Added finite line test, manuscript extended. Next non-isolated order-factor distortion and pointwise analytic gap. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C extended analytic theory to five other primitive residues using collision-free K~log³ N shifts 4^a9^b+C25^d. Triple-Wieferich exceptional set E3 suffices there; E2 still needed on 7 mod8. Conditional absence E3 implies global lower density >=5/6, absence E2 implies global density one; reciprocal sums give upper exception density bound (5 min(1,S3)+min(1,S2))/6. Literature audit Dorais–Klyve 2011 finite common search ~9.7e14, no infinite theorem found; two base-3 candidate modular checks independently passed. See THREE_EXPONENT_DENSITY.md. Corrected full CI 46104234063 passed. Previous manuscript CI pending at inspection, updated manuscript and finite parity control pending. Next exceptional-prime comparisons and pointwise analytic gap; no unconditional density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
 
 ---
