@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BK: PR #9 Rust job 141066744719 passed 110 tests, zero failures, one ignored. Actual nocapture benchmark at budgets 8/32/128 and leaf cap 512 certifies all six known F1–F6 via C reachability; G direct 0/6, C direct 2/6, head-first solver 6/6 at eight nodes. All 18 state-set searches incomplete, no timed baseline/speedup claim. Notes b29c36486713f48e068fa5d051064dcfe69717fa. Main merged CI 46172995957 passed both jobs. PR #8 Lean run 46173149040 failed due to runner shutdown, not a reported theorem error; failed-job retry requested successfully, latest attempt jobs not yet returned. PR #9 Lean 141066744922 in progress. Next audit retry and integrate #8/#9 preserving all 121 theorem audit entries, then investigate new single-origin obstructions. Official submission eligibility unresolved, no external submission/credit. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BJ: Rust head-first solver push run 46173233773 job 141066131342 passed 109 tests, zero failed, one ignored; exact contextual BFS and compact predecessor regressions passed. Added six-case known frontier benchmark (F1–F6, budgets 8/32/128 concrete nodes, leaf cap 512) in 290a0438b64fdc2427c3968c6dc6ccc0c84fa141; CI nocapture diagnostic d1f0f5f7327395807ec4922ce081835ed220cd7d. Internal draft PR #9 https://github.com/sguzman/lemora/pull/9 at latter head, runs [{"id":46173427159,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46173427125,"name":"Bootstrap","status":"queued","conclusion":null}]. Benchmark results pending; do not infer speedup. PR #8 Lean job 141065851850 status in_progress. Next inspect PR #8/9, merge #8 only after clean 121-output audit, then reconcile PR #9 workflow with merged theorem audit before integration (retain all 121 checks; temporary extra diagnostic step may be removed after recording actual counts). Official submission eligibility unresolved; no general decision or prize claim. Prior state historical.
 
 ---
