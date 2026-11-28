@@ -283,6 +283,25 @@ theorem successor_two_exponent_of_mod_eight (p b m : ℕ)
     omega
   · omega
 
+theorem successor_two_exponent_of_mod_eight_five (p b m : ℕ)
+    (hp : p % 8 = 5) (hm : m % 2 = 1)
+    (hfactor : 2^b * m = p+1) : b = 1 := by
+  have hmod : (2^b * m) % 8 = 6 := by
+    rw [hfactor, Nat.add_mod, hp]
+  by_cases hb0 : b = 0
+  · subst b
+    have hm8 : m % 8 % 2 = 1 := by omega
+    norm_num [pow_zero] at hmod
+    omega
+  by_cases hb2 : 2 ≤ b
+  · have hdiv : 4 ∣ 2^b * m := by
+      refine ⟨2^(b-2) * m, ?_⟩
+      rw [show b = 2+(b-2) by omega, pow_add]
+      norm_num [mul_assoc]
+    have hzero := Nat.mod_eq_zero_of_dvd hdiv
+    omega
+  · omega
+
 /-- The odd-a basin cannot contain a node p ≡ 19 mod 24: its required
 odd cofactor is 1 modulo 3, but p+1 has 2-adic valuation two. -/
 theorem successor_modular_closure_obstruction (p b m : ℕ)
@@ -412,6 +431,33 @@ theorem finset_prod_mod_eight_three_support (s : Finset ℕ)
     have hres := finset_prod_mod_eight_one_five s hclass'
     rcases hres with h1 | h5 <;> omega
 
+theorem finset_prod_mod_four_one (s : Finset ℕ)
+    (hclass : ∀ p ∈ s, p % 4 = 1) : (∏ p ∈ s, p) % 4 = 1 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    have hA := hclass a (by simp)
+    have hS : ∀ p ∈ s, p % 4 = 1 := by
+      intro p hp
+      exact hclass p (by simp [hp])
+    rw [Finset.prod_insert ha, Nat.mul_mod, hA, ih hS]
+
+theorem finset_prod_mod_four_three_support (s : Finset ℕ)
+    (hodd : ∀ p ∈ s, p % 2 = 1)
+    (hprod : (∏ p ∈ s, p) % 4 = 3) : ∃ p ∈ s, p % 4 = 3 := by
+  by_contra hnone
+  push Not at hnone
+  have hclass : ∀ p ∈ s, p % 4 = 1 := by
+    intro p hp
+    have hpOdd := hodd p hp
+    have hpmod : p % 4 = 1 ∨ p % 4 = 3 := by omega
+    rcases hpmod with hp1 | hp3
+    · exact hp1
+    · exact False.elim (hnone p hp hp3)
+  have hres := finset_prod_mod_four_one s hclass
+  omega
+
 theorem finset_sum_ge_card_plus_two {α : Type} [DecidableEq α]
     (s : Finset α) (f : α → ℕ) (t : α) (ht : t ∈ s)
     (hbase : ∀ x ∈ s, 1 ≤ f x) (hlarge : 3 ≤ f t) :
@@ -426,6 +472,35 @@ theorem finset_sum_ge_card_plus_two {α : Type} [DecidableEq α]
   have hsum := Finset.sum_le_sum hpoint
   have hsumEq : (∑ x ∈ s, (1 + (if x = t then 2 else 0))) = s.card + 2 := by
     simp [Finset.sum_add_distrib, ht]
+  omega
+
+theorem finset_sum_ge_card_plus_four {α : Type} [DecidableEq α]
+    (s : Finset α) (f : α → ℕ) (t₁ t₂ : α)
+    (ht₁ : t₁ ∈ s) (ht₂ : t₂ ∈ s) (hne : t₁ ≠ t₂)
+    (hbase : ∀ x ∈ s, 1 ≤ f x)
+    (hlarge₁ : 3 ≤ f t₁) (hlarge₂ : 3 ≤ f t₂) :
+    s.card + 4 ≤ ∑ x ∈ s, f x := by
+  classical
+  have hpoint : ∀ x ∈ s,
+      1 + (if x = t₁ then 2 else 0) + (if x = t₂ then 2 else 0) ≤ f x := by
+    intro x hx
+    by_cases hx₁ : x = t₁
+    · subst x
+      simp [hne]
+      omega
+    · by_cases hx₂ : x = t₂
+      · subst x
+        have hne' : t₂ ≠ t₁ := Ne.symm hne
+        simp [hne']
+        omega
+      · simp [hx₁, hx₂]
+        exact hbase x hx
+  have hsum := Finset.sum_le_sum hpoint
+  have hsumEq :
+      (∑ x ∈ s,
+        (1 + (if x = t₁ then 2 else 0) + (if x = t₂ then 2 else 0))) =
+        s.card + 4 := by
+    simp [Finset.sum_add_distrib, ht₁, ht₂]
   omega
 
 theorem finset_root_residues_imply_basin_size_bound
@@ -483,9 +558,99 @@ theorem odd_basin_card_bound_of_closed_profile
     exact successor_v2_at_least_three_of_mod_eight p hp7
   · exact htotal
 
+/-- A child-product and root-disjointness profile yields a second high
+2-adic successor valuation in the odd basin. The profile bridge itself is
+not asserted here. -/
+theorem odd_basin_card_bound_of_child_profile
+    (a q : ℕ) (basin roots : Finset ℕ)
+    (b m : ℕ → ℕ) (children : ℕ → Finset ℕ)
+    (ha : 3 ≤ a) (hq : 3*q = 2^a+1)
+    (hrootProd : (∏ p ∈ roots, p) = q)
+    (hsubset : roots ⊆ basin)
+    (hodd : ∀ p ∈ basin, p % 2 = 1)
+    (hp3 : ∀ p ∈ basin, p % 3 = 1)
+    (hm2 : ∀ p ∈ basin, m p % 2 = 1)
+    (hm3 : ∀ p ∈ basin, m p % 3 = 1)
+    (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p+1)
+    (hchildrenSubset : ∀ p ∈ basin, children p ⊆ basin)
+    (hchildrenProduct : ∀ p ∈ basin,
+      (∏ u ∈ children p, u) = m p)
+    (hchildrenDisjointRoots : ∀ p ∈ basin, ∀ u ∈ children p, u ∉ roots)
+    (htotal : (∑ p ∈ basin, padicValNat 2 (p+1)) = a-1) :
+    basin.card + 5 ≤ a := by
+  have hpow := two_pow_mod_eight_zero_of_large_exponent a ha
+  have hqMod8 : q % 8 = 3 := by
+    have hmod : (3*q) % 8 = (2^a+1) % 8 := by rw [hq]
+    have hrhs : (2^a+1) % 8 = 1 := by rw [Nat.add_mod, hpow]
+    rw [hrhs, Nat.mul_mod] at hmod
+    norm_num at hmod
+    omega
+  have hrootMod8 : (∏ p ∈ roots, p) % 8 = 3 := by
+    rw [hrootProd]
+    exact hqMod8
+  have hrootClass : ∀ p ∈ roots, p % 8 = 1 ∨ p % 8 = 5 ∨ p % 8 = 7 := by
+    intro p hp
+    have hpBasin := hsubset hp
+    have hbodd := successor_two_exponent_odd p (b p) (m p)
+      (hp3 p hpBasin) (hm3 p hpBasin) (hfactor p hpBasin)
+    exact successor_residue_class_of_odd_exponent p (b p) (m p)
+      (hm2 p hpBasin) hbodd (hfactor p hpBasin)
+  obtain ⟨⟨r5, hr5, hr5mod⟩, ⟨r7, hr7, hr7mod⟩⟩ :=
+    finset_prod_mod_eight_three_support roots hrootClass hrootMod8
+  have hr5Basin : r5 ∈ basin := hsubset hr5
+  have hr7Basin : r7 ∈ basin := hsubset hr7
+  have hb1 : b r5 = 1 := successor_two_exponent_of_mod_eight_five
+    r5 (b r5) (m r5) hr5mod (hm2 r5 hr5Basin) (hfactor r5 hr5Basin)
+  have hfactor5 : 2 * m r5 = r5+1 := by
+    simpa [hb1] using hfactor r5 hr5Basin
+  have hcofactorMod : m r5 % 4 = 3 := by
+    have hmod : (2 * m r5) % 8 = 6 := by
+      rw [hfactor5, Nat.add_mod, hr5mod]
+    have hmod' : (2 * (m r5 % 8)) % 8 = 6 := by
+      simpa [Nat.mul_mod] using hmod
+    have hm8 : m r5 % 8 < 8 := Nat.mod_lt _ (by norm_num)
+    have hm8odd : (m r5 % 8) % 2 = 1 := by omega
+    omega
+  have hchildProductMod : (∏ u ∈ children r5, u) % 4 = 3 := by
+    rw [hchildrenProduct r5 hr5Basin, hcofactorMod]
+  obtain ⟨u, huChild, huMod4⟩ := finset_prod_mod_four_three_support
+    (children r5) (by
+      intro v hv
+      exact hodd v (hchildrenSubset r5 hr5Basin hv)) hchildProductMod
+  have huBasin : u ∈ basin := hchildrenSubset r5 hr5Basin huChild
+  have huMod8 : u % 8 = 3 ∨ u % 8 = 7 := by omega
+  have huMod8seven : u % 8 = 7 := by
+    rcases huMod8 with hu3 | hu7
+    · have hu24mod8 : (u % 24) % 8 = 3 := by
+        rw [Nat.mod_mod_of_dvd u (by norm_num : 8 ∣ 24)]
+        exact hu3
+      have hu24mod3 : (u % 24) % 3 = 1 := by
+        rw [Nat.mod_mod_of_dvd u (by norm_num : 3 ∣ 24)]
+        exact hp3 u huBasin
+      have hu24lt : u % 24 < 24 := Nat.mod_lt _ (by norm_num)
+      have hu19 : u % 24 = 19 := by omega
+      have hbad := no_successor_cofactor_at_residue_nineteen u (b u) (m u)
+        hu19 (hm3 u huBasin) (hm2 u huBasin) (hfactor u huBasin)
+      exact False.elim hbad
+    · exact hu7
+  have hr7large : 3 ≤ padicValNat 2 (r7+1) :=
+    successor_v2_at_least_three_of_mod_eight r7 hr7mod
+  have hularge : 3 ≤ padicValNat 2 (u+1) :=
+    successor_v2_at_least_three_of_mod_eight u huMod8seven
+  have hdistinct : r7 ≠ u := by
+    intro heq
+    subst u
+    exact hchildrenDisjointRoots r5 hr5Basin r7 huChild hr7
+  have hsum := finset_sum_ge_card_plus_four basin
+    (fun p => padicValNat 2 (p+1)) r7 u hr7Basin huBasin hdistinct
+    (by intro p hp; exact successor_v2_positive p (hodd p hp))
+    hr7large hularge
+  omega
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
+#print axioms successor_two_exponent_of_mod_eight_five
 #print axioms successor_modular_closure_obstruction
 #print axioms no_successor_cofactor_at_residue_nineteen
 #print axioms successor_residue_class_of_odd_exponent
@@ -495,7 +660,11 @@ theorem odd_basin_card_bound_of_closed_profile
 #print axioms finset_prod_mod_eight_one_five
 #print axioms finset_prod_mod_eight_one_seven
 #print axioms finset_prod_mod_eight_three_support
+#print axioms finset_prod_mod_four_one
+#print axioms finset_prod_mod_four_three_support
 #print axioms finset_sum_ge_card_plus_two
+#print axioms finset_sum_ge_card_plus_four
 #print axioms finset_root_residues_imply_basin_size_bound
 #print axioms odd_basin_card_bound_of_closed_profile
+#print axioms odd_basin_card_bound_of_child_profile
 end Lemora.Erdos1052

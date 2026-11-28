@@ -185,3 +185,25 @@ hypotheses. This gives a factorization filter, not a uniform bound or a
 solution; novelty is unverified. Next: formalize the basin-to-profile bridge
 and test whether the forced root classes propagate through deterministic
 closure beyond the local budget.
+
+## Odd-a child propagation — 2026-11-28
+
+Under an explicit distinct-child profile, the forced root `r_5 ≡ 5 mod 8`
+has successor exponent one, so its odd cofactor is `3 mod 4`. A child product
+with all children odd then contains some child `u ≡ 3 mod 4`. Since basin
+nodes are `1 mod 3`, this child is `7 mod 12`; the established `19 mod 24`
+obstruction rules out `u ≡ 3 mod 8`, leaving `u ≡ 7 mod 8`. If children are
+disjoint from the root set, this is distinct from the other forced root
+`r_7 ≡ 7 mod 8`. The two high successor valuations yield the conditional
+bound `basin.card + 5 ≤ a`.
+
+Lean checks `odd_basin_card_bound_of_child_profile` and its arithmetic
+helpers with only standard axioms. The theorem assumes: odd cofactor equals
+the product of distinct children; children belong to the same basin; and
+children do not belong to the root set. The first and third conditions should
+follow from the exact factorization and unique incoming-unit property in a
+two-exception completion, but that bridge has not been formalized. Thus the
+stronger bound is not yet established for actual unitary-perfect numbers.
+Next: derive and check those graph/factorization facts, or identify a precise
+counterexample to one of them, before using the stronger inequality in the
+global campaign. No finiteness claim; novelty remains unverified.
