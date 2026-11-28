@@ -73,3 +73,16 @@ After the owner asked whether #128 or #64 was solved, the assistant clarified th
 Owner requested new candidates and questioned rapid carousel rotation. Switch execution to one primary problem with competing approaches pursued within that problem. The shortlist is a selection aid, not a queue of automatically activated targets. No fixed pass count, no arbitrary time/turn quota, and no rotation merely because an initial proof route failed. Use explicit milestones: exact statement and literature replication; reusable exact computational and formal infrastructure; approach tree with assumptions and failure certificates; targeted theorem attempts; independent proof review and complete kernel verification when possible. Prioritize meaningful analytic or structural advances over repeated easy finite controls. Keep candidate-wide open obligations and a record of what would change the next decision. Reassess at substantive checkpoints; stop if concrete avenues truly exhausted, or upon credible complete prize solution, and do not promise indefinite success. No external submissions, prize claims, paid compute or contact. Current selection is Sun A308734; owner may redirect before execution.
 
 Owner confirmation 2026-11-28: exhaust credible Sun A308734 approaches thoroughly before switching to Wolfram S-combinator. Wolfram is the authorized next sustained target after genuine exhaustion, not a parallel active campaign. Preserve all negative results and approach dependencies; no automatic pass quota.
+
+## Left to Solve delivery authorization — owner instruction 2026-11-28 UTC
+
+The owner requests that Lemora deliver and update their Left to Solve contributions
+under GitHub account `sguzman`. The standing verified-submission authorization and
+credit reconciliation requirements in AGENTS.md supersede the earlier external
+submission prohibition solely for eligible in-scope Left to Solve contributions.
+The credible full prize-solution review checkpoint remains mandatory before public
+submission; prize claims, journal submission, unrelated releases, paid compute and
+external contact remain separately approval-gated. Continue the sustained Sun
+campaign and its authorized successor; do not rotate or pursue unrelated problems
+merely to accumulate points. A local Lean result is not credited until the official
+platform confirms the applicable acceptance and credit.
