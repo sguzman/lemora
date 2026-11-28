@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C extended analytic theory to five other primitive residues using collision-free K~log³ N shifts 4^a9^b+C25^d. Triple-Wieferich exceptional set E3 suffices there; E2 still needed on 7 mod8. Conditional absence E3 implies global lower density >=5/6, absence E2 implies global density one; reciprocal sums give upper exception density bound (5 min(1,S3)+min(1,S2))/6. Literature audit Dorais–Klyve 2011 finite common search ~9.7e14, no infinite theorem found; two base-3 candidate modular checks independently passed. See THREE_EXPONENT_DENSITY.md. Corrected full CI 46104234063 passed. Previous manuscript CI pending at inspection, updated manuscript and finite parity control pending. Next exceptional-prime comparisons and pointwise analytic gap; no unconditional density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C conditional density-one theorem: conditional absolute variance tail O(A_p/(sqrt(p)log p)) and quiet multiplicative intervals force eventual super-polynomial collapse on any surviving extinction path; truncated log-loss estimate implies infinitely many severe updates at exceptional inert double-Wieferich primes. If their reciprocal sum converges, all finite-survival paths are positive a.e.; if absent, relative-density-one Sun existence on 7 mod8. Neither prime hypothesis nor exceptional finite zeros resolved. See CONDITIONAL_DENSITY_ONE.md. Corrected Rust verifier 140853278320 passed; Lean pending at inspection; previous failed run superseded. Manuscript extended. Next audit prime-distribution inputs and bypass exceptional primes via alternate shift families; retain pointwise global gap. No unconditional density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
 
 ---

@@ -78,3 +78,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Conditional density one
 
 [CONDITIONAL_DENSITY_ONE.md](CONDITIONAL_DENSITY_ONE.md): conditional tail, quiet prime-size interval argument and super-polynomial extinction barrier. Reciprocal summability of exceptional inert primes suffices on finite-survival paths; absence gives density one on 7 mod8. Hypotheses unproved. Next exceptional-prime bypass and literature audit.
+
+## Three-exponent extension
+
+[THREE_EXPONENT_DENSITY.md](THREE_EXPONENT_DENSITY.md): extension to five primitive residue classes, triple-Wieferich condition and full-domain conditional density bounds. Published finite exceptional-prime search audited, no infinite theorem found. Next hard-class comparison and pointwise gap.

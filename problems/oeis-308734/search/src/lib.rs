@@ -531,3 +531,26 @@ mod all_prime_collision_tests {
         assert!(sums.iter().map(|s|s*s).sum::<i64>()<=max_atom*likelihood.iter().map(|l|l*l).sum::<i64>());
     }
 }
+
+#[cfg(test)]
+mod three_exponent_tests {
+    #[test]
+    fn separated_three_exponent_box_and_parity(){
+        use std::collections::BTreeSet;
+        for r in [1u64,2,3,5,6]{
+            let c=if r%4==1{4}else{1};
+            let mut s=BTreeSet::new();
+            for a in 5..=8 {for b in 0..=2 {for d in 0..=1{
+                let v=4u64.pow(a)*9u64.pow(b)+c*25u64.pow(d);
+                assert!(s.insert(v));assert_eq!(v%8,c);
+                assert!(matches!((r+8-v%8)%8,1|2|5));
+            }}}
+            assert_eq!(s.len(),24);
+        }
+        for h in 3..=8{
+            let q=1usize<<h;let mut rho=vec![0usize;q];
+            for x in 0..q{for y in 0..q{rho[(x*x+y*y)%q]+=1;}}
+            for t in 0..q{if matches!(t%8,1|2|5){assert_eq!(rho[t],2*q);}}
+        }
+    }
+}

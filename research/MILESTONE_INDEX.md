@@ -77,3 +77,5 @@ Sun follow-up: [posterior collisions](../problems/oeis-308734/POSTERIOR_COLLISIO
 Sun follow-up: [polynomial collapse](../problems/oeis-308734/POLYNOMIAL_COLLAPSE.md). All-prime collision bound and necessary extinction alternative; no density-one proof. Full analytic formalization and novelty outstanding.
 
 Sun A308734 follow-up: [conditional density-one theorem](../problems/oeis-308734/CONDITIONAL_DENSITY_ONE.md). Surviving extinction requires infinitely many severe drops at exceptional inert double-Wieferich primes. Absence of these primes implies relative-density-one existence on 7 mod8. Explicit unproved hypothesis; no pointwise solution, independent review, full Lean proof or novelty confirmation. Manuscript extended.
+
+Sun follow-up: [three-exponent density extension](../problems/oeis-308734/THREE_EXPONENT_DENSITY.md). Conditional global lower density 5/6 under absence of triple-Wieferich inert primes; density one under absence of double-Wieferich inert primes; explicit bound under summability. No unconditional density-one or pointwise claim; full formalization and novelty unverified.
