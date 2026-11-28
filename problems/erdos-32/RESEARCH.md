@@ -75,7 +75,24 @@ one, and setting `H=1` leaves about `log^2 X/loglog X` shifts, beyond that
 lemma's capacity. This diagnoses the current proof architecture; it is not
 an impossibility result.
 
-## Next bounded pass
+## Bounded exact-coverage literature pass — 2026-11-27
+
+Completed the focused primary-source pass in `EXACT_COVERAGE_PASS.md`.
+Ruzsa's 1998 exact-complement consequence gives only
+`liminf B(x)/log x >= e^gamma` under a missing-set condition that exact
+coverage satisfies; this is subsumed by Radomskii's existing
+`Omega(log x log log x)` result and does not decide the `o(log^2 x)` target.
+Kolountzakis's and Ruzsa's thinner constructions concern almost/density-one
+coverage and retain exceptional integers. No distinct primary-source
+estimate was found that improves the survivor count or bypasses the
+large-shift lemma. This is a bounded search result, not a no-go theorem.
+
+Next: check whether any cited theorem controls prime-divisor coverage for
+shift sets larger than `O(log X)` while retaining the modulus and translation
+range needed by the proof; see the concrete scope in
+`EXACT_COVERAGE_PASS.md`.
+
+## Planned scope for the exact-coverage pass
 
 Check primary sources for a distinct consequence of **exact eventual
 coverage** that improves the surviving-shift count or bypasses the
