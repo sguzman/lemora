@@ -51,3 +51,7 @@ W2-L seven-leaf probe theorem is a substantive scoped result for regularity and 
 ## 2026-11-28 UTC — W2-M review
 
 Live join.txt reread; profile and GitHub Actions page unavailable. W2-M expands the scoped W2-L theorem to arbitrary finite protected skeleton substitution of certified infinite components (code 0a2200d75659e9ec2142cd53d2d3996ae9969fbb). Independent finite checks and explicit strict-domain witness verified; Rust CI and full formalization pending. Add to prioritized Wolfram candidate package for local Codex; no official matching target/lease, checker, note, PR or credit verified. Not a full prize solution.
+
+## 2026-11-28 UTC — W2-N review
+
+Live join.txt retrieved, profile fetch returned DisabledError. W2-N generic regular safety kernel is a scoped extension of W2-A to inert labels, with exact finite example checks; implementation 030645ecde24a0944b73c106ba0a33036128dc9e. Full formalization and novelty pending. No qualifying exact official target/lease/checker, submission or credit verified. Keep in Wolfram handoff; do not submit as full universality result.
