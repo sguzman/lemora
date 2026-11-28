@@ -31,3 +31,7 @@ Read Green Theorem 17 and White transfer explicitly; distinguish known combinato
 ## Translated template lifts
 
 [TRANSLATED_LIFTS.md](TRANSLATED_LIFTS.md): B2 alone forces at most two common labels between any two translated copies in disjoint integer blocks; K<=q+b(b-1) and K²<=q(K+2b(b-1)). No coefficient gain for fixed b over a common Bose–Chowla template with full reserved width; does not cover genuinely different field directions or other encodings. Six Rust tests passed, two more pending. Next alternative algebraic construction screen and consolidation.
+
+## Different affine directions and consolidation
+
+[AFFINE_DIRECTIONS.md](AFFINE_DIRECTIONS.md): distinct normalized affine directions in F_(q³) have disjoint nonidentity ratio sets, hence tagged modular B2 works. Two full q fibers over inner group of order q³-1 cannot satisfy tagged modular B3 by exact local signed packing. Partial fibers and integer carries remain outside this barrier. Eight Rust tests passed, new field regression, three scalar Lean lemmas and manuscript pending. Reassess after verification; no credible global improvement established.

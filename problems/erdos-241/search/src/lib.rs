@@ -297,3 +297,73 @@ mod translated_lift_tests{
         }}
     }
 }
+
+#[cfg(test)]
+mod affine_line_tests {
+    use super::*;
+    fn mul(x:usize,y:usize,p:usize,f:[usize;3])->usize{
+        let mut a=x;let mut b=y;let mut aa=[0;3];let mut bb=[0;3];
+        for i in 0..3{aa[i]=a%p;a/=p;bb[i]=b%p;b/=p;}
+        let mut c=[0usize;5];
+        for i in 0..3{for j in 0..3{c[i+j]=(c[i+j]+aa[i]*bb[j])%p;}}
+        for i in (3..=4).rev(){
+            let x=c[i];
+            for j in 0..3{c[i-3+j]=(c[i-3+j]+p-(x*f[j])%p)%p;}
+        }
+        c[0]+p*c[1]+p*p*c[2]
+    }
+    fn logs(p:usize)->Vec<usize>{
+        let v=p*p*p;
+        let f=(0..v).map(|x|[x%p,x/p%p,x/p/p])
+            .find(|f|(0..p).all(|x|(x*x*x+f[2]*x*x+f[1]*x+f[0])%p!=0)).unwrap();
+        for g in 2..v{
+            let mut log=vec![usize::MAX;v];let mut x=1;
+            for j in 0..v-1{
+                if log[x]!=usize::MAX{break;}
+                log[x]=j;x=mul(x,g,p,f);
+            }
+            if log[1..].iter().all(|&j|j!=usize::MAX){assert_eq!(x,1);return log;}
+        }
+        panic!("primitive element not found");
+    }
+    fn tagged_unique(a:&[(usize,usize)],h:usize,order:usize)->bool{
+        let mut seen=BTreeSet::new();
+        for (i,&x) in a.iter().enumerate(){for (j,&y) in a.iter().enumerate().skip(i){
+            if order==2{
+                if !seen.insert((x.0+y.0,(x.1+y.1)%h)){return false;}
+            }else{
+                for &z in &a[j..]{if !seen.insert((x.0+y.0+z.0,(x.1+y.1+z.1)%h)){return false;}}
+            }
+        }}
+        true
+    }
+    #[test]
+    fn independent_affine_directions_b2_not_b3(){
+        let mut pairs=0;
+        for p in [2usize,3,5,7]{
+            let h=p*p*p-1;let log=logs(p);
+            let mut lines=Vec::new();let mut differences=BTreeSet::new();
+            for ell in 0..=p{
+                let s:Vec<_>=(1..p*p).filter(|&x|{
+                    let a=x%p;let b=x/p;
+                    if ell==p{b==1}else{(a+ell*b)%p==1}
+                }).map(|x|log[x]).collect();
+                assert_eq!(s.len(),p);
+                for &x in &s{for &y in &s{if x!=y{
+                    assert!(differences.insert((x+h-y)%h));
+                }}}
+                lines.push(s);
+            }
+            assert_eq!(differences.len(),(p+1)*p*(p-1));
+            for i in 0..lines.len(){for j in i+1..lines.len(){
+                let a:Vec<_>=lines[i].iter().map(|&x|(0,x))
+                    .chain(lines[j].iter().map(|&x|(1,x))).collect();
+                assert!(tagged_unique(&a,h,2));
+                assert!(!tagged_unique(&a,h,3));
+                assert!(2*p+3*p*p*(p-1)>2*h);
+                pairs+=1;
+            }}
+        }
+        assert_eq!(pairs,52);
+    }
+}

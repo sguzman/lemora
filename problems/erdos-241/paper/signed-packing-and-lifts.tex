@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Signed packing, conditional energy and construction barriers for $B_3$ sets}
+\author{Lemora research notes (AI-assisted draft)}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record elementary refinements and limitations of approaches
+to the Bose--Chowla asymptotic conjecture, Erd\H{o}s problem 241.
+A conditional energy bound penalizes residue imbalance, an exact
+rational density limits a continuous minimax relaxation, and
+signed packing restricts hierarchical and tagged constructions.
+No improved unconditional asymptotic coefficient or solution is claimed.
+\end{abstract}
+\section{Signed packing}
+A $B_3$ set has distinct sums of unordered triples with repetitions.
+It is also $B_2$. For $a,b,c\in A$, $a\le b$ and $c\notin\{a,b\}$,
+the values $a+b-c$ are distinct: equality gives equality of
+three-element multisets, forcing the negative entries equal.
+No such value lies in $A$ by $B_2$. For $k=|A|$, the ordered
+good triples have count $k(k-1)^2$ and multiplicity at most two;
+exceptional triples contribute $(2k-1)\mathbf1_A$.
+The standard counting argument gives $k=O(N^{1/3})$ for
+$A\subset[1,N]$ \cite{green}.
+
+Let $f$ be the uniform probability mixture of width-$h$ boxes
+centered at the elements (using a common left endpoint convention),
+where $h$ is an integer. The convolution of two such boxes
+and a reflected box has maximum at most $1/h$ and integer
+translates summing to one. Thus
+\[
+ \|f*f*\widetilde f\|_\infty\le 2/k^3+(2k-1)/(k^2h).
+\]
+Integrate against $f$ and use the unit-interval energy minimum
+$M$ on support length at most $N+h$:
+$Mk^3\le(N+h)(2+k(2k-1)/h)$.
+Taking $h=\lceil N^{5/6}\rceil$ recovers the existing Green/White
+bound $(2/M)^{1/3}$ \cite{white}. No numerical record is claimed.
+Rechnitzer's recent precision result \cite{rec} leaves little
+room for further improvement of this coefficient via $M$ alone.
+
+\section{Residue energy}
+For a sequence with $k/N^{1/3}\to c>0$, pass to a subsequence
+with scaled empirical residue submeasures $\mu_i$ converging
+weakly, $i\in\mathbb Z/r$, for fixed $r$. The good signed
+centers in residue $j$ are on a mesh of spacing $r/N$ and
+exceptional mass tends to zero. Nonnegative continuous tests give
+\[
+ \sum_{i+l-t=j}\mu_i*\mu_l*\widetilde\mu_t\le
+ \frac{2}{rc^3}\,dx.
+\]
+Smooth each $\mu_i$ by a probability box of width $\epsilon$,
+giving $f_i$ of mass $p_i$. Integrating the smoothed bound
+against $f_j$ and summing gives product-group energy at most
+$2/(rc^3)$. Parseval on the finite cyclic group writes $r$
+times this energy as $\sum_{\ell}\|F_\ell*F_\ell\|_2^2$,
+where $F_\ell=\sum_i e^{2\pi i\ell i/r} f_i$.
+For $\ell=0$ this is at least $M/(1+\epsilon)$.
+For other characters, Cauchy--Schwarz on the support of length
+$2+2\epsilon$ gives at least
+$|\widehat p_\ell|^4/(2+2\epsilon)$.
+Letting $\epsilon\to0$ proves
+\[
+ 2/c^3\ge M+\tfrac12\sum_{\ell=1}^{r-1}|\widehat p_\ell|^4.
+\]
+Equality at the true Green ceiling forces equidistribution for
+every fixed modulus. Uniform residues make the penalty vanish.
+
+\section{Continuous relaxation}
+Let $P$ be the infimum of the signed-triple density cap over
+probability measures on $[0,1]$. The weak-limit packing argument
+gives $c^3P\le2$, and box smoothing gives $M\le P$.
+An explicit rational competitor (weights in
+\texttt{POINTWISE\_RELAXATION.md} and the Rust test) uses 64 bins
+with positive integer weights $w_i$ summing to $W=10858$.
+If $C=w*w*\operatorname{rev}(w)$, the convolution, translated
+by one unit, on bin $j$ at relative coordinate $u\in[0,1]$ is
+\[
+ \frac{64}{2W^3}
+ [C_j u^2+C_{j-1}(1+2u-2u^2)+C_{j-2}(1-u)^2].
+\]
+The certificate compares every endpoint and interior maximum
+to $581/1000$ by integer cross-multiplication, 400 checks.
+Hence $P<0.581$ and this relaxation alone cannot produce an
+upper coefficient below $(2/0.581)^{1/3}>1.5099$.
+This competitor is not a discrete $B_3$ construction.
+Compactness of probability measures and weak convolution
+continuity give a minimizer of $P$. Fourier energy is weakly
+lower semicontinuous and strictly convex on finite-energy
+measures; smoothing shows its infimum is $M$.
+Thus $P=M$ exactly when the unique energy minimizer satisfies
+the global signed-triple cap $M\,dx$. No strict gap is proved.
+
+\section{Block packing}
+Partition $A\subset[1,M_0H]$ into integer blocks of width $H$,
+with sizes $k_i$, total $K$, $b$ occupied blocks and
+$T=\sum_j k_j(k_j-1)$.
+Fix $i$ and count good signed triples with $x$ in block $i$
+and $y,z$ in a common block $j$. For $j\ne i$ there are
+$k_i k_j(k_j-1)$ choices; for $j=i$, canonical positive ordering
+gives $k_i^2(k_i-1)/2$. All outputs plus the $k_i$ actual
+elements lie in an interval of $3H-2$ integers, so
+\[
+ k_i+k_iT-k_i^2(k_i-1)/2\le3H-2.
+\]
+Taking a largest block and using $T\ge K^2/b-K$ gives
+$K^3\le6(1+\eta)b^2H/\eta$ when $K/b\ge1+\eta$.
+If the occupied indices are themselves $B_3$, then $b^3=O(M_0)$;
+for $b\to\infty$ this construction has $K/(M_0H)^{1/3}\to0$.
+The result allows distinct inner sets.
+
+\section{Algebraic lifts}
+Consider a common modular template of $q$ labels in $\mathbb Z/H$,
+translated and restricted differently in $b$ disjoint integer
+blocks. Three labels shared by two blocks yield two equal
+integer cross-block differences: all such differences are
+congruent modulo $H$ in a range of diameter $2H-2$.
+This contradicts $B_2$. Counting label occurrences gives
+$K\le q+b(b-1)$ and $K^2\le q(K+2b(b-1))$.
+For $H=q^3-1$, fixed $b$, this cannot improve the classical
+coefficient when measured by reserved block width.
+
+Different affine directions in $F_{q^3}$ evade the pair
+obstruction. In a two-dimensional $F_q$-subspace $W$,
+a scalar $r\notin F_q$ cannot preserve $W$ (its minimal
+polynomial has degree three), so $W\cap rW$ is one-dimensional.
+Normalized lines $\ell(w)=1$ and $\lambda(w)=1$ for independent
+linear forms have disjoint nontrivial ordered ratio sets:
+equal ratios $x/y=u/v=r$ force $u=sx,v=sy$, $s\in F_q^*$,
+then $\ell(x)=\ell(y)=1$ and $\lambda(x)=\lambda(y)=1/s$
+force $x=y$. The same argument gives unique ratios within a
+line. Thus two different full lines with distinct outer tags
+are $B_2$ in the product of integer tags and the inner cyclic group.
+
+But for a $B_3$ set in any product of a tag group with an inner
+group of order $H$, the block packing argument now gives
+$k_i+k_iT-k_i^2(k_i-1)/2\le H$, since outputs all have tag $i$.
+Two full $q$-element fibers with $H=q^3-1$ violate it:
+$q+3q^2(q-1)/2>q^3-1$ for $q\ge2$.
+This does not exclude partial fibers or integer lifts that
+distinguish modular collisions by carries.
+
+\section{Status}
+These are supporting inequalities and restricted barriers.
+The conjecture, novelty assessment, independent review and
+full theorem-level Lean verification remain open.
+\begin{thebibliography}{9}
+\bibitem{green} B. Green, The number of squares and $B_h[g]$ sets,
+Acta Arith. 100 (2001), 365--390.
+\bibitem{white} E. P. White, An optimal $L^2$ autoconvolution
+inequality, Canad. Math. Bull. 67 (2024), 108--121.
+\bibitem{rec} A. Rechnitzer, The first 128 digits of an
+autoconvolution inequality, arXiv:2602.07292 (2026).
+\end{thebibliography}
+\end{document}

@@ -24,3 +24,5 @@ Multiplying all field elements theta+x in a fiber by a fixed nonzero field scala
 
 ## Verification
 Block packing CI 46100075087 passed 6/6 tests. New exact finite test exhausts H=2..5, all pairs of label subsets and all translations of the full residue template, compares B2 via pair sums, and checks necessary overlap and union bounds whenever B2 holds. Further test uses an actual small modular B3 set and full translated copies. Pending CI. Next assess alternative algebraic construction and consolidate the research pass, unless a concrete credible new mechanism emerges. No claim of novelty or improved universal upper bound.
+
+CI 46100207823 passed all eight tests. See AFFINE_DIRECTIONS.md for the different-direction tagged modular B2 success and B3 obstruction.

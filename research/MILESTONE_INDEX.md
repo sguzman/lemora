@@ -41,3 +41,7 @@ Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three
 #552 closure: Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed. [Revisit conditions](../problems/erdos-552/CLOSURE.md).
 
 #552 final verification: Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). Parked.
+
+## Campaign 2 — #241
+
+- [Signed packing and lifts manuscript](../problems/erdos-241/paper/signed-packing-and-lifts.tex): conditional residue energy, rational continuous-relaxation barrier, hierarchical and algebraic lift obstructions. No unconditional coefficient improvement. Rust, Lean arithmetic and manuscript CI pending.
