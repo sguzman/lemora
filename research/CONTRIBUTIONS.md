@@ -143,3 +143,7 @@ Observation characterization full Lean draft, Foundation.lean commits faaabe625b
 ## 2026-11-28 UTC — W2-AJ internal CI verification
 
 Internal Lemora draft PR #1 https://github.com/sguzman/lemora/pull/1 (branch verify/wolfram-observation, head a104f3561bc5d6d990cdc937572d929fac7aeb26) adds PR trigger for existing Nix-first verification workflow. Run 46163604374 in progress, Rust job 141036148740 and Lean job 141036148380. Static audit 60 declarations/60 axiom audit entries, not kernel proof. Web agent now owns retrieval of these CI results; local Codex fallback remains available but avoid duplicate verification work. No external submission/lease/official checker/credit evidence. Next inspect jobs/logs, repair failures, review exact upstream eligibility only after verified results.
+
+## 2026-11-28 UTC — W2-AK first verification results
+
+Internal PR run 46163604374: Rust job 141036148740 passed 102 tests, zero failures, one deliberately ignored exhaustive test. Lean job 141036148380 failed one induction hypothesis application; 60 axiom outputs, 57 without sorryAx, three affected downstream. Head factorization and observation_parallel_closed reported axiom-free. Exact fix bb82696d31c13c4364b13bb9d9f7f062cf584180 on verification branch; rerun pending. Web agent owns CI retrieval, no upstream submission or credit confirmed.
