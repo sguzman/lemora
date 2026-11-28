@@ -128,3 +128,27 @@ The wrapper guard was exercised with the already existing fork branch
 refusal before invoking the official submission path; no lease, check or PR
 action occurred. The shared Formal Conjectures path and pin were printed and
 matched during this check.
+
+## Delivery reconciliation — 2026-11-28 19:23 UTC
+
+Live `join.txt` and the current official `tools/oma.sh` were re-read. The
+catalog maps the target to `Erdos1052.erdos_1052`, exactly
+`{n | IsUnitaryPerfect n}.Finite`. The live brief identifies open steps
+`R2.H1`, `R2.H2`, and `R1.H2`; the desk board is disabled. The pending API
+returned `submissions: []` at `2026-11-28T19:23:18.577Z`, and the public
+author-filtered PR query for `sguzman` returned `[]`. GitHub CLI authentication
+still identifies `sguzman`. The public profile says no proof checked and not
+ranked; credited points are not displayed. Confirmed submitted, merged, and
+credited contributions remain 0; pending submissions are 0; no PR CI verdicts
+or merge statuses exist to report.
+
+| Problem ID | Contribution type | Verification evidence | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
+|---|---|---|---|---|---|---:|---|
+| `Erdos1052.erdos_1052` | Conditional structural lemmas; not an exact proof or accepted reduction | `nix develop -c lemora lean problems/erdos-1052/Reductions.lean`; new profile/root-support/squarefree declarations have only `propext`, `Classical.choice`, `Quot.sound`; actual complete component partition remains an assumption | `158014a` for prior checkpoint; current root-support checkpoint pending commit | None | Not submitted; no lease or official team note | 0 | Do not dispatch as-is: it proves neither the exact finite-set target nor any current open R1/R2 hypothesis. Continue deriving the actual partition and compose with the open step only if a genuine implication is proved. |
+
+The current #1052 brief reports two active agents, while the board is disabled;
+the latest visible plan by `@Dolcruz` studies exact root-prime products and
+terminal chains. This Lemora result overlaps the root-support topic but does
+not match the reported R2/R1 targets. No lease was acquired and no note or PR
+was posted, avoiding an unsupported or duplicate delivery. The locally claimed
+commit for the new root-support lemmas will be recorded after it is pushed.

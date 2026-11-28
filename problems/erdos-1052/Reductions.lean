@@ -717,10 +717,9 @@ theorem unitary_product_identity_valuation_balance {α : Type*}
   exact hval
 
 /-- In the odd-exponent case, if the components are exactly `2`, `3`, `5`
-and an exponent-one residual set, global 3-adic balance forces every
-residual prime base to be 1 modulo 3. The root `2^a+1` and the 5-successor
-already consume the full two units of 3-adic supply. -/
-theorem odd_basin_one_mod_three_of_component_partition
+and an exponent-one residual set, global 3-adic balance shows that the root
+has valuation one and every residual prime base is 1 modulo 3. -/
+theorem odd_basin_three_adic_profile_of_component_partition
     (s basin : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
     (haOdd : a % 2 = 1)
     (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
@@ -732,7 +731,7 @@ theorem odd_basin_one_mod_three_of_component_partition
     (hbasinExp : ∀ p ∈ basin, e p = 1)
     (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
       2 * (∏ p ∈ s, p ^ e p)) :
-    ∀ p ∈ basin, p % 3 = 1 := by
+    padicValNat 3 (2^a+1) = 1 ∧ ∀ p ∈ basin, p % 3 = 1 := by
   haveI : Fact (3 : ℕ).Prime := ⟨by norm_num⟩
   have h2notB : 2 ∉ basin := by
     intro hp
@@ -854,6 +853,8 @@ theorem odd_basin_one_mod_three_of_component_partition
     omega
   have hbasinSum : (∑ p ∈ basin, padicValNat 3 (p+1)) = 0 := by
     omega
+  have hrootVal : padicValNat 3 (2^a+1) = 1 := by omega
+  refine ⟨hrootVal, ?_⟩
   intro p hp
   have hvalZero : padicValNat 3 (p+1) = 0 := by
     have hsingle := Finset.single_le_sum
@@ -880,6 +881,24 @@ theorem odd_basin_one_mod_three_of_component_partition
   · exact hp1
   · have hsMod : (p+1) % 3 = 0 := by rw [Nat.add_mod, hp2]
     exact False.elim (hnotDvdSucc (Nat.dvd_of_mod_eq_zero hsMod))
+
+/-- The residual bases are 1 modulo 3 in the odd-exponent partition case. -/
+theorem odd_basin_one_mod_three_of_component_partition
+    (s basin : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
+    (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2 : e 2 = a) (h3 : e 3 = 2) (h5 : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    ∀ p ∈ basin, p % 3 = 1 :=
+  (odd_basin_three_adic_profile_of_component_partition s basin e a haOdd
+    h2mem h3mem h5mem hpartition hbasinSubset hdisjoint hprime h2 h3 h5
+    hbasinExp hidentity).2
 
 theorem squarefree_component_power_valuation_sum
     (s : Finset ℕ) (p : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
@@ -1190,6 +1209,161 @@ theorem odd_basin_children_stay_in_residual_partition
       h5mem hprime (by rw [h5]) (by norm_num) hidentity
       (hbasinSubset hp) h3mem (hdisjoint p hp).2.1 h5DivParent h5DivThree)
   · exact hrBasin
+
+/-- Under the complete two-exception partition, every prime divisor of the
+odd root quotient `(2^a+1)/3` belongs to the residual basin. The exact
+3-adic valuation excludes another factor of 3, while the global
+incoming-unit budget excludes 5 because 5 already has parent 3. -/
+theorem odd_root_quotient_prime_factors_in_residual_basin
+    (s basin : Finset ℕ) (e : ℕ → ℕ) (a q : ℕ)
+    (hquotient : 3*q = 2^a+1)
+    (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ r ∈ s, r = 2 ∨ r = 3 ∨ r = 5 ∨ r ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2) (h5exp : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r)) :
+    q.primeFactors ⊆ basin := by
+  have hrootVal := (odd_basin_three_adic_profile_of_component_partition
+    s basin e a haOdd h2mem h3mem h5mem hpartition hbasinSubset hdisjoint
+    hprime h2exp h3exp h5exp hbasinExp hidentity).1
+  intro r hr
+  have hqNe : q ≠ 0 := by
+    have hpowPos : 0 < 2^a := Nat.pow_pos (by norm_num)
+    omega
+  have hrPrime : Nat.Prime r := Nat.prime_of_mem_primeFactors hr
+  have hrDvdQ : r ∣ q :=
+    (Nat.mem_primeFactors_of_ne_zero hqNe).mp hr |>.2
+  have hqDvdRoot : q ∣ 2^a+1 := by
+    refine ⟨3, ?_⟩
+    simpa [Nat.mul_comm] using hquotient.symm
+  have hrDvdRoot : r ∣ 2^a+1 := dvd_trans hrDvdQ hqDvdRoot
+  have hrNeTwo : r ≠ 2 := by
+    intro hrEq
+    subst r
+    have haPos : 0 < a := by
+      by_contra h
+      have haZero : a = 0 := by omega
+      subst a
+      norm_num at hquotient
+      omega
+    have hrootOdd : (2^a+1) % 2 = 1 := by
+      norm_num [Nat.add_mod, Nat.pow_mod, haPos.ne']
+    have hzero := Nat.mod_eq_zero_of_dvd hrDvdRoot
+    omega
+  have hrDvdSuccessorProduct : r ∣ ∏ t ∈ s, (t ^ e t + 1) := by
+    have hterm : r ∣ 2 ^ e 2 + 1 := by simpa [h2exp] using hrDvdRoot
+    exact dvd_trans hterm (Finset.dvd_prod_of_mem _ h2mem)
+  have hrDvdIdentityRhs : r ∣ 2 * (∏ t ∈ s, t ^ e t) := by
+    rw [← hidentity]
+    exact hrDvdSuccessorProduct
+  have hrDvdComponentProduct : r ∣ ∏ t ∈ s, t ^ e t := by
+    rcases (Nat.Prime.dvd_mul hrPrime).mp hrDvdIdentityRhs with htwo | hprod
+    · have hrLeTwo := Nat.le_of_dvd (by norm_num : 0 < 2) htwo
+      have hrGeTwo := hrPrime.two_le
+      have hrEqTwo : r = 2 := by omega
+      exact False.elim (hrNeTwo hrEqTwo)
+    · exact hprod
+  obtain ⟨t, ht, hrDvdPow⟩ :=
+    (hrPrime.prime.dvd_finsetProd_iff (fun t => t ^ e t)).mp hrDvdComponentProduct
+  have hrEqT : r = t :=
+    Nat.prime_eq_prime_of_dvd_pow hrPrime (hprime t ht) hrDvdPow
+  have htClass := hpartition t ht
+  rcases htClass with ht2 | ht3 | ht5 | htBasin
+  · have hrEqTwo : r = 2 := hrEqT.trans ht2
+    exact False.elim (hrNeTwo hrEqTwo)
+  · have hrEqThree : r = 3 := hrEqT.trans ht3
+    have hthreeDvdQ : 3 ∣ q := by
+      simpa [hrEqThree] using hrDvdQ
+    have hthreeSquareRoot : 3^2 ∣ 2^a+1 := by
+      obtain ⟨k, hk⟩ := hthreeDvdQ
+      refine ⟨k, ?_⟩
+      calc
+        2^a+1 = 3 * q := hquotient.symm
+        _ = 3 * (3 * k) := by rw [hk]
+        _ = 3^2 * k := by ring
+    have hrootNe : 2^a+1 ≠ 0 := by
+      have hpowPos : 0 < 2^a := Nat.pow_pos (by norm_num)
+      omega
+    have hvalLe := (padicValNat_dvd_iff_le (p := 3) hrootNe).1 hthreeSquareRoot
+    have hvalTwo : 2 ≤ padicValNat 3 (2^a+1) := by
+      simpa using hvalLe
+    omega
+  · have hrEqFive : r = 5 := hrEqT.trans ht5
+    have h5exp' : e 5 = 1 := h5exp
+    have h5DvdRoot : 5 ∣ 2^a+1 := by
+      rw [← hrEqFive]
+      exact hrDvdRoot
+    haveI : Fact (5 : ℕ).Prime := ⟨by norm_num⟩
+    exact False.elim (squarefree_component_has_unique_incoming_parent s 5 2 3 e
+      h5mem hprime h5exp' (by norm_num) hidentity h2mem h3mem (by norm_num)
+      (by simpa [h2exp] using h5DvdRoot) (by rw [h3exp]; norm_num))
+  · simpa [hrEqT] using htBasin
+
+/-- The same complete partition makes the odd root quotient squarefree:
+each root prime is an exponent-one component and can receive only one
+incoming valuation unit. -/
+theorem odd_root_quotient_squarefree_of_component_partition
+    (s basin : Finset ℕ) (e : ℕ → ℕ) (a q : ℕ)
+    (hquotient : 3*q = 2^a+1)
+    (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ r ∈ s, r = 2 ∨ r = 3 ∨ r = 5 ∨ r ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2) (h5exp : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r)) :
+    Squarefree q := by
+  have hqNe : q ≠ 0 := by
+    have hpowPos : 0 < 2^a := Nat.pow_pos (by norm_num)
+    omega
+  have hrootSupport := odd_root_quotient_prime_factors_in_residual_basin
+    s basin e a q hquotient haOdd h2mem h3mem h5mem hpartition
+    hbasinSubset hdisjoint hprime h2exp h3exp h5exp hbasinExp hidentity
+  apply (Nat.squarefree_iff_prime_squarefree (n := q)).2
+  intro r hrPrime hrSquare
+  have hrDvdSelfSquare : r ∣ r^2 := by
+    refine ⟨r, ?_⟩
+    simp [pow_two]
+  have hrSquarePow : r^2 ∣ q := by simpa [pow_two] using hrSquare
+  have hrDvdQ : r ∣ q := dvd_trans hrDvdSelfSquare hrSquarePow
+  have hrMemQ : r ∈ q.primeFactors :=
+    (Nat.mem_primeFactors_of_ne_zero hqNe).mpr ⟨hrPrime, hrDvdQ⟩
+  have hrBasin : r ∈ basin := hrootSupport hrMemQ
+  have hrMemS : r ∈ s := hbasinSubset hrBasin
+  have hrNeTwo := (hdisjoint r hrBasin).1
+  have hrNeThree := (hdisjoint r hrBasin).2.1
+  haveI : Fact r.Prime := ⟨hrPrime⟩
+  have hrRootDvd : r ∣ 2^a+1 := by
+    have hqDvdRoot : q ∣ 2^a+1 := by
+      refine ⟨3, ?_⟩
+      simpa [Nat.mul_comm] using hquotient.symm
+    exact dvd_trans hrDvdQ hqDvdRoot
+  have hrIncoming := squarefree_component_parent_factor_valuation_eq_one
+    s r 2 e hrMemS hprime (hbasinExp r hrBasin) hrNeTwo hidentity h2mem
+    (by simpa [h2exp] using hrRootDvd)
+  have hrNotDvdThree : ¬ r ∣ 3 := by
+    intro hdvd
+    have hrLeThree := Nat.le_of_dvd (by norm_num : 0 < 3) hdvd
+    have hrGeTwo := hrPrime.two_le
+    omega
+  have hrValThree : padicValNat r 3 = 0 :=
+    padicValNat.eq_zero_of_not_dvd hrNotDvdThree
+  have hvalQuotient := congrArg (padicValNat r) hquotient
+  rw [padicValNat.mul (by norm_num : 3 ≠ 0) hqNe, hrValThree] at hvalQuotient
+  have hrRootValOne : padicValNat r (2^a+1) = 1 := by
+    simpa [h2exp] using hrIncoming
+  rw [hrRootValOne] at hvalQuotient
+  have hrValQ : padicValNat r q = 1 := by omega
+  have hvalSquare := (padicValNat_dvd_iff_le (p := r) hqNe).1 hrSquarePow
+  omega
 
 /-- The previous support classification plus the incoming valuation budget
 proves squarefreeness of the odd cofactor in the relaxed 2/3-exception
@@ -1536,6 +1710,9 @@ theorem odd_basin_card_bound_of_two_exception_profile
 #print axioms odd_basin_card_bound_of_child_profile
 #print axioms compressed_basin_identity_implies_v2_sum
 #print axioms odd_basin_v2_sum_of_component_partition
+#print axioms odd_basin_three_adic_profile_of_component_partition
 #print axioms odd_basin_one_mod_three_of_component_partition
 #print axioms odd_basin_children_stay_in_residual_partition
+#print axioms odd_root_quotient_prime_factors_in_residual_basin
+#print axioms odd_root_quotient_squarefree_of_component_partition
 end Lemora.Erdos1052
