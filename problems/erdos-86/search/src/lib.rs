@@ -291,6 +291,48 @@ mod tests {
             // micro density m/32, hence weighted=6m.
             assert_eq!(weighted,6*m as i64);
             if free {assert!(3*m as i64<=8*(w[0]+w[1])+4*w[1]);}
+            if free {
+                // Equal block sizes; high if palette > 1/2, low if < 1/2.
+                let hi=assigned.iter().filter(|&&a|a.count_ones()>2).count() as i64;
+                let lo=assigned.iter().filter(|&&a|a.count_ones()<2).count() as i64;
+                // h=hi/4, l=lo/4, eta=1/2.
+                assert!(hi*hi<=2*hi+8*lo);
+            }
+        }
+    }
+
+    #[test]
+    fn regular_union_vertex_dependent_controls(){
+        let c=Cube::new(4);
+        let tile=Cube::new(2);
+        // A perfect matching in each block, the direction-zero edges.
+        let matching=tile.edges.iter().copied().filter(|&(x,y)|x^y==1).collect::<Vec<_>>();
+        assert_eq!(matching.len(),2);
+        let allowed=c.edges.iter().enumerate().filter(|(_, &(x,y))|x^y==1||x^y==4)
+            .map(|(i,_)|i).collect::<Vec<_>>();
+        assert_eq!(allowed.len(),16);
+        for mask in 0..1usize<<allowed.len(){
+            let mut selected=vec![false;c.edges.len()];
+            for (j,&e) in allowed.iter().enumerate(){selected[e]=mask&(1<<j)!=0;}
+            let mut sum=0usize;
+            let mut all_free=true;
+            for &(a,b) in &matching {for &(x,y) in &matching {
+                let p=a|(x<<2);
+                let q=b|(x<<2);
+                let r=a|(y<<2);
+                let s=b|(y<<2);
+                let edges=[c.index[p][0],c.index[p][2],c.index[q][2],c.index[r][0]];
+                assert_eq!(c.edges[edges[3]],(r,s));
+                let m=edges.iter().filter(|&&e|selected[e]).count();
+                sum+=m;
+                all_free &= m!=4;
+            }}
+            assert_eq!(sum,mask.count_ones() as usize);
+            assert_eq!(all_free,c.counts(&selected)[4]==0);
+            if all_free {
+                // w1=w2=1, n=4; exact weighted upper bound 5/12.
+                assert!(12*sum<=5*c.edges.len());
+            }
         }
     }
 }

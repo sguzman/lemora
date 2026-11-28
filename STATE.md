@@ -127,3 +127,7 @@ Rust verifier run 46093288617 job 140818904092 passed six tests. Derived informa
 ## #86 arbitrary-palette checkpoint — 2026-11-28 UTC
 
 Prior two-palette verifier run 46093366163 job 140819159134 passed seven tests. ARBITRARY_PALETTES.md proves informal random internal-edge restriction to C4-free macro graph and weighted cube bound rho<=(2 sum d_i u_i+max d_i u_i)/(3n). Union density <=3/4 suffices asymptotically for small blocks; Baber bound yields stronger sufficient threshold. Extends two-palette theorem to empty palettes when all blocks have size >=2. Dense unions with more palettes and detailed dependencies remain open. Added 81 assignment exact sampling controls; CI pending. Next verify and investigate dense palette intersection regime, then review. No general solution or novelty claim.
+
+## #86 regular-union checkpoint — 2026-11-28 UTC
+
+REGULAR_UNIONS.md extends random internal-edge restrictions to arbitrary vertex-dependent square-free subgraphs whose block unions are regular (or regular supersets). Same weighted density bound; nonregular sampling bias and dense unions remain outside. Also derives robust high/low palette balance h^2<=eta*h+2*l for parity lifts. Added exhaustive 65536 arbitrary micro masks and high/low checks; CI pending. Next verify, consolidate manuscript and assess campaign disposition; no credible general proof or disproof currently. No novelty or full solution claim.
