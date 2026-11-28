@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BO: T14 analytically permanently protected. Let B=SS,V=S B,X=S V V; T14=S(S V)(S V)V H -> X X H. Mutually recursive pure grammar R ::= X | V R | A, A ::= R R | S S R A | S A A. Structural induction proves all R/A head arity>=2, A head closed and either arity>=3 or S A A. E ::= A H | E E has arity>=3 and is head closed; all its spine args pure/H/E, hence O=pure union H union E observation closed. Exact proof in FRONTIER13.md commit f9a832e3e07bfd424cadd6014dbb9dae56060599, remote verified; not yet Lean/computational grammar audit. Residual 13 origins, nine representative obligations. Next materialize grammar and exact observation audit, investigate generalized D recurrence T1–13. Do not infer exclusion from Pre*(C). PR #9 jobs [{"id":141074168881,"name":"verifier","status":"completed","conclusion":"success"},{"id":141074169108,"name":"lean","status":"in_progress","conclusion":null}]. Official target/lease/checker/submission/credit unresolved, novelty unverified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BN: normalized pure L/P factors of T1–12 (FRONTIER13.md), yielding common descendants for T1/T7, T4/T6, T8/T9, T11/T12. Confluence and persistent unsafety make protection equivalent across each pair, reducing 14 unresolved origins to 10 representative obligations (8 F3-like, T13,T14); no residual yet resolved. Exact head macros: L0=S(SS)S applied to D=S P(S H) reaches S(S D)(D(S D)) in two; T10 seed z=(SS)D, T11/12 seed z=(S(SS))D, same wrapper shape S z(D z). Six distinct opaque-variable P Z terminal forms derived; notes 147e1cb828aaf7205ca25b74bd248b3835cde620 verified remote. Several require Z in function position, old F3 V grammar insufficient, new closure needed. T13 seed S(S D)S with suffix; T14 active pure head prefix with trailing H. Next build generalized safe argument grammar for representative forms, checking observation closure; investigate actual exposure if closure fails. PR #9 fresh run 46175839098 jobs [{"id":141074168881,"name":"verifier","status":"completed","conclusion":"success"},{"id":141074169108,"name":"lean","status":"in_progress","conclusion":null}]. Official target/lease/checker/submission/credit unresolved, no prize or novelty claim. Prior state historical.
 
 ---
