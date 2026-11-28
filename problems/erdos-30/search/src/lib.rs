@@ -84,3 +84,42 @@ mod tests{
         assert_eq!(arc_counts(&[0,2],4,1),vec![1,0,1,0]);
     }
 }
+
+#[cfg(test)]
+mod smoothing_tests {
+    use std::collections::BTreeSet;
+    #[test]
+    fn exact_weighted_defect(){
+        let n=10usize;
+        for mask in 1..(1usize<<n){
+            let a:Vec<usize>=(0..n).filter(|&i|mask>>i&1!=0).collect();
+            let mut diffs=BTreeSet::new();let mut good=true;
+            for (i,&x) in a.iter().enumerate(){
+                for &y in &a[..i]{if !diffs.insert(x-y){good=false;}}
+            }
+            if !good{continue;}
+            for w in [&[1i128][..],&[1,1,1,1],&[3,0,2,1,4]]{
+                let h=w.len();let l=(n+h-1) as i128;let k=a.len() as i128;
+                let mass=w.iter().sum::<i128>();let q=w.iter().map(|x|x*x).sum::<i128>();
+                let mut f=vec![0i128;l as usize];
+                for &x in &a{for (j,&z) in w.iter().enumerate(){f[x+j]+=z;}}
+                let energy=f.iter().map(|x|x*x).sum::<i128>();
+                let missing=2*(1..h).filter(|d|!diffs.contains(d)).map(|d|(0..h-d).map(|j|w[j]*w[j+d]).sum::<i128>()).sum::<i128>();
+                assert_eq!(energy+missing,mass*mass+(k-1)*q);
+                assert_eq!(f.iter().sum::<i128>(),k*mass);
+                let v=f.iter().map(|&x|(l*x-k*mass).pow(2)).sum::<i128>();
+                assert_eq!(l*k*k*mass*mass+v+l*l*missing,l*l*(mass*mass+(k-1)*q));
+                assert!(mass*mass<=h as i128*q);
+            }
+        }
+    }
+    #[test]
+    fn uniform_relaxation_exact_square(){
+        for n in 2..=30i128{for k in 2..=15i128{for h in 1..=20i128{
+            let b=(n-1)*(k-1);
+            let x=h*h+b;
+            assert!(x*x>=4*h*h*b);
+            assert_eq!(h*(n+h-1)*(1*k-1+h),h*(h*(n+k-2)+h*h+b));
+        }}}
+    }
+}

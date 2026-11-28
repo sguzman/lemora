@@ -22,3 +22,7 @@ Next: audit upper smoothing limitations and lower construction hypotheses, devel
 ## Deterministic arc containment
 
 [SINGER_ARCS.md](SINGER_ARCS.md): uniform deficit cube bound and restricted large-gap trimming barrier. Exact finite-field/arc tests and scalar Lean pending. Next upper smoothing and alternative mechanisms.
+
+## Scalar smoothing defects
+
+[SMOOTHING.md](SMOOTHING.md): exact weighted convolution identity and barrier for discarding both defects across every nonnegative scalar kernel. Modern boundary/vector methods not excluded. Two finite tests pending. Next stronger defect or cyclic lift mechanism.

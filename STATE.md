@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer arc deficit cube bound; CI 46101908976 still running at inspection. Derived exact scalar convolution defect identity and showed all defect-discarding nonnegative scalar kernels cannot improve exponent 1/4 or leading correction coefficient 1. See problems/erdos-30/SMOOTHING.md. Modern vector-valued barrier claims tracked but not proof-audited. Two Rust controls added, new CI pending. Next verify; seek new defect or cyclic lift estimate; consolidate/park if no credible asymptotic mechanism. No unrestricted improvement, novelty or prize solution. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Derived deterministic Singer omitted-arc deficit delta³<=27R/4 via nested-arc variance; if gap g=k-sqrt(N)>>sqrt(k), no cut/unit multiplier of that order attains sqrt(N)-o(g). Restricted barrier only. See problems/erdos-30/SINGER_ARCS.md. New exact Rust field and arc diagnostics, 3 scalar Lean lemmas and CI pending. Next verify, audit upper smoothing/exponent barriers and alternatives beyond perfect difference trimming. No novelty or prize solution; prior state historical.
 
 ---

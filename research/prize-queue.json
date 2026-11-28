@@ -188,13 +188,13 @@
       },
       "source": "https://www.erdosproblems.com/30",
       "formal_target": "FormalConjectures/ErdosProblems/30.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned target h(N)=sqrt(N)+O_epsilon(N^epsilon) for every epsilon>0; both lower and upper error matter. Pinned record upper sqrt(N)+0.98183N^(1/4)+O(1). Recheck newer results. October 26 COT26 arXiv:2610.36207: explicit 0.945, asymptotic 0.94304; November certificate 0.9428095 and claimed smoothing barrier 2sqrt(2)/3 tracked at Tao constants 5a, not proof-audited. Lower construction prime-gap loss O(N^0.2625) via BHP. Exact Singer cyclic arc moments provide initial construction diagnostic; no exponent improvement. Exact containment plus cyclic variance yields uniform omitted-arc deficit delta³<=27R/4; trimming a larger Singer set with gap g>>sqrt(k) cannot attain sqrt(N)-o(g). Restricted construction barrier; no unrestricted improvement. Rust and scalar Lean pending.",
+      "frontier": "Pinned target h(N)=sqrt(N)+O_epsilon(N^epsilon) for every epsilon>0; both lower and upper error matter. Pinned record upper sqrt(N)+0.98183N^(1/4)+O(1). Recheck newer results. October 26 COT26 arXiv:2610.36207: explicit 0.945, asymptotic 0.94304; November certificate 0.9428095 and claimed smoothing barrier 2sqrt(2)/3 tracked at Tao constants 5a, not proof-audited. Lower construction prime-gap loss O(N^0.2625) via BHP. Exact Singer cyclic arc moments provide initial construction diagnostic; no exponent improvement. Exact containment plus cyclic variance yields uniform omitted-arc deficit delta³<=27R/4; trimming a larger Singer set with gap g>>sqrt(k) cannot attain sqrt(N)-o(g). Restricted construction barrier; no unrestricted improvement. Rust and scalar Lean pending. Exact nonnegative scalar smoothing identity separates missing-difference and occupancy variance defects. Discarding both, uniform kernel dominates all others of given support width; all widths allow fictitious cardinality sqrt(N)+c N^(1/4), fixed c<1. Restricted relaxation barrier only. Additional tests pending.",
       "references": [
         "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB30%C2%BB/"
       ],
       "first_pass": "Audit upper and lower directions separately, modern diameter inequalities, and possible structured families. Avoid spending effort solely on the N^(1/4) constant unless there is a route to exponent progress.",
       "priority_score": 15,
-      "phase": "singer-containment-verification",
+      "phase": "scalar-smoothing-defects",
       "evidence": "problems/erdos-30/RESEARCH.md"
     }
   ],
