@@ -10,13 +10,19 @@ if a unitary perfect number is not divisible by 3, then its exponent of 2 is
 at least 144, it has at least 144 distinct odd prime divisors, and it exceeds
 `10^440`. A search snippet from *Handbook of Number Theory II* instead
 attributes to H. A. M. Frei the strict inequalities `m > 144`, `r > 144`,
-and `N > 10^440`. The attribution and exact endpoint should be resolved from
-the cited primary source before formalizing or relying on the stronger
-version. The sources located so far are secondary:
+and `N > 10^440`. The handbook bibliography identifies the primary paper as
+H. A. M. Frei, *Über unitär perfekte Zahlen*, *Elemente der Mathematik* 33
+(1978), 95–96. Another secondary bibliography spells the surname “Frey.”
+The journal's 1978 volume is digitized by E-Periodica, but the article text
+itself was not retrieved in this pass. The source identity is therefore
+located, while the exact theorem and endpoint remain unverified. Secondary
+records:
 
 - [OEIS A002827](https://oeis.org/A002827), comment dated 2019-03-05.
 - [Handbook of Number Theory II](https://cjhb.site/Files.php/Books/%28Uncategorized%29/Handbook/Sandor-Crstici2004_Book_HandbookOfNumberTheoryII.pdf),
   §III.45.1 as indexed in search results.
+- [E-Periodica, *Elemente der Mathematik*, vol. 33 (1978)](https://www.e-periodica.ch/view/edm-001/1978/33),
+  volume scan/index.
 
 The older primary source of Subbarao--Warren proves only that if `3 ∤ N`,
 then the exponent `m` of 2 is even, every odd prime-power component
@@ -43,10 +49,10 @@ result or as a finiteness argument.
 
 ## Current status and next step
 
-Primary source for the `144` bound not located in this pass; identity
-(`Frei` versus `Frey`) and strict versus non-strict endpoints remain
+The primary citation is located but its text has not yet been inspected;
+the Frei/Frey spelling and strict versus non-strict endpoints remain
 unresolved. No new theorem, Lean formalization, computation, or manuscript
-claim is made here. Next: trace the bibliography behind the reported result
-and inspect its proof or full citation; if it does not expose a route that
-applies beyond the no-3 branch, return to the exceptional-basin uniformity
-question.
+claim is made here. Next: retrieve pages 95–96 from the E-Periodica volume,
+transcribe and check the exact statement/proof, then ask whether its method
+applies beyond the no-3 branch. If not, return to the exceptional-basin
+uniformity question.
