@@ -19,3 +19,7 @@ Reconstruct classical short-difference packing and scale-energy bound. For any c
 ## Conditional endpoint localization
 
 [LOCALIZATION.md](LOCALIZATION.md): joint short-difference and position-exponent law at saturation, almost all differences realized, compatible marginal model. Two exact finite controls pending. No unconditional improvement or novelty claim.
+
+## Shared-endpoint triangles
+
+[TRIANGLES.md](TRIANGLES.md): saturation forces polynomially many actual comparable-gap triangles; independent endpoint model reproduces marginals but fails triangle consistency almost surely along dyadic scales. Does not exclude correlations. New finite regression pending.

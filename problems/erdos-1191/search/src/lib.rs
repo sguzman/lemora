@@ -124,3 +124,60 @@ mod localization_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod triangle_tests {
+    use std::collections::{BTreeMap,BTreeSet};
+    #[test]
+    fn incidence_and_endpoint_consistency(){
+        for mask in 0..(1u32<<10){
+            let a:Vec<i64>=(1..=10).filter(|&i|mask&(1<<(i-1))!=0).collect();
+            let mut endpoints=BTreeMap::new();
+            let mut sidon=true;
+            for (i,&x) in a.iter().enumerate(){
+                for &b in &a[..i]{
+                    if endpoints.insert(x-b,b).is_some(){sidon=false;}
+                }
+            }
+            if !sidon{continue;}
+            for h in 1..=5{
+                let mut seen=BTreeSet::new();
+                let mut incidence=0;
+                for t in -5..=10{
+                    for &x in &a{
+                        if !(t<x&&x<=t+h){continue;}
+                        for &y in &a{
+                            if !(t+2*h<y&&y<=t+3*h){continue;}
+                            for &z in &a{
+                                if !(t+4*h<z&&z<=t+5*h){continue;}
+                                incidence+=1;
+                                seen.insert((x,y,z));
+                                let (d,e)=(y-x,z-y);
+                                assert!(d>=h&&e>=h&&d+e<=5*h&&d!=e);
+                                assert_eq!(endpoints.get(&d),Some(&x));
+                                assert_eq!(endpoints.get(&e),Some(&y));
+                                assert_eq!(endpoints.get(&(d+e)),Some(&x));
+                            }
+                        }
+                    }
+                }
+                assert!(incidence<=h*seen.len() as i64);
+            }
+            let mut direct=BTreeSet::new();
+            for (i,&z) in a.iter().enumerate(){
+                for (j,&y) in a[..i].iter().enumerate(){
+                    for &x in &a[..j]{direct.insert((x,y,z));}
+                }
+            }
+            let mut reconstructed=BTreeSet::new();
+            for (&d,&b) in &endpoints{
+                for (&e,&b2) in &endpoints{
+                    if d!=e&&b2==b+d&&endpoints.get(&(d+e))==Some(&b){
+                        reconstructed.insert((b,b+d,b+d+e));
+                    }
+                }
+            }
+            assert_eq!(direct,reconstructed);
+        }
+    }
+}
