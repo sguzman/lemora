@@ -492,3 +492,41 @@ mod relative_martingale_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod all_prime_collision_tests {
+    #[test]
+    fn local_second_likelihood_and_general_collision_formula(){
+        // Exact finite analogue at p^2: arbitrary posterior weights on shift residues.
+        for p in [3usize,5,7,11] {
+            let q=p*p;
+            let mut rho=vec![0i128;q];
+            for x in 0..q{for y in 0..q{rho[(x*x+y*y)%q]+=1;}}
+            let p=p as i128;let q=q as i128;
+            assert_eq!(rho.iter().map(|&x|x*x).sum::<i128>(),q.pow(3)*(1)+q.pow(3)/p-q.pow(3)/p.pow(3));
+            for weights in [vec![(0usize,1i128)],vec![(0,1),(1,2),(p as usize,3)],vec![(0,1),(p as usize,1)]]{
+                let total:i128=weights.iter().map(|&(_,w)|w).sum();
+                let mut coarse=vec![0i128;p as usize];let mut fine=vec![0i128;q as usize];
+                for &(s,w) in &weights{coarse[s%(p as usize)]+=w;fine[s]+=w;}
+                let c1=coarse.iter().map(|&w|w*w).sum::<i128>();
+                let c2=fine.iter().map(|&w|w*w).sum::<i128>();
+                let lhs:i128=(0..q as usize).map(|n|{
+                    let a=weights.iter().map(|&(s,w)|w*rho[(n+q as usize-s)%q as usize]).sum::<i128>();
+                    (a-q*total).pow(2)
+                }).sum();
+                // Multiply the primitive-character-block variance by q^3 total^2.
+                let rhs=p.pow(4)*(p*c1-total*total)+p.pow(2)*(p.pow(2)*c2-p*c1);
+                assert_eq!(lhs,rhs);
+            }
+        }
+    }
+    #[test]
+    fn posterior_collision_cauchy_control(){
+        let likelihood=[1i64,0,3,4,1,2];
+        let atoms=[0usize,0,1,1,1,2];
+        let mut sums=[0i64;3];let mut counts=[0i64;3];
+        for (&l,&t) in likelihood.iter().zip(&atoms){sums[t]+=l;counts[t]+=1;}
+        let max_atom=*counts.iter().max().unwrap();
+        assert!(sums.iter().map(|s|s*s).sum::<i64>()<=max_atom*likelihood.iter().map(|l|l*l).sum::<i64>());
+    }
+}

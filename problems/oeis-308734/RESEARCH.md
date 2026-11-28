@@ -70,3 +70,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Prime-relative martingale
 
 [POSTERIOR_COLLISIONS.md](POSTERIOR_COLLISIONS.md): exact good-prime relative update, conditional collision variance, sufficient summability criterion. Next posterior anti-concentration and bad-prime control; no density-one claim.
+
+## Polynomial-collapse alternative
+
+[POLYNOMIAL_COLLAPSE.md](POLYNOMIAL_COLLAPSE.md): all-prime variance bound, second-likelihood martingale, posterior distortion and order estimates. Positivity reduced to excluding finite zero updates and polynomial subsequential collapse.

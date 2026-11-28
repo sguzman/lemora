@@ -78,6 +78,17 @@ Normalize the earlier likelihood to a posterior shift law when $Z_{<p}>0$. Write
 \]
 where $\chi(p)$ is the real character modulo four. The update is positive at every good prime. If the conditional relative variances are summable almost surely, and all exceptional-prime updates are also positive, localization of the martingale differences $R_p-1$ gives convergence of their sum and sum of squares. Expanding the logarithm eventually gives a strictly positive limiting product. Thus summability of $\sum C_p/p$ at good primes, with suitable exceptional-prime control, suffices for positivity. It is not yet proved. Ordinary $L^2$ energy controls the same variance weighted by $Z_{<p}^2$, not the unweighted quantity. Unconditional orbit collision estimates do not automatically control the posterior. See \texttt{POSTERIOR\_COLLISIONS.md}.
 
+
+\section{All-prime variance and polynomial collapse}
+For the posterior shift law let $C_{p,k}$ be its collision probability modulo $p^k$, with $C_{p,0}=1$. Local Parseval, grouping characters by their reduced denominators, gives at every odd prime
+\[
+ \operatorname{Var}(R_p\mid\mathcal G_{<p})
+ =(1-p^{-2})\sum_{k\ge1}\frac{C_{p,k}}{p^k}-p^{-2}
+ \le 2C_{p,1}/p.
+\]
+Finite positive updates are still required. At a split prime positivity is automatic, and at an inert prime it follows if $C_{p,1}<1$ or the principal-unit condition holds.
+Normalize $z_{<p}=Z_{<p}/(2\pi)$ and write $L_{<p}$ for the earlier likelihood product, $A_{<p}=\int L_{<p}^2$. Since the squared local density has Haar mean $1+1/p$, $A_{<p}/\prod_{q<p}(1+1/q)$ (odd primes only) is a nonnegative mean-one martingale. Hence $A_{<p}=O_n(\log p)$ almost surely. Cauchy--Schwarz on each residue atom of the prior shift law yields $C_{p,1}\le A_{<p}/(\operatorname{ord}_p(9)z_{<p}^2)$ for $p\ne3$. For $\delta<1/2$ the primes of order below $p^\delta$ have finite reciprocal sum, by bounding the logarithm of $\prod_{j\le (2X)^\delta}(9^j-1)$ on each dyadic interval. Thus if all updates are positive and $z_{<p}\ge p^{-\epsilon}$ eventually for some $0<\epsilon<1/4$, choosing $2\epsilon<\delta<1/2$ proves summability of the posterior collision variance and positivity of $F$. Equivalently, almost surely a zero limiting density either has a finite zero update at an exceptional inert prime or satisfies $\limsup_p(-\log z_{<p})/\log p\ge1/4$. Neither alternative is excluded. Details in \texttt{POLYNOMIAL\_COLLAPSE.md}.
+
 \section{Remaining obligations}
 Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment is established in the preceding section; positivity of the limiting function remains a separate obligation. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
 \begin{thebibliography}{9}
