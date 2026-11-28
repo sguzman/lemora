@@ -221,3 +221,7 @@ Three-prime integer dominance disproved abstractly and on actual interval A={6,9
 ## #708 surrogate pair grouping — 2026-11-28 UTC
 
 Three-page manuscript compiled in 46097477187; previous Bruhat Rust suite 21/21 passed. Proved stronger singleton/pair matching bound via exact initial-interval surrogate costs. Five-type all-triples example now certifies <=9 versus previous 24 and target 20, with explicit surrogate sets and JS DP. Two new Rust tests pending; check pending barrier/Lean CI. Next derive global estimates or barriers for surrogate matching bound and investigate additional structural routes. No full solution or novelty claim.
+
+## #708 asymptotic surrogate barrier — 2026-11-28 UTC
+
+Proved additive grouping with any bounded group size cannot certify universal 2n: A_n={3i+1:1<=i<=n}, M=3n+1, sum_p c_p/n diverges via c_p>=floor(n/p)-M/[p(p-1)] and Euler prime reciprocal divergence. Optimized capped pair bound eventually equals M. This is a method obstruction, not a conjecture counterexample. No new code or tests in this pass. Next bounded structural pass on common selected union/complement valuation surplus, then reassess #708; retain prior restricted theorem and manuscript. See SURROGATE_BARRIER.md.
