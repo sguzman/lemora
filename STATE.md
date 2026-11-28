@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer containment and scalar smoothing barriers; previous Rust verifier jobs 46101908976 and 46101986449 passed, full Lean pending at inspection. Generalized cyclic arc variance/deficit bound with slack t and extended restricted large-gap trimming barrier to t=o(min(kg,k²/g)). Exact collision/hole accounting for interval lifts. See problems/erdos-30/CYCLIC_SLACK.md. Two finite regressions added; new CI pending. Next verify and reassess asymptotic routes, consolidate manuscript and park absent credible opening. No unconditional improvement, novelty or prize solution. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer arc deficit cube bound; CI 46101908976 still running at inspection. Derived exact scalar convolution defect identity and showed all defect-discarding nonnegative scalar kernels cannot improve exponent 1/4 or leading correction coefficient 1. See problems/erdos-30/SMOOTHING.md. Modern vector-valued barrier claims tracked but not proof-audited. Two Rust controls added, new CI pending. Next verify; seek new defect or cyclic lift estimate; consolidate/park if no credible asymptotic mechanism. No unrestricted improvement, novelty or prize solution. Prior state historical.
 
 ---

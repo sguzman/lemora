@@ -123,3 +123,58 @@ mod smoothing_tests {
         }}}
     }
 }
+
+#[cfg(test)]
+mod cyclic_slack_tests{
+    use super::arc_counts;
+    #[test]
+    fn cyclic_slack_identity_and_deficit(){
+        for m in 3..=11usize{
+            for mask in 1..(1usize<<m){
+                let a:Vec<_>=(0..m).filter(|&i|mask>>i&1!=0).collect();
+                let k=a.len();if k<2{continue;}
+                let mut d=vec![0usize;m];
+                for &x in &a{for &y in &a{if x!=y{d[(x+m-y)%m]+=1;}}}
+                if d.iter().any(|&x|x>1){continue;}
+                let slack=m-1-k*(k-1);
+                let (mi,ki,si)=(m as i128,k as i128,slack as i128);
+                for r in 0..=m{
+                    let ri=r as i128;let xs=arc_counts(&a,m,r);
+                    let missing:i128=(1..m).filter(|&j|d[j]==0).map(|j|
+                        (0..r).filter(|&x|(x+m-j)%m<r).count() as i128
+                    ).sum();
+                    let ss:i128=xs.iter().map(|&x|(mi*x as i128-ki*ri).pow(2)).sum();
+                    assert_eq!(ss,mi*(ki-1)*ri*(mi-ri)+mi*si*ri*ri-mi*mi*missing);
+                    for &x in &xs{
+                        let delta=ki*ri-mi*x as i128;
+                        if delta>0{
+                            assert!(4*delta.pow(3)<=27*ki*((ki-1)*ri*mi*mi+si*ri*ri*mi));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    #[test]
+    fn interval_cyclic_collision_accounting(){
+        for n in 2..=10usize{
+            for mask in 1..(1usize<<n){
+                let a:Vec<_>=(0..n).filter(|&i|mask>>i&1!=0).collect();
+                let k=a.len();let mut pos=vec![false;n];let mut sidon=true;
+                for (i,&x) in a.iter().enumerate(){for &y in &a[..i]{
+                    if pos[x-y]{sidon=false;}pos[x-y]=true;
+                }}
+                if !sidon{continue;}
+                for m in n..=2*n{
+                    let mut d=vec![0usize;m];
+                    for &x in &a{for &y in &a{if x!=y{d[(x+m-y)%m]+=1;}}}
+                    let collisions=(1..m).filter(|&j|pos.get(j)==Some(&true)&&pos.get(m-j)==Some(&true)).count();
+                    assert_eq!(d.iter().filter(|&&x|x==2).count(),collisions);
+                    assert!(d.iter().all(|&x|x<=2));
+                    let holes=d[1..].iter().filter(|&&x|x==0).count();
+                    assert_eq!(holes+k*(k-1),m-1+collisions);
+                }
+            }
+        }
+    }
+}

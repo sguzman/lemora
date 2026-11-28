@@ -26,3 +26,7 @@ Next: audit upper smoothing limitations and lower construction hypotheses, devel
 ## Scalar smoothing defects
 
 [SMOOTHING.md](SMOOTHING.md): exact weighted convolution identity and barrier for discarding both defects across every nonnegative scalar kernel. Modern boundary/vector methods not excluded. Two finite tests pending. Next stronger defect or cyclic lift mechanism.
+
+## Cyclic slack and interval lifts
+
+[CYCLIC_SLACK.md](CYCLIC_SLACK.md): extended deficit bound to nonperfect cyclic Sidon sets, restricted trimming obstruction under small unused-residue slack, exact collision/hole identity for interval lifts. Two new finite controls pending. No general exponent improvement.
