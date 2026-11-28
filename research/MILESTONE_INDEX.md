@@ -81,3 +81,5 @@ Sun A308734 follow-up: [conditional density-one theorem](../problems/oeis-308734
 Sun follow-up: [three-exponent density extension](../problems/oeis-308734/THREE_EXPONENT_DENSITY.md). Conditional global lower density 5/6 under absence of triple-Wieferich inert primes; density one under absence of double-Wieferich inert primes; explicit bound under summability. No unconditional density-one or pointwise claim; full formalization and novelty unverified.
 
 Sun follow-up: [isolated order factors](../problems/oeis-308734/ISOLATED_ORDER_FACTORS.md). Unconditional posterior lower ratio at an explicit class of primes, narrowing the conditional density-one hypothesis. Full formalization, general distribution and novelty unverified.
+
+Sun follow-up: [non-isolated order factors](../problems/oeis-308734/NONISOLATED_ORDER_FACTORS.md). Conditional posterior ratio bound with inert deletions and independently integrated split distortion; no general positivity claim, full formalization and novelty outstanding.

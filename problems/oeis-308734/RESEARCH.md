@@ -86,3 +86,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Isolated order factors
 
 [ISOLATED_ORDER_FACTORS.md](ISOLATED_ORDER_FACTORS.md): posterior affine-line atom bound bypasses Wieferich exceptions at primes with isolated order factors, including safe primes. Next non-isolated factor distortion and pointwise gap.
+
+## Non-isolated order factors
+
+[NONISOLATED_ORDER_FACTORS.md](NONISOLATED_ORDER_FACTORS.md): deletion and bounded split-prime distortion broaden the exceptional-prime bypass. Remaining general distribution and pointwise proof gaps are explicit.

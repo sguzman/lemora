@@ -583,3 +583,36 @@ mod isolated_factor_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod nonisolated_factor_tests {
+    fn order(a:usize,p:usize)->usize {
+        if a%p==0{return 1;}
+        let mut x=a%p;let mut o=1;
+        while x!=1{x=x*a%p;o+=1;}o
+    }
+    fn prime(n:usize)->bool{n>=2&&(2..n).all(|d|n%d!=0)}
+    #[test]
+    fn nonisolated_examples(){
+        for (p,r,expected_i,expected_j) in [
+            (67usize,11usize,vec![23usize],vec![]),
+            (139,23,vec![47],vec![]),
+            (43,7,vec![],vec![29]),
+        ]{
+            for a in [9,25]{let o=order(a,p);assert_eq!(o%r,0);assert_ne!(o%(r*r),0);}
+            let mut i=Vec::new();let mut j=Vec::new();
+            for q in (3..p).filter(|&q|q!=r&&prime(q)){
+                let a=order(9,q);let b=order(25,q);
+                if a%r==0||b%r==0{
+                    assert_ne!(a%(r*r),0);assert_ne!(b%(r*r),0);
+                    if q%4==3{i.push(q);}else{assert!(2*q>p);j.push(q);}
+                }
+            }
+            assert_eq!(i,expected_i);assert_eq!(j,expected_j);
+            let m=(1..=r).filter(|&m|m*(m-1)<=r-1).max().unwrap();
+            // For the sole split example, B<20 follows from depth <=18.
+            let b=if j.is_empty(){1}else{20};
+            assert!((p+1)*(r-(i.len()+1)*m)>=r*b);
+        }
+    }
+}

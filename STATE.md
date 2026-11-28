@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C non-isolated order-factor theorem: intervening inert primes delete at most M_r indices per line, split interveners >p/2 yield bounded distortion B, giving R_p >= (1+1/p) max(0,r-(t+1)M_r)/(rB) even for Wieferich exceptions. See NONISOLATED_ORDER_FACTORS.md. Verified explicit order examples 43,67,139 by JS. Previous full CI 46104543977 passed; isolated-factor verifier job 140854835737 passed, Lean and manuscript pending at inspection. Added one finite test, manuscript extended. Next review the remaining pointwise analytic gap and independently audit promising formalizable reductions; do not mistake conditional density one for prize resolution. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next after credible exhaustion only. M3-C isolated order-factor theorem: exact affine-line posterior conditioning yields max atom O(r^-1/2) and R_p>=1/3 for inert primes whose two base orders share an isolated prime factor of valuation one (including safe primes), regardless of Wieferich status. See ISOLATED_ORDER_FACTORS.md. Conditional density-one argument now only requires control of simultaneous Wieferich inert primes without isolated factors. No unconditional distribution theorem or density-one proof. Previous Rust verifier 140854238878 and manuscript 140854238922 passed; previous Lean pending at inspection. Added finite line test, manuscript extended. Next non-isolated order-factor distortion and pointwise analytic gap. No full solution, novelty, prize or submission. Prior state historical.
 
 ---
