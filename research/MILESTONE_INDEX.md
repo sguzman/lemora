@@ -51,3 +51,5 @@ Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three
 ## Campaign 2 — #1191
 
 - [Conditional stability and localization manuscript](../problems/erdos-1191/paper/stability-and-localization.tex): conditional residue, location and clique results; independent-model obstruction, no unconditional improvement. Original Rust and scalar Lean passed; final CI pending.
+
+#1191 final verification: Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed. [Closure](../problems/erdos-1191/CLOSURE.md). Conditional results only; novelty and full analytical formalization outstanding.

@@ -27,3 +27,7 @@ Reconstruct classical short-difference packing and scale-energy bound. For any c
 ## Clique assessment and consolidation
 
 [CLIQUES.md](CLIQUES.md): conditional upper and lower local clique estimates are compatible; no correlated endpoint obstruction. [Manuscript](paper/stability-and-localization.tex) consolidates all results. New clique regression and manuscript CI pending.
+
+## Closure
+
+Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed. Parked with [revisit triggers](CLOSURE.md). No unconditional improvement or novelty claim.

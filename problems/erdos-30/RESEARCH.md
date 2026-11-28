@@ -1,6 +1,6 @@
-# Erdős #30 — finite Sidon-set error term (pre-activation)
+# Erdős #30 — finite Sidon-set error term
 
-2026-11-28 UTC. Rank 6, historical listed $1000; current payout eligibility unverified. #1191 remains active pending final verification. This is preparation only.
+2026-11-28 UTC. Rank 6, historical listed $1000; current payout eligibility unverified. #1191 final verification passed; #30 now active as the last ranked candidate.
 
 ## Exact target
 
@@ -17,4 +17,4 @@ Pinned https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2
 
 Let S be a Singer perfect difference set in Z/M, |S|=k=q+1, M=q²+q+1, so each nonzero ordered difference has multiplicity exactly one. For uniformly random cyclic translate of a fixed consecutive arc of L residues, let X be the count of members of S. Direct double counting gives E X=kL/M, E X(X-1)=L(L-1)/M, and Var X=(k-1)L(M-L)/M², using k(k-1)=M-1. This applies to any L-subset, not just arcs. A translated arc of length N<=M containing X points gives an interval Sidon set of that cardinality by unwrapping; an omitted arc of R=M-N residues loses kR/M points on average, with standard deviation sqrt((k-1)R(M-R)/M²). If k is above sqrt(N) by a prime-power gap g with g=o(k) and g tending to infinity, then R=(2+o(1))kg, mean loss=(2+o(1))g, standard deviation asymptotic sqrt(2g). To obtain sqrt(N)-N^epsilon points for epsilon with N^epsilon=o(g), the best omitted arc must have loss at most (1+o(1))g, a downward fluctuation of order g, rather than typical sqrt(g). Chebyshev only bounds the fraction of such arcs above by O(1/g); it cannot prove their existence or nonexistence. The mean and variance alone do not overcome prime-power gaps. This is a diagnostic, not a new general theorem about optimal Sidon constructions. Affine multipliers preserve the perfect difference set and moments but can change rare tails.
 
-Next after activation: audit upper smoothing limitations and lower construction hypotheses, develop exact Singer arc diagnostic and seek a mechanism for rare sparse arcs or alternatives beyond prime powers. Do not infer asymptotic tails from finite samples. No prize solution, novelty or external submission.
+Next: audit upper smoothing limitations and lower construction hypotheses, develop exact Singer arc diagnostic and seek a mechanism for rare sparse arcs or alternatives beyond prime powers. Do not infer asymptotic tails from finite samples. No prize solution, novelty or external submission.

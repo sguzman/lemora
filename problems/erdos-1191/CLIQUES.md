@@ -15,3 +15,5 @@ Choose m windows (t+2jH,t+(2j+1)H] for j=0,...,m-1. On the position band, each t
 For fixed v>1, m-1-(m-2)v/2 = m/2-(m-2)(v-1)/2 < m/2. Thus the lower bound is strictly smaller in power than the upper bound. Sending v to 1 after taking limits does not yield a contradiction; the L² stability has no rate that would justify moving v with H. This is an explicit limitation of this clique-counting route, not a theorem excluding every correlated endpoint model. No unrestricted improvement, novelty or prize solution. A quantitative stability estimate or a new structural bound on correlated differences would be required to reopen this route.
 
 Verification: 46101370200 passed (3 Rust tests and 3 supporting scalar Lean lemmas with standard axioms only); localization verifier in 46101446885 passed 5 Rust tests. Triangle CI in progress at inspection. Added finite clique incidence regression and consolidated paper; new CI pending.
+
+Final verification: Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed.

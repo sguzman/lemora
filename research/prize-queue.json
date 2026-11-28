@@ -2,7 +2,7 @@
   "schema_version": 2,
   "campaign": 2,
   "as_of": "2026-11-28",
-  "active": "Erdos1191.erdos_1191.parts.i",
+  "active": "Erdos30.erdos_30",
   "execution_paused": false,
   "execution_disposition": "screening-ready",
   "policy": "Rank concrete openings above headline rewards. Priority score 4*opening+3*tractability+2*frontier+eligibility (0..3 each). Reward is tie-break/secondary consideration, not expected income. Validate each primary statement, current frontier, offer polarity and payout terms at activation. One active campaign. No external submissions, contacts or paid compute. Preserve old queue archived; stop if no actionable directions remain.",
@@ -147,7 +147,7 @@
         "group": "erdos-1191",
         "status": "advertised_shared_scope_unverified"
       },
-      "status": "active",
+      "status": "parked",
       "score": {
         "opening": 2,
         "tractability": 2,
@@ -156,15 +156,18 @@
       },
       "source": "https://www.erdosproblems.com/1191",
       "formal_target": "FormalConjectures/ErdosProblems/1191.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Question i: liminf A(x)*sqrt(log x)/sqrt(x)=0 for every infinite Sidon set. Existing upper bound by constant; July work on infinite Sidon-type sets and recent diagnostics. O'Bryant 2026 arXiv:2606.28651 gives known constant 2/sqrt(log 2). Independent sliding-window derivation and residue variance penalty; extremal constant forces fixed-modulus L² residue stability, no unconditional improvement. New CI pending. Conditional saturation yields joint localization: count of d in (alpha H,beta H] with smaller endpoint in [H^u,H^v) divided by H tends to (beta-alpha)log(v/u)/log2, 1<u<v<2. All fixed-ratio triangular moment constraints have a compatible marginal model; actual endpoint consistency unresolved. New controls pending. At saturation, three separated H-windows imply Omega(H^(2-v/2)/sqrt(log H)) actual triangles on position exponents 1<u<v<2. Independent discrete endpoint model satisfies marginal localization in probability but almost surely eventually has no comparable-gap triangles along dyadic H. Correlated assignments not excluded; no improved general bound. New finite test pending. Conditional local m-clique upper o(H^(m/2)) and separated-window lower Omega(H^(m-1-(m-2)v/2)/(log H)^((m-2)/2)) compatible for fixed v>1. No contradiction; quantitative stability or stronger structural inequality needed. Consolidated manuscript and clique regression pending.",
+      "frontier": "Question i: liminf A(x)*sqrt(log x)/sqrt(x)=0 for every infinite Sidon set. Existing upper bound by constant; July work on infinite Sidon-type sets and recent diagnostics. O'Bryant 2026 arXiv:2606.28651 gives known constant 2/sqrt(log 2). Independent sliding-window derivation and residue variance penalty; extremal constant forces fixed-modulus L² residue stability, no unconditional improvement.  Conditional saturation yields joint localization: count of d in (alpha H,beta H] with smaller endpoint in [H^u,H^v) divided by H tends to (beta-alpha)log(v/u)/log2, 1<u<v<2. All fixed-ratio triangular moment constraints have a compatible marginal model; actual endpoint consistency unresolved.  At saturation, three separated H-windows imply Omega(H^(2-v/2)/sqrt(log H)) actual triangles on position exponents 1<u<v<2. Independent discrete endpoint model satisfies marginal localization in probability but almost surely eventually has no comparable-gap triangles along dyadic H. Correlated assignments not excluded; no improved general bound.  Conditional local m-clique upper o(H^(m/2)) and separated-window lower Omega(H^(m-1-(m-2)v/2)/(log H)^((m-2)/2)) compatible for fixed v>1. No contradiction; quantitative stability or stronger structural inequality needed. Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed.",
       "references": [
         "https://erdosproblemaday.com/report/1191",
         "https://arxiv.org/abs/2607.20753"
       ],
       "first_pass": "Audit published liminf inequality; analyze equality/stability in scale energy and cross-scale differences. Treat part ii construction as related reserve, not a second reward.",
       "priority_score": 19,
-      "phase": "closure-verification",
-      "evidence": "problems/erdos-1191/RESEARCH.md"
+      "phase": "parked",
+      "evidence": "problems/erdos-1191/RESEARCH.md",
+      "closure": "problems/erdos-1191/CLOSURE.md",
+      "verification": "Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed.",
+      "revisit": "A quantitative stability estimate on growing position bands, a new cross-scale or correlated shared-endpoint obstruction beyond the compatible clique bounds, or an explicit thick infinite Sidon construction with positive normalized liminf."
     },
     {
       "rank": 6,
@@ -176,7 +179,7 @@
         "amount": 1000,
         "status": "advertised_not_guaranteed"
       },
-      "status": "queued",
+      "status": "active",
       "score": {
         "opening": 1,
         "tractability": 2,
@@ -191,7 +194,7 @@
       ],
       "first_pass": "Audit upper and lower directions separately, modern diameter inequalities, and possible structured families. Avoid spending effort solely on the N^(1/4) constant unless there is a route to exponent progress.",
       "priority_score": 15,
-      "phase": "prescreened-awaiting-activation",
+      "phase": "singer-arc-and-smoothing-audit",
       "evidence": "problems/erdos-30/RESEARCH.md"
     }
   ],

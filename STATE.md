@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. #708, Shallit #4, #552, #241, #1191(i) parked. #1191 Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed. Closure: problems/erdos-1191/CLOSURE.md. #30 exact two-sided target h(N)=sqrt(N)+O_epsilon(N^epsilon) for all epsilon>0. October/November 2026 coefficient updates (not fully proof-audited) and Singer arc moments recorded in problems/erdos-30/RESEARCH.md. Next implement exact Singer arc controls and assess rare sparse arcs, then audit upper smoothing restrictions and alternative mechanisms for exponent progress. No prize solution, novelty claim or external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. 46101370200 passed (3 Rust tests and three scalar Lean lemmas, standard axioms only); localization verifier 46101446885 passed 5 Rust tests. Triangle CI pending at inspection. At saturation, local m-clique upper and lower estimates compatible for fixed position exponents; see CLIQUES.md. No correlated-model contradiction or improved unconditional bound. Consolidated manuscript and added clique incidence control; new CI pending. Next verify all and park absent a new quantitative stability or structural mechanism; then activate #30. #30 pre-screen preserved in problems/erdos-30/RESEARCH.md (pinned target, October/November frontier, Singer arc moments and prime-gap diagnostic). Full literature comparison, novelty and full analytic formalization outstanding. No prize solution or submission. Prior state historical.
 
 ---
