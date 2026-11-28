@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AE: converted F3 recurrence into a regular inductive safety language using normal forms N, V grammar, active-prefix class C, and frozen contexts F. Independent JS powerset grammar saturation: 25 reachable states, 23 accepting; minimum 23 states, zero unsafe accepting states, zero forward crossings. F3 accepted; the other five frontier cases rejected by this new direct recognizer (not classified unsafe). Rust f3_recurrence_algebra and regression committed b96dbde7ab292194d13fd8e463eb3d8bc419b503, unexecuted. Union with G is a strictly stronger regular inductive certificate since F3 lies outside Pre*(G); closure under substitution and predecessors is sound, not known complete. Next analyze F1/F5 common head-divergence family; derive recurrence or stronger invariant and use F2/F4/F6 context relations. Full formalization, novelty, CI and official eligibility unresolved; no submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AD: rigorous counterexample to completeness of B=Pre*(G). F3 = (S (S S) S) D, D=S P (S H), P=S A S, A=SSS. Two contractions yield S(SD)(D(SD)). V ::= S D | S V (S V), independent children. Each D z (z in V) has a finite unique-redex protected macro to D w (w in V) with normal trailing arguments; proof by descent along first V child. All active stages have exactly one redex; frozen outer contexts preserve uniqueness. Thus permanent protection. Independent G quotient calculation: V states exactly {4,1}, D state 1, both D z states 3 rejecting; G forward closed, hereditary. Every macro endpoint rejects, so no intermediate or initial term enters G. F3 safe outside B and every G_k/J_k, including unbounded union. Five concrete macro controls independently verified (max 7 steps). Rust seed and two regression tests committed 1017fb5e44bf4c1cc4a26618deeb5f95e0a44d84, unexecuted. Next generalize the V recurrence into a regular safety certificate, examine remaining five related head-family frontier candidates. External novelty, Lean formalization, current CI and official contribution eligibility unverified; no full prize solution or submission verified. Prior state historical.
 
 ---
