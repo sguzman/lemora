@@ -148,3 +148,7 @@ Final corrected mathematical CI 46093697628 and manuscript CI 46093697621 succee
 ## Initial queue reassessment — 2026-11-28 UTC
 
 All ten revisit conditions reviewed against campaign dossiers and limited literature search. New-to-campaign #128 public repository at b3f4fbaede8153b255845263975b750a5a3776a3 claims 0.0261 universal upper bound with exact order-seven SOS. Statement and imports inspected, proof not independently replayed. Reactivate #128 for bounded audit; other candidates unchanged. No new solution or prize.
+
+## #128 fixed-certificate slack — 2026-11-28 UTC
+
+Independent exact BigInt permutation replay of Anuta pinned order-seven certificate matches published margin. Fixed-coefficient affine slack supports strict local negativity at beta=52199/2000000 (0.0260995), conditional on original classification and generalized bridge/positivity proof. Not a full verified bound or novel prize solution. Added Rust regression and attribution in CERTIFICATE_SLACK.md; CI pending. Next verify and evaluate substantive optimization prospects.
