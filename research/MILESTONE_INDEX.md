@@ -57,3 +57,7 @@ Shallit final verification: Final CI 46098671315 passed (11 Rust tests and three
 ## Campaign 2 — #30
 
 - [Trimming and scalar smoothing manuscript](../problems/erdos-30/paper/trimming-and-smoothing.tex): cyclic arc deficit bounds, nonperfect slack extension, scalar defect identity and relaxation barrier, macroscopic modular collision averaging. No unconditional exponent improvement. Final CI pending.
+
+#30 final verification: Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed. [Closure](../problems/erdos-30/CLOSURE.md). No unconditional improvement; full formalization and novelty outstanding.
+
+Campaign 2 closed: [review](CAMPAIGN_2_REVIEW.md). Six ranked candidates parked, final suites sum to 71 Rust tests and 22 supporting scalar Lean lemmas. Six consolidated manuscripts compiled. No full prize solution.

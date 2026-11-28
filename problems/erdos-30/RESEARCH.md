@@ -34,3 +34,7 @@ Next: audit upper smoothing limitations and lower construction hypotheses, devel
 ## Collision averaging and consolidation
 
 [COLLISION_AVERAGE.md](COLLISION_AVERAGE.md): macroscopic cyclic collision law and positive-fraction deletion barrier; rare modulus regime unresolved. [Manuscript](paper/trimming-and-smoothing.tex) consolidates restricted construction and scalar barriers. Final CI pending.
+
+## Closure
+
+Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed. Parked with [revisit conditions](CLOSURE.md). No unconditional exponent improvement or novelty claim.

@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 complete; execution paused, no active candidate. All six ranked candidates assessed and parked: #708, Shallit #4, #552, #241, #1191(i), #30. #30 Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed. Closure: problems/erdos-30/CLOSURE.md. Campaign reassessment: research/CAMPAIGN_2_REVIEW.md. No credible new actionable asymptotic opening identified. All final per-candidate verification recorded in research/prize-queue.json. Total final candidate suites: 71 Rust tests and 22 supporting scalar Lean lemmas; these counts sum per-candidate final suites, not full conjecture proofs. Six consolidated manuscripts compiled. No full prize problem solved, no verified novelty or prize payout; full analytical formalization and independent review remain outstanding. Reserve candidates remain inactive. Resume only on explicit new direction or concrete opening. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer CI 46101908976 passed 3 Rust and 3 scalar Lean lemmas, standard axioms only; smoothing verifier 46101986449 passed 5 Rust tests. Cyclic slack CI pending at inspection. Derived macroscopic cyclic collision average for asymptotically optimal interval Sidon families: positive fraction of moduli in [N,(1+eta)N] require Omega(k) deletion; no control of rare or shrinking modulus windows. See COLLISION_AVERAGE.md. Consolidated manuscript and collision-convolution test, final CI pending. Final Rust 8/8 passed in 46102170864; remaining Lean/manuscript/bootstrap verification pending. Campaign 2 reassessment saved in research/CAMPAIGN_2_REVIEW.md; no new concrete opening identified. Next finish final CI, park #30 and close approved queue. No unconditional exponent improvement, novelty, prize solution or submission. Prior state historical.
 
 ---
