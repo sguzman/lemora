@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AF: exact head macro recurrence for F1/F5 remaining frontier family. Define Z0=S(SS)(SS), Z_(n+1)=SS Z_n; F(i,j)=S x (z x) S H, z=Z_i, x=Z_(j+1). F1 enters F(0,0) in 3 head steps, F5 in 2. In 5 head steps for i>0 or 6 for i=0, F(i,j) -> F(i-1,j) W or F(j+1,j+1) W, where W=(Z_j S)((z x)S)H. Infinite protected head-only trace proved, NOT arbitrary-contextual protection. Side obligations W_k=(Z_k S)((z x)S)H for fixed i,j satisfy W_k ->^3 K W_(k-1) (k>0), K=z x S H; K reaches next F in 1/2 steps; W0 -> (SSS)(SSS)((z x)S)H, QQQ-shielded. Independent JS 25 F macros, 25 K macros, 20 side identities verified. Rust constructors and two tests committed c18b63eea27ad8c618761301b3e377a494dc10f8, fixed fixed-x side index dd832e5df1d8dbd83c1cdc3aa24ff64f46af074b; unexecuted. Pure prefix of F1 reaches head arity 2 after 6 steps, so earlier pure-left shield approach cannot solve it. Next prove contextual safety of recursively spawned F/K/W components, e.g. establish a sound head decomposition theorem or regular inductive invariant; F2 frozen wrapper, F4 protected substitution if F1 safe, F6 extra application requires head-boundary argument. Five candidates still unknown; F3 resolved. Novelty, CI, full formalization and official eligibility unresolved; no submission verified.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AE: converted F3 recurrence into a regular inductive safety language using normal forms N, V grammar, active-prefix class C, and frozen contexts F. Independent JS powerset grammar saturation: 25 reachable states, 23 accepting; minimum 23 states, zero unsafe accepting states, zero forward crossings. F3 accepted; the other five frontier cases rejected by this new direct recognizer (not classified unsafe). Rust f3_recurrence_algebra and regression committed b96dbde7ab292194d13fd8e463eb3d8bc419b503, unexecuted. Union with G is a strictly stronger regular inductive certificate since F3 lies outside Pre*(G); closure under substitution and predecessors is sound, not known complete. Next analyze F1/F5 common head-divergence family; derive recurrence or stronger invariant and use F2/F4/F6 context relations. Full formalization, novelty, CI and official eligibility unresolved; no submission verified. Prior state historical.
 
 ---
