@@ -35,3 +35,7 @@ Live join.txt reviewed. W2-H code c396262d890c5b7e70ac504f6b7e47272b7457eb is an
 ## 2026-11-28 UTC — W2-I review
 
 Re-read https://lefttosolve.com/join.txt; account page still unavailable. W2-I published normalization integration is prior-art reproduction; the single-path protection theorem is a scoped intermediate result (proof in SYMBOLIC_CERTIFICATION.md, implementation 43616cc26e1cd2f531d50e913c257a23f2c6ef02). Finite table consistency verified independently; five Rust tests pending CI and persistence argument informal. No official problem/step ID or lease match verified; no eligible exact full target proof, official checker, note dispatch, PR or credit confirmed. Add scoped single-path proof to existing Wolfram dispatch candidate after verification; local Codex to check official matching task/board and avoid duplicate delivery.
+
+## 2026-11-28 UTC — W2-J review
+
+Decorated infinite tower protection criterion documented in SYMBOLIC_CERTIFICATION.md; independent finite controls passed 775 marked pairs, Rust and Lean CI unverified. Add to the Wolfram candidate package for local Codex to check against official problem/step and note protocol; no exact target/lease, official checker, PR, note or credit verified. Do not submit as general universality proof.
