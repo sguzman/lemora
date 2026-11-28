@@ -268,3 +268,45 @@ mod short_exponent_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod adaptive_similarity_tests {
+    fn smooth(mut n:i64,p:i64)->bool{
+        n=n.abs();if n==0{return false;}
+        while n%2==0{n/=2;}while n%p==0{n/=p;}n==1
+    }
+    fn transform(t:&[[i64;4];4],v:[i64;4])->[i64;4]{
+        std::array::from_fn(|i|(0..4).map(|j|t[i][j]*v[j]).sum())
+    }
+    fn verify_similarity(t:&[[i64;4];4],m:i64){
+        for i in 0..4{for j in 0..4{
+            assert_eq!((0..4).map(|k|t[k][i]*t[k][j]).sum::<i64>(),if i==j{m}else{0});
+        }}
+    }
+    fn eligible(w:[i64;4])->bool{
+        (0..4).any(|i|smooth(w[i],3)&&(0..4).any(|j|i!=j&&smooth(w[j],5)))
+    }
+    #[test]
+    fn special_subclass_rotations(){
+        let t5=[[2,0,1,0],[0,2,0,1],[1,0,-2,0],[0,1,0,-2]];
+        let t2=[[1,0,1,0],[0,1,0,1],[1,0,-1,0],[0,1,0,-1]];
+        verify_similarity(&t5,5);verify_similarity(&t2,2);
+        for u in [1,2,3,6,9,12]{for v in [1,2,5,10,25,50]{
+            assert!(eligible(transform(&t5,[u,v,u,v])));
+            assert!(eligible(transform(&t2,[u,v,0,0])));
+            assert!(eligible(transform(&t2,[u,v,u,v])));
+        }}
+    }
+    #[test]
+    fn finite_adaptive_menu_failure(){
+        let t3=[[1,1,1,0],[-1,1,0,1],[-1,0,1,-1],[0,-1,1,1]];
+        let t5=[[2,1,0,0],[-1,2,0,0],[0,0,2,1],[0,0,-1,2]];
+        let t2=[[1,0,1,0],[0,1,0,1],[1,0,-1,0],[0,1,0,-1]];
+        verify_similarity(&t3,3);verify_similarity(&t5,5);verify_similarity(&t2,2);
+        let menu=[t3,t5,t2];
+        let found=(1..=12).any(|k|(0..=40).any(|x|(0..=40).any(|y|
+            menu.iter().all(|t|!eligible(transform(t,[1<<k,1,x,y])))
+        )));
+        assert!(found);
+    }
+}

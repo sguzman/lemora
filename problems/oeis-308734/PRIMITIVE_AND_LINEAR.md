@@ -28,3 +28,5 @@ This rules out every fixed integer linear four-square similarity (including fixe
 
 ## Next branch
 Investigate adaptive coordinate assignment and transformations preserving a special subclass; in particular whether a norm multiplier 3 or 5 can preserve a restricted coordinate by pairing a restricted root with one unconstrained root in a two-dimensional block, while transferring the other support to a different coordinate. Identify exact divisibility/representation hypotheses, not merely examples. Continue analytic branch afterward. M2-A local coverage remains conditional for repeated exceptional primes; no global proof from sieve bounds. Added exact tests for parity reduction and short-window order bound; CI pending. Previous local lifting CI 46103066954 passed, third-base verifier passed.
+
+Follow-up: [ADAPTIVE_SIMILARITIES.md](ADAPTIVE_SIMILARITIES.md) extends the obstruction to finite rational menus with adaptive coordinate assignment.

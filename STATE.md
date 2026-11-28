@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M3-B extended fixed linear obstruction to finite rational similarity menus with adaptive output assignment, integer norm multipliers not powers of four; mixed rows excluded by zero-density exponent argument and free rows by box counting. Inert-prime odd valuation gives fixed-root input density barrier. Explicit norm-2/5 special subclasses work but no universal descent. See ADAPTIVE_SIMILARITIES.md. Prior 11 Rust tests passed; current previous CI jobs [{"name":"verifier","status":"completed","conclusion":"success"},{"name":"lean","status":"in_progress","conclusion":null}] at inspection. Two new controls pending. Next determine whether special subclasses cover enough represented integers for a descent; then analytic sparse-shift branch. No global proof, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next after genuine exhaustion. Local lifting CI 46103066954 passed, third-base verifier passed (full Lean pending). M2-A sharpened CRT exponent lower bound on n=7 mod8 to Omega(sqrt(log n/loglog n)) along a sequence, and recorded weak short-window order criterion. M3-B classified universal fixed integer linear similarities preserving assigned smooth-root types on all inputs: norm multiplier must be 4^j. See PRIMITIVE_AND_LINEAR.md. Added two Rust controls, pending CI. Next investigate adaptive coordinate assignments and special-subclass multiplicative identities; later analytic sparse-shift branch. No full solution, novelty, prize or submission. Prior state historical.
 
 ---

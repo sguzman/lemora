@@ -42,3 +42,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Primitive exponents and algebraic branch
 
 [PRIMITIVE_AND_LINEAR.md](PRIMITIVE_AND_LINEAR.md): sharper CRT exponent lower bound on n=7 mod8, short-window order bound, fixed universal linear similarity classification. Next adaptive coordinate and special-subclass transformations. New tests pending.
+
+## Adaptive finite similarity menus
+
+[ADAPTIVE_SIMILARITIES.md](ADAPTIVE_SIMILARITIES.md): finite-menu rational similarity obstruction, fixed-root density bound for inert norm factors, special subclass identities. Next test represented-integer coverage; no universal descent yet.
