@@ -25,3 +25,7 @@ Strongest candidate for further independent review: #128 certificate refinement,
 - [Additive grouping obstruction](../problems/erdos-708/SURROGATE_BARRIER.md): rigorous asymptotic failure of bounded-size additive grouping, not a conjecture counterexample.
 - [Shared-block repair](../problems/erdos-708/SHARED_BLOCK_REPAIR.md): uniform discrepancy bound, restricted n+o(n) result. Final CI 46097871981 passed: 27 Rust tests and 7 supporting Lean lemmas, all with standard axioms only.
 - [#708 closure and revisit triggers](../problems/erdos-708/CLOSURE.md).
+
+## Campaign 2 — Shallit #4
+
+- [Replacement and rank manuscript](../problems/shallit-4/paper/replacement-and-rank.tex): polynomial auxiliary replacement O(N log²N), standard individual rank compression, exponential lower bound for full universal suffix. No improvement to full separation ratio; Rust/Lean/manuscript CI pending. Novelty unverified.

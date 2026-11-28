@@ -386,3 +386,30 @@ mod universal_suffix_tests{
         }
     }
 }
+
+#[cfg(test)]
+mod constant_fraction_tests {
+    #[test]
+    fn forced_coordinate_count() {
+        let k=16usize;let size=1usize<<k;
+        let maps:Vec<Box<dyn Fn(usize)->usize>>=vec![
+            Box::new(|_|0), Box::new(|s|s&3),
+            Box::new(|s|if s==0xffff{1}else if s&0xff==0xff{2}else{0}),
+            Box::new(|s|(s.count_ones() as usize)%4),
+            Box::new(|s|((s.wrapping_mul(2654435761))>>14)&3),
+        ];
+        for f in maps {
+            // Bits are encoded as 1 for the required good letter here.
+            let mut forced=[size-1;4];let mut count=[0usize;4];
+            for s in 0..size{let c=f(s);forced[c]&=s;count[c]+=1;}
+            let small:usize=count.iter().filter(|&&n|n<(1<<(3*k/4))).sum();
+            assert!(small<=size/4);
+            let bad:usize=(0..4).map(|c|count[c]*forced[c].count_ones() as usize).sum();
+            let total=k*size/2;
+            assert!(8*(total-bad)>=total);
+            // Direct count of good choices whose coordinate is not forced.
+            let good:usize=(0..size).map(|s|(s&!forced[f(s)]).count_ones() as usize).sum();
+            assert_eq!(good,total-bad);
+        }
+    }
+}

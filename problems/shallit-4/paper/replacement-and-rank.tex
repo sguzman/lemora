@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Shorter replacement words and a rank-suffix obstruction in word separation}
+\author{Lemora research notes (AI-assisted draft)}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We analyze the auxiliary word construction in Nicol's recent
+work on deterministic and nondeterministic word separation.
+A counting and averaging argument gives polynomial-length
+universal replacement words, with a refined bound
+$O(N\log^2 N)$. We also record standard pair-graph compression
+and an exponential obstruction to universal minimum-rank suffixes.
+These observations do not improve the known asymptotic lower
+bound on the separation ratio. Novelty and independent review
+remain outstanding.
+\end{abstract}
+\section{Universal replacement}
+Use the notation of Nicol \cite{nicol}. The payload alphabet is
+$\Gamma=\{1,2,\#\}$, with $\Sigma=\Gamma\cup\{@\}$.
+Set $G_k=(\{1,2\}^*1\{1,2\}^{k-1}\#)^+$.
+\begin{theorem}
+For $N\ge2$ and $k=16\lceil\log_2 N\rceil$, there is a word
+$z\in G_k$ of length $O(N\log^2 N)$ such that for each complete
+$N$-state transition table on $\Sigma$ and each ordered pair of
+states, some $h\notin G_k$ of the same length has the same action
+as $z$ on both states.
+\end{theorem}
+\begin{proof}
+For a current concatenation $Z$ of good blocks and a fixed table
+and pair, partition the $k$-letter binary prefixes by the two
+endpoints after reading $Zs$. There are at most $N^2$ fibers.
+Choose uniformly a pair $(s,\ell)$ with $s_\ell=1$,
+$1\le\ell\le k$, and append $s2^{\ell-1}\#$.
+This is a good block. It can be replaced by
+$t2^{\ell-1}\#$ in the same endpoint fiber whenever $t_\ell=2$.
+The replacement fails the delimiter test at exactly the
+specified block; the endpoint equality persists after any
+common suffix.
+
+A choice fails precisely when coordinate $\ell$ is forced to 1
+throughout its fiber. Fibers with fewer than $2^{3k/4}$
+members contain at most $N^2 2^{3k/4}\le2^k/4$ strings
+altogether. Any other fiber has at most $k/4$ forced
+1-coordinates, since fixing $f$ coordinates leaves at most
+$2^{k-f}$ strings. The mean forced-coordinate count over the
+cube is at most $7k/16$. Of the $k2^{k-1}$ good choices,
+at least one eighth thus have replacements. This is true at
+every prefix and for every table and pair.
+
+There are $m=N^{4N+2}$ labeled table/pair triples.
+At each step choose a block covering at least one eighth of
+the remaining triples, possible by averaging. In
+$\lceil8(\log m+1)\rceil$ steps none remains, since
+$m(7/8)^T<1$. Each block has at most $2k$ letters.
+Replacing the appropriate single block for a given triple
+gives the claimed $h$.
+\end{proof}
+The argument gives existence, not a polynomial-time construction.
+An earlier variant with $k=\lceil\log_2(2N^2)\rceil$ uses
+the fact that each fiber has at most one prefix with no
+replaceable 1-coordinate, giving success probability at least
+$1/k$ and length $O(N\log^3 N)$.
+\section{Rank words}
+For a finite alphabet of total transformations of an $N$-element
+set, let $r$ be the minimum attainable image size.
+\begin{proposition}
+There is a word of rank $r$ using at most
+$(N-r)\binom N2$ transformations.
+\end{proposition}
+\begin{proof}
+If a current image has more than $r$ members, some pair in it
+can merge under a word. A shortest such word traverses no
+non-diagonal unordered pair twice, so has length at most
+$\binom N2$. Each merge reduces image size. Repeat until $r$.
+\end{proof}
+This is standard synchronization reasoning \cite{volkov}.
+For Nicol's common suffix, concatenating one minimum-rank
+word per complete table still requires an
+$\exp(O(N\log N))$ bound. The replacement alphabet can be
+restricted to all single-block variants of $z$ and the
+all-1 payload, a polynomial number of symbols. The repeated
+permutation powers in Nicol's construction can use
+$\operatorname{lcm}(1,\ldots,N)$ instead of $N!$.
+Neither improvement removes the table enumeration.
+\begin{proposition}
+A word reaching minimum rank for every complete $N$-state
+binary table has length at least $2^{N-1}+N-2$.
+\end{proposition}
+\begin{proof}
+For each binary pattern $P$ of length $N-1$, use the usual
+prefix-suffix detector with an absorbing accepting state.
+The state reached from the initial state is absorbing exactly
+when $P$ has occurred. Reading a word containing $P$ takes
+every state to the absorbing state, because each state can
+be reached by a proper prefix of $P$. Thus a word has
+rank one in this table exactly when it contains $P$.
+A universal rank word contains every length-$(N-1)$
+pattern, requiring the stated length.
+\end{proof}
+For the full delimiter-block alphabet, assume $|z|\ge N-1$,
+which can be arranged by repetition. Each pattern detector
+has a rank-one legal block: pad $P$ with binary letters to
+length $|z|$ and prepend the delimiter. The payload lacks
+$\#$, so fails the $G_k$ test. The same substring lower
+bound applies to the full common suffix. It need not apply
+to the restricted single-block-variant alphabet, whose
+minimum ranks may be larger.
+\section{Status}
+The overall bound for Nicol's DFA/NFA separation ratio is
+unchanged. A single-exponential common suffix or an alternative
+construction remains a concrete research target.
+The repository includes finite Rust diagnostics and supporting
+Lean arithmetic lemmas, not a full theorem-level formalization.
+No prize solution, priority or novelty is claimed.
+\begin{thebibliography}{9}
+\bibitem{nicol} J. W. Nicol, Further Remarks on Separating Words,
+arXiv:2608.30928v1, 2026, Section 5.
+\url{https://arxiv.org/abs/2608.30928}.
+\bibitem{volkov} M. V. Volkov, Synchronization of finite automata,
+Russian Mathematical Surveys 77 (2022), 819--891.
+\url{https://www.mathnet.ru/eng/rm10005}.
+\end{thebibliography}
+\end{document}

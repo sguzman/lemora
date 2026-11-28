@@ -34,3 +34,7 @@ Recovered Lemmas 10–11 in indexed full text. [COMMON_RANK_SUFFIX.md](COMMON_RA
 ## Universal suffix barrier
 
 [UNIVERSAL_SUFFIX_BARRIER.md](UNIVERSAL_SUFFIX_BARRIER.md) proves a universal N-state min-rank word must have length >=2^(N-1)+N-2 (binary substring detector family), also for Nicol's full block alphabet if |z|>=N-1. It excludes polynomial full-alphabet suffixes but not exp(O(N)), nor the restricted alphabet. New two Rust regressions pending. No improved full prize bound or novelty claim.
+
+## Constant-fraction replacement refinement
+
+Derived O(N log² N) replacement length via large-fiber forced-coordinate bound. No full ratio improvement; reviewed Nicol Lemma 11 directly in indexed excerpt (2026-11-28); minimum rank ensures both good/bad maps are permutations on the common image. No credible general bypass identified. Consolidated auxiliary results in paper/replacement-and-rank.tex; three supporting Lean lemmas and one Rust regression pending. Next verify and decide whether to park or pursue a specific new simultaneous-rank construction.
