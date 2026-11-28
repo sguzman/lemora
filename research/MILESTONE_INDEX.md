@@ -117,3 +117,5 @@ Wolfram W2-E: [compositional domains](../problems/wolfram-s-combinator/COMPOSITI
 Wolfram W2-F: [protected skeletons](../problems/wolfram-s-combinator/PROTECTED_SKELETONS.md), exact conditional symbolic projection theorem and regular-domain extension, specialized head activation solver. Novelty and general reachability unverified.
 
 Wolfram W2-G: [symbolic certification](../problems/wolfram-s-combinator/SYMBOLIC_CERTIFICATION.md), exact finite protected closure criterion using prior normalization theorem and implemented budgeted explorer. No general event decision or novelty claim.
+
+Wolfram W2-H: [checked divergence filters](../problems/wolfram-s-combinator/SYMBOLIC_CERTIFICATION.md#w2-h--checked-algebraic-divergence-filters-2026-11-28-utc), exact normal-form state closure and largest normal-form-free forward-closed union of realized states for an arbitrary finite algebra. Rust implementation and four tests pending CI. Published normalization table transcription failed consistency checks and was discarded; no exact table integration or novelty claim.
