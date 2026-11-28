@@ -46,3 +46,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Adaptive finite similarity menus
 
 [ADAPTIVE_SIMILARITIES.md](ADAPTIVE_SIMILARITIES.md): finite-menu rational similarity obstruction, fixed-root density bound for inert norm factors, special subclass identities. Next test represented-integer coverage; no universal descent yet.
+
+## Represented-integer obstruction
+
+[REPRESENTED_DENSITY.md](REPRESENTED_DENSITY.md): finite-menu rational similarities fail on a relative-density-one subset of n=7 mod8 even allowing arbitrary initial representations. Uses classical S-unit finiteness and Landau–Ramanujan, not kernel-checked. Next analytic sparse-shift branch.

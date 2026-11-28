@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M3-B strengthened finite rational similarity menu obstruction to represented integers: relative density zero on n=7 mod8 even with adaptive initial representations, via classical S-unit finiteness and Landau–Ramanujan. See REPRESENTED_DENSITY.md. Latest prior CI jobs [{"id":140850523455,"name":"verifier","status":"completed","conclusion":"success"},{"id":140850523696,"name":"lean","status":"in_progress","conclusion":null}] at inspection. Added finite ratio diagnostic, CI pending. Next M3-C analytic sparse-shift correlation/exceptional sets, with O(log² N) candidate shifts on primitive 7 mod8. Retain nonlinear/infinite adaptive algebraic possibilities; no full conjecture proof, verified novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M3-B extended fixed linear obstruction to finite rational similarity menus with adaptive output assignment, integer norm multipliers not powers of four; mixed rows excluded by zero-density exponent argument and free rows by box counting. Inert-prime odd valuation gives fixed-root input density barrier. Explicit norm-2/5 special subclasses work but no universal descent. See ADAPTIVE_SIMILARITIES.md. Prior 11 Rust tests passed; current previous CI jobs [{"name":"verifier","status":"completed","conclusion":"success"},{"name":"lean","status":"in_progress","conclusion":null}] at inspection. Two new controls pending. Next determine whether special subclasses cover enough represented integers for a descent; then analytic sparse-shift branch. No global proof, novelty, prize or submission. Prior state historical.
 
 ---

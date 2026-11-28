@@ -310,3 +310,22 @@ mod adaptive_similarity_tests {
         assert!(found);
     }
 }
+
+#[cfg(test)]
+mod primitive_ratio_tests {
+    use std::collections::BTreeSet;
+    #[test]
+    fn primitive_ratio_uniqueness(){
+        let mut ratios=BTreeSet::new();let mut norms=BTreeSet::new();
+        for (a,c) in [(0u32,0u32),(1,0),(0,1)]{
+            for b in 0..=8u32{for d in 0..=8u32{
+                let u=2u64.pow(a)*3u64.pow(b);let v=2u64.pow(c)*5u64.pow(d);
+                let g=if a==1&&c==1{2}else{1};
+                assert!(ratios.insert((u/g,v/g)));
+                norms.insert(u*u+v*v);
+            }}
+        }
+        assert_eq!(ratios.len(),243);
+        assert!(norms.len()<=243);
+    }
+}
