@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AY: verified compositional correspondence merged (W2-AX below). Internal draft PR #6 https://github.com/sguzman/lemora/pull/6 integrates staged head-kernel shape homomorphism, relation closure and greatest forward-closed arity-safe predicate proof; source 6c4d8f8467b6b2be6503f2b61d4e3226712deaa1, 24 new axiom audit declarations (112 total), head a0dfbe58f2fef72631fd6100b52d698128f960a8. Runs [{"id":46169531742,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46169531736,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Kernel acceptance not yet verified. Updated manuscript 9c138507c9f348c8c5dd15706136fdf7c1aa71ee (new build pending), contribution ledger 7eb2ca4bceef710ecc3621555f6c5f6b41c0139a. Next inspect PR #6 CI, fix any errors, check all 112 axiom outputs, merge only on clean verification; then reconcile manuscript and remaining structural research obligations. No official target/lease/submission/credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AX: corrected PR #5 run 46167872561 passed Rust and Lean jobs (141049359661 and 141049359382); all 88 Lean axiom outputs, no forbidden axioms, no errors. g_high_level_correspondence and f3_no_g_compositional_descendant use only propext, Classical.choice, Quot.sound. Merged eb3543dcc6098a78f2f09cd3cf7c2c06e28d9e91; main Foundation.lean, workflow and symbolic.rs blob SHAs match tested head 8de003585e6a881e8985cfcefdd09937e4276b73. Compositional recurrence correspondence now kernel verified for fixed normalization/head-kernel tables; provenance of the latter remains separate. Next integrate HeadKernelProvenanceDraft.lean.txt on internal verification branch and verify closure/maximality; manuscript and contribution ledger to reflect milestone. No external novelty or official eligibility/credit confirmed. Prior state historical.
 
 ---
