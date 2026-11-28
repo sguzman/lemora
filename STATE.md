@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AL: verified corrected internal PR #1 run 46163889271. Rust job 141037029429 SUCCESS: 102 passed, 0 failed, 1 intentionally ignored exhaustive regression. Lean job 141037029687 SUCCESS: all 60 axiom outputs, no forbidden axioms, only propext, Quot.sound, Classical.choice across the file. parallel_head_factor and observation_parallel_closed axiom-free; observation_safe_iff_permanently_protected depends only on propext. Verified PR head bb82696d31c13c4364b13bb9d9f7f062cf584180 merged as 73191583c5fec3a73871c1f2902e41bf1355fbae; main Foundation.lean, symbolic.rs and workflow blob SHAs match tested head. Formal observation equivalence now kernel checked. Analytical F3 exclusion, frontier classification and novelty not fully Lean formalized; ignored exhaustive Rust regression has not run. Next actively reconcile official Left to Solve target/lease/checker and prepare eligible scoped contribution, then run opt-in frontier regression or formalize F3 recurrence. Do not claim prize solution, novelty or official credit without evidence. No upstream submission verified.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AK: internal PR #1 run 46163604374 completed. Rust job 141036148740 SUCCESS: 102 passed, 0 failed, 1 ignored (opt-in exhaustive frontier regression), doc tests 0. Lean job 141036148380 failed at Foundation.lean:736 because spine_argument_unsafe_lift induction hypothesis requires SymbolicSteps argument hs. All 60 axiom outputs emitted, 57 no sorryAx; three affected by this error (spine_argument_unsafe_lift, permanently_protected_observation_closed, observation_safe_iff_permanently_protected). Head factorization and observation_parallel_closed reported axiom-free. Fixed exact error on verification branch in commit bb82696d31c13c4364b13bb9d9f7f062cf584180 (ih hs instead of ih); new kernel check pending. Next fetch PR workflow runs for corrected head SHA, then job logs and verify all 60 axiom entries, zero forbidden axioms; merge/reconcile verified fix to main only after evidence. Do not expand frontier before verified results. Rust warnings: unused variable n and frontier_side dead code; no test failure. Official matched target/lease/checker/credit and novelty unverified, no external submission. Prior state historical.
 
 ---
