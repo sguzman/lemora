@@ -14,7 +14,7 @@ We examine the question of whether $R(C_4,K_t)=O(t^{2-c})$ for some
 $c>0$. We derive restricted independence-set exchange estimates,
 exhibit an aggregate relaxation that prevents these estimates alone
 from proving a power saving, and obtain a uniform independence lower
-bound for full sum graphs of affine quadratic maps in odd characteristic.
+bound for full sum graphs of affine quadratic maps in odd characteristic, with extensions to dense induced subgraphs and bounded ordinary degree.
 The general Ramsey question remains unresolved. This is an internal
 AI-assisted research draft; novelty and publication suitability have
 not been established.
@@ -161,7 +161,7 @@ Absorb finitely many small primes by decreasing the constant.
 Planarity is not needed for this independence lower bound. In particular
 it applies to full graphs of Dembowski--Ostrom planar polynomials,
 since Frobenius powers are linear over the prime field.
-It does not control arbitrary induced subgraphs or nonquadratic maps.
+The next subsections give further restricted results for dense induced subgraphs and bounded ordinary degree.
 
 For comparison, a planar function $f:\mathbb F_q\to\mathbb F_q$ has
 bijective differences for every nonzero shift. The symmetric adjacency
@@ -173,6 +173,72 @@ For a loopless independent set of size $s$, spectral decomposition
 gives $s\ge s^2/q-\sqrt q\,s$, hence $s\le q(\sqrt q+1)$.
 This certificate is not strong enough for a disproof of the general
 Ramsey conjecture, and does not exclude all nonquadratic constructions.
+
+
+\subsection{Dense induced subgraphs}
+For a homogeneous quadratic planar map in dimension $n\ge3$, put
+$t=y-2Q(x)$ on each vertex. The quadratic identity transforms adjacency
+to $t+s=-Q(x-z)$. Planarity implies $Q(u)\ne0$ for $u\ne0$: otherwise
+the difference map for shift $u$ takes the same value at $0$ and $-u$.
+Thus vertices with $t=0$ form an independent set.
+For a subset $U$ of $M$ vertices, if at least half have $t=0$ there is
+nothing further to prove. Otherwise choose a uniformly random nonzero
+linear functional $\ell:V\to\mathbb F_p$. For each nonzero $t$,
+the probability that $\ell(t)$ belongs to fixed opposite-pair
+representatives $T$ is
+$(p-1)p^{n-1}/(2(q-1))\ge1/3$.
+Some $\ell$ therefore retains at least $M/6$ vertices.
+Take a totally isotropic subspace $H$ for $\ell\circ Q$ as above and
+partition the retained vertices by first-coordinate cosets of $H$.
+Each part is independent: $\ell(Q(x-z))=0$, whereas
+$\ell(t+s)\ne0$. There are $q/|H|$ cosets, so
+\[
+\alpha(G[U])\ge\frac{Mp^{\lfloor(n-1)/2\rfloor}}{6q}
+\ge\frac{M}{6q^{3/4}}.
+\]
+In particular if $M\ge q^{3/2+\epsilon}$, where
+$0<\epsilon\le1/2$, this yields
+$\alpha(G[U])\ge M^{1/2+\epsilon/4}/6$ since $M\le q^2$.
+For fixed $p$ the first bound is at least $M/(6p\sqrt q)$.
+These statements do not cover all sparse induced subsets.
+
+\subsection{Nonquadratic monomials and bounded ordinary degree}
+The classification survey \cite{planar} lists Coulter--Matthews
+monomials $x^{(3^i+1)/2}$, $i$ odd and $\gcd(i,n)=1$, as known
+nonquadratic planar functions over $\mathbb F_{3^n}$ at publication.
+This is not a classification of all possible planar functions.
+For any monomial of positive exponent and coefficient one, a proper
+subfield $K\subset\mathbb F_q$ is closed under the monomial.
+A linear functional annihilating $K$ then gives an independent
+rectangle $K\times\ell^{-1}(T)$ of size at least $q|K|/3$.
+Subfields of bounded index give a fixed power saving.
+
+A second obstruction handles fixed ordinary exponents even when
+the extension degree is prime. For fixed odd $p$, $n\ge2$ and
+$f(x)=ax^D$, $D\ge1$, choose a power basis
+$1,\theta,\ldots,\theta^{n-1}$ of $\mathbb F_{p^n}$ over $\mathbb F_p$.
+Set $h=\lfloor(n-2)/D\rfloor+1$ and let $H$ be the span of the first
+$h$ basis elements. The span of $f(H)$ is contained in $a$ times
+the span of $1,\theta,\ldots,\theta^{D(h-1)}$, a proper subspace.
+Choose a nonzero $\ell$ annihilating it. The independent rectangle
+$H\times\ell^{-1}(T)$ has size at least
+$q p^h/3\ge q^{1+1/D}/(3p^{1/D})$.
+Here $h\ge(n-1)/D$. This handles fixed $i$ in the Coulter--Matthews
+family, regardless of extension degree.
+
+More generally remove the constant term of an ordinary degree-$D$
+polynomial. For $A=D(D+1)/2$ and $n>D$, take
+$h=\lfloor(n-1-D)/A\rfloor+1$. For coefficients $a_j$ the span
+of its image on $H$ lies in the sum of the $a_j$-scaled spans
+of powers through degree $j(h-1)$, of total dimension at most
+$D+A(h-1)\le n-1$. The same rectangle gives
+$\Omega_{p,D}(q^{1+1/A})$ for fixed $p,D$. This is bounded ordinary
+degree, not bounded algebraic degree over the prime field.
+
+Neither restriction handles general Coulter--Matthews sequences
+with simultaneously growing exponent and prime extension degree,
+nor arbitrary Sidon-set constructions. No universal power-saving
+proof or near-square-root counterexample has been obtained.
 
 \section{Verification and limits}
 The repository's Rust suite checked all 33,867 labeled graphs on
@@ -197,6 +263,9 @@ Coloring graphs with sparse neighborhoods, J. Combin. Theory Ser. B
 \bibitem{wig} Y. Wigderson, Paley-like graphs for the Ramsey number
 $r(C_4,K_t)$, corrected preprint,
 \url{https://arxiv.org/abs/2108.08753}.
+\bibitem{planar} Andreoli et al., On a classification of planar functions
+in characteristic three, Cryptography and Communications 17 (2025),
+823--853. \url{https://doi.org/10.1007/s12095-025-00781-y}.
 \bibitem{index} Erd\H{o}s Problems, problem 159,
 \url{https://www.erdosproblems.com/159}.
 \end{thebibliography}
