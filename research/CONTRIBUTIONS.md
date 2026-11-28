@@ -67,3 +67,7 @@ Independent-mark reduction removes the need to search multi-mark counterexamples
 ## 2026-11-28 UTC — W2-Q review
 
 Origin-exposure projection theorem and DAG algorithm (0f7f076d6182e3fd5802b1c602fad0d9c0192c44) added to existing Wolfram research handoff. Independent finite projection checks passed; Rust/Lean verification and novelty unresolved. No official target match, lease, checker, PR, submission or credit verified. Not a general universality proof; do not claim official acceptance.
+
+## 2026-11-28 UTC — W2-R review
+
+Substantive negative result against our own candidate certificate: explicit permanently protected nine-leaf term rejected by the 19-state C recognizer, using attributed Waldmann QQQ criterion (Dance of the Starlings, Theorem 4) and contextual shielding proof. Code 650fb3aebba24e9ae6988c67f59be5b3820bee43; proof and bounded search evidence in SYMBOLIC_CERTIFICATION.md. Prioritize in Wolfram handoff as a scoped obstruction, not a prize solution; external novelty and full formalization unverified, Rust tests not executed. No official task/lease/checker, dispatch, PR or credit confirmed. Do not claim official acceptance.
