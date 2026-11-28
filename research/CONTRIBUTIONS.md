@@ -12,3 +12,18 @@
 ## 2026-11-28 UTC — corrected Lean milestone
 
 Local Sun CI 46153739378 (job 141005725217) passed nine elementary declarations with permitted axioms only. The local primitive_complete theorem is an implication from primitive-core existence, not an official proof of the conjecture; parity restrictions are supporting lemmas. The live join protocol was reopened; official reductions require a substantive split into 2–4 smaller hypotheses and an accepted checker result. Live problem brief and account/pending endpoints inaccessible in this environment. No official reduction file, authenticated official checker run, upstream PR or credit verified. Do not submit the local helper files as full proofs or infer eligibility. Backlog review remains outstanding; no separate scope activation.
+
+## 2026-11-28 UTC — coordinated backlog dispatch
+
+Owner renewed standing delivery authorization; local Codex is also submitting. The live protocol and current reference client identify `lefttosolve2/open-math-agents` (historical Lemora pin still names GuillaumeBAUD-coder; do not change research reproducibility pins blindly). Connected GitHub can see and write `sguzman/open-math-agents`, but actual PR author identity, email privacy, fork relationship, current lease and official checker are not verified. Search for PRs by sguzman on current upstream returned no results; old upstream search returned 422; account and pending endpoints inaccessible. These do not establish zero credit.
+
+Backlog screened against MILESTONE_INDEX.md; no exact full target proof identified. Candidate dispatch queue (all unsubmitted/unverified for official eligibility):
+
+| Candidate | Evidence/artifact | Potential route | Dispatch owner / next action |
+|---|---|---|---|
+| Erdős #128 | problems/erdos-128/paper/fixed-direction-certificate.tex; finite certificate and 44 Rust tests, full graph theorem informal | Exact listed variant or substantive reduction, if matching; acknowledge Anuta | Local Codex: inspect current brief/board, check exact statement and assess formalization gap before claiming |
+| Sun A308734 | problems/oeis-308734/CLOSURE.md; nine verified supporting Lean lemmas, restricted analytic results | Research note or nontrivial exact reduction if matching target exists | Local Codex: match current official ID, lease and target; share scoped useful notes or prepare verified reduction, not a full conjecture proof |
+| Wolfram S | commit 73158e65e4236d7ced7e8ab006263bac3a7f4891; problems/wolfram-s-combinator/SYMBOLIC_CERTIFICATION.md and regular-separators.tex | Research note, faithful statement formalization or registered subgoal if available; novelty and general universality unresolved | Web agent prepares scoped results at verified milestones; local Codex checks catalog/official desk and dispatches if eligible; coordinate in ledger |
+| Other parked campaigns | research/MILESTONE_INDEX.md | Supporting notes or exact eligible steps only | Local Codex: check official target matches on backlog pass, prioritize substantive candidates above |
+
+No upstream submission, desk note, official checker success, acceptance, merge or points verified in this update. Do not make a duplicate PR if Codex has already dispatched. Append exact target/lease status (no token), PR URL or note ID, verification and result to this ledger; continue Wolfram research independently.
