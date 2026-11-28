@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-F protected-hole symbolic skeleton theorem: exact descendant-state sets by union over protected symbolic descendants with independently reduced hole occurrences. Finite protected closure gives regular domain construction and exact safety languages. Specialized two-phase head activation S(SS)yz with y,z arity<=1 now implemented; root contraction creates another active root, then frozen skeleton. See PROTECTED_SKELETONS.md. W2-E Rust 31/31 passed (141011772199), W2-D Lean 24 passed; W2-E Lean and manuscript pending at inspection. Three new Rust tests, three Lean drafts, manuscript updated. General explorer not implemented and full automata proof informal. Next bounded symbolic explorer, then unbounded protected skeletons/function-position interaction. No novelty, general universality, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-E compositional regular domain D with arbitrary independent active components and nested guarded duplication of nonnormalizing terms: D includes K, S, S u, S u v, S S y z for y=S or S a, all child configurations in D. Exact future-state set for guarded duplicator is union of pre-root states and independently reduced post-root copies. Relative backward-event and safe languages effectively regular, separator completeness on D, not arbitrary pure S or fixed scheduling. See COMPOSITIONAL_DOMAINS.md. Previous corrected Rust 27/27 passed (141011309598); W2-C Lean 21 declarations passed; W2-D Lean/manuscript pending at inspection. Four new Rust tests, five Lean drafts, manuscript extension pending. Next investigate head activation with spine-one first argument and phase closure. No novelty, general universality, prize or official credit verified. Prior state historical.
 
 ---

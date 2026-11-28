@@ -113,3 +113,5 @@ Wolfram W2-C: [Zachos regular events](../problems/wolfram-s-combinator/ZACHOS_EV
 Wolfram W2-D: [tower configuration safety](../problems/wolfram-s-combinator/ZACHOS_CONFIGURATIONS.md), effective regular safety languages and complete separators on an infinite regular domain. Prior orbit attributed, general reachability and novelty unverified.
 
 Wolfram W2-E: [compositional domains](../problems/wolfram-s-combinator/COMPOSITIONAL_DOMAINS.md), restricted exact regular backward-event languages with guarded duplication; supporting verification pending, no general universality or novelty claim.
+
+Wolfram W2-F: [protected skeletons](../problems/wolfram-s-combinator/PROTECTED_SKELETONS.md), exact conditional symbolic projection theorem and regular-domain extension, specialized head activation solver. Novelty and general reachability unverified.
