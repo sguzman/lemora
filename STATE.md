@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-L: stronger exact regular finite protected closure classifier using normal probe p=S(S((SS)S))(SS), seven leaves, state 30 of published normalization algebra; p applied to any pure S argument rejects. Substitute p for all holes: substituted normalization iff finite protected closure; linear-time bottom-up recognizer without reduction. Also regular sufficient perpetual-protection domain closed under frozen S unary/binary contexts with arbitrary pure divergent and finite protected arguments. Implementation 48aa93f3f7d3bf44089b7c8375689b4f2fce925f. Independent 20,134 templates through 7 leaves (836 accepted, 19,298 rejected; 256 nonnormalizing erasures), zero discrepancies. Four new Rust tests pending CI; full proof informal, prior normalization theorem attributed, novelty unverified. Next exact multi-constant algebra certificates and completeness/interaction frontier; verify outstanding push CI when accessible. Contribution ledger updated; no verified official submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-K: complete-development trajectory cofinal for symbolic S via parallel triangle property; persistent exposure reachable iff witnessed on that single trajectory, with no normalization premise. This is a semidecision only. Independent JS 3,238 templates / 3,998 parallel pairs, zero failures. Rust implementation 43796036cd62288c1d1728ebba78a96b47e23ce4, three new tests; six supporting Lean drafts 1ec297613c1ad00e2b83ad567cbcfe67659173f8. CI audit extended; push CI not independently verified. Full triangle/cofinality proof informal, standard technique acknowledged, novelty unknown. Next build exact multi-constant finite-algebra safety certificates and investigate completeness on infinite symbolic domains. Contribution ledger: no verified official match/dispatch. Prior state historical.
 
 ---
