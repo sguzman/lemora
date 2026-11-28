@@ -1,0 +1,19 @@
+name: Erdos 241
+on:
+  push:
+    paths:
+      - 'problems/erdos-241/search/**'
+      - '.github/workflows/erdos-241.yml'
+      - 'flake.nix'
+      - 'flake.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop .#search -c cargo test --locked --release --manifest-path problems/erdos-241/search/Cargo.toml

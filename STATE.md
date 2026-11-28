@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Rust verifier 4096 subset controls pending. Next verify CI, examine whether pointwise limit constraint or residue-conditioned packing improves known inequality; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order and codegree diagnostics passed 4/4 Rust tests. Cyclic sum graph CI passed 5/5. Parity CI passed 7/7. Derived intact polarity extension and edge-edit barrier; consolidated manuscript and scalar Lean, new CI pending. Next verify and reassess; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
 
 ---

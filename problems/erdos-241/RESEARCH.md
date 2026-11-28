@@ -11,3 +11,7 @@
 
 ## Next steps
 Read Green Theorem 17 and White transfer explicitly; distinguish known combinatorial energy bounds and loss from generic continuous optimization. Build exact Rust B3 multiset-sum verifier and independently check signed-sum injectivity and finite certificates. Seek B3-specific structure (weighted/conditional energy, residue restrictions, near-equality of packing), or scalable construction beating 1. Avoid merely refining generic autoconvolution constant. Prior #552 modular Sidon work concerns B2 in cyclic groups; do not conflate with interval B3. No external submission, spending, or novelty claim.
+
+## Activation: signed packing
+
+[Signed packing and smoothing](SIGNED_PACKING.md) reconstructs Green's known counting bound and a direct smoothing proof of the existing autoconvolution transfer. Also derives bounded signed-triple density for weak limits. No improved constant. New Rust exact multiset/signed verifier and 4096 subset controls pending. Next test whether pointwise limit constraints or residue-conditioned packing improve the energy argument.

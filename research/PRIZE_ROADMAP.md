@@ -99,3 +99,5 @@ Primary discovery: https://lefttosolve.com/prizes, https://erdos.vercel.app/, ht
 2026-11-28 UTC: Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). Shallit parked; #552 activated. Polarity deletion obstruction and prime-order Rust diagnostic added; general degree problem remains open.
 
 2026-11-28 UTC: #552 consolidated, Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed. #241 screened: pinned target, Rechnitzer 2026 autoconvolution and November 2026 ill-distribution result. Activate after final #552 checks.
+
+2026-11-28 UTC: Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #552 parked; #241 active. Green signed triple bound reproduced via direct smoothing. No improved upper constant.
