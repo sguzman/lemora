@@ -241,6 +241,25 @@ assume the compressed identity itself, but the component partition and the
 remaining residue/closure hypotheses still need to be derived from the
 actual graph.
 
+For odd `a`, the companion theorem
+`odd_basin_one_mod_three_of_component_partition` uses the same partition and
+full identity at the 3-adic valuation. The root `2^a+1` is divisible by 3,
+and the separate `5+1=6` successor contributes one more factor; these exhaust
+the total 3-adic budget 2. It follows that every residual prime base is
+`1 mod 3`. This supplies the basin residue condition under the same explicit
+partition hypothesis, but does not establish the partition itself.
+
+Given that residue conclusion and factorizations `p+1=2^b m` with odd `m`,
+`odd_basin_children_stay_in_residual_partition` proves child closure for the
+same residual set. It only needs `m` to be indivisible by 3; this follows
+from `p≡1 mod 3` and the factorization. The exact global identity classifies
+each child as a simple component, while the unique-incoming-parent theorem
+excludes the exceptional child 5 because 5 already receives an edge from 3.
+Thus, under the complete partition hypothesis, the residue and child-closure
+conditions of the conditional basin bound are both derived. Producing the
+partition and the root-support factorization from an actual unitary-perfect
+component set remains open.
+
 This narrows the explicit two-basin relaxation to a forced $3^2$-to-5
 sub-basin and gives a mod-6 obstruction on odd $a$. It does not treat
 general odd exceptional base $p\ne3$, more than two exceptional basins,

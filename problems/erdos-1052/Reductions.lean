@@ -716,6 +716,171 @@ theorem unitary_product_identity_valuation_balance {α : Type*}
   rw [hleft, padicValNat.mul (by norm_num) hprodNe, hright] at hval
   exact hval
 
+/-- In the odd-exponent case, if the components are exactly `2`, `3`, `5`
+and an exponent-one residual set, global 3-adic balance forces every
+residual prime base to be 1 modulo 3. The root `2^a+1` and the 5-successor
+already consume the full two units of 3-adic supply. -/
+theorem odd_basin_one_mod_three_of_component_partition
+    (s basin : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
+    (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2 : e 2 = a) (h3 : e 3 = 2) (h5 : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    ∀ p ∈ basin, p % 3 = 1 := by
+  haveI : Fact (3 : ℕ).Prime := ⟨by norm_num⟩
+  have h2notB : 2 ∉ basin := by
+    intro hp
+    exact (hdisjoint 2 hp).1 rfl
+  have h3notB : 3 ∉ basin := by
+    intro hp
+    exact (hdisjoint 3 hp).2.1 rfl
+  have h5notB : 5 ∉ basin := by
+    intro hp
+    exact (hdisjoint 5 hp).2.2 rfl
+  have h3not : 3 ∉ insert 5 basin := by simp [h3notB]
+  have h2not : 2 ∉ insert 3 (insert 5 basin) := by
+    simp [h2notB, h3notB, h5notB]
+  have hs : s = insert 2 (insert 3 (insert 5 basin)) := by
+    ext p
+    constructor
+    · intro hp
+      rcases hpartition p hp with hp2 | hp3 | hp5 | hpB
+      · subst p
+        simp
+      · subst p
+        simp [h2notB, h5notB]
+      · subst p
+        simp [h2notB, h3notB]
+      · simp [h2notB, h3notB, h5notB, hpB]
+    · intro hp
+      simp only [Finset.mem_insert] at hp
+      rcases hp with hp2 | hp3 | hp5 | hpB
+      · subst p
+        exact h2mem
+      · subst p
+        exact h3mem
+      · subst p
+        exact h5mem
+      · exact hbasinSubset hpB
+  have hleft := padicValNat_prod_eq_sum s
+    (fun p => p ^ e p + 1) 3 (by intro p hp; omega)
+  have hright := padicValNat_prod_eq_sum s
+    (fun p => p ^ e p) 3 (by
+      intro p hp
+      exact pow_ne_zero _ (hprime p hp).ne_zero)
+  have hprodNe : (∏ p ∈ s, p ^ e p) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr (by
+      intro p hp
+      exact pow_ne_zero _ (hprime p hp).ne_zero)
+  have hbalance := congrArg (padicValNat 3) hidentity
+  rw [hleft, padicValNat.mul (by norm_num) hprodNe, hright] at hbalance
+  rw [hs] at hbalance
+  simp only [Finset.sum_insert h2not, Finset.sum_insert h3not,
+    Finset.sum_insert h5notB] at hbalance
+  have hpowMod : 2^a % 3 = 2 := by
+    rw [two_pow_mod_three]
+    simp [haOdd]
+  have hrootMod : (2^a+1) % 3 = 0 := by
+    rw [Nat.add_mod, hpowMod]
+  have hrootDvd : 3 ∣ 2^a+1 := Nat.dvd_of_mod_eq_zero hrootMod
+  have hrootNe : 2^a+1 ≠ 0 := by
+    have hpowPos : 0 < 2^a := Nat.pow_pos (by norm_num)
+    omega
+  have hrootLower : 1 ≤ padicValNat 3 (2^a+1) := by
+    have hdiv : 3^1 ∣ 2^a+1 := by simpa using hrootDvd
+    exact (padicValNat_dvd_iff_le (p := 3) hrootNe).1 hdiv
+  have hvalSix : padicValNat 3 6 = 1 := by
+    have hpos : 6 ≠ 0 := by norm_num
+    have hdiv : 3^1 ∣ 6 := by norm_num
+    have hge := (padicValNat_dvd_iff_le (p := 3) hpos).1 hdiv
+    have hnotNine : ¬ 3^2 ∣ 6 := by norm_num
+    have hlt : padicValNat 3 6 < 2 := by
+      by_contra h
+      have hle : 2 ≤ padicValNat 3 6 := by omega
+      have hdvd := (padicValNat_dvd_iff_le (p := 3) hpos).2 hle
+      exact hnotNine hdvd
+    omega
+  have hleft2 : padicValNat 3 (2 ^ e 2 + 1) = padicValNat 3 (2^a+1) := by
+    rw [h2]
+  have hleft3 : padicValNat 3 (3 ^ e 3 + 1) = 0 := by
+    rw [h3]
+    apply padicValNat.eq_zero_of_not_dvd
+    norm_num
+  have hleft5 : padicValNat 3 (5 ^ e 5 + 1) = 1 := by
+    rw [h5, pow_one]
+    exact hvalSix
+  have hright2 : padicValNat 3 (2 ^ e 2) = 0 := by
+    rw [h2, padicValNat.pow]
+    have hvalTwo : padicValNat 3 2 = 0 := by
+      apply padicValNat.eq_zero_of_not_dvd
+      norm_num
+    rw [hvalTwo]
+    simp
+  have hright3 : padicValNat 3 (3 ^ e 3) = 2 := by
+    rw [h3, padicValNat.prime_pow]
+  have hright5 : padicValNat 3 (5 ^ e 5) = 0 := by
+    rw [h5]
+    apply padicValNat.eq_zero_of_not_dvd
+    norm_num
+  have hleftB : (∑ p ∈ basin, padicValNat 3 (p ^ e p + 1)) =
+      ∑ p ∈ basin, padicValNat 3 (p+1) := by
+    apply Finset.sum_congr rfl
+    intro p hp
+    rw [hbasinExp p hp, pow_one]
+  have hrightB : (∑ p ∈ basin, padicValNat 3 (p ^ e p)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro p hp
+    have hpNot3 : ¬ 3 ∣ p := by
+      intro hdvd
+      have hpEq3 := (hprime p (hbasinSubset hp)).dvd_iff_eq (by norm_num : 3 ≠ 1)
+        |>.mp hdvd
+      exact (hdisjoint p hp).2.1 hpEq3
+    rw [hbasinExp p hp, pow_one]
+    exact padicValNat.eq_zero_of_not_dvd hpNot3
+  have hthreeVal : padicValNat 3 3 = 1 := by norm_num
+  have htwoVal : padicValNat 3 2 = 0 := by
+    apply padicValNat.eq_zero_of_not_dvd
+    norm_num
+  have hrootBudget :
+      padicValNat 3 (2^a+1) + ∑ p ∈ basin, padicValNat 3 (p+1) = 1 := by
+    rw [hleft2, hleft3, hleft5, hleftB, htwoVal, hright2, hright3,
+      hright5, hrightB] at hbalance
+    omega
+  have hbasinSum : (∑ p ∈ basin, padicValNat 3 (p+1)) = 0 := by
+    omega
+  intro p hp
+  have hvalZero : padicValNat 3 (p+1) = 0 := by
+    have hsingle := Finset.single_le_sum
+      (f := fun q => padicValNat 3 (q+1))
+      (fun q _ => Nat.zero_le _) hp
+    rw [hbasinSum] at hsingle
+    omega
+  have hnotDvdSucc : ¬ 3 ∣ p+1 := by
+    have hzero := (padicValNat.eq_zero_iff (p := 3) (n := p+1)).1 hvalZero
+    rcases hzero with h3one | hp1 | hnot
+    · norm_num at h3one
+    · omega
+    · exact hnot
+  have hpModLt : p % 3 < 3 := Nat.mod_lt _ (by norm_num)
+  have hpCases : p % 3 = 0 ∨ p % 3 = 1 ∨ p % 3 = 2 := by omega
+  rcases hpCases with hp0 | hp1 | hp2
+  · have hpDvd : 3 ∣ p := Nat.dvd_of_mod_eq_zero hp0
+    have hpNot3 : ¬ 3 ∣ p := by
+      intro hdvd
+      have hpEq3 := (hprime p (hbasinSubset hp)).dvd_iff_eq (by norm_num : 3 ≠ 1)
+        |>.mp hdvd
+      exact (hdisjoint p hp).2.1 hpEq3
+    exact False.elim (hpNot3 hpDvd)
+  · exact hp1
+  · have hsMod : (p+1) % 3 = 0 := by rw [Nat.add_mod, hp2]
+    exact False.elim (hnotDvdSucc (Nat.dvd_of_mod_eq_zero hsMod))
+
 theorem squarefree_component_power_valuation_sum
     (s : Finset ℕ) (p : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
     (hp : p ∈ s) (hprime : ∀ q ∈ s, Nat.Prime q)
@@ -890,7 +1055,7 @@ theorem odd_cofactor_squarefree_of_incoming_balance
   omega
 
 /-- In the two-exception profile with exceptional bases 2 and 3, every
-prime factor of an odd cofactor that is 1 modulo 3 must be one of the
+prime factor of an odd cofactor not divisible by 3 must be one of the
 exponent-one component bases. The exact global product identity supplies
 the needed support classification. -/
 theorem odd_cofactor_children_classified_of_two_exception_identity
@@ -899,7 +1064,7 @@ theorem odd_cofactor_children_classified_of_two_exception_identity
     (hprime : ∀ q ∈ s, Nat.Prime q)
     (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
       2 * (∏ q ∈ s, q ^ e q))
-    (hmOdd : m % 2 = 1) (hm3 : m % 3 = 1)
+    (hmOdd : m % 2 = 1) (hm3 : m % 3 ≠ 0)
     (hfactor : 2^b * m = parent ^ e parent + 1)
     (hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1) :
     ∀ r ∈ m.primeFactors, r ∈ s ∧ e r = 1 := by
@@ -915,8 +1080,7 @@ theorem odd_cofactor_children_classified_of_two_exception_identity
   have hrNeThree : r ≠ 3 := by
     intro hrEq
     subst r
-    have hmMod := Nat.mod_eq_zero_of_dvd hrDvdM
-    omega
+    exact hm3 (Nat.mod_eq_zero_of_dvd hrDvdM)
   have hrNotDvdTwo : ¬ r ∣ 2 := by
     intro hdvd
     have hle := Nat.le_of_dvd (by norm_num) hdvd
@@ -953,6 +1117,80 @@ theorem odd_cofactor_children_classified_of_two_exception_identity
   · exact False.elim (hrNeThree hr3)
   · exact ⟨hrMem, hre⟩
 
+/-- Under the complete two-exception component partition, an odd cofactor
+of a residual base has all its prime factors in that residual basin, once
+the residual bases are 1 modulo 3. The exceptional child 5 is ruled out by
+its already known incoming parent 3 and the unique-parent budget. -/
+theorem odd_basin_children_stay_in_residual_partition
+    (s basin : Finset ℕ) (e b m : ℕ → ℕ)
+    (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ r ∈ s, r = 2 ∨ r = 3 ∨ r = 5 ∨ r ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h3 : e 3 = 2) (h5 : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hbasinMod3 : ∀ p ∈ basin, p % 3 = 1)
+    (hmOdd : ∀ p ∈ basin, m p % 2 = 1)
+    (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p+1)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r)) :
+    ∀ p ∈ basin, (m p).primeFactors ⊆ basin := by
+  intro p hp
+  have hmNe : m p ≠ 0 := by
+    have hm := hmOdd p hp
+    omega
+  have hmDivSucc : m p ∣ p+1 := by
+    refine ⟨2^(b p), ?_⟩
+    simpa [Nat.mul_comm] using (hfactor p hp).symm
+  have hpSuccNotThree : ¬ 3 ∣ p+1 := by
+    intro hdvd
+    have hz := Nat.mod_eq_zero_of_dvd hdvd
+    have hpmod := hbasinMod3 p hp
+    have hmod : (p+1) % 3 = 2 := by simp [Nat.add_mod, hpmod]
+    omega
+  have hmNotThree : ¬ 3 ∣ m p := by
+    intro hdvd
+    exact hpSuccNotThree (dvd_trans hdvd hmDivSucc)
+  have hmModThree : m p % 3 ≠ 0 := by
+    intro hmod
+    exact hmNotThree (Nat.dvd_of_mod_eq_zero hmod)
+  have hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1 := by
+    intro q hq
+    rcases hpartition q hq with h2 | h3' | h5' | hqB
+    · exact Or.inl h2
+    · exact Or.inr (Or.inl h3')
+    · subst q
+      exact Or.inr (Or.inr h5)
+    · exact Or.inr (Or.inr (hbasinExp q hqB))
+  have hchildren := odd_cofactor_children_classified_of_two_exception_identity
+    s e p (b p) (m p) (hbasinSubset hp) hprime hidentity
+    (hmOdd p hp) hmModThree (by
+      simpa [hbasinExp p hp] using hfactor p hp) hsimple
+  intro r hr
+  obtain ⟨hrMem, hrExp⟩ := hchildren r hr
+  have hrDvdM : r ∣ m p := by
+    exact (Nat.mem_primeFactors_of_ne_zero hmNe).mp hr |>.2
+  rcases hpartition r hrMem with hr2 | hr3 | hr5 | hrBasin
+  · subst r
+    have hz := Nat.mod_eq_zero_of_dvd hrDvdM
+    have hm := hmOdd p hp
+    omega
+  · subst r
+    exact False.elim (hmNotThree hrDvdM)
+  · subst r
+    have h5DivParent : 5 ∣ p ^ e p + 1 := by
+      have h5DivSucc : 5 ∣ p+1 := dvd_trans hrDvdM hmDivSucc
+      simpa [hbasinExp p hp] using h5DivSucc
+    have h5DivThree : 5 ∣ 3 ^ e 3 + 1 := by
+      rw [h3]
+      norm_num
+    haveI : Fact (5 : ℕ).Prime := ⟨by norm_num⟩
+    exact False.elim (squarefree_component_has_unique_incoming_parent s 5 p 3 e
+      h5mem hprime (by rw [h5]) (by norm_num) hidentity
+      (hbasinSubset hp) h3mem (hdisjoint p hp).2.1 h5DivParent h5DivThree)
+  · exact hrBasin
+
 /-- The previous support classification plus the incoming valuation budget
 proves squarefreeness of the odd cofactor in the relaxed 2/3-exception
 profile. Same-basin membership is still a separate graph obligation. -/
@@ -962,7 +1200,7 @@ theorem odd_cofactor_squarefree_of_two_exception_identity
     (hprime : ∀ q ∈ s, Nat.Prime q)
     (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
       2 * (∏ q ∈ s, q ^ e q))
-    (hmOdd : m % 2 = 1) (hm3 : m % 3 = 1)
+    (hmOdd : m % 2 = 1) (hm3 : m % 3 ≠ 0)
     (hfactor : 2^b * m = parent ^ e parent + 1)
     (hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1) :
     Squarefree m := by
@@ -980,7 +1218,7 @@ theorem odd_cofactor_children_disjoint_from_two_root_support
     (hprime : ∀ q ∈ s, Nat.Prime q)
     (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
       2 * (∏ q ∈ s, q ^ e q))
-    (hmOdd : m % 2 = 1) (hm3 : m % 3 = 1)
+    (hmOdd : m % 2 = 1) (hm3 : m % 3 ≠ 0)
     (hfactor : 2^b * m = parent ^ e parent + 1)
     (hsimple : ∀ q ∈ s, q = 2 ∨ q = 3 ∨ e q = 1)
     (hparentOdd : parent % 2 = 1)
@@ -1242,13 +1480,13 @@ theorem odd_basin_card_bound_of_two_exception_profile
     intro p hp
     exact odd_cofactor_squarefree_of_two_exception_identity
       s e p (b p) (m p) (hbasinInComponents hp) hprime hidentity
-      (hm2 p hp) (hm3 p hp) (hfactor p hp) hsimple
+      (hm2 p hp) (by have hm := hm3 p hp; omega) (hfactor p hp) hsimple
   have hchildrenDisjointRoots : ∀ p ∈ basin,
       ∀ u ∈ (m p).primeFactors, u ∉ roots := by
     intro p hp u hu
     exact odd_cofactor_children_disjoint_from_two_root_support
       s roots e p (b p) (m p) a (hbasinInComponents hp) hprime hidentity
-      (hm2 p hp) (hm3 p hp) (hfactor p hp) hsimple (hodd p hp)
+      (hm2 p hp) (by have hm := hm3 p hp; omega) (hfactor p hp) hsimple (hodd p hp)
       hrootBase hrootExp hrootSupport u hu
   have hfactorSimple : ∀ p ∈ basin, 2^(b p) * m p = p+1 := by
     intro p hp
@@ -1298,4 +1536,6 @@ theorem odd_basin_card_bound_of_two_exception_profile
 #print axioms odd_basin_card_bound_of_child_profile
 #print axioms compressed_basin_identity_implies_v2_sum
 #print axioms odd_basin_v2_sum_of_component_partition
+#print axioms odd_basin_one_mod_three_of_component_partition
+#print axioms odd_basin_children_stay_in_residual_partition
 end Lemora.Erdos1052
