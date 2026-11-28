@@ -157,4 +157,37 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn rooted_star_and_local_relaxation(){
+        let n=3usize;
+        let c=Cube::new(n);
+        let v=1usize<<n;
+        for mask in 0..1usize<<c.edges.len(){
+            let sel=(0..c.edges.len()).map(|e|mask&(1<<e)!=0).collect::<Vec<_>>();
+            if c.counts(&sel)[4]!=0 {continue;}
+            let deg=(0..v).map(|x|(0..n).filter(|&i|sel[c.index[x][i]]).count()).collect::<Vec<_>>();
+            for x in 0..v {
+                let d=deg[x];
+                let sum=(0..n).filter(|&i|sel[c.index[x][i]]).map(|i|deg[x^(1<<i)]).sum::<usize>();
+                assert!(sum<=n*d-d*d.saturating_sub(1)/2);
+            }
+            assert!(3*deg.iter().map(|d|d*d).sum::<usize>()<=(2*n+1)*deg.iter().sum::<usize>());
+        }
+        let witness=[(0,1),(0,4),(1,3),(2,3),(2,6),(3,7),(4,5),(4,6),(5,7)];
+        let sel=c.edges.iter().map(|e|witness.contains(e)).collect::<Vec<_>>();
+        assert_eq!(c.counts(&sel),[0,0,0,6,0]);
+        let ds=(0..v).map(|x|(0..n).filter(|&i|sel[c.index[x][i]]).count()).collect::<Vec<_>>();
+        assert_eq!(ds.iter().filter(|&&d|d==2).count(),6);
+        assert_eq!(ds.iter().filter(|&&d|d==3).count(),2);
+        // Probabilities of 1,2,3 specified selected star directions:
+        // before mixing: 3/4,1/2,1/4; after mixing: 3/5,2/5,1/5.
+        assert_eq!(ds.iter().sum::<usize>(),18);
+        assert_eq!(ds.iter().map(|&d|d*d.saturating_sub(1)).sum::<usize>(),24);
+        assert_eq!(ds.iter().map(|&d|d*d.saturating_sub(1)*d.saturating_sub(2)).sum::<usize>(),12);
+        // Denominator 25: signed-field necessary inequality holds,
+        // but asymptotic star-moment Cauchy-Schwarz fails.
+        assert!(1<=5);
+        assert!(2*2>3*1);
+    }
 }

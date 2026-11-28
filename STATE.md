@@ -115,3 +115,7 @@ Updated frontier with Wang arXiv:2611.14906 (Nov 11), reported g(9)=1532 and asy
 ## #86 signed-field defect checkpoint — 2026-11-28 UTC
 
 Derived exact identity sum_x(2d(x)-n)^2=nv+8(F0+F4-F2opp), where F2opp counts opposite-two squares. For square-free graphs density <=1/2+(1/2)sqrt(1/n+(1-1/n)(p0-p2opp)); excess density epsilon forces positive empty-over-opposite defect gap. This is a restricted implication, not a proof the gap vanishes. Documented in SQUARE_DEFECTS.md; added exact Q3 mask regressions and scalar Lean candidate. Initial CI 46093144413 was still in progress when inspected; new CI pending. Next inspect both runs and test local constraints on the gap or relaxation barrier, then product constructions. No new asymptotic unrestricted result.
+
+## #86 local statistics checkpoint — 2026-11-28 UTC
+
+Expanded verifier run 46093212557 job 140818654501 passed. LOCAL_STATISTICS.md derives a pointwise rooted-star degree budget (classical-type 2/3 bound), explicit 60%-density Q3 local mixture satisfying face/parity and signed-field constraints, then rules out that mixture via asymptotic star-moment Cauchy-Schwarz. Not a global graph, a full relaxation, or improvement on Baber. Added exact witness and rooted-star controls; CI pending. Next inspect CI and evaluate product/lifting constructions. No new prize solution.
