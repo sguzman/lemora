@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BP: independent JS materialization of T14 R/A/E grammar yields 13 raw states (12 accepting), 11 minimal (10 accepting), exact head/spine argument pairs 6/50 raw, 6/41 minimum, zero head/argument crossings and accepting bad heads. Notes 9b4bd8519a4be263a9287ea7679d02276d955630 verified true. Rust constructor/regression branch research/wolfram-t14-grammar b885c320a358bcc559999f36c884fa69ee5d2b6e remote verified, runs [{"id":46176224246,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46176224309,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. T14 analytically and independently finite-checked, not Lean formalized; Rust execution pending. No exclusion from Pre*(C). PR #9 Lean 141074169108 still running last check. Next verify grammar regression and integrate #9 before grammar branch, unify T14 with existing C, return to D-family structural safety. 13 residuals, nine representative obligations. Official target/lease/checker/credit unresolved; no prize/novelty claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BO: T14 analytically permanently protected. Let B=SS,V=S B,X=S V V; T14=S(S V)(S V)V H -> X X H. Mutually recursive pure grammar R ::= X | V R | A, A ::= R R | S S R A | S A A. Structural induction proves all R/A head arity>=2, A head closed and either arity>=3 or S A A. E ::= A H | E E has arity>=3 and is head closed; all its spine args pure/H/E, hence O=pure union H union E observation closed. Exact proof in FRONTIER13.md commit f9a832e3e07bfd424cadd6014dbb9dae56060599, remote verified; not yet Lean/computational grammar audit. Residual 13 origins, nine representative obligations. Next materialize grammar and exact observation audit, investigate generalized D recurrence T1–13. Do not infer exclusion from Pre*(C). PR #9 jobs [{"id":141074168881,"name":"verifier","status":"completed","conclusion":"success"},{"id":141074169108,"name":"lean","status":"in_progress","conclusion":null}]. Official target/lease/checker/submission/credit unresolved, novelty unverified. Prior state historical.
 
 ---
