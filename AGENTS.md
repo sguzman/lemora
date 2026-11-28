@@ -69,3 +69,9 @@ Preserve the active sustained research campaign; do not farm unrelated points.
 - Preserve the credible full prize-solution owner-review checkpoint: persist
   and stop for owner review before public submission of such a candidate.
   Ordinary verified eligible contributions do not require repeated approval.
+
+## Coordinated delivery — owner clarification, 2026-11-28 UTC
+
+- Local Codex and the web agent both have owner authorization to deliver eligible in-scope work. At each substantive milestone, actively prepare and dispatch eligible artifacts, not merely mention future submission. Check the shared ledger, official board/lease, and upstream PRs before claiming or submitting a target; coordinate with the other agent, do not duplicate a PR or lease. Record a named dispatch owner, exact target, artifact path/commit, blocker and next action. If the web agent cannot access the official desk or authenticated submission workflow, persist a concrete handoff for local Codex in the ledger; do not mark it submitted until evidence arrives.
+- Share useful verified partial results through official notes or registered subgoals when a matching target and valid lease exist; do not equate notes or attempts with earned points. Audit historical milestones for eligible work without switching the active mathematical campaign or farming unrelated points.
+- Upstream moved: live join.txt and tools/oma.sh on 2026-11-28 identify lefttosolve2/open-math-agents. Keep historical research pins intact; verify current fork relationship, upstream checker and pinned target before external delivery. Never blindly submit against the old remote.
