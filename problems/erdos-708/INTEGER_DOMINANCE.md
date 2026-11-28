@@ -1,0 +1,29 @@
+# Integer two-prime dominance via Bruhat order
+
+2026-11-28 UTC. Proof draft; independent review and full Lean proof pending. This replaces the additive rounding loss in the previous restricted result. No novelty claim. The classical ingredient is the Ehresmann rank/tableau criterion for strong Bruhat order on permutations (Björner and Brenti, Combinatorics of Coxeter Groups, 2005, Theorem 2.1.5; exposition https://www.combinatorics.org/ojs/index.php/eljc/article/view/v3i1r22 and Sage reference https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/permutation.html). We use the convention that inversion-removing swaps increase northwest prefix counts.
+
+## Abstract dominance lemma
+
+Let X,Y be equal-sized multisets of N pairs of nonnegative integers. Suppose for every a,b>=0, the number of pairs in X with x>=a,y>=b is at most the corresponding number in Y. Then for every selection of r indexed pairs of X there is a selection of r indexed pairs of Y whose two coordinate sums are individually at least the original sums.
+
+Proof. Add to X the 2N dummy pairs (x,-1),(-1,y) for every (x,y) in Y, and to Y the corresponding dummy pairs from X. Denote padded multisets X',Y'. They have identical coordinate marginals (including N sentinel -1 entries on each axis). Upper-right counts for thresholds >=0 are unchanged, and counts with either threshold -1 are equal by identical marginals. Thus upper-right dominance holds for all thresholds. Identical marginals convert it to northwest dominance (number x<=a,y<=b) in the same direction by inclusion-exclusion, using strict complementary thresholds.
+
+Lift X',Y' to permutations on 3N labels: sort the pairs lexicographically by (x,y); replace y by its unique rank in the order (y, position), with positions starting at 1. Both permutations use the same sorted x-coordinate blocks and sorted y-coordinate rank blocks. At block-boundary cuts, northwest rank counts agree with the original northwest counts. To see that dominance extends to arbitrary cuts, first cut at a row-block boundary R and at a column rank c in a y-block with left boundary L and right boundary U. The count is min(C(R,L)+(c-L), C(R,U)), since tied y labels are distributed in increasing position order. Then cut at an arbitrary position r in an x-block with top boundary T and bottom boundary B: the count is min(C(T,c)+(r-T), C(B,c)), because ranks are increasing within each row block. Both formulas are coordinatewise monotone in their endpoint counts. Hence every northwest rank count for the first permutation is <= that for the second.
+
+By the classical rank criterion, there is a sequence of inversion-removing transpositions between these permutations. On decoding, each step exchanges discordant pairs (a,d),(b,c) with a<=b,c<=d into (a,c),(b,d). Ties may give no change. The number of real pairs (both coordinates >=0) cannot decrease: if both were real it is unchanged, and if exactly one was real then (b,d) is real. If neither was real the count could increase but cannot decrease. It starts and ends at N, hence stays N at every step.
+
+Carry the selected r real pairs through each exchange. If both swapped pairs are selected, select both new pairs; both are real, and sums are unchanged. If precisely one is selected, replace it by (b,d), which dominates both old pairs coordinatewise and is real. If neither selected, do nothing. This maintains r distinct indexed real pairs and never lowers either sum. At the end the real pairs are exactly Y. This proves the lemma. No assumption of coordinatewise matching between X and Y is made.
+
+## Application to Erdős #708
+
+For distinct primes p,q take X={(v_p(k),v_q(k)):1<=k<=M} and Y from a window I of M positive consecutive integers. For thresholds a,b>=0 the corresponding upper-right counts are counts of multiples of p^a q^b, with the convention p^0=q^0=1. Every interval has >=floor(M/(p^a q^b)) multiples, exactly the count in X. Thus the abstract lemma applies. Select the r elements of A divisible by at least one of p,q; their valuation sums give the full two-prime demand. The lemma produces r interval positions covering both demands integrally, with NO rounding loss. For one prime the nested assignment argument also gives r positions. Taking unions over disjoint singleton and pair groups gives
+
+tau(A,I) <= sum_g |{a in A: a divisible by a prime in g}|.
+
+In particular for arbitrary exponents and at most four distinct primes, partition the prime support into at most two groups of size <=2: tau<=2n exactly. More generally choose a maximum-weight matching on all prime types with edge weight the co-occurrence count (no -1 penalty). The resulting bound is sum_a omega(a) minus matching weight, capped by M. This is a sufficient bound, not an unrestricted 2n proof; the five-type all-triples obstruction to fixed pair grouping still applies to the bound. The same argument proves the integer frontier dominance conjecture of TWO_PRIME_HINGE.md for all M, primes and shifts.
+
+## Checks and limitations
+
+Independent JS exhaustive test of the subtle tie/sentinel lift: all 495 multisets of four pairs in {0,1,2}², 50,267 ordered upper-right-comparable pairs; every lifted northwest inequality passed. This checks the rank lift, not an independent proof of the classical theorem. Earlier integer-frontier diagnostics passed 10,418,866 cells. Rust regression and independent mathematical review to follow; full formalization requires the Bruhat rank theorem or a direct finite exchange construction. The restricted exact bound is not the prize conjecture. No external submission or novelty claim.
+
+Next: verify previous CI; independently audit the proof including rank orientation, implement constructive lifting and transposition replay, update matching bound to exact, then consolidate LaTeX and Lean milestones. Investigate whether a higher-dimensional exchange principle or overlapping pair cover yields genuinely larger support.

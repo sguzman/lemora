@@ -205,3 +205,7 @@ Prior 14/14 Rust passed. Nonnegative two-coordinate mixed differences imply weig
 ## #708 integer frontier — 2026-11-28 UTC
 
 Implemented variable-exponent weighted pair bound. Independent exact JS integer-frontier diagnostic on M<=24 checked 49,012 combinations and 10,418,866 cells with no failure. This is stronger than the proved fractional hinge dominance, remains conjectural generally. Rust regressions committed; next verify and investigate structural exchange proof or counterexample to integer dominance. No full prize solution or novelty claim.
+
+## #708 integer dominance proof draft — 2026-11-28 UTC
+
+Abstract bivariate upper-right count dominance implies integer selected-subset sum dominance via sentinel padding, canonical rank lift with ties, classical Bruhat rank criterion and inversion-removing swaps. Applied to valuation counts of p^a q^b, removes rounding loss and proves exact 2n for arbitrary exponents on <=4 primes, informally. Independent JS checks 50,267 comparable multiset pairs for rank lift. Full Lean and independent review pending, novelty unknown; unrestricted conjecture remains open. Next verify prior CI and constructive exchange replay, update pair bound and manuscript; examine larger support. See INTEGER_DOMINANCE.md.
