@@ -167,11 +167,26 @@ Lean checks this conditional implication as
 `odd_basin_card_bound_of_child_profile`, using
 `successor_two_exponent_of_mod_eight_five`,
 `finset_prod_mod_four_three_support`, and
-`finset_sum_ge_card_plus_four`. It explicitly assumes the child-product
-identity, that children stay in the basin, and that children avoid the root
-set. Deriving those facts from the exact unitary-perfect factorization and
-the unique incoming-unit rule is still open; this is not yet a bound proved
-for an actual unitary-perfect basin.
+`finset_sum_ge_card_plus_four`. The child-product identity follows in Lean
+from `prod_primeFactors_eq_self_of_squarefree`; the profile theorem assumes
+that the cofactor is squarefree, its prime factors stay in the basin, and
+those children avoid the root set. Deriving those facts from the exact
+unitary-perfect factorization and unique incoming-unit rule is still open;
+this is not yet a bound proved for an actual unitary-perfect basin.
+
+The global factorization identity now supplies a formal generic piece of
+that bridge. `unitary_product_identity_valuation_balance` applies a prime
+valuation to `∏(q_i+1)=2∏q_i`. For a finite set of distinct prime bases with
+prime-power components, `squarefree_component_incoming_valuation_sum` shows
+that an odd exponent-one component receives total incoming valuation one.
+Consequently each parent contributes exactly one when it contains that
+prime, and `squarefree_component_has_unique_incoming_parent` rules out two
+distinct parents. `odd_cofactor_squarefree_of_incoming_balance` then proves
+the odd cofactor squarefree, assuming every prime factor is classified as
+one of the exponent-one bases. The remaining application work is to encode
+the actual two-exception component set, establish that factor classification
+and same-basin membership, prove root disjointness, and recover the exact
+basin valuation sum from the compressed identity.
 
 ## Status and next test
 

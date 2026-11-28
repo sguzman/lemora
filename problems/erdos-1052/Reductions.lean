@@ -458,6 +458,205 @@ theorem finset_prod_mod_four_three_support (s : Finset ℕ)
   have hres := finset_prod_mod_four_one s hclass
   omega
 
+theorem prod_primeFactors_eq_self_of_squarefree {n : ℕ}
+    (hn : n ≠ 0) (hsq : Squarefree n) :
+    (∏ p ∈ n.primeFactors, p) = n := by
+  calc
+    (∏ p ∈ n.primeFactors, p) =
+        ∏ p ∈ n.primeFactors, p ^ n.factorization p := by
+      apply Finset.prod_congr rfl
+      intro p hp
+      have hpprime := Nat.prime_of_mem_primeFactors hp
+      have hsupport : p ∈ n.factorization.support := by simpa using hp
+      have hfacne : n.factorization p ≠ 0 := Finsupp.mem_support_iff.mp hsupport
+      have hfacpos : 0 < n.factorization p := Nat.pos_of_ne_zero hfacne
+      have hfacle := (Nat.squarefree_iff_factorization_le_one hn).mp hsq p
+      have hfaceq : n.factorization p = 1 := by omega
+      simp [hfaceq]
+    _ = n := (Nat.prod_primeFactors_pow_factorization hn).symm
+
+theorem padicValNat_prod_eq_sum {α : Type*} [DecidableEq α]
+    (s : Finset α) (f : α → ℕ) (p : ℕ) [Fact p.Prime]
+    (hzero : ∀ x ∈ s, f x ≠ 0) :
+    padicValNat p (∏ x ∈ s, f x) = ∑ x ∈ s, padicValNat p (f x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    have hfa : f a ≠ 0 := hzero a (by simp)
+    have hzeroTail : ∀ x ∈ s, f x ≠ 0 := by
+      intro x hx
+      exact hzero x (by simp [hx])
+    have htail : (∏ x ∈ s, f x) ≠ 0 :=
+      Finset.prod_ne_zero_iff.mpr hzeroTail
+    rw [Finset.prod_insert ha, padicValNat.mul hfa htail, ih hzeroTail,
+      Finset.sum_insert ha]
+
+/-- Applying a prime valuation to the exact unitary-perfect product identity
+balances incoming successor valuations against the component product. -/
+theorem unitary_product_identity_valuation_balance {α : Type*}
+    [DecidableEq α] (s : Finset α) (q : α → ℕ) (p : ℕ) [Fact p.Prime]
+    (hqzero : ∀ i ∈ s, q i ≠ 0)
+    (hidentity : (∏ i ∈ s, (q i + 1)) = 2 * (∏ i ∈ s, q i)) :
+    (∑ i ∈ s, padicValNat p (q i + 1)) =
+      padicValNat p 2 + (∑ i ∈ s, padicValNat p (q i)) := by
+  have hleft := padicValNat_prod_eq_sum s (fun i => q i + 1) p
+    (by intro i hi; omega)
+  have hright := padicValNat_prod_eq_sum s q p hqzero
+  have hprodNe : (∏ i ∈ s, q i) ≠ 0 := Finset.prod_ne_zero_iff.mpr hqzero
+  have hval := congrArg (padicValNat p) hidentity
+  rw [hleft, padicValNat.mul (by norm_num) hprodNe, hright] at hval
+  exact hval
+
+theorem squarefree_component_power_valuation_sum
+    (s : Finset ℕ) (p : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
+    (hp : p ∈ s) (hprime : ∀ q ∈ s, Nat.Prime q)
+    (he : e p = 1) :
+    (∑ q ∈ s, padicValNat p (q ^ e q)) = 1 := by
+  classical
+  rw [Finset.sum_eq_single p]
+  · simp [he]
+  · intro q hq hqp
+    haveI : Fact q.Prime := ⟨hprime q hq⟩
+    exact padicValNat_prime_prime_pow (e q) (Ne.symm hqp)
+  · intro hnot
+    exact False.elim (hnot hp)
+
+/-- For an odd exponent-one prime base in a finite prime-power product
+identity, the total valuation arriving from all successors is exactly one. -/
+theorem squarefree_component_incoming_valuation_sum
+    (s : Finset ℕ) (p : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
+    (hp : p ∈ s) (hprime : ∀ q ∈ s, Nat.Prime q)
+    (he : e p = 1) (hp2 : p ≠ 2)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q)) :
+    (∑ q ∈ s, padicValNat p (q ^ e q + 1)) = 1 := by
+  have hbalance := unitary_product_identity_valuation_balance s
+    (fun q => q ^ e q) p (by
+      intro q hq
+      exact pow_ne_zero _ (hprime q hq).ne_zero) hidentity
+  have hnotdvd : ¬ p ∣ 2 := by
+    intro hdvd
+    have hple : p ≤ 2 := Nat.le_of_dvd (by norm_num) hdvd
+    have hpge : 2 ≤ p := (hprime p hp).two_le
+    omega
+  have hpval : padicValNat p 2 = 0 :=
+    padicValNat.eq_zero_of_not_dvd hnotdvd
+  have hright := squarefree_component_power_valuation_sum s p e hp hprime he
+  rw [hpval, hright] at hbalance
+  exact hbalance
+
+/-- No one successor can contribute more than the full incoming unit to an
+exponent-one odd component. -/
+theorem squarefree_component_parent_valuation_le_one
+    (s : Finset ℕ) (p q : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
+    (hp : p ∈ s) (hprime : ∀ r ∈ s, Nat.Prime r)
+    (he : e p = 1) (hp2 : p ≠ 2)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r)) (hq : q ∈ s) :
+    padicValNat p (q ^ e q + 1) ≤ 1 := by
+  have hsum := squarefree_component_incoming_valuation_sum s p e
+    hp hprime he hp2 hidentity
+  have hle := Finset.single_le_sum
+    (f := fun r => padicValNat p (r ^ e r + 1))
+    (fun r _ => Nat.zero_le _) hq
+  omega
+
+theorem squarefree_component_parent_factor_valuation_eq_one
+    (s : Finset ℕ) (p q : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
+    (hp : p ∈ s) (hprime : ∀ r ∈ s, Nat.Prime r)
+    (he : e p = 1) (hp2 : p ≠ 2)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r)) (hq : q ∈ s)
+    (hdiv : p ∣ q ^ e q + 1) :
+    padicValNat p (q ^ e q + 1) = 1 := by
+  have hle := squarefree_component_parent_valuation_le_one s p q e
+    hp hprime he hp2 hidentity hq
+  have hnz : q ^ e q + 1 ≠ 0 := by omega
+  have hdiv' : p ^ 1 ∣ q ^ e q + 1 := by simpa using hdiv
+  have hge := (padicValNat_dvd_iff_le (p := p) hnz).1 hdiv'
+  omega
+
+/-- Two distinct components cannot both send a prime factor to the same
+exponent-one odd component. -/
+theorem squarefree_component_has_unique_incoming_parent
+    (s : Finset ℕ) (p q₁ q₂ : ℕ) (e : ℕ → ℕ) [Fact p.Prime]
+    (hp : p ∈ s) (hprime : ∀ r ∈ s, Nat.Prime r)
+    (he : e p = 1) (hp2 : p ≠ 2)
+    (hidentity : (∏ r ∈ s, (r ^ e r + 1)) =
+      2 * (∏ r ∈ s, r ^ e r))
+    (hq₁ : q₁ ∈ s) (hq₂ : q₂ ∈ s) (hne : q₁ ≠ q₂)
+    (hdiv₁ : p ∣ q₁ ^ e q₁ + 1) (hdiv₂ : p ∣ q₂ ^ e q₂ + 1) :
+    False := by
+  have hv₁ := squarefree_component_parent_factor_valuation_eq_one s p q₁ e
+    hp hprime he hp2 hidentity hq₁ hdiv₁
+  have hv₂ := squarefree_component_parent_factor_valuation_eq_one s p q₂ e
+    hp hprime he hp2 hidentity hq₂ hdiv₂
+  have hsum := squarefree_component_incoming_valuation_sum s p e
+    hp hprime he hp2 hidentity
+  have hpoint : ∀ r ∈ s,
+      (if r = q₁ then 1 else 0) + (if r = q₂ then 1 else 0) ≤
+        padicValNat p (r ^ e r + 1) := by
+    intro r hr
+    by_cases hr₁ : r = q₁
+    · subst r
+      simp [hne, hv₁]
+    · by_cases hr₂ : r = q₂
+      · subst r
+        simp [Ne.symm hne, hv₂]
+      · simp [hr₁, hr₂]
+  have hsumLower := Finset.sum_le_sum hpoint
+  have hsumEq :
+      (∑ r ∈ s, ((if r = q₁ then 1 else 0) +
+        (if r = q₂ then 1 else 0))) = 2 := by
+    simp [Finset.sum_add_distrib, hq₁, hq₂]
+  omega
+
+theorem odd_cofactor_squarefree_of_incoming_balance
+    (s : Finset ℕ) (e : ℕ → ℕ) (parent b m : ℕ)
+    (hparent : parent ∈ s)
+    (hprime : ∀ q ∈ s, Nat.Prime q)
+    (hidentity : (∏ q ∈ s, (q ^ e q + 1)) =
+      2 * (∏ q ∈ s, q ^ e q))
+    (hmOdd : m % 2 = 1)
+    (hfactor : 2^b * m = parent ^ e parent + 1)
+    (hchildrenClass : ∀ r ∈ m.primeFactors, r ∈ s ∧ e r = 1) :
+    Squarefree m := by
+  have hmNe : m ≠ 0 := by omega
+  apply (Nat.squarefree_iff_prime_squarefree (n := m)).2
+  intro r hrPrime hrSquare
+  have hrDivM : r ∣ m := by
+    apply dvd_trans ?_ hrSquare
+    refine ⟨r, ?_⟩
+    simp
+  have hrInPrimeFactors : r ∈ m.primeFactors := by
+    have hrFactorization := hrPrime.dvd_iff_one_le_factorization hmNe
+    have hrPos : 0 < m.factorization r := by
+      have hfac := hrFactorization.mp hrDivM
+      omega
+    have hrSupport : r ∈ m.factorization.support :=
+      Finsupp.mem_support_iff.mpr (by omega)
+    simpa using hrSupport
+  obtain ⟨hrMem, hrExp⟩ := hchildrenClass r hrInPrimeFactors
+  have hrNeTwo : r ≠ 2 := by
+    intro hrEq
+    subst r
+    have hmodZero := Nat.mod_eq_zero_of_dvd hrDivM
+    omega
+  have hmDvdSucc : m ∣ parent ^ e parent + 1 := by
+    refine ⟨2^b, ?_⟩
+    simpa [Nat.mul_comm] using hfactor.symm
+  have hrDvdSucc : r ∣ parent ^ e parent + 1 := dvd_trans hrDivM hmDvdSucc
+  haveI : Fact r.Prime := ⟨hrPrime⟩
+  have hparentVal := squarefree_component_parent_factor_valuation_eq_one
+    s r parent e hrMem hprime hrExp hrNeTwo hidentity hparent hrDvdSucc
+  have hrSquareM : r^2 ∣ m := by simpa [pow_two] using hrSquare
+  have hrSquareSucc : r^2 ∣ parent ^ e parent + 1 :=
+    dvd_trans hrSquareM hmDvdSucc
+  have hsuccNe : parent ^ e parent + 1 ≠ 0 := by omega
+  have hvalLarge := (padicValNat_dvd_iff_le (p := r) hsuccNe).1 hrSquareSucc
+  omega
+
 theorem finset_sum_ge_card_plus_two {α : Type} [DecidableEq α]
     (s : Finset α) (f : α → ℕ) (t : α) (ht : t ∈ s)
     (hbase : ∀ x ∈ s, 1 ≤ f x) (hlarge : 3 ≤ f t) :
@@ -563,7 +762,7 @@ theorem odd_basin_card_bound_of_closed_profile
 not asserted here. -/
 theorem odd_basin_card_bound_of_child_profile
     (a q : ℕ) (basin roots : Finset ℕ)
-    (b m : ℕ → ℕ) (children : ℕ → Finset ℕ)
+    (b m : ℕ → ℕ)
     (ha : 3 ≤ a) (hq : 3*q = 2^a+1)
     (hrootProd : (∏ p ∈ roots, p) = q)
     (hsubset : roots ⊆ basin)
@@ -572,10 +771,10 @@ theorem odd_basin_card_bound_of_child_profile
     (hm2 : ∀ p ∈ basin, m p % 2 = 1)
     (hm3 : ∀ p ∈ basin, m p % 3 = 1)
     (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p+1)
-    (hchildrenSubset : ∀ p ∈ basin, children p ⊆ basin)
-    (hchildrenProduct : ∀ p ∈ basin,
-      (∏ u ∈ children p, u) = m p)
-    (hchildrenDisjointRoots : ∀ p ∈ basin, ∀ u ∈ children p, u ∉ roots)
+    (hcofactorSquarefree : ∀ p ∈ basin, Squarefree (m p))
+    (hchildrenSubset : ∀ p ∈ basin, (m p).primeFactors ⊆ basin)
+    (hchildrenDisjointRoots : ∀ p ∈ basin,
+      ∀ u ∈ (m p).primeFactors, u ∉ roots)
     (htotal : (∑ p ∈ basin, padicValNat 2 (p+1)) = a-1) :
     basin.card + 5 ≤ a := by
   have hpow := two_pow_mod_eight_zero_of_large_exponent a ha
@@ -611,10 +810,13 @@ theorem odd_basin_card_bound_of_child_profile
     have hm8 : m r5 % 8 < 8 := Nat.mod_lt _ (by norm_num)
     have hm8odd : (m r5 % 8) % 2 = 1 := by omega
     omega
-  have hchildProductMod : (∏ u ∈ children r5, u) % 4 = 3 := by
-    rw [hchildrenProduct r5 hr5Basin, hcofactorMod]
+  have hm5 : m r5 ≠ 0 := by omega
+  have hchildProduct : (∏ u ∈ (m r5).primeFactors, u) = m r5 :=
+    prod_primeFactors_eq_self_of_squarefree hm5 (hcofactorSquarefree r5 hr5Basin)
+  have hchildProductMod : (∏ u ∈ (m r5).primeFactors, u) % 4 = 3 := by
+    rw [hchildProduct, hcofactorMod]
   obtain ⟨u, huChild, huMod4⟩ := finset_prod_mod_four_three_support
-    (children r5) (by
+    (m r5).primeFactors (by
       intro v hv
       exact hodd v (hchildrenSubset r5 hr5Basin hv)) hchildProductMod
   have huBasin : u ∈ basin := hchildrenSubset r5 hr5Basin huChild
@@ -662,6 +864,15 @@ theorem odd_basin_card_bound_of_child_profile
 #print axioms finset_prod_mod_eight_three_support
 #print axioms finset_prod_mod_four_one
 #print axioms finset_prod_mod_four_three_support
+#print axioms prod_primeFactors_eq_self_of_squarefree
+#print axioms padicValNat_prod_eq_sum
+#print axioms unitary_product_identity_valuation_balance
+#print axioms squarefree_component_power_valuation_sum
+#print axioms squarefree_component_incoming_valuation_sum
+#print axioms squarefree_component_parent_valuation_le_one
+#print axioms squarefree_component_parent_factor_valuation_eq_one
+#print axioms squarefree_component_has_unique_incoming_parent
+#print axioms odd_cofactor_squarefree_of_incoming_balance
 #print axioms finset_sum_ge_card_plus_two
 #print axioms finset_sum_ge_card_plus_four
 #print axioms finset_root_residues_imply_basin_size_bound

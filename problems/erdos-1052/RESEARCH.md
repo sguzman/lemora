@@ -198,12 +198,39 @@ disjoint from the root set, this is distinct from the other forced root
 bound `basin.card + 5 ≤ a`.
 
 Lean checks `odd_basin_card_bound_of_child_profile` and its arithmetic
-helpers with only standard axioms. The theorem assumes: odd cofactor equals
-the product of distinct children; children belong to the same basin; and
-children do not belong to the root set. The first and third conditions should
-follow from the exact factorization and unique incoming-unit property in a
-two-exception completion, but that bridge has not been formalized. Thus the
-stronger bound is not yet established for actual unitary-perfect numbers.
+helpers with only standard axioms. It derives the product over the distinct
+prime factors from squarefreeness via
+`prod_primeFactors_eq_self_of_squarefree`. The theorem still assumes the odd
+cofactor is squarefree, its prime factors belong to the same basin, and those
+children do not belong to the root set. These conditions should follow from
+the exact factorization and unique incoming-unit property in a two-exception
+completion, but that bridge has not been formalized. Thus the stronger bound
+is not yet established for actual unitary-perfect numbers.
 Next: derive and check those graph/factorization facts, or identify a precise
 counterexample to one of them, before using the stronger inequality in the
 global campaign. No finiteness claim; novelty remains unverified.
+
+## Valuation balance from the exact product identity — 2026-11-28
+
+The exact UPN identity `∏(q_i+1)=2∏q_i` yields a useful formal structural
+lemma. `unitary_product_identity_valuation_balance` proves, for any prime `p`,
+that the sum of `v_p(q_i+1)` equals `v_p(2)` plus the sum of `v_p(q_i)`.
+When components are represented by a finite set of distinct prime bases with
+exponents and `p` is an odd exponent-one base, the RHS is one. Lean checks
+`squarefree_component_incoming_valuation_sum`, then derives that each
+successor containing `p` contributes valuation exactly one and that two
+distinct parents cannot both contain `p`:
+`squarefree_component_parent_factor_valuation_eq_one` and
+`squarefree_component_has_unique_incoming_parent`.
+`odd_cofactor_squarefree_of_incoming_balance` further shows that an odd
+cofactor is squarefree once every prime in its support is classified as an
+exponent-one component base.
+
+This formally supports the unique-parent step in the forest picture, but it
+does not yet instantiate the two-exception basin. The remaining bridge is to
+encode the actual component bases/exponents and show the selected cofactor's
+support consists of exponent-one bases in the same basin, establish root
+disjointness, and derive the exact 2-adic basin sum. The stronger `a-5` bound
+remains conditional until then. Next: formalize that finite component
+profile and connect its parent relation to the basin rooted at `2^a+1`; no
+global finiteness claim.

@@ -208,17 +208,35 @@ not bound $a$ or settle realizability.
 
 There is a stronger conditional profile bound. The root $r_1\equiv5\pmod8$
 has successor exponent exactly one, making its odd cofactor $3\pmod4$. If
-that cofactor is the product of distinct odd children in the same basin,
-some child $u$ is $3\pmod4$. Since basin nodes are $1\pmod3$, this leaves
+that cofactor is squarefree and all its prime factors are children in the
+same basin, some child $u$ is $3\pmod4$. The squarefree product identity is
+formalized by \texttt{prod\_primeFactors\_eq\_self\_of\_squarefree}. Since
+basin nodes are $1\pmod3$, this leaves
 $u\equiv3$ or $7\pmod8$; the $19\pmod{24}$ exclusion rules out the former.
 If children are disjoint from the root set, then $u$ differs from the other
 forced root $r_3\equiv7\pmod8$. Both have successor valuation at least
 three, so the exact total gives $|F_0|\leq a-5$. Lean checks this implication
 as \texttt{odd\_basin\_card\_bound\_of\_child\_profile}, along with
 \texttt{finset\_prod\_mod\_four\_three\_support} and
-\texttt{finset\_sum\_ge\_card\_plus\_four}. The distinct-child product,
-same-basin closure and root disjointness hypotheses still need to be derived
-from the exact UPN factorization; this is not yet an actual-basin bound.
+\texttt{finset\_sum\_ge\_card\_plus\_four}. Squarefreeness of the cofactor,
+same-basin closure and root disjointness still need to be derived from the
+exact UPN factorization; this is not yet an actual-basin bound.
+
+The global identity itself now has a kernel-checked valuation consequence.
+For each prime $p$, applying $v_p$ to
+$\prod_i(q_i+1)=2\prod_iq_i$ balances the total incoming successor
+valuation with $v_p(2)$ and the component-side valuation. In a finite set of
+distinct prime bases, an odd exponent-one component therefore has total
+incoming valuation one. Each parent that contains it contributes exactly
+one, and two distinct parents are impossible. Lean formalizes these facts
+as \texttt{unitary\_product\_identity\_valuation\_balance},
+\texttt{squarefree\_component\_incoming\_valuation\_sum}, and
+\texttt{squarefree\_component\_has\_unique\_incoming\_parent}.
+\texttt{odd\_cofactor\_squarefree\_of\_incoming\_balance} then proves the
+odd cofactor squarefree once all its prime factors are classified as
+exponent-one component bases. Applying this profile to the actual
+two-exception basin, identifying those factors as same-basin vertices,
+proving root disjointness, and recovering the exact basin sum remain open.
 
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known
