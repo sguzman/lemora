@@ -181,3 +181,7 @@ Research index: research/MILESTONE_INDEX.md. Eight parked, two eligibility-defer
 ## #708 verifier — 2026-11-28 UTC
 
 Dependency-free Rust crate in problems/erdos-708/search; Nix CI workflow added. Returns explicit Budget/Overflow/Infeasible rather than treating incomplete enumeration as exact. Regression tests include local exact realization, direct shift/subset comparisons and 127 input sets across 17 shifts. Not yet compiled or executed in this turn. Next observe CI and repair if necessary.
+
+## #708 verifier compile correction — 2026-11-28 UTC
+
+First CI 46096625727 failed with Rust E0689 (ambiguous integer type in saturated-state DP). Explicit usize state initializer added. No tests ran in failed build. Re-run pending.

@@ -94,7 +94,7 @@ pub fn min_cover(cols: &[Vec<usize>], d: &[usize], work: &mut usize)
     -> Result<usize, Error>
 {
     validate(cols,d)?;
-    let mut states = BTreeMap::from([(vec![0;d.len()],0usize)]);
+    let mut states = BTreeMap::from([(vec![0usize;d.len()],0usize)]);
     if d.iter().all(|&x|x==0) {return Ok(0);}
     for col in cols {
         let mut next = states.clone();
