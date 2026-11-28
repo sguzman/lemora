@@ -190,4 +190,56 @@ mod tests {
         assert!(1<=5);
         assert!(2*2>3*1);
     }
+
+    fn block_lift(macro_cube:&Cube, micro:&Cube, mask:usize,
+                  palettes:&[([bool;4],[bool;4])])->Vec<bool>{
+        assert_eq!(micro.n,2*macro_cube.n);
+        let tile=Cube::new(2);
+        micro.edges.iter().map(|&(x,y)|{
+            let i=(x^y).trailing_zeros() as usize;
+            let block=i/2;
+            let local=(x>>(2*block))&3;
+            let edge=tile.index[local][i%2];
+            let parity=(0..macro_cube.n).map(|j|{
+                (((x>>(2*j))&3).count_ones() as usize%2)<<j
+            }).sum::<usize>();
+            let high=mask&(1<<macro_cube.index[parity][block])!=0;
+            if high {palettes[block].0[edge]}else{palettes[block].1[edge]}
+        }).collect()
+    }
+    #[test]
+    fn two_palette_block_lift_controls(){
+        let macro_cube=Cube::new(3);
+        let micro=Cube::new(6);
+        let palettes=vec![([true,true,true,false],[false,false,false,true]);3];
+        let mut valid=0;
+        for mask in 0..1usize<<macro_cube.edges.len(){
+            let sel=(0..macro_cube.edges.len()).map(|e|mask&(1<<e)!=0).collect::<Vec<_>>();
+            let mut macro_good=true;
+            for f in &macro_cube.faces {
+                // Face order: base-i, base-j, opposite-j, opposite-i.
+                if sel[f[0]]==sel[f[3]] && sel[f[1]]==sel[f[2]] {macro_good=false;}
+            }
+            let lift=block_lift(&macro_cube,&micro,mask,&palettes);
+            assert_eq!(micro.counts(&lift)[4]==0,macro_good);
+            let m=lift.iter().filter(|&&e|e).count() as i64;
+            // Each macro edge corresponds to 4 copies of its palette.
+            assert_eq!(m,4*(macro_cube.edges.len() as i64+2*mask.count_ones() as i64));
+            if macro_good {
+                valid+=1;
+                let e=micro.edges.len() as i64;
+                // w_i=d_i*(3/4-1/4)=1, n=6.
+                assert!(36*(2*m-e).pow(2)<=3*e*e);
+            }
+        }
+        assert!(valid>0);
+        println!("Q3 macro masks: 4096, valid two-palette lifts: {valid}");
+        let mc=Cube::new(2);
+        let mic=Cube::new(4);
+        let overlapping=vec![([true,true,true,false],[true,false,false,false]);2];
+        for mask in 0..1usize<<mc.edges.len(){
+            let lift=block_lift(&mc,&mic,mask,&overlapping);
+            assert!(mic.counts(&lift)[4]>0);
+        }
+    }
 }

@@ -119,3 +119,7 @@ Derived exact identity sum_x(2d(x)-n)^2=nv+8(F0+F4-F2opp), where F2opp counts op
 ## #86 local statistics checkpoint — 2026-11-28 UTC
 
 Expanded verifier run 46093212557 job 140818654501 passed. LOCAL_STATISTICS.md derives a pointwise rooted-star degree budget (classical-type 2/3 bound), explicit 60%-density Q3 local mixture satisfying face/parity and signed-field constraints, then rules out that mixture via asymptotic star-moment Cauchy-Schwarz. Not a global graph, a full relaxation, or improvement on Baber. Added exact witness and rooted-star controls; CI pending. Next inspect CI and evaluate product/lifting constructions. No new prize solution.
+
+## #86 two-palette block lift — 2026-11-28 UTC
+
+Rust verifier run 46093288617 job 140818904092 passed six tests. Derived informal obstruction for parity-dependent lifts with two nonempty palettes per block: at most one overlapping palette pair; weighted macro field gives rho<=1/2+(d_0+sqrt(sum_other d_i^2))/(2n). Thus max block size o(n) forces limsup<=1/2. Covers only specified lift architecture; empty/multiple palettes and detailed vertex dependence remain outside. BLOCK_LIFTS.md records proof; exact 4096 macro-mask lift controls added, CI pending. Next check CI and evaluate remaining variants. No novelty/full solution claim.
