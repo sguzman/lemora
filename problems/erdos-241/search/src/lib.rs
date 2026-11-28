@@ -177,3 +177,72 @@ mod peak_tests{
         assert_eq!(checks,400);
     }
 }
+
+/// Necessary signed packing condition for equal-width blocks in a B3 set.
+/// The input contains the nonzero cardinalities of occupied blocks.
+/// This is only a necessary filter; true is not an existence certificate.
+pub fn block_packing_feasible(sizes:&[usize],width:usize)->Result<bool,Error>{
+    if width==0||sizes.iter().any(|&k|k==0||k>width){return Err(Error::InvalidInput);}
+    let capacity=(width as u128).checked_mul(3).and_then(|x|x.checked_sub(2)).ok_or(Error::Overflow)?;
+    let mut total=0u128;
+    for &k in sizes{
+        let k=k as u128;
+        total=total.checked_add(k.checked_mul(k-1).ok_or(Error::Overflow)?).ok_or(Error::Overflow)?;
+    }
+    for &k in sizes{
+        let k=k as u128;
+        let own=k.checked_mul(k-1).ok_or(Error::Overflow)?;
+        let others=k.checked_mul(total-own).ok_or(Error::Overflow)?;
+        // k²(k-1)/2 = k * binom(k,2); divide an even factor first.
+        let pairs=own/2;
+        let local=k.checked_mul(pairs).ok_or(Error::Overflow)?;
+        let count=others.checked_add(local).and_then(|x|x.checked_add(k)).ok_or(Error::Overflow)?;
+        if count>capacity{return Ok(false);}
+    }
+    Ok(true)
+}
+#[cfg(test)]
+mod block_tests{
+    use super::*;
+    #[test]
+    fn exhaustive_local_signed_packing(){
+        let mut cases=0;
+        for mask in 1..1usize<<12{
+            let a:Vec<_>=(1..=12i64).filter(|&x|mask>>(x-1)&1!=0).collect();
+            if !is_b3(&a,10000).unwrap(){continue;}
+            for w in 1..=12usize{
+                let mut groups=BTreeMap::<usize,Vec<i64>>::new();
+                for &x in &a{groups.entry((x as usize-1)/w).or_default().push(x);}
+                let sizes:Vec<_>=groups.values().map(Vec::len).collect();
+                assert_eq!(block_packing_feasible(&sizes,w),Ok(true));
+                let total:usize=sizes.iter().map(|&k|k*(k-1)).sum();
+                for (&i,xs) in &groups{
+                    let k=xs.len();let mut used=BTreeSet::new();
+                    for &x in xs{assert!(used.insert(x as i128));}
+                    for (&j,ys) in &groups{
+                        for &x in xs{for &y in ys{for &z in ys{
+                            if y==z||x==z||(i==j&&x>y){continue;}
+                            let v=x as i128+y as i128-z as i128;
+                            assert!(used.insert(v));
+                        }}}
+                    }
+                    assert_eq!(used.len(),k+k*(total-k*(k-1))+k*k*(k-1)/2);
+                    let origin=(i*w) as i128;let w=w as i128;
+                    assert!(used.iter().all(|&x|x>=origin+2-w&&x<=origin+2*w-1));
+                    assert!(used.len()<= (3*w-2) as usize);
+                }
+                cases+=1;
+            }
+        }
+        assert!(cases>0);
+    }
+    #[test]
+    fn uniform_fiber_obstruction(){
+        assert_eq!(block_packing_feasible(&[2,2],3),Ok(false));
+        assert_eq!(block_packing_feasible(&[2,2],4),Ok(true));
+        assert_eq!(block_packing_feasible(&[3,3,3,3],12),Ok(false));
+        assert_eq!(block_packing_feasible(&[1;100],1),Ok(true));
+        assert_eq!(block_packing_feasible(&[0],1),Err(Error::InvalidInput));
+        assert_eq!(block_packing_feasible(&[2],1),Err(Error::InvalidInput));
+    }
+}

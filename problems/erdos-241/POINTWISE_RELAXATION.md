@@ -27,3 +27,5 @@ If P=M, a P-minimizer has energy <=P by smoothing and Fatou, hence is the unique
 ## Verification
 
 Corrected signed packing and residue tests passed all three tests in 46099840472. New exact rational Rust test pending; independent BigInt certificate executed successfully with 400 candidates. Novelty unverified. Next investigate stronger combinatorial constraints not implied by continuous pointwise/energy domination, or scalable constructions. The minimax route alone cannot solve #241.
+
+CI 46099956938 passed all four tests, including exact rational peak certificate. BLOCK_PACKING.md develops an independent discrete obstruction to hierarchical constructions.

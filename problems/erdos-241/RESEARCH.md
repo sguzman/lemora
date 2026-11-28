@@ -23,3 +23,7 @@ Read Green Theorem 17 and White transfer explicitly; distinguish known combinato
 ## Pointwise relaxation limitation
 
 [POINTWISE_RELAXATION.md](POINTWISE_RELAXATION.md): exact 64-bin rational density proves M<=P<0.581, bounding the best possible signed-triple pointwise upper coefficient below by ~1.50991. Compactness/uniqueness reduces strictness to global cap for energy minimizer. Three Rust tests passed; independent BigInt rational check passed 400 candidates, Rust replication pending. No actual B3 construction or improved upper bound. Next investigate B3-specific discrete constraints beyond this continuous relaxation.
+
+## Local block packing
+
+[BLOCK_PACKING.md](BLOCK_PACKING.md): cross-block cancellation yields exact local bound k_i+k_i T-k_i²(k_i-1)/2<=3H-2. For mean occupancy >=1+eta, K³<=6(1+eta)b²H/eta. Thus hierarchical B3 outer index constructions with unbounded b and mean inner occupancy bounded away from one have normalized density tending to zero. Restricted barrier only. Four Rust tests passed; new block filters pending. Next fixed outer block or other constructions, then reassess.
