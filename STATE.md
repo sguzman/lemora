@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: shallit-2014-4 (rank 2, historical £50). #708 parked with 27 Rust tests, seven supporting Lean lemmas and compiled three-page manuscript; full theorem-level Lean/novelty pending, unrestricted prize unsolved. See problems/erdos-708/CLOSURE.md for revisit triggers. Shallit dossier problems/shallit-4/RESEARCH.md: Nicol directional NFA convention (one initial, partial transitions, epsilon-free), exact-length lower Omega(log L/(log log L)^2), exponential-in-q gap verified in indexed §4.2, full reversal construction not audited. Chase upper O(L^(1/3) log^7 L), elementary H upper O(L^(1/3) log^6 L) recorded, no novelty claim. Next implement bounded transition-only exact diagnostics with directional witnesses, inspect proof length bottleneck and seek structural improvement. Read AGENTS.md and research/RESEARCH_POLICY.md. No external submission/contact, prize claim or paid compute. Prior entries below historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: #708. Owner authorized new candidates with credibility prioritized and prizes secondary. Read research/PRIZE_ROADMAP.md, research/prize-queue.json, AGENTS.md, config/upstream.json, research/SELECTION.md, research/RESEARCH_POLICY.md. Six ranked candidates; #708 active. Exact at-most target and reported frontier audited; minimal per-prime profiles with exact CRT realization/dominance derived and checked on 23,692 local residues. Rust solver, conflict graph and fixed-type matching passed 14 tests. New two-prime hinge dominance gives <=2n+2 for arbitrary exponents supported on <=4 primes; new Rust and supporting Lean checks pending. Next verify and implement variable-exponent pair grouping, investigate larger supports. See problems/erdos-708/RESEARCH.md and VALUATION_PATTERNS.md. No claim of solution or award; no external submission or paid compute. Campaign 1 completed and archived at research/archive/campaign-1/; retained research index research/MILESTONE_INDEX.md. Prior state below is historical, not current instructions.
 
 ---
