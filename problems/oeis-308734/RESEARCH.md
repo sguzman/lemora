@@ -26,3 +26,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## M0 / M1 checkpoint
 
 [Foundation](FOUNDATION.md): preprint theorem and cutoff audit, four-adic descent, finite-menu CRT obstruction. Initial exact Rust oracle and Lean arithmetic pending CI. Next verify and study variable-exponent arithmetic; no automatic rotation.
+
+## M2-A checkpoint
+
+[Local arithmetic](LOCAL_ARITHMETIC.md): quantified exponent growth obstruction, every prime power locally solvable, exact composite-modulus diagnostic. New tests pending. Next common-exponent local theorem; no implication of global integer solvability.

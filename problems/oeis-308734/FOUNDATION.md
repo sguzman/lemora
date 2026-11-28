@@ -25,3 +25,5 @@ For any finite set of integer shifts T, no family of representations n=s+x²+y²
 ## M1 initial infrastructure
 
 Rust library enumerates all positive 2,3-smooth and 2,5-smooth roots up to sqrt(n), uses exact two-square factor criterion and witness recovery with explicit operation budget. Independent direct square oracle for small test domain. Budget errors never equal counterexamples. Lean scale and base lemmas, new Nix CI pending. No giant repeated scan.
+
+Follow-up: [LOCAL_ARITHMETIC.md](LOCAL_ARITHMETIC.md) quantifies the finite-menu obstruction and proves individual prime-power coverage. Initial Rust verifier passed; full Lean pending at inspection.

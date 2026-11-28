@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active: Sun A308734, sustained; Wolfram next only after exhaustion. M1 Rust verifier 140849005022 passed; Lean pending at inspection. M2-A quantified CRT exponent lower bound along an unbounded sequence, and proved every individual prime power locally solvable. Exact composite-modulus closure diagnostic: 19 selected moduli full in JS; Rust regression pending. See problems/oeis-308734/LOCAL_ARITHMETIC.md. Next verify CI, pursue simultaneous-local exponent coupling (all composite moduli or counterexample), then stronger variable-exponent mechanisms and algebraic/analytic branches. No novelty claim, full proof, prize payout or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active: Sun A308734, sustained one-problem research. Owner explicitly approved exhausting credible Sun leads before moving to Wolfram S-combinator. M0 source audit: Banerjee preprint theorem statements and sieve cutoff proof sections inspected; published full text blocked, full independent proof audit outstanding. Almost-prime result does not solve exact smoothness. Elementary four-adic reduction and CRT finite-menu obstruction recorded in FOUNDATION.md. M1 initial exact Rust representation/certificate library and three Lean arithmetic lemmas, CI pending. Next verify tests and formal proofs, then M2 quantify finite-menu obstruction and explore variable-exponent congruence constraints. No new full proof or novelty claim, no prize payout or submission. Prior state historical.
 
 ---

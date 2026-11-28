@@ -92,3 +92,71 @@ mod tests{
         assert!(!verify(u64::MAX,Witness{a:0,b:0,c:0,d:0,x:u64::MAX,y:u64::MAX}));
     }
 }
+
+/// Exact finite residue closure. Limit is explicit to keep memory and work bounded.
+pub fn local_cover(modulus:usize)->Option<Vec<bool>>{
+    if !(1..=5000).contains(&modulus){return None;}
+    fn orbit(m:usize,a:usize,b:usize)->Vec<usize>{
+        let mut seen=vec![false;m];let mut q=vec![1%m];seen[1%m]=true;
+        let mut i=0;
+        while i<q.len(){let x=q[i];i+=1;
+            for g in [a,b]{let y=x*g%m;if !seen[y]{seen[y]=true;q.push(y);}}
+        }q
+    }
+    let m=modulus;let u=orbit(m,4,9);let v=orbit(m,4,25);
+    let mut sq=vec![false;m];for x in 0..m{sq[x*x%m]=true;}
+    let s:Vec<_>=(0..m).filter(|&x|sq[x]).collect();
+    let mut two=vec![false;m];
+    for &x in &s{for &y in &s{two[(x+y)%m]=true;}}
+    let t:Vec<_>=(0..m).filter(|&x|two[x]).collect();
+    let mut shifts=vec![false;m];for &x in &u{for &y in &v{shifts[(x+y)%m]=true;}}
+    let mut out=vec![false;m];let mut remaining=m;
+    for x in 0..m{if !shifts[x]{continue;}
+        for &y in &t{let z=(x+y)%m;if !out[z]{out[z]=true;remaining-=1;}}
+        if remaining==0{break;}
+    }Some(out)
+}
+#[cfg(test)]
+mod arithmetic_tests{
+    use super::*;
+    #[test]
+    fn local_coverage_diagnostic(){
+        for m in [8,16,32,64,128,9,27,81,25,49,121,343,72,3600,3528,3087,4356,2156,2200]{
+            assert!(local_cover(m).unwrap().iter().all(|&x|x),"modulus {m}");
+        }
+        assert!(local_cover(0).is_none());assert!(local_cover(5001).is_none());
+    }
+    #[test]
+    fn small_local_oracle_against_power_enumeration(){
+        fn powers(b:usize,m:usize)->Vec<usize>{
+            let mut a=Vec::new();let mut x=1%m;
+            while !a.contains(&x){a.push(x);x=x*b%m;}a
+        }
+        for m in 1..=35{
+            let mut u=vec![false;m];let mut v=vec![false;m];
+            let a=powers(4,m);
+            for &x in &a{for y in powers(9,m){u[x*y%m]=true;}for y in powers(25,m){v[x*y%m]=true;}}
+            let mut out=vec![false;m];
+            for i in 0..m{if !u[i]{continue;}for j in 0..m{if !v[j]{continue;}
+                for x in 0..m{for y in 0..m{out[(i+j+x*x+y*y)%m]=true;}}
+            }}
+            assert_eq!(local_cover(m),Some(out));
+        }
+    }
+    #[test]
+    fn finite_menu_crt_certificate(){
+        let shifts=[2u64,5,8,10];let primes=[3u64,7,11,19];
+        let mut n=1;let mut modulus=4;
+        for (&s,&p) in shifts.iter().zip(&primes){
+            let q=p*p;let r=(s+p)%q;
+            let t=(0..q).find(|&t|(n+t*modulus)%q==r).unwrap();
+            n+=t*modulus;modulus*=q;
+        }
+        if n<=10{n+=modulus;}
+        assert_eq!(n%4,1);
+        for (&s,&p) in shifts.iter().zip(&primes){
+            assert_eq!((n-s)%(p*p),p);
+            assert!(!two_square(n-s,&mut 1_000_000).unwrap());
+        }
+    }
+}
