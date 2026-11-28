@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-B complete bounded-slice event subclass: for a checked regular inductive invariant I containing t, if I∩H or I minus H is finite, compute exact leaf bound via live grammar cycle detection and DP, then finite BFS (crossing bound is negative pruning or positive event respectively). Negative cases have explicit regular inductive separators. Both detector/complement can be infinite; general completeness unresolved. See BOUNDED_SLICES.md. Previous 16-test Rust verifier 141009593020 passed, manuscript 141009592617 passed; previous 3 new Lean theorems pending at inspection. New 4 Rust tests, 2 Lean drafts, updated manuscript pending. Next broad invariant construction or rigorously characterized infinite orbit obstruction. No novelty, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-A: exact existential one-step finite-algebra pair saturation (shared duplicated z-state), exact regular forward-closure test, sound negative certificates; product refinement proves existence of such a certificate iff regular inductive separator exists. Unbounded S regular-event decidability remains unresolved: no general separator-completeness theorem. Concrete three-state diagonal counterexample and parity false-positive diagnostic. Waldmann 2000 Theorems 55–56 and deterministic diagonal backward closure inspected in full extracted text; PDF screenshots blocked 403. Genet 2018 general completion prior art noted. Initial Rust job 141008979510 passed 12/12; Lean 141008979809 pending at inspection. Four new Rust tests, three Lean drafts, first LaTeX draft pending CI. See REGULAR_SEPARATORS.md. Next investigate constructive separator families or obstruction to regular separability, not generic completion assumptions. No novelty, prize or official contribution credit verified. Prior state historical.
 
 ---

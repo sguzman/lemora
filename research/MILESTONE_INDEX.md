@@ -105,3 +105,5 @@ Wolfram W0: [controller audit](../problems/wolfram-s-combinator/CONTROLLER_AUDIT
 Wolfram W1: [independent rewrite model](../problems/wolfram-s-combinator/REWRITE_MODEL.md), twelve Rust tests and ten Lean drafts pending CI. Infrastructure, no novelty or prize claim.
 
 Wolfram W2-A: [regular separator certificates](../problems/wolfram-s-combinator/REGULAR_SEPARATORS.md), [manuscript](../problems/wolfram-s-combinator/paper/regular-separators.tex). Exact finite-algebra one-step analysis, no general reachability decision or novelty claim; new CI pending.
+
+Wolfram W2-B: [bounded slices](../problems/wolfram-s-combinator/BOUNDED_SLICES.md), restricted exact decision theorem and explicit separators, finite language bound implementation. No novelty or prize claim.
