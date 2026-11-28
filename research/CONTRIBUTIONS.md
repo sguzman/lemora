@@ -119,3 +119,7 @@ Independent bounded enumeration at eleven and twelve leaves resolves 426,569 of 
 ## 2026-11-28 UTC — W2-AD review
 
 Priority Wolfram obstruction: explicit twelve-leaf permanently protected F3 outside the entire unbounded certificate language B=Pre*(G), hence outside both prior closure strategies even at their common limit. Proof uses unique-redex recurrence and exact finite grammar-state exclusion; code 1017fb5e44bf4c1cc4a26618deeb5f95e0a44d84. This is a substantive negative result about our candidate language, not a proof of nonregularity, general undecidability or the prize statement. Rust execution, full Lean formalization, external novelty, official matched task/lease/checker/submission/credit unverified. Prioritize for local Codex review and eligible scoped submission if official protocol permits, without claiming an actual dispatch or accepted contribution.
+
+## 2026-11-28 UTC — W2-AE review
+
+Constructed a 23-state regular inductive certificate for the F3 recurrence, rigorously adding a mechanism outside the previous unbounded certificate. Code b96dbde7ab292194d13fd8e463eb3d8bc419b503; proof and independent finite audit in SYMBOLIC_CERTIFICATION.md. Include with W2-AD in the priority scoped contribution handoff. Rust execution, full Lean formalization, novelty, official matched target/lease/checker/submission/credit remain unverified. No prize solution or actual dispatch claim.
