@@ -63,3 +63,7 @@ Live join.txt read successfully; profile fetch returned DisabledError; indexed s
 ## 2026-11-28 UTC — W2-P review
 
 Independent-mark reduction removes the need to search multi-mark counterexamples separately; proof and exact 101-state product audit in SYMBOLIC_CERTIFICATION.md, Rust code 5dcfb492b84827cc9ebf98a955701dea32c687b8. Scoped intermediate theorem, not a complete prize result; new tests and full Lean formalization pending. Existing official target/lease/checker and dispatch blockers remain unresolved; no new official submission or credit verified. Preserve in Wolfram handoff for local Codex. No claim of novelty or acceptance.
+
+## 2026-11-28 UTC — W2-Q review
+
+Origin-exposure projection theorem and DAG algorithm (0f7f076d6182e3fd5802b1c602fad0d9c0192c44) added to existing Wolfram research handoff. Independent finite projection checks passed; Rust/Lean verification and novelty unresolved. No official target match, lease, checker, PR, submission or credit verified. Not a general universality proof; do not claim official acceptance.
