@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-CE: PR #12 run 46179387185 passed both jobs, 148 Lean audit outputs zero forbidden. T1,T2,T7 original seed protection kernel checked with propext, Classical.choice, Quot.sound; all three entry paths axiom-free, two certificates only propext. Merged f5b2d0b2fd0ac6fd7e4f2bd09d71009e2b3e598a; main Foundation matches tested head. Four of fourteen residual original seed proofs formally verified (all fourteen independently computationally certified). Staged PR #13 https://github.com/sguzman/lemora/pull/13 batch 2 (T3,T4,T6), source 0160d6918e227e85110801b4ca31dda2809259f9, head 92353efc3107cd39367d6278d249f46f1880c571, expected 156 audits, CI pending. Workflow verified contains new audit: true. Next check batch 2; then integrate remaining three families T5,T8/T9,T10–T13 (17 further audit entries) using Frontier13Draft.lean.txt. Manuscript confluence build 46179601891 success, no visual QA. Official eligibility/credit unresolved, no general decision or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-CC: updated manuscript to include kernel-verified generic observation certificates, complete-development confluence and backward protection, original T14 theorem and 140 clean audit outputs; paper commit b58ee0f073e47f0482453bb4102405b151685051 verified, build pending. Updated contribution ledger c9b5a089b0baa484ff45a873bc63e56cde73ba57. PR #12 first D batch at 3d39c2e1e1a0e916e70f91efb2db7f5140cffb57, run 46179387185 jobs [{"id":141085273633,"name":"lean","status":"in_progress","conclusion":null},{"id":141085273974,"name":"verifier","status":"completed","conclusion":"success"}]. Next check batch 1 and paper, integrate additional five family tables after first batch verifies; no general decision, prize solution or external novelty claim, official eligibility unresolved. Prior state historical.
 
 ---
