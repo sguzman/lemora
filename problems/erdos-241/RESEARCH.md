@@ -19,3 +19,7 @@ Read Green Theorem 17 and White transfer explicitly; distinguish known combinato
 ## Residue-conditioned energy
 
 [RESIDUE_ENERGY.md](RESIDUE_ENERGY.md): corrected ordered triple test count after CI failure. For any fixed-modulus residue mass limit p, 2/c³ >= M + (1/2) sum_nontrivial |p_hat|^4. Thus near equality in true Green energy ceiling forces equidistribution in every fixed modulus. No unconditional gain when p is uniform. Corrected test and new residue convolution regression pending. Next pointwise potential/independent packing mechanism.
+
+## Pointwise relaxation limitation
+
+[POINTWISE_RELAXATION.md](POINTWISE_RELAXATION.md): exact 64-bin rational density proves M<=P<0.581, bounding the best possible signed-triple pointwise upper coefficient below by ~1.50991. Compactness/uniqueness reduces strictness to global cap for energy minimizer. Three Rust tests passed; independent BigInt rational check passed 400 candidates, Rust replication pending. No actual B3 construction or improved upper bound. Next investigate B3-specific discrete constraints beyond this continuous relaxation.

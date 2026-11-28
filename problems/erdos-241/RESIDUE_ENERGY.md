@@ -34,3 +34,5 @@ For r=2, this is M+(p_0-p_1)^4/2. In particular, any sequence attaining the Gree
 ## Verification and next step
 
 Corrected initial ordered count, added exhaustive finite residue energy test on valid subsets of [1,12], moduli 2..4 with h=2r, exact parity Fourier decomposition and Cauchy bound. CI pending. Next examine spatial rather than residue-conditioned packing: investigate whether the pointwise signed-triple potential can strictly exceed the minimum energy or whether an independent mixed-sign constraint is needed. No full prize solution or novelty claim.
+
+CI 46099840472 passed all three tests. Follow-up POINTWISE_RELAXATION.md proves an exact rational upper certificate on the minimax relaxation and a compactness equality criterion.

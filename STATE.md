@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Initial Rust CI failed 1/2 due to ordered good triple count assertion; corrected to k(k-1)^2. Derived conditional residue energy penalty, new CI pending. Next investigate pointwise potential or independent packing mechanism; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
+Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Initial Rust CI failed 1/2 due to ordered good triple count assertion; corrected to k(k-1)^2. Derived conditional residue energy penalty; corrected CI passed 3/3. Pointwise relaxation limited by exact rational P<0.581 certificate; new Rust test pending. Next investigate discrete constraints beyond continuous relaxation; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
 
 ---
 
@@ -299,3 +299,7 @@ Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 4
 ## #241 residue energy — 2026-11-28 UTC
 
 Initial CI 46099742338 failed at incorrect ordered triple count k²(k-1); fixed k(k-1)², unordered count and multiplicity bound unchanged. Derived exact product-group smoothing and conditional 2/c³ >= M + half sum of nontrivial residue-character fourth powers; true energy ceiling equality forces fixed-modulus equidistribution. New exhaustive residue diagnostics pending. Next verify and investigate pointwise potential/independent constraints. No unconditional improvement, novelty or prize claim.
+
+## #241 pointwise relaxation — 2026-11-28 UTC
+
+CI 46099840472 passed 3/3. Explicit 64-bin rational density (W=10858) has signed triple peak <0.581; independent BigInt checked 400 quadratic endpoints/vertices. Thus M<=P<0.581 and this route alone cannot give coefficient below ~1.50991. Compactness and strict convexity yield P=M iff unique measure-energy minimizer satisfies global cap. No claim of actual B3 realization, improved upper constant or novelty. Rust replication queued. Next seek independent discrete packing constraints or construction.

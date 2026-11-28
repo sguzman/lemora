@@ -138,3 +138,42 @@ mod residue_tests {
         }
     }
 }
+
+/// Fixed rational density with signed-triple L-infinity < 581/1000.
+/// Exact certificate: all quadratic endpoints and interior maxima,
+/// no sampling or floating point required.
+pub const PEAK_WEIGHTS: [i128;64] = [800,335,318,231,203,210,181,171,164,155,150,146,141,138,119,132,130,128,126,124,125,121,104,119,118,102,101,132,102,100,102,101,101,102,100,102,132,101,102,118,119,104,121,125,124,126,128,130,132,119,138,141,146,150,155,164,171,181,210,203,231,318,335,800];
+#[cfg(test)]
+mod peak_tests{
+    use super::*;
+    fn conv(a:&[i128],b:&[i128])->Vec<i128>{
+        let mut c=vec![0;a.len()+b.len()-1];
+        for (i,&x) in a.iter().enumerate(){for (j,&y) in b.iter().enumerate(){c[i+j]+=x*y;}}
+        c
+    }
+    #[test]
+    fn exact_rational_peak_certificate(){
+        let w=PEAK_WEIGHTS;let n=w.len() as i128;
+        let total=w.iter().sum::<i128>();
+        assert_eq!(total,10858);
+        assert!(w.iter().all(|&x|x>0));
+        assert!(w.iter().eq(w.iter().rev()));
+        let mut rev=w;rev.reverse();
+        let c=conv(&conv(&w,&w),&rev);
+        let at=|j:isize| if j<0{0}else{c.get(j as usize).copied().unwrap_or(0)};
+        let mut checks=0;
+        let check=|num:i128,den:i128|{
+            assert!(den>0);
+            assert!(1000*n*num<581*2*total.pow(3)*den);
+        };
+        for j in 0..=c.len() as isize+1{
+            let x=at(j);let y=at(j-1);let z=at(j-2);
+            let a=x-2*y+z;let b=2*(y-z);let d=y+z;
+            check(d,1);check(a+b+d,1);checks+=2;
+            if a<0&&b>0&&b< -2*a{
+                check(d*(-4*a)+b*b,-4*a);checks+=1;
+            }
+        }
+        assert_eq!(checks,400);
+    }
+}
