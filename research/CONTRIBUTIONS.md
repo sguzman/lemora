@@ -135,3 +135,7 @@ Priority scoped result: exact head-observation characterization of permanent pro
 ## 2026-11-28 UTC — W2-AH review
 
 24-state regular observation-closed certificate for generalized independent towers, with exact audit of head steps, spine descent and applied-hole heads. Ordinary contextual closure fails, so safety relies on W2-AG rather than ordinary inductiveness. Code 8f763183bb9b4990fffb52b41b5caa139533c3bf; proof and counts in SYMBOLIC_CERTIFICATION.md. Include with W2-AG scoped handoff. Rust execution, Lean formalization, novelty, official target/lease/checker/submission/credit unverified. No full prize solution or actual dispatch claim.
+
+## 2026-11-28 UTC — W2-AI verification handoff
+
+Observation characterization full Lean draft, Foundation.lean commits faaabe625b4c61bfc70af59f9bb9e6c664b63c7b and 179effa6a0b211e452cc9b7560c2169762b59b9e. CI requires sixteen additional axiom outputs (f40ab085cf846e556fd314a36756160a8b91067d). Named dispatch owner: local Codex if web CI access remains unavailable; next action run Nix-first lemora Lean command and Rust tests, repair errors, inspect permitted axioms, then match official task/lease/checker. Exact official target not verified, so no submission authorized on an assumed target. No current kernel/checker/PR/credit evidence. Preserve W2-AD through AH analytical contributions in same review queue.
