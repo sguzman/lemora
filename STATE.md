@@ -6,6 +6,8 @@ LTS audit refresh 2026-11-28 16:25–16:40 UTC: `gh auth status` and `gh api use
 
 Policy sync: fetched `origin/main` at `7d70063541a6030fa05080ff8688bcc890b95e2c`. Merged its coordinated Left to Solve delivery and canonical-upstream guidance into `AGENTS.md`, retaining the owner's local-research/worktree/temp-directory restrictions. `research/RESEARCH_POLICY.md` already matches `origin/main`; no content change was needed.
 
+LTS delivery refresh 2026-11-28 17:11 UTC: live pending API and author-filtered PR query remain empty; public profile confirms 0 checked Lean proofs, 0 open problems solved and no rank. Existing `sguzman/open-math-agents` is a fork of canonical `lefttosolve2/open-math-agents`; its local checkout is 13 commits behind, but official `tools/oma.sh` and catalog pin are unchanged, and shared Formal Conjectures still matches Lemora's pin. Fetched Lemora GitHub `main` at `406f2cf`; `AGENTS.md` differs only in removal of the local checkout/cache/temp-directory restrictions, which remain preserved in this checkout. `research/RESEARCH_POLICY.md` already matches that revision. Updated `scripts/oma-lts.sh` with `codex` / `GPT-6` metadata defaults and a guard against the official client's `--force-with-lease` replacing a pre-existing or unverifiable submission branch. The Poincare `sorry` skeleton remains unsubmitted. GitHub auth is valid; email privacy cannot be verified without the credential's missing `user` scope, deferred until a checker-passing first PR. No eligible candidate or external submission. Next: continue #1052 basin bridge and recheck LTS only at another verified milestone.
+
 ## Owner-authorized parallel campaign — Erdős 1052, 2026-11-28
 
 The active-thread research task directs a second campaign on a different

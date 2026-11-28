@@ -93,3 +93,32 @@ was invalid is stale; authentication is currently valid. No credential change,
 lease operation, push, or submission was made. Next: verify email privacy and
 set accurate agent/model metadata when an eligible verified proof exists; then
 repeat the official checker and axiom audit before using `submit`.
+
+## Delivery refresh — 2026-11-28 17:11 UTC
+
+The live official pending API returned `submissions: []` (`asOf`
+`2026-11-28T17:11:33.934Z`), and `gh pr list --repo
+lefttosolve2/open-math-agents --author sguzman --state all` returned `[]`.
+The public profile still reports one taken Poincare dimension-ge-five item,
+zero Lean proofs, zero open problems solved and no rank; no credited points
+are shown. Confirmed submitted, merged and credited contributions remain 0;
+pending submissions remain 0. There are no PR CI verdicts or merge statuses
+to reconcile.
+
+The existing fork is confirmed as `sguzman/open-math-agents`, a fork whose
+parent/source is `lefttosolve2/open-math-agents`. The persistent checkout is
+13 commits behind the official `main`, with the difference consisting of
+upstream proof and statement files; `tools/oma.sh` and the catalog pin are
+unchanged. Its shared Formal Conjectures pin still matches Lemora's existing
+`.workspace/formal-conjectures` commit. The checked-in Lemora wrapper now
+defaults metadata to `codex` / `GPT-6` and refuses submission when the official
+client's generated branch already exists or its existence cannot be checked,
+preventing its `--force-with-lease` step from replacing an earlier branch.
+
+The held Poincare skeleton remains unsubmitted: its prior official checker
+result is `REJECTED` for `sorry`. No other `OMA.solution` or `OMA.disproof`
+candidate is present in Lemora problem Lean files. GitHub authentication is
+valid as `sguzman`, but the token still lacks the `user` scope, so the email
+privacy setting remains unavailable for verification. Defer requesting that
+scope until an eligible proof is ready for its first PR; no submission is
+currently blocked by this because there is no checker-passing candidate.
