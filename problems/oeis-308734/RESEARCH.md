@@ -54,3 +54,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## M3-C analytic result
 
 [SPARSE_SHIFT_DENSITY.md](SPARSE_SHIFT_DENSITY.md): positive-proportion existence with Omega(log^(3/2) N) distinct shifts on n=7 mod8, using Radomskii's 2025 sieve framework. Novelty not asserted. Next conditioned variance and weighted correlations; no uniform pointwise result.
+
+## Weighted variance
+
+[WEIGHTED_VARIANCE.md](WEIGHTED_VARIANCE.md): exact full-average second-moment limit and nonvanishing conditional variance obstruction; [analytic draft](paper/sparse-shifts.tex). Next periodic approximation and positivity.

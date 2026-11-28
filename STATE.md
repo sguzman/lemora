@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734, Wolfram next after credible exhaustion. M3-C weighted sparse-shift variance: audited Chamizo 2022 Thm 1.1, derived exact convergent characterization of full-average second moment via divisor/order tail and fixed residue histograms. On n=7 mod8, mod3 conditional means 2pi/3 and 8pi/3 twice imply variance liminf >=8pi²/9 about 2pi. Constant-centered variance insufficient; no claim of positive-density zero set. See WEIGHTED_VARIANCE.md. Prior sparse-shift Rust verifier job 140851131212 passed; Lean pending at inspection. Added residue-density test, consolidated analytic manuscript draft. Next match periodic conditional means to singular-series limit, then positivity on target progression with all parity branches. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C: literature-guided positive-proportion theorem for n=7 mod8, >=cN integers <=N each have Omega(log^(3/2) N) exact Sun representations counted by distinct shifts with primitive odd two-square residuals. Derived using Radomskii arXiv:2504.09954v1 Example 2 and Lemma 2.1, separated exponent box and convergent order-weight sum. See SPARSE_SHIFT_DENSITY.md. Latest prior CI jobs [{"id":140850775678,"name":"lean","status":"in_progress","conclusion":null},{"id":140850775855,"name":"verifier","status":"completed","conclusion":"success"}] at inspection. Added two finite controls pending CI. Next conditioned local factors and weighted r2 variance; audit Chamizo full theorem. No density-one, pointwise solution, novelty confirmation, prize or submission. Preserve draft manuscript at next substantive checkpoint. Prior state historical.
 
 ---

@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sparse smooth-square shifts in a restricted four-square conjecture}
+\author{Lemora research notes (AI-assisted draft)}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record a positive-proportion result for the progression $7\bmod 8$ in Sun's restricted four-square conjecture and a weighted variance framework. These are partial deductions from existing sieve and correlation results, not a claimed novel or complete solution.
+\end{abstract}
+\section{A separated shift box}
+Let $B_N=\{9^b+25^d\}$, where
+\[
+ \left\lceil\frac{\log N}{3\log 9}\right\rceil\le b
+ \le\left\lfloor\frac{\log N}{2\log 9}\right\rfloor,\qquad
+ 0\le d\le\left\lfloor\frac{\log N}{6\log 25}\right\rfloor.
+\]
+Its $K\asymp\log^2 N$ shifts are distinct, since the gaps between the powers of nine exceed the entire range of the powers of twenty-five. They are $2\bmod8$, $1\bmod3$, and $O(\sqrt N)$.
+\begin{theorem}
+For sufficiently large $N$, at least $cN$ integers $n\le N$ in the progression $7\bmod8$ have at least $c'(\log N)^{3/2}$ distinct pairs $(b,d)$ giving $n=9^b+25^d+x^2+y^2$, with $x,y$ coprime and nonnegative. Here $c,c'>0$ are absolute.
+\end{theorem}
+\begin{proof}
+Let $A$ consist of positive integers with all prime factors $1\bmod4$, and let $A_5$ be its members $5\bmod8$. The classical counting estimate for $A$ is $\asymp X/\sqrt{\log X}$; multiplying members $1\bmod8$ by five gives the same order for $A_5$ (use the larger of the two residue subclasses below $X/5$). Members of $A$ admit primitive two-square representations.
+Set $R(n)=\sum_{s\in B_N}1_{A_5}(n-s)$. Then $\sum_{n\le N}R(n)\gg KN/\sqrt{\log N}$. For distinct shifts the sieve bound in Radomskii's Example 2 \cite{rad} gives a pair count $\ll (h/\varphi(h))N/\log N$, $h=|s-t|$.
+For $p\ne3$, fixing $s,d$ shows the fraction of ordered shift pairs with $p\mid s-t$ is at most $1/\operatorname{ord}_p(9)+1/L_b$, with $L_b$ the length of the $b$ interval. The series $\sum_{p\ne3}\log p/(p\operatorname{ord}_p(9))$ converges: primes of order at most $Y$ divide $\prod_{j\le Y}(9^j-1)$, whose logarithm is $O(Y^2)$, and partial summation with the classical bound on $\sum_{p\mid m}\log p/p$ proves convergence. Radomskii's Lemma 2.1 with cutoff $\sqrt{\log N}$ now bounds the sum of difference weights $h/\varphi(h)$ by $O(K^2)$. The diagonal contributes $O(KN/\sqrt{\log N})$. Thus $\sum R(n)^2\ll K^2N/\log N$. Cauchy--Schwarz on the terms above half the first-moment lower bound per integer gives the stated result.
+\end{proof}
+\section{Weighted variance and local conditioning}
+Write $r(m)$ for the signed ordered two-square count (zero for nonpositive $m$), and $W_N(n)=K^{-1}\sum_{s\in B_N}r(n-s)$. Counting lattice points in residue cosets gives the mean of $r$ in class $t\bmod q$ as $\pi\rho_q(t)/q+o(1)$, where $\rho_q(t)$ counts the pairs modulo $q$. Since $\rho_3=(1,4,4)$ and $\rho_8(5)=16$, on $n=7\bmod8$ the three conditional means modulo three tend to $2\pi/3,8\pi/3,8\pi/3$ in some order. The variance about $2\pi$ thus has lower limit at least $8\pi^2/9$.
+Chamizo's shifted correlation formula \cite{cham} and the classical diagonal bound $O(N\log N)$ yield
+\[
+ \frac1N\sum_{n\le N}W_N(n)^2=
+ \frac{8}{K^2}\sum_{s\ne t}
+ \left|2-\frac{3}{2^{v_2(s-t)}}\right|
+ \sum_{\substack{q\mid s-t\\q\text{ odd}}}\frac1q+o(1).
+\]
+The average has a convergent limit. To see this, remove powers of three from $q$, writing $q'$, and set $H(q)=\operatorname{ord}_{q'}(9)$ (one if $q'=1$). The fraction of pairs with $q\mid s-t$ is at most $1/H(q)+1/L_b$. The sum $\sum_{q\text{ odd}}1/(qH(q))$ converges by partial summation: moduli coprime to three of order at most $Y$ divide $\prod_{j\le Y}(9^j-1)$, with reciprocal divisor sum $O(\log(Y+2))$ by Mertens' bound. Powers of three give a geometric factor. For $q>D$ up to $N^\delta$ the averaged tail is bounded by the convergent series tail plus $O(\delta+1/\log N)$; larger divisors of a nonzero difference contribute $o(1)$ by the subpolynomial divisor bound. Taking limits in this order controls the tail. Truncating the two-adic valuation at $J$ costs $O(2^{-J})$ in the bounded average. Each fixed truncation depends only on a finite residue histogram, whose limit exists by eventual periodicity of powers. Thus the limit is explicitly characterized by converging finite computations.
+\section{Remaining obligations}
+Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment and proving positivity of the limiting function are separate obligations. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
+\begin{thebibliography}{9}
+\bibitem{rad} A. Radomskii, arXiv:2504.09954v1 (2025), Example 2 and Lemma 2.1.
+\bibitem{cham} F. Chamizo, The additive problem for the number of representations as a sum of two squares, Mediterr. J. Math. 19 (2022), 44, doi:10.1007/s00009-021-01959-3.
+\end{thebibliography}
+\end{document}

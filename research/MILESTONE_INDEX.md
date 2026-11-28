@@ -65,3 +65,5 @@ Campaign 2 closed: [review](CAMPAIGN_2_REVIEW.md). Six ranked candidates parked,
 ## Sun A308734 — sparse-shift partial density theorem (2026-11-28 UTC)
 
 [SPARSE_SHIFT_DENSITY.md](../problems/oeis-308734/SPARSE_SHIFT_DENSITY.md): positive proportion of n=7 mod8 have Omega(log^(3/2) N) admissible shift choices with odd primitive residuals. Informal analytic deduction from Radomskii 2025, cited sieve input not independently re-proved, full Lean proof and novelty not established. Finite controls pending. No prize resolution. Manuscript planned after conditioned variance checkpoint.
+
+Sun A308734 follow-up: [weighted variance](../problems/oeis-308734/WEIGHTED_VARIANCE.md), [analytic draft](../problems/oeis-308734/paper/sparse-shifts.tex). Explicit limiting second-moment characterization and mod3 conditional variance barrier. Full formalization and novelty outstanding; CI pending.

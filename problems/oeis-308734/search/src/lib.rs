@@ -364,3 +364,17 @@ mod sparse_shift_tests {
         assert!(2*a5.len()>=a.len());
     }
 }
+
+#[cfg(test)]
+mod weighted_local_tests {
+    #[test]
+    fn residue_density_product(){
+        fn rho(q:usize)->Vec<usize>{
+            let mut out=vec![0;q];for x in 0..q{for y in 0..q{out[(x*x+y*y)%q]+=1;}}out
+        }
+        let r3=rho(3);let r8=rho(8);let r24=rho(24);
+        assert_eq!(r3,vec![1,4,4]);assert_eq!(r8[5],16);
+        for t in 0..24{assert_eq!(r24[t],r3[t%3]*r8[t%8]);}
+        for n in [7usize,15,23]{assert_eq!(r24[(n+24-10)%24],16*r3[(n+2)%3]);}
+    }
+}
