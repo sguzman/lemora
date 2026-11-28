@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BF: optimized PR #6 run 46171002538 Rust passed; Lean 141059174281 failed, log shows root parser error at reserved field `prefix` (1489) causing structure/Decidable cascade, plus doc comment before scoped set_option (1655). All 88 prior theorem outputs clean; 100-error cap prevented new audit outputs. Renamed field hasPrefix and changed misplaced documentation comment to ordinary comment, preserving definitions and intended theorems. Corrected head 010c11baf210ea453be084c1490b43ab7238ebdc, remote blob verified; new runs [{"id":46172053710,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46172053660,"name":"Bootstrap","status":"in_progress","conclusion":null}]. PR #7 fresh run 46171762877 Rust 141061536383 passed, Lean 141061536080 in progress; push already verified 107 Rust tests and 88 existing Lean axioms. Next audit corrected PR #6 and repair any remaining independent errors, then merge verified branches. No mathematical counterexample found by failed Lean run, but new theorems not kernel verified. Official target/lease/credit unresolved, no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BE: unified research branch head c87e54f23175e849a8a2eee819feafe12698ecb3 push run 46170898142 passed both jobs: 107 Rust tests (one ignored), 88 existing Lean axiom outputs without forbidden axioms. Opened internal draft integration PR #7 https://github.com/sguzman/lemora/pull/7; fresh PR runs [{"id":46171762854,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46171762877,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. New unified results not themselves formalized in Lean. Milestone index updated 6f4bdbd57720a9e5f296aae50980d5d2d6b35447, verified. Optimized head-provenance PR #6 run 46171002538 Lean 141059174281 in_progress (no verdict). Next inspect PR #6, audit 112 declarations and merge only if clean; then verify/merge PR #7, keeping exact tested blobs, and resume structural single-origin research. No exact official Left to Solve target/lease or external submission/credit verified. Prior state historical.
 
 ---
