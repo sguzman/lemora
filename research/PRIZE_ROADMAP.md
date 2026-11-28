@@ -13,11 +13,11 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 | 5 | [#470 — Odd weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.i) | $10 | 65/100 | parked |
 | 6 | [#1052 — Unitary perfect numbers](https://lefttosolve.com/p/Erdos1052.erdos_1052) | $10 | 65/100 | active |
 | 7 | [#470 — Infinitely many primitive weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii) | Unverified | 65/100 | queued |
-| 8 | [#32 — Sparse additive complements to primes](https://lefttosolve.com/p/Erdos32.erdos_32) | $50 | 69/100 | queued |
+| 8 | [#32 — Sparse additive complements to primes](https://lefttosolve.com/p/Erdos32.erdos_32) | No verified reward for main target | 69/100 | parallel |
 | 9 | [#159 — Ramsey numbers R(C4,Kn)](https://lefttosolve.com/p/Erdos159.erdos_159) | $100 | 71/100 | queued |
 | 10 | [#86 — C4-free hypercube subgraphs](https://lefttosolve.com/p/Erdos86.erdos_86) | $100 | 72/100 | queued |
 
-#470(i) has a reported $10 offer; part ii has no verified documented offer. #647, #7, #128, #64 and #470(i) are parked; #1052 is active; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
+#470(i) has a reported $10 offer; part ii has no verified documented offer. #647, #7, #128, #64 and #470(i) are parked; #1052 is the lead campaign and #32 is an owner-authorized parallel research campaign. The historical #32 $50 offer concerns the O(log N) variant, not the main o((log N)^2) target; no verified reward applies to this main target. #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
 
 ## Candidate research plans
 
@@ -67,6 +67,7 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 
 - Methods: Covering constructions, sieves, asymptotic estimates.
 - Guardrail: Finite experiments cannot prove the asymptotic target.
+- Queue state: owner-authorized parallel research alongside lead #1052. The historical $50 offer is for the O(log N) variant, not this main target; see `problems/erdos-32/RESEARCH.md`.
 - [Original problem](https://www.erdosproblems.com/32) · [Live Lean target](https://lefttosolve.com/p/Erdos32.erdos_32)
 
 ### 9. #159 — Ramsey numbers R(C4,Kn)
@@ -83,7 +84,7 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 
 ## Execution protocol
 
-1. Read STATE.md and prize-queue.json; resume the one active campaign. Check live status, recent literature and original prize terms before activating any queued problem. Compare the pinned statement to the original and record eligible proof/disproof directions; do not count special cases or weaker results as a solution.
+1. Read STATE.md and prize-queue.json; resume the lead campaign and any explicitly owner-authorized parallel campaign. Check live status, recent literature and original prize terms before activating any queued problem. Compare the pinned statement to the original and record eligible proof/disproof directions; do not count special cases or weaker results as a solution.
 2. Create a per-problem dossier with exact target, known frontier, approaches, experiments, verification and next step. Start with a literature pass, then approximately three distinct screening passes (not a hard limit) (e.g. structural reduction, constructive search, alternative mathematical method). Each pass must state a falsifiable objective and explicit computational budget before running.
 3. Prefer mathematical pruning and independently testable certificates over extending brute-force bounds. Use Rust and Lean with Nix and bounded GitHub Actions jobs; no paid compute, no unnecessary repeated builds, and no local downloads needed to do remote research. Check CI results before making claims; preserve artifacts or compact evidence and logs in the repository.
 4. At the screening checkpoint, plan sustained research if credible avenues remain; otherwise park with a reason, negative results and revisit trigger, and activate the next eligible candidate. Reassess parked candidates after initial screening. No arbitrary claim of exhaustion or endless repeated work. A parked problem may return if a new lemma, method or literature update changes its prospects. No automatic repeated polling loops.

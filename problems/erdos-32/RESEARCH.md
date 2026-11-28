@@ -1,7 +1,7 @@
 # Erdős 32 — thin additive complements to the primes
 
-Snapshot: 2026-11-27. Parallel research campaign in the shared Lemora Git
-repository, branch `research/erdos-32`. The lead prize-queue campaign remains
+Snapshot: 2026-11-27. Parallel research campaign in the Lemora checkout at
+`~/Code/Math/lemora`. The lead prize-queue campaign remains
 #1052. This #32 campaign targets the main asymptotic question; the advertised
 $50 offer concerned a different variant and is not currently a verified
 reward for this target.
@@ -84,9 +84,11 @@ finite computation.
 
 ## Environment and isolation
 
-The campaign lives in a linked worktree of the same Lemora Git repository.
-`lemora.sh` resolves the shared `.workspace` through Git's common directory.
-The verified `lemora doctor` and `lemora mathlib-smoke` runs in this worktree
-used the existing Formal Conjectures checkout, Lean 4.33.1, and Mathlib cache;
-no second Lean installation or dependency checkout was created. No lease,
-external contact, submission, or paid compute has been used.
+The dossier was integrated from a now-removed linked worktree into the original
+checkout. The redundant worktree's only `.workspace` file was byte-identical to
+the catalog in the original workspace. From the original checkout,
+`nix develop --offline --option substitute false -c lemora doctor` resolved the
+pinned Formal Conjectures revision and Lean 4.33.1, and the Mathlib smoke check
+reported only the standard `propext` axiom. No dependency was downloaded and no
+second Lean installation or dependency checkout was created. No lease, external
+contact, submission, or paid compute has been used.

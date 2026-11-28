@@ -17,10 +17,10 @@
 - Report concise progress, linked commits/CI, and whether human QA is required.
 
 - Low-bandwidth policy: browse first; reuse verified local data, show transfer progress, use bounded retries, and avoid unnecessary full-repo downloads. Do not delete partial user checkouts.
-- Keep persistent project worktrees, research, and artifacts outside temporary directories. Never use `/tmp` for project work or persistent state.
-- Linked worktrees must resolve `.workspace`, Lean, Mathlib, and elan from the common Git repository. Do not copy, clone, reinstall, or independently cache those dependencies per worktree.
+- Keep all local project work in this original checkout at `~/Code/Math/lemora`. Do not create additional worktrees, repositories, temporary checkouts, or dependency installations. Never use `/tmp` for persistent project work or artifacts.
+- Keep campaigns in separate problem directories within this repository. Coordinate through Git: inspect status and diffs before editing, preserve unrelated or concurrent changes, and never overwrite another agent's work. Reuse this checkout's `.workspace`, Lean installation, and Mathlib cache.
 
-- Prize-focused queue: read research/PRIZE_ROADMAP.md and research/prize-queue.json. When the owner directs queue execution, follow its activation, bounded research, parking and stop rules; keep one active campaign and update queue state alongside STATE.md. A roadmap is not authorization to submit, spend money or claim awards. Distinguish advertised prizes from actual eligibility and payment.
+- Prize-focused queue: read research/PRIZE_ROADMAP.md and research/prize-queue.json. When the owner directs queue execution, follow its activation, bounded research, parking and stop rules; keep one lead campaign and record any owner-authorized parallel campaigns explicitly in the queue and STATE.md. A roadmap is not authorization to submit, spend money or claim awards. Distinguish advertised prizes from actual eligibility and payment.
 
 - Read research/RESEARCH_POLICY.md. Owner grants broad autonomy within research scope; screening is not a hard pass cap. Formalize promising intermediate results in Lean, write LaTeX manuscript drafts at substantive milestones, and preserve evidence and novelty boundaries. Respect explicit pauses; never submit externally or incur costs without approval.
 

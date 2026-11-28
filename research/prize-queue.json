@@ -2,6 +2,7 @@
   "schema_version": 1,
   "as_of": "2026-11-27",
   "active": "Erdos1052.erdos_1052",
+  "parallel_campaigns": ["Erdos32.erdos_32"],
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -216,12 +217,13 @@
         "score": 69,
         "max": 100
       },
-      "status": "queued",
+      "status": "parallel",
       "approach": "Covering constructions, sieves, asymptotic estimates",
-      "caveat": "Finite experiments cannot prove the asymptotic target.",
+      "caveat": "Finite experiments cannot prove the asymptotic target. The historical $50 offer covers the O(log N) variant, not the main o((log N)^2) target; a 2026 preprint rules out that variant, and no reward direction is verified for the main target.",
       "source": "https://lefttosolve.com/p/Erdos32.erdos_32",
       "original": "https://www.erdosproblems.com/32",
-      "checked": "2026-11-27"
+      "checked": "2026-11-27",
+      "evidence": "problems/erdos-32/RESEARCH.md"
     },
     {
       "rank": 9,

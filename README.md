@@ -43,8 +43,9 @@ The catalog is a pinned snapshot; check current briefs and upstream status
 before committing to a target. No lease or submission is automatic.
 
 Local upstream files, checkouts and toolchain live under .workspace/ and are ignored.
-Linked Git worktrees resolve that directory from the common repository, so they
-reuse the same upstream checkouts, Lean toolchain and Mathlib cache.
+All campaigns use problem-specific directories in this checkout and reuse this
+existing .workspace, Lean toolchain and Mathlib cache. Do not create additional
+worktrees, repositories, temporary checkouts or dependency installations.
 Keep original notes, proof attempts and experiment results in this repo.
 The lightweight checker supports direct catalogue proofs only. Reductions, newly formalized statements, and proofs of reduction steps require the full upstream checker and relevant data. The official checker is the authority for candidate acceptance; a local Lean
 compile alone does not establish a valid submission or a new mathematical result.

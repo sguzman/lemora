@@ -2,7 +2,7 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64 and #470(i) parked; #1052 active. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64 and #470(i) parked; #1052 is lead, with owner-authorized parallel #32 research. Owner directed queue execution on 2026-11-27.
 
 ## Execution resumed — 2026-11-27
 
@@ -50,3 +50,4 @@ Owner terminal transcript confirms all nine pinned Lake dependencies were reused
 - Fresh local Rust run: `nix develop .#search -c cargo test --locked --release --manifest-path problems/erdos-1052/search/Cargo.toml` — 18 passed, 0 failed. No CI run was performed.
 - The manuscript source is saved at `problems/erdos-1052/paper/exceptional-basin-reduction.tex`; it is a draft, not compiled in this turn. The offline Nix paper-shell check could not reach the Lix daemon socket in this execution context; no dependencies were downloaded.
 - Primary-source reread confirms Subbarao–Warren Theorem 3 fixes the 2-component exponent and Theorem 4 fixes the number of prime factors; neither gives a uniform bound. Next: test whether basin constraints force a parameter uniform enough to strengthen either theorem, then reassess whether #1052 remains active or should be parked. No full solution, novelty claim, or submission.
+- Owner authorized #32 as parallel research in this same checkout. Its dossier is committed at `b7566b9`; the main little-o target has no verified reward direction (the historical $50 offer is for the O(log N) variant). Next #32 step: audit the Radomskii block theorem and large-shift lemma as scoped in `problems/erdos-32/RESEARCH.md`.
