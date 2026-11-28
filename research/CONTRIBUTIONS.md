@@ -87,3 +87,7 @@ Exact materialization and minimization of bounded preimage recognizers, with str
 ## 2026-11-28 UTC — W2-V review
 
 Exact contextual implication compression of reflexive preimages, second extension materialized independently, and concrete strict-growth witnesses through G3. Code 6287618143306a1a7bd9e439059d0746a599498f; proof, counts and witnesses in SYMBOLIC_CERTIFICATION.md. Scoped intermediate automata result; antichain approach is standard in automata algorithms, novelty of this application unverified. No Rust execution, full Lean formalization, official matched target/lease/checker/submission/credit verified. Preserve in Wolfram handoff, not a full prize solution.
+
+## 2026-11-28 UTC — W2-W review
+
+Proved unbounded exact entry distances and strict growth of every finite backward extension of our G certificate, via a one-step seed and frozen independent composition. Code 8f5a6f606f2e588758b2155687b5d2e5bedfce33; proof and finite BFS checks in SYMBOLIC_CERTIFICATION.md. This is a scoped obstruction to our bounded-extension strategy, not a full Wolfram solution or proof of nonregularity. External novelty, Rust tests, Lean formalization and official matching task/lease/checker/submission/credit remain unverified. Add to existing Wolfram handoff.
