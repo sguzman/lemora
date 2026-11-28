@@ -163,3 +163,7 @@ Internal exhaustive verification PR #2 https://github.com/sguzman/lemora/pull/2,
 ## 2026-11-28 UTC — W2-AN
 
 Exhaustive Rust regression passed CI 46164309258 / 141038335366, exactly reproducing W2-AC counts and unresolved cases. All earlier routine Rust and Lean tests passed in same run. Internal PR #2 closed unmerged. Draft generic finite certificate soundness and F3 positive protection theorem in Foundation.lean commits 14b6507e6b8645319efd1c2127773d9d34b71f33 and adaea4407b9c459e55e0669daf1309cfdd9887a3; internal PR #3 pending kernel/axiom verification. F3 exclusion from unbounded certificate still analytical, not Lean verified. No new official target/lease/submission/credit evidence; named local Codex handoff from W2-AM unchanged.
+
+## 2026-11-28 UTC — W2-AO
+
+Finite product F intersect complement G proves F3 non-entry without infinite recurrence formalization: 60 reachable states, 55 contextual pairs, three accepting states, zero crossings. Rust regression 5774743fd4538927dff989e6aebe9e49eabe1aea, pending corrected PR #3 CI. Initial Lean run 46164718512 verified generic certificate construction and all four support lemmas; final F3 seed check failed instance synthesis, corrected e951b47c3417eaaea55764a2bb592619973a134b. Corrected head f23ce67fe820a77fcd26d9e811a9aef6dfba75ce. No official submission/credit evidence.
