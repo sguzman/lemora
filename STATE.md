@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BQ: independent exact JS saturation adds minimized T14 grammar to U: 93-state union (already minimal), Comp union 107 reachable summaries, 65 minimum, 64 accepted. All T1–T14 original terms reject direct extended certificate; T14 head reduct accepted by analytical grammar proof. No negative Pre* inference. New Rust constructor/regression on research/wolfram-t14-grammar 1ae6ed3df94d989be23c708689a6c7887926329d verified remote; runs [{"id":46176348195,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46176348219,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Notes bad85677063cd33bcedc3ef86f6815ef3b6477a7. PR #9 still awaiting final Lean at last check. Next prioritize new structural D-family invariant (T10–12 arity-two initial seeds not in old V grammar); check solver/grammar CI and integrate independently, preserving 121 audits. 13 unresolved origins, nine representative obligations. No official target/lease/submission/credit or novelty/prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BP: independent JS materialization of T14 R/A/E grammar yields 13 raw states (12 accepting), 11 minimal (10 accepting), exact head/spine argument pairs 6/50 raw, 6/41 minimum, zero head/argument crossings and accepting bad heads. Notes 9b4bd8519a4be263a9287ea7679d02276d955630 verified true. Rust constructor/regression branch research/wolfram-t14-grammar b885c320a358bcc559999f36c884fa69ee5d2b6e remote verified, runs [{"id":46176224246,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46176224309,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. T14 analytically and independently finite-checked, not Lean formalized; Rust execution pending. No exclusion from Pre*(C). PR #9 Lean 141074169108 still running last check. Next verify grammar regression and integrate #9 before grammar branch, unify T14 with existing C, return to D-family structural safety. 13 residuals, nine representative obligations. Official target/lease/checker/credit unresolved; no prize/novelty claim. Prior state historical.
 
 ---
