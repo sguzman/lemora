@@ -123,3 +123,7 @@ Priority Wolfram obstruction: explicit twelve-leaf permanently protected F3 outs
 ## 2026-11-28 UTC — W2-AE review
 
 Constructed a 23-state regular inductive certificate for the F3 recurrence, rigorously adding a mechanism outside the previous unbounded certificate. Code b96dbde7ab292194d13fd8e463eb3d8bc419b503; proof and independent finite audit in SYMBOLIC_CERTIFICATION.md. Include with W2-AD in the priority scoped contribution handoff. Rust execution, full Lean formalization, novelty, official matched target/lease/checker/submission/credit remain unverified. No prize solution or actual dispatch claim.
+
+## 2026-11-28 UTC — W2-AF review
+
+Derived exact infinite head recurrence and recursive side obligations for F1/F5, with 70 finite identity checks. Code c18b63eea27ad8c618761301b3e377a494dc10f8 plus index correction dd832e5df1d8dbd83c1cdc3aa24ff64f46af074b. Not yet a permanent protection result; do not dispatch as such. Rust execution, Lean formalization, novelty and official submission eligibility unverified. Retain as internal frontier research pending contextual proof.
