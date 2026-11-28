@@ -4,7 +4,10 @@ die() { printf 'lemora: %s\n' "$*" >&2; exit 1; }
 root="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run from the Lemora checkout"
 config="$root/config/upstream.json"
 [[ -f "$config" && -f "$root/scripts/lemora.sh" ]] || die "run from the Lemora checkout, not an upstream checkout"
-work="$root/.workspace"
+common_git_dir="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)" || die "cannot resolve the common Git directory"
+workspace_owner="${common_git_dir%/.git}"
+[[ "$workspace_owner" != "$common_git_dir" ]] || workspace_owner="$root"
+work="$workspace_owner/.workspace"
 fc="$work/formal-conjectures"
 export ELAN_HOME="$work/elan"
 # Resolve Nix's elan shims before any user-managed Lean installation.
