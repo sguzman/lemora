@@ -17,3 +17,5 @@ Thus sum_i(c_i-k/r)^2 <= k-1+(m-k²)/r. The nonzero residue capacities also cons
 ## Verification and next direction
 
 Previous codegree CI 46099084393 passed 4/4 tests. New cyclic sum graph diagnostic checks all 8190 subsets of cyclic groups of orders 1..12, verifying strict Sidon sufficiency, converse in size regime and all divisor residue autocorrelations. Pending CI. No claims from small examples about asymptotics. Next investigate modular Sidon constructions across arbitrary orders, in particular whether quotient or difference packing constraints produce a provable restriction stronger than the elementary size bound. If not, preserve the bridge to queued Sidon candidates and examine non-sum graph constructions, rather than unbounded finite enumeration.
+
+CI 46099181556 passed all five tests. Follow-up: MODULAR_PARITY.md proves an infinite one-unit size obstruction and documents the limits of the modular construction literature.

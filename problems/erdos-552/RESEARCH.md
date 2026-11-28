@@ -26,3 +26,7 @@ Audit finite-geometry constructions and prime-gap losses in the known lower boun
 ## Cyclic sum graph route
 
 [CYCLIC_SUM_GRAPHS.md](CYCLIC_SUM_GRAPHS.md): standard Sidon sum construction, converse if doubling image >2|S|, quotient autocorrelation capacity. Loop deletion alone cannot permit repeated differences for sufficiently large near-optimal cyclic constructions. Uniform bounded modular Sidon deficit would refute #552; not necessary for arbitrary graphs. Four previous Rust tests passed; 8,190 new subset controls pending. Next audit modular Sidon order interpolation or independent non-sum construction.
+
+## Modular parity and literature screening
+
+[MODULAR_PARITY.md](MODULAR_PARITY.md): Eberhard–Manners dense Sidon geometry is conjectural. Exact character identity and involution force maximal size k to fail at m=k(k-1)+2 for k=4j²+1. This rules out only the elementary maximal size, not bounded deficit. Five Rust tests passed; two new parity regressions pending. Next bounded non-sum construction screen, then consolidate/reassess. No full #552 result.

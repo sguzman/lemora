@@ -195,3 +195,47 @@ mod cyclic_tests {
         assert!(exceptions>0);
     }
 }
+
+/// Necessary order-two character filter for strict modular Sidon sets.
+/// Returns false for a proven parity obstruction; true is not existence.
+pub fn parity_feasible(m:usize,k:usize)->bool{
+    if m==0||k>m{return false;}
+    let Some(used)=k.checked_mul(k.saturating_sub(1)) else{return false;};
+    let Some(e)=m.checked_sub(1).and_then(|n|n.checked_sub(used)) else{return false;};
+    if m%2!=0{return true;}
+    if e==0||e%2==0{return false;}
+    let center=k as i128-1-if (m/2)%2==0{1}else{-1};
+    (k%2..=k).step_by(2).any(|a|{
+        let diff=(a as i128)*(a as i128)-center;
+        diff.abs()<=(e-1) as i128&&(diff+(e-1) as i128).rem_euclid(4)==0
+    })
+}
+#[cfg(test)]
+mod parity_tests {
+    use super::*;
+    #[test]
+    fn exact_character_and_missing_involution(){
+        for m in (2..=12usize).step_by(2){for mask in 0..1usize<<m{
+            let s:Vec<_>=(0..m).filter(|&x|mask>>x&1!=0).collect();
+            let (r,_)=cyclic_sum_graph(m,&s,1000).unwrap();
+            if r[1..].iter().any(|&x|x>1){continue;}
+            let k=s.len() as i128;
+            let a:i128=s.iter().map(|x|if x%2==0{1}else{-1}).sum();
+            let chi:i128=(1..m).filter(|&x|r[x]==0)
+                .map(|x|if x%2==0{1}else{-1}).sum();
+            assert_eq!(a*a,k-1-chi);
+            assert_eq!(r[m/2],0);
+            assert!(parity_feasible(m,s.len()));
+        }}
+    }
+    #[test]
+    fn infinite_exact_size_obstruction_controls(){
+        for j in 1..=100usize{
+            let k=4*j*j+1;let m=k*(k-1)+2;
+            assert!(!parity_feasible(m,k));
+            assert!(parity_feasible(m,k-1));
+        }
+        assert!(parity_feasible(14,4));
+        assert!(!parity_feasible(22,5));
+    }
+}
