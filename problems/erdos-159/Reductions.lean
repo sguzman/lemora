@@ -46,3 +46,33 @@ theorem degree_budget (n a d : ℕ) (h : n ≤ a * (d + 1))
 #print axioms degree_budget
 
 end Lemora.Erdos159
+
+namespace Lemora.Erdos159
+
+/-- The independent rectangle certificate, without assuming planarity. -/
+theorem grid_no_edges {V W : Type*} [AddCommGroup V] [AddCommGroup W]
+    (Q : V → V) (ell : V →+ W) (H Y : Set V)
+    (hzero : ∀ x ∈ H, ∀ z ∈ H, ell (Q (x + z)) = 0)
+    (havoid : ∀ y ∈ Y, ∀ w ∈ Y, ell y + ell w ≠ 0) :
+    ∀ x ∈ H, ∀ z ∈ H, ∀ y ∈ Y, ∀ w ∈ Y,
+      y + w ≠ Q (x + z) := by
+  intro x hx z hz y hy w hw he
+  apply havoid y hy w hw
+  calc
+    ell y + ell w = ell (y + w) := (map_add ell y w).symm
+    _ = ell (Q (x + z)) := congrArg (fun t => ell t) he
+    _ = 0 := hzero x hx z hz
+
+theorem grid_cardinality {V : Type*} (H Y : Finset V) :
+    (H.product Y).card = H.card * Y.card := by
+  simp
+
+theorem isotropic_dimension_exponent (n h : ℕ)
+    (hn : 3 ≤ n) (hh : (n - 1) / 2 ≤ h) : n ≤ 4 * h := by
+  omega
+
+#print axioms grid_no_edges
+#print axioms grid_cardinality
+#print axioms isotropic_dimension_exponent
+
+end Lemora.Erdos159
