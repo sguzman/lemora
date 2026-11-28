@@ -70,3 +70,7 @@ Derived classical logarithmic upper bound using the published sparse-neighborhoo
 ## #159 multiplicity exchange — 2026-11-28 UTC
 
 Rust initial CI 46091971008 verifier job 140814721043 passed 2 tests on 33867 graphs (8597 C4-free). Lean pending at start. Derived informal restricted exchange estimate m_r=O_r(k^(2-1/r)), especially m_2<=2k^(3/2), for vertices with exactly r neighbors in a maximum independent set. See EXCHANGE_MULTIPLICITY.md; new exact expectation controls committed, CI pending. No uniform bound on increasing multiplicity or novelty claim. Next verify both CI runs, investigate mixed-class exchange and high-multiplicity barrier.
+
+## #159 mixed exchange — 2026-11-28 UTC
+
+Initial CI 46091971008 both jobs passed; two supporting Lean lemmas have only standard axioms. Expanded Rust run 46092118171 job 140815192016 passed 3 tests; its Lean job pending when checked. MIXED_EXCHANGE.md derives mixed-class expectation and conditional Caro-Wei/Jensen inequality, then gives explicit scalar relaxation k=r*2^r, m=2^(2r-2), d=2^(r-2) satisfying whole-population inequalities for all p; not a realizable graph. Shows these aggregate bounds permit classical logarithmic scale. Added exact mixed expectation and family regression tests; new CI pending. Next check CI and investigate localized incidence structure/nonuniform exchange or geometric constructions. No full result or novelty claim.

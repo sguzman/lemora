@@ -178,4 +178,75 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn mixed_exchange_exact_half_sampling() {
+        for n in 1usize..=6 {
+            let all=(1u64<<n)-1;
+            for mask in 0..(1u64<<(n*(n-1)/2)) {
+                let a=graph(n,mask);
+                if c4_by_codegree(&a) {continue;}
+                let k=alpha(&a,all);
+                for i in 1..=all {
+                    if i.count_ones()!=k || alpha(&a,i)!=k {continue;}
+                    let b=all^i;
+                    let mut expected_w=0u32;
+                    let mut expected_e=0u32;
+                    for v in 0..n {
+                        if b&(1<<v)==0 {continue;}
+                        let av=a[v]&i;
+                        let r=av.count_ones();
+                        assert!(r>=1);
+                        expected_w+=1u32<<(k-r);
+                        let mut weighted_degree=0;
+                        for u in 0..n {
+                            if b&(1<<u)==0 || !adjacent(&a,v,u) {continue;}
+                            weighted_degree+=(a[u]&i).count_ones();
+                            if u>v {
+                                expected_e+=1u32<<(k-(av|(a[u]&i)).count_ones());
+                            }
+                        }
+                        assert!(weighted_degree<=k);
+                    }
+                    let mut sub=i;
+                    let (mut total_w,mut total_e,mut total_s)=(0u32,0u32,0u32);
+                    loop {
+                        let mut w=0u64;
+                        for v in 0..n {
+                            if b&(1<<v)!=0 && a[v]&i&!sub==0 {w|=1<<v;}
+                        }
+                        total_w+=w.count_ones();
+                        total_e+=(0..n).filter(|&v|w&(1<<v)!=0)
+                            .map(|v|(a[v]&w).count_ones()).sum::<u32>()/2;
+                        total_s+=sub.count_ones();
+                        assert!(alpha(&a,w)<=sub.count_ones());
+                        if sub==0 {break;}
+                        sub=(sub-1)&i;
+                    }
+                    assert_eq!(total_w,expected_w);
+                    assert_eq!(total_e,expected_e);
+                    assert!(total_w<=total_s+total_e);
+                }
+            }
+        }
+    }
+    #[test]
+    fn aggregate_relaxation_family() {
+        for r in 4u32..=30 {
+            let rr=r as u128;
+            let k=rr*(1u128<<r);
+            let m=1u128<<(2*r-2);
+            let d=1u128<<(r-2);
+            assert_eq!(4*rr*rr*m,k*k);
+            assert!(m*rr*(rr-1)<=k*(k-1));
+            assert!(d*rr<=k);
+            assert_eq!((m*d)%2,0);
+            assert!(d<m);
+            assert!(d*(d-1)<=m-1);
+            // Integer consequences of the two all-p threshold arguments.
+            assert!((1u128<<(r+2))<=k);
+            assert!(2*m<=k*d);
+            assert!((1u128<<(r+1))<=k);
+        }
+    }
 }
