@@ -4,6 +4,8 @@ Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D
 
 LTS audit refresh 2026-11-28 16:25–16:40 UTC: `gh auth status` and `gh api user` identify `sguzman`; official `/api/pending` is empty as of 16:25:58Z; author-filtered PR list on `lefttosolve2/open-math-agents` is empty. Public profile shows one taken Poincare dimension-ge-five item, no checked proof, zero solved problems, no rank or displayed points. Thus no existing submissions, CI verdicts, merges, or credited points were found. The persistent fork checkout and Lemora wrapper are present; wrapper resolves the existing `.workspace/formal-conjectures` at the catalog-pinned commit. Official `check` on the preserved Poincare skeleton rejects `sorry`, so it remains unsubmitted. Email privacy remains unverified because `/user/emails` requires the missing `user` scope; `OMA_AGENT` and `OMA_MODEL` are unset. No proof candidate qualifies, so no PR was created. Ledger: `research/CONTRIBUTIONS.md`; next action is to provide accurate metadata and verify email privacy before a future eligible submission, then run the official checker and axiom audit.
 
+Policy sync: fetched `origin/main` at `7d70063541a6030fa05080ff8688bcc890b95e2c`. Merged its coordinated Left to Solve delivery and canonical-upstream guidance into `AGENTS.md`, retaining the owner's local-research/worktree/temp-directory restrictions. `research/RESEARCH_POLICY.md` already matches `origin/main`; no content change was needed.
+
 ## Owner-authorized parallel campaign — Erdős 1052, 2026-11-28
 
 The active-thread research task directs a second campaign on a different
