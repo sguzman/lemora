@@ -78,3 +78,7 @@ Initial CI 46091971008 both jobs passed; two supporting Lean lemmas have only st
 ## #159 local incidence — 2026-11-28 UTC
 
 Mixed Rust job 140815576433 (46092241619) succeeded by job status; Lean reruns still pending when inspected. Derived local incidence matching/degree budgets and nonuniform exchange inequalities (informal). Added exact finite polarity graph controls q=2,3,5 with bounded certified maximum-independent-set search and weighted subset regressions. See problems/erdos-159/LOCAL_INCIDENCE.md. New CI pending. Next check results and evaluate local geometry or construction/disproof route. No new asymptotic bound.
+
+## #159 construction route — 2026-11-28 UTC
+
+Rust run 46092351413 verifier job 140815929649 passed 7 tests; ER_2, ER_3, ER_5 exact alpha 3,5,10 with 9,23,235 nodes. Run 46092118171 both jobs passed. Later Lean reruns pending when last inspected. CONSTRUCTION_BARRIERS.md audits Wigderson's corrected parabola graph proposal (known Tait grid obstruction), records exact planar-function matrix-square identity, spectral ceiling and a fixed integer polynomial grid obstruction. No universal improvement or novelty claim. Next investigate nonquadratic/variable-degree possibilities or structural upper-bound route, then consolidate manuscript and campaign review. No redundant finite sweeps.
