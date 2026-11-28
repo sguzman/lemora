@@ -769,3 +769,45 @@ mod bruhat_tests{
         assert_eq!(integer_pair_bound(&[2,2],100),Err(Error::InvalidInput));
     }
 }
+
+#[cfg(test)]
+mod three_prime_barrier_tests {
+    use super::*;
+    #[test]
+    fn abstract_upper_orthant_not_integer_dominance() {
+        let x=[[0,0,0],[0,1,1],[1,0,1],[1,1,0]];
+        let y=[[1,1,1],[1,0,0],[0,1,0],[0,0,1]];
+        for a in 0..=1{for b in 0..=1{for c in 0..=1{
+            let count=|z:&[[usize;3]]|z.iter().filter(|v|v[0]>=a&&v[1]>=b&&v[2]>=c).count();
+            assert!(count(&x)<=count(&y));
+        }}}
+        let x=x.into_iter().map(|v|v.to_vec()).collect::<Vec<_>>();
+        let y=y.into_iter().map(|v|v.to_vec()).collect::<Vec<_>>();
+        assert_eq!(subset_oracle(&x,&[2,2,2]).unwrap(),3);
+        assert_eq!(subset_oracle(&y,&[2,2,2]).unwrap(),4);
+    }
+    #[test]
+    fn actual_interval_three_prime_barrier() {
+        let a=Instance::new(&[6,9,10,12,15]).unwrap();
+        assert_eq!(a.demands,vec![(2,4),(3,5),(5,2)]);
+        let cols=a.direct_columns(2304).unwrap();
+        let expected=[[0,0,1],[1,0,0],[0,1,0],[2,0,0],[0,0,0],
+            [1,1,1],[0,0,0],[3,0,0],[0,2,0],[1,0,0],
+            [0,0,1],[2,1,0],[0,0,0],[1,0,0],[0,1,0]];
+        assert_eq!(cols,expected.into_iter().map(|v|v.to_vec()).collect::<Vec<_>>());
+        assert_eq!(subset_oracle(&cols,&[4,5,2]).unwrap(),6);
+        assert_eq!(min_cover(&cols,&[4,5,2],&mut 100000).unwrap(),6);
+        let chosen=[1,2,3,6,9,12];
+        for (i,&d) in [4,5,2].iter().enumerate(){
+            assert!(chosen.iter().map(|&j|cols[j-1][i]).sum::<usize>()>=d);
+        }
+        // Check the 5-position obstruction directly:
+        // demand 5 for p=3 forces at least four 3-multiples,
+        // while demand 2 for p=5 forces a second position beyond 6.
+        for mask in 0usize..1<<15 {
+            if mask.count_ones()>5{continue;}
+            let sums=(0..3).map(|k|(0..15).filter(|&j|mask>>j&1!=0).map(|j|cols[j][k]).sum::<usize>()).collect::<Vec<_>>();
+            assert!(sums[0]<4||sums[1]<5||sums[2]<2);
+        }
+    }
+}

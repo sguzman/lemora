@@ -16,3 +16,8 @@
 | #86 | [Hypercube defects and lifts](../problems/erdos-86/paper/hypercube-defects-and-lifts.tex) | Restricted lift obstructions; nine Rust tests and four supporting Lean lemmas; no general density theorem |
 
 Strongest candidate for further independent review: #128 certificate refinement, because it includes an exact finite certificate, exhaustive classification, and an explicit mathematical argument. Its improvement is marginal, its numerical directions are attributed to Anuta, and the complete graph theorem has not been Lean-checked. Do not treat compilation or finite tests as peer review or proof of novelty. Other manuscripts are restricted/reproduction notes. Revisit triggers remain in prize-queue.json. No new research scope, external submissions, paid compute or prize claims.
+
+## Campaign 2 — #708
+
+- [Integer two-prime dominance manuscript](../problems/erdos-708/paper/integer-two-prime-dominance.tex): exact 2n restricted to four primes with arbitrary exponents, via classical Bruhat rank order; informal full argument, supporting Lean only, novelty and independent review pending. Build run 46097477187; verify conclusion before asserting compiled.
+- [Three-prime obstruction](../problems/erdos-708/THREE_PRIME_BARRIER.md): concrete n=5, M=15 interval with exact cover 6 disproves direct three-prime integer dominance. Not a counterexample to 2n. Exact JS enumeration and elementary proof; Rust regression pending.

@@ -213,3 +213,7 @@ Abstract bivariate upper-right count dominance implies integer selected-subset s
 ## #708 manuscript and constructive Bruhat audit — 2026-11-28 UTC
 
 Previous full CI passed (19 Rust, 3 scalar Lean). Added constructive replay for 50,267 comparable four-pair multisets with all 16 subsets, exact integer matching bound, four scalar Lean helpers, LaTeX manuscript integer-two-prime-dominance.tex. Prior art index suggests overlap for fractional two-prime hinge; integer theorem novelty unverified. New CI pending. Next verify and investigate larger support/higher-dimensional counterexamples. No complete prize solution.
+
+## #708 higher-dimensional barrier — 2026-11-28 UTC
+
+Three-prime integer dominance disproved abstractly and on actual interval A={6,9,10,12,15}, I=[2305,2319], exact cover 6>n=5 (not >2n). Elementary proof and exhaustive independent subset check; 52,762 profiles visited, 23,056,093 frontier comparisons including failure. Two Rust regressions added. Manuscript indexed; check CI. Next investigate weaker triple cost or support-weighted pair overlap rather than attempting the false direct extension. No complete prize solution or novelty claim.
