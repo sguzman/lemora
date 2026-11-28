@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AQ: internal PR #4 https://github.com/sguzman/lemora/pull/4 on verify/wolfram-exclusion integrates ExclusionDraft.lean.txt into Foundation.lean (94385f14bc74c35fafb37ff9a0045ec07b8912ca), with finite root/context/projection checks sliced by outer index via fin_cases and ordinary decide. CI audit extended to 74 declarations (470ac25eaeea190c3b3216dd5d6015f2d65c949a). Added exact Rust language-equivalence test literal_lean_g_table_recognizes_materialized_g comparing literal 26-state Lean G table against original 225-state compositional materialization, using reachable synchronous pairs (not bounded input enumeration); head cbc4bc81851218157f877bca0fd8ecc10c60a5b3. Initial PR run 46165549667 was in progress before Rust correspondence change; latest head run pending lookup. Next poll current head CI, repair errors, merge verified changes, distinguish cross-language exact Rust correspondence from Lean-only theorem against literal G table. No official submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AP final: corrected PR #3 run 46165079479 passed both jobs. Rust job 141040688901: 103 passed, 0 failed, 1 intentionally ignored (previously separately passed); Lean job 141040689171: all 66 axiom outputs, zero forbidden axioms. f3Certificate, symbolic_certificate_sound and f3_permanently_protected depend only on propext. PR #3 merged as b5e7983b7753ac73d5035fbfc0fcd86b7bf99ef5; main Foundation.lean, symbolic.rs and workflow blob SHAs verified identical to tested head f23ce67fe820a77fcd26d9e811a9aef6dfba75ce. ExclusionDraft.lean.txt at dfe8fffc859923eddc074c444b5c47bf8174dbae remains uncompiled, with literal G quotient and product projection. Next integrate and verify exclusion proof on internal branch; distinguish literal G-table language from original compositional G until correspondence established. Optimize finite checks if resource usage demands. No official matched target/lease/submission or credit verified. Prior state historical.
 
 ---
