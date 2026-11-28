@@ -110,3 +110,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Near-square barriers
 
 [NEAR_SQUARE_BARRIERS.md](NEAR_SQUARE_BARRIERS.md): adaptive greedy near-square density obstruction, exact finite witness and polynomial fixed-norm-change classification. Variable rational identities remain open.
+
+## Rational descent barriers
+
+[RATIONAL_DESCENT_BARRIERS.md](RATIONAL_DESCENT_BARRIERS.md): universal rational integrality reduces to polynomiality; fixed norm changes reduce to linear similarities. Exact denominator checks and remaining adaptive/variable multiplier limitations. Next exhaustion review.

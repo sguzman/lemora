@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-E rational descent audit: integer-valued rational functions over Q on an entire infinite Cartesian integer grid must be polynomial; universally integral rational fixed norm-change maps reduce to linear similarities and zero additive change. Rational free coordinates with fixed integer smooth roots are equivalent to integral free coordinates, and dividing a smooth integral witness by a common integer denominator only permits powers of two. See RATIONAL_DESCENT_BARRIERS.md. Adaptive/variable-multiplier maps not excluded; no concrete well-founded integral identity found. Previous near-square Rust verifier job 141007164706 passed; Lean and manuscript pending at inspection. Manuscript extended, no new finite test claimed. Next substantive campaign exhaustion review: audit the remaining actual pointwise/positivity/adaptive-identity leads, preserve results and reopen triggers, switch to Wolfram only when credible leads exhausted as owner authorized. No full proof, novelty, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-E near-square density obstruction O(sqrt N(Y+1)log² N) for some representation with min(x,y)<=Y on 7 mod8; greedy largest free square covers O(N^(3/4)log² N) integers even with adaptive smooth shifts, exact counterexample to method n=607. Global polynomial fixed norm-change maps necessarily linear similarities with zero additive change. See NEAR_SQUARE_BARRIERS.md. Previous private-prime Rust verifier 141006729641 passed; latest Lean and manuscript in progress at inspection; preceding full Sun CI 46153874002 and manuscript 46153873994 passed. New exact regression and manuscript extension pending. Next audit variable rational/auxiliary multiplier identities and reassess credible paths; no full proof, novelty, prize, or official credit verified. Prior state historical.
 
 ---
