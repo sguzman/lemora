@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AV: PR #5 initial run 46166979705 Rust 141046583187 passed 104 tests, zero failed, one ignored; Lean 141046583487 failed solely at Foundation.lean:1451 gSummary_accept (maximum recursion depth). Ten of 13 new declarations emitted clean axiom results including gFastJoin_correct, gSummaryOp_checked, gSummaryOp_hom, and both projection/evaluation chains. Remaining three (gSummary_accept, g_high_level_correspondence, f3_no_g_compositional_descendant) affected by sorryAx from the failed finite acceptance check. All 88 axiom outputs emitted; do not claim successful overall verification. Corrected acceptance check to fin_cases x <;> decide under scoped maxRecDepth 100000 / maxHeartbeats 0; branch commit 8de003585e6a881e8985cfcefdd09937e4276b73, remote source verified. Latest head CI []. Next inspect corrected head CI, verify all axioms, merge only after clean results. HeadKernelProvenanceDraft.lean.txt remains staged, uncompiled; manuscript compilation and official eligibility/credit still outstanding. No external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AU: PR #5 run 46166979705 Rust verifier 141046583187 passed 104 tests, zero failed, one deliberately ignored; exact G correspondence regression passed. Lean job 141046583487 in_progress; no kernel verdict claimed here. Independently checked head shape transitions, all 239 contextual pairs, 19 rejected states (7 arity below 3, 12 with rejection paths of at most 3 edges), and only 14 contextual edge witnesses needed to prove maximality. Staged uncompiled HeadKernelProvenanceDraft.lean.txt b00b98aa686dbe1703ba7d7ff17a5b529cd0b570 with shape homomorphism, relation closure and explicit witnessed maximality proof, 24 proposed axiom outputs; verified remote file contents. Do not import until PR #5 resolved; next inspect Lean job, fix and merge only after audit, then integrate provenance draft and verify; manuscript compilation pending. No official target/lease/submission/credit verified. Prior state historical.
 
 ---
