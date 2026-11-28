@@ -402,3 +402,70 @@ mod budget_abundance {
         assert!(extra_reject>=235);
     }
 }
+
+#[cfg(test)]
+mod squarefree_forest{
+    use super::*;
+    use std::collections::BTreeSet;
+    // All nonsquarefree odd components and the even component must
+    // be fixed. The remaining odd prime powers have exponent one.
+    // Ok(None) rejects the proposed exceptional components.
+    // Err means inconclusive or malformed input, never exclusion.
+    fn reconstruct(f:&[(u128,u32)],mut budget:u64,cap:usize)->Result<Option<Factors>,&'static str>{
+        if f.first().map_or(true,|&(p,e)|p!=2||e==0) ||
+            f.iter().skip(1).any(|&(p,e)|p==2||e<2){return Err("invalid exceptional input");}
+        let qs=components(f,&mut budget).map_err(|_|"invalid or budgeted exceptional input")?;
+        if f.len()>cap{return Err("support cap");}
+        let mut expected:BTreeMap<u128,u32>=f.iter().copied().collect();
+        let Some(target2)=expected[&2].checked_add(1) else{return Err("exponent overflow");};
+        let mut received:BTreeMap<u128,u32>=BTreeMap::new();
+        let mut pending:Vec<u128>=qs;
+        let mut seen=BTreeSet::new();
+        while let Some(q)=pending.pop(){
+            if !seen.insert(q){return Err("duplicate component invariant");}
+            let fs=factor(q.checked_add(1).ok_or("successor overflow")?,&mut budget).ok_or("factor budget")?;
+            for (p,v) in fs{
+                if !expected.contains_key(&p){
+                    if expected.len()>=cap{return Err("support cap");}
+                    expected.insert(p,1);
+                    pending.push(p);
+                }
+                let value=received.entry(p).or_default();
+                *value=value.checked_add(v).ok_or("valuation overflow")?;
+                let target=if p==2{target2}else{expected[&p]};
+                if *value>target{return Ok(None);}
+            }
+        }
+        if expected.iter().any(|(&p,&e)|received.get(&p).copied().unwrap_or(0)!=if p==2{target2}else{e}){return Ok(None);}
+        Ok(Some(expected.into_iter().collect()))
+    }
+    #[test]
+    fn known_reconstruction(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let f=factor(n,&mut 2_000_000).unwrap();
+            let exceptional:Vec<_>=f.iter().copied().filter(|&(p,e)|p==2||e>1).collect();
+            assert_eq!(reconstruct(&exceptional,2_000_000,128),Ok(Some(f)));
+        }
+        assert_eq!(reconstruct(&[(2,3)],1000,128),Ok(None));
+        assert_eq!(reconstruct(&[(2,1),(3,1)],1000,128),Err("invalid exceptional input"));
+        assert_eq!(reconstruct(&[(2,1)],1000,1),Err("support cap"));
+    }
+    #[test]
+    fn squarefree_unique_parent(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let f=factor(n,&mut 2_000_000).unwrap();
+            let mut roots=1u128;
+            let mut count=0;
+            for &(p,e) in &f{
+                if p==2||e!=1{continue;}
+                count+=1;
+                let parents:Vec<_>=f.iter().copied().filter(|&(q,h)|(q.pow(h)+1)%p==0).collect();
+                assert_eq!(parents.len(),1);
+                let (q,h)=parents[0];
+                assert_ne!((q.pow(h)+1)%(p*p),0);
+                if q==2||h>1{roots*=p;}else{assert!(q>p);}
+            }
+            assert!((1u128<<count)<2*roots);
+        }
+    }
+}

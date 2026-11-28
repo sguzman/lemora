@@ -102,3 +102,14 @@ theorem abundance_ratio_bound (q m : ℚ) (hm : 0 < m) (h : m ≤ q) :
 
 #print axioms abundance_ratio_bound
 end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+/-- A squarefree odd source has strictly smaller odd target. -/
+theorem squarefree_descent (p r m : ℕ)
+    (hp : 3 ≤ p) (hr : 3 ≤ r) (hm : 2 ≤ m) (h : p+1=r*m) :
+    r < p := by
+  have h1 : r*2 ≤ r*m := Nat.mul_le_mul_left r hm
+  omega
+
+#print axioms squarefree_descent
+end Lemora.Erdos1052

@@ -41,3 +41,5 @@ rather than another finite support scan. The cost-zero primes
 p=1 mod 4 may have divergent reciprocal sum, so this envelope
 alone cannot establish global finiteness; an additional
 constraint on support size or seed a is needed.
+
+Follow-up: exact BigInt parity-mask reference scan: 11830 configurations, 265 naive passes, 241 additional exact-cost exclusions; 24 survive. Rust CI 46085464917 passed 15 tests. This is a diagnostic, not a new UPN frontier.
