@@ -16,3 +16,5 @@ Unlike integer interval lifts, there is only H capacity, not 3H-2. Two full q-po
 
 ## Verification
 CI 46100207823 passed eight Rust tests. Added a prime-order F_(q³) diagnostic for q=2,3,5,7 using monic irreducible cubics and exhaustive generator discovery. Checks q+1 normalized lines, disjoint nonidentity ratio sets and all distinct pairs of tags for B2 success/B3 failure in Z x Z/(q³-1). New regression pending. Consolidated manuscript and supporting arithmetic Lean lemmas; full theorem formalization, independent review, novelty and unrestricted prize solution remain outstanding. Reassess after CI; no further finite search without a concrete asymptotic mechanism.
+
+Final verification: Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed. Full field-theoretic and combinatorial proofs are not kernel-checked.

@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer, payout unverified. #708, Shallit #4, #552, #241 parked. #241 Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed. Closure: problems/erdos-241/CLOSURE.md. #1191 pinned target audited: for all infinite Sidon sets liminf A(x)sqrt(log x/x)=0. Known finite constant upper bound, not zero. Indexed 2026 sources screened, primary historical proof and live award scope pending. Dossier problems/erdos-1191/RESEARCH.md. Next reconstruct classical short-difference packing and scale-energy argument; study equality/stability and cross-scale differences; exact controls for concrete inequalities. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Initial Rust CI failed 1/2 due to ordered good triple count assertion; corrected to k(k-1)^2. Derived conditional residue energy penalty; corrected CI passed 3/3. Pointwise certificate CI passed 4/4. Local packing CI passed 6/6. Translated template CI passed 8/8. Different affine directions yield tagged modular B2 but full two-fiber B3 fails. Consolidated manuscript, scalar Lean and field tests pending; next verify and reassess; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
 
 ---
