@@ -364,6 +364,38 @@ theorem finset_prod_mod_eight_three_support (s : Finset ℕ)
     have hres := finset_prod_mod_eight_one_five s hclass'
     rcases hres with h1 | h5 <;> omega
 
+theorem finset_sum_ge_card_plus_two {α : Type} [DecidableEq α]
+    (s : Finset α) (f : α → ℕ) (t : α) (ht : t ∈ s)
+    (hbase : ∀ x ∈ s, 1 ≤ f x) (hlarge : 3 ≤ f t) :
+    s.card + 2 ≤ ∑ x ∈ s, f x := by
+  classical
+  have hpoint : ∀ x ∈ s, 1 + (if x = t then 2 else 0) ≤ f x := by
+    intro x hx
+    by_cases hxt : x = t
+    · subst x
+      simpa using hlarge
+    · simpa [hxt] using hbase x hx
+  have hsum := Finset.sum_le_sum hpoint
+  have hsumEq : (∑ x ∈ s, (1 + (if x = t then 2 else 0))) = s.card + 2 := by
+    simp [Finset.sum_add_distrib, ht]
+  omega
+
+theorem finset_root_residues_imply_basin_size_bound
+    (roots basin : Finset ℕ) (v2succ : ℕ → ℕ) (a : ℕ)
+    (hsubset : roots ⊆ basin)
+    (hclass : ∀ p ∈ roots, p % 8 = 1 ∨ p % 8 = 5 ∨ p % 8 = 7)
+    (hrootprod : (∏ p ∈ roots, p) % 8 = 3)
+    (hpositive : ∀ p ∈ basin, 1 ≤ v2succ p)
+    (hlarge : ∀ p ∈ basin, p % 8 = 7 → 3 ≤ v2succ p)
+    (htotal : (∑ p ∈ basin, v2succ p) = a-1) :
+    basin.card + 3 ≤ a := by
+  obtain ⟨_, ⟨p, hpRoot, hp7⟩⟩ :=
+    finset_prod_mod_eight_three_support roots hclass hrootprod
+  have hpBasin : p ∈ basin := hsubset hpRoot
+  have hsum := finset_sum_ge_card_plus_two basin v2succ p hpBasin
+    hpositive (hlarge p hpBasin hp7)
+  omega
+
 #print axioms two_pow_mod_three
 #print axioms successor_two_exponent_odd
 #print axioms successor_two_exponent_of_mod_eight
@@ -372,4 +404,6 @@ theorem finset_prod_mod_eight_three_support (s : Finset ℕ)
 #print axioms finset_prod_mod_eight_one_five
 #print axioms finset_prod_mod_eight_one_seven
 #print axioms finset_prod_mod_eight_three_support
+#print axioms finset_sum_ge_card_plus_two
+#print axioms finset_root_residues_imply_basin_size_bound
 end Lemora.Erdos1052

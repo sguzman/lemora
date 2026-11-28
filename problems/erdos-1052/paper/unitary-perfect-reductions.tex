@@ -197,9 +197,10 @@ every root prime has residue $1$, $5$, or $7\pmod8$ by the oddness of
 $v_2(s+1)$. Their product is $3\pmod8$, so the support contains roots
 $r_1\equiv5\pmod8$ and $r_3\equiv7\pmod8$. These contribute one and
 at least three units, respectively, to the total $a-1$; all other nodes
-contribute at least one. Hence $|F_0|\leq a-3$. The generic finite-product implication is
-kernel-checked by \texttt{finset\_prod\_mod\_eight\_three\_support}; the
-basin-to-Finset identification and valuation-sum transfer are still
+contribute at least one. Hence $|F_0|\leq a-3$. The generic residue and root-to-basin size
+implications are kernel-checked by \texttt{finset\_prod\_mod\_eight\_three\_support}
+and \texttt{finset\_root\_residues\_imply\_basin\_size\_bound}; deriving their
+root-support and valuation hypotheses from an actual basin remains
 informal. This necessary condition does not bound $a$ or settle
 realizability.
 

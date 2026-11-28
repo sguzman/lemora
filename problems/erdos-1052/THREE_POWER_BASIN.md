@@ -142,10 +142,12 @@ with $r_1\equiv5\pmod8$ and $r_3\equiv7\pmod8$. They contribute
 $v_2(r_1+1)=1$ and $v_2(r_3+1)\geq3$, respectively. Every other node
 contributes at least one to the total $a-1$, proving
 $|F_0|\leq a-3$. This strictly improves the direct bound
-$|F_0|\leq a-1$ in this odd branch. The generic finite-product step is
-kernel-checked by `finset_prod_mod_eight_three_support`; identifying the
-actual squarefree root support and transferring its valuations into the
-full basin sum remain informal.
+$|F_0|\leq a-1$ in this odd branch. The generic implication from root
+residues, root inclusion, positive successor valuations, and the total
+valuation budget to this size bound is kernel-checked by
+`finset_root_residues_imply_basin_size_bound`. The product-residue lemma is
+`finset_prod_mod_eight_three_support`. Deriving these hypotheses from an
+actual basin remains informal.
 
 ## Status and next test
 
