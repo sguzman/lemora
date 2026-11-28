@@ -469,3 +469,51 @@ mod squarefree_forest{
         }
     }
 }
+
+#[cfg(test)]
+mod exceptional_basins {
+    use super::*;
+    #[test]
+    fn compressed_exact_balance(){
+        for n in [6,60,90,87360,146361946186458562560000u128]{
+            let f=factor(n,&mut 2_000_000).unwrap();
+            let k=f.len();
+            let qs:Vec<_>=f.iter().map(|&(p,e)|p.pow(e)).collect();
+            let exceptional:Vec<_>=(0..k).filter(|&i|i==0||f[i].1>1).collect();
+            let mut m=vec![1u128;k];
+            for i in 0..k{
+                let mut root=i;
+                let mut steps=0;
+                while !exceptional.contains(&root){
+                    let p=f[root].0;
+                    let parents:Vec<_>=(0..k).filter(|&j|(qs[j]+1)%p==0).collect();
+                    assert_eq!(parents.len(),1);
+                    root=parents[0];steps+=1;assert!(steps<k);
+                }
+                m[root]*=qs[i]+1;
+            }
+            for i in 0..k{
+                if exceptional.contains(&i){continue;}
+                let mut root=i;
+                while !exceptional.contains(&root){
+                    root=(0..k).find(|&j|(qs[j]+1)%f[root].0==0).unwrap();
+                }
+                assert_eq!(m[root]%f[i].0,0);
+                m[root]/=f[i].0;
+            }
+            let(mut product,mut core)=(1u128,1u128);
+            for &i in &exceptional{
+                assert!(qs[i]<m[i]);
+                if exceptional.len()>1{
+                    assert!(m[i]<2*qs[i]);
+                    assert_ne!(m[i]%qs[i],0);
+                    if i==0{assert!(m[i].trailing_zeros()<f[i].1);}
+                }
+                product*=m[i];core*=qs[i];
+                let factors=factor(m[i],&mut 2_000_000).unwrap();
+                assert!(factors.iter().all(|&(p,_)|exceptional.iter().any(|&j|f[j].0==p)));
+            }
+            assert_eq!(product,2*core);
+        }
+    }
+}

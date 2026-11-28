@@ -36,19 +36,27 @@ theorem odd_cut_order (incoming outgoing q s : ℚ)
     (h : incoming*s = outgoing*q) : incoming < outgoing ∧ outgoing < 2*incoming := by
   have h1 := mul_lt_mul_of_pos_left hlo hi
   have h2 := mul_lt_mul_of_pos_left hhi hi
-  have h3 : incoming*q < outgoing*q := by linarith only [h1,h]
-  have h4 : outgoing*q < (2*incoming)*q := by nlinarith only [h2,h]
-  exact ⟨(mul_lt_mul_right hq).mp h3, (mul_lt_mul_right hq).mp h4⟩
+  constructor
+  · by_contra! hc
+    have hb := mul_le_mul_of_nonneg_right hc hq.le
+    nlinarith only [hb,h1,h]
+  · by_contra! hc
+    have hb := mul_le_mul_of_nonneg_right hc hq.le
+    nlinarith only [hb,h2,h]
 
 theorem even_cut_order (incoming outgoing q s : ℚ)
     (hi : 0 < incoming) (hq : 0 < q) (hlo : q < s) (hhi : s < 2*q)
     (h : incoming*s = 2*outgoing*q) : outgoing < incoming ∧ incoming < 2*outgoing := by
   have h1 := mul_lt_mul_of_pos_left hlo hi
   have h2 := mul_lt_mul_of_pos_left hhi hi
-  have h3 : (2*outgoing)*q < (2*incoming)*q := by nlinarith only [h2,h]
-  have h4 : incoming*q < (2*outgoing)*q := by nlinarith only [h1,h]
-  have h5 := (mul_lt_mul_right hq).mp h3
-  exact ⟨by linarith only [h5], (mul_lt_mul_right hq).mp h4⟩
+  constructor
+  · by_contra! hc
+    have hb0 : 2*incoming ≤ 2*outgoing := by linarith
+    have hb := mul_le_mul_of_nonneg_right hb0 hq.le
+    nlinarith only [hb,h2,h]
+  · by_contra! hc
+    have hb := mul_le_mul_of_nonneg_right hc hq.le
+    nlinarith only [hb,h1,h]
 
 #print axioms odd_cut_order
 #print axioms even_cut_order
@@ -112,4 +120,20 @@ theorem squarefree_descent (p r m : ℕ)
   omega
 
 #print axioms squarefree_descent
+end Lemora.Erdos1052
+
+namespace Lemora.Erdos1052
+
+/-- There is no multiple of q strictly between q and 2q. -/
+theorem basin_no_full_self_supply (q m k : ℕ)
+    (hq : 0 < q) (hlo : q < m) (hhi : m < 2*q)
+    (he : m=q*k) : False := by
+  have hk : 2 ≤ k := by
+    by_contra! hc
+    have h1 : q*k ≤ q*1 := Nat.mul_le_mul_left q (by omega)
+    omega
+  have h2 : q*2 ≤ q*k := Nat.mul_le_mul_left q hk
+  omega
+
+#print axioms basin_no_full_self_supply
 end Lemora.Erdos1052
