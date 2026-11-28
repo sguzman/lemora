@@ -1,244 +1,132 @@
 {
   "schema_version": 2,
-  "campaign": 2,
+  "campaign": 3,
   "as_of": "2026-11-28",
-  "active": null,
-  "execution_paused": true,
-  "execution_disposition": "completed-no-actionable-opening",
-  "policy": "Rank concrete openings above headline rewards. Priority score 4*opening+3*tractability+2*frontier+eligibility (0..3 each). Reward is tie-break/secondary consideration, not expected income. Validate each primary statement, current frontier, offer polarity and payout terms at activation. One active campaign. No external submissions, contacts or paid compute. Preserve old queue archived; stop if no actionable directions remain.",
+  "active": "OeisA308734.conjecture",
+  "execution_paused": false,
+  "execution_disposition": "single-problem-foundation-audit",
+  "policy": "Single sustained target; rotate approaches within it, not candidates. Reserve is not an execution queue. Rank by viable proof mechanisms and available evidence, not prize alone. No external submissions, contact or paid compute. Stop for credible full proof or genuine exhaustion of concrete approaches, not number of turns.",
   "items": [
     {
       "rank": 1,
-      "id": "erdos-708",
-      "number": 708,
-      "title": "Erdős–Surányi interval-product cover",
+      "id": "OeisA308734.conjecture",
+      "title": "Sun restricted four squares",
+      "status": "active",
+      "phase": "foundation-audit",
       "reward": {
         "currency": "USD",
-        "amount": 100,
-        "alternative": "1000 INR, whichever is more",
-        "status": "historical_offer_unverified_payout"
+        "amount": 2500,
+        "status": "author_offer_2019_payout_unverified"
       },
-      "status": "parked",
-      "score": {
-        "opening": 3,
-        "tractability": 3,
-        "frontier": 3,
-        "eligibility": 2
-      },
-      "source": "https://www.erdosproblems.com/708",
-      "formal_target": null,
-      "frontier": "Chen 12n (reported kernel proof), Bergström <8.83n asymptotic claim, November 27 abstract claims near-dense and quadratic regimes; all require appropriate proof audit. Intermediate regime roughly 2.0001n<M<n² is primary target, conditional on latest claims. Lemora exact two-prime integer dominance proof draft; additive bounded-group surrogate route asymptotically obstructed even at M=3n+1. Investigate shared union/complement surplus. Shared block repair gives n+o(n) for bounded unions of primitive progressions with M=O(n), but no control of arbitrary high-discrepancy inputs.",
-      "references": [
-        "https://erdosproblems.ai/problems/708",
-        "https://github.com/chy4pro/erdos-708-explicit-upper-bounds",
-        "https://aixiv.science/abs/aixiv.261127.000002",
-        "https://aixiv.online/problems/erdos-708"
-      ],
-      "first_pass": "Audit exact historical at-most statement and new claims; reconstruct valuation-cover/hall reductions, target dense M<8n^3 and asymptotic (2+o(1))n. Avoid duplicating finite records. No pinned Lean file (404); state local exact target after source audit.",
-      "priority_score": 29,
-      "phase": "parked",
-      "evidence": "problems/erdos-708/RESEARCH.md",
-      "closure": "problems/erdos-708/CLOSURE.md",
-      "revisit": "Specific simultaneous high-discrepancy repair, union-size control, verified intermediate-density literature, or new asymptotic construction. Do not repeat disproved triple dominance or bounded additive grouping.",
-      "verification": "Final CI 46097871981 passed: 27 Rust tests and 7 supporting Lean lemmas, all with standard axioms only."
+      "source": "https://oeis.org/A308734",
+      "formal_target": "FormalConjectures/OEIS/308734.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "frontier": "Pinned and current main exact statement identical, research open at inspection; author records verification through 1.6e11 (reported 2022). Banerjee 2024 partial results on restricted prime factors do not establish exact conjecture from abstract; full proof audit required.",
+      "first_pass": "Audit Banerjee and original prize; formalize four-adic descent, exact two-square predicate, smooth-power representation oracle; map local obstructions and decide viable global route; no duplicate massive finite scan.",
+      "evidence": "problems/oeis-308734/RESEARCH.md"
     },
     {
       "rank": 2,
-      "id": "shallit-2014-4",
-      "title": "DFA versus NFA word-separation gap",
+      "id": "wolfram-s-combinator",
+      "title": "S-combinator operational universality",
+      "status": "reserve",
       "reward": {
-        "currency": "GBP",
-        "amount": 50,
-        "status": "source_stated_reconfirm"
+        "currency": "USD",
+        "amount": 20000,
+        "status": "live_sponsor_rules_checked"
       },
-      "status": "parked",
-      "score": {
-        "opening": 3,
-        "tractability": 3,
-        "frontier": 2,
-        "eligibility": 1
-      },
-      "source": "https://cs.uwaterloo.ca/~shallit/talks.html",
-      "formal_target": null,
-      "frontier": "Nicol arXiv:2608.30928v1 §4.2 indexed text confirms exact-length Omega(log L/(log log L)^2), exponential gap as function of NFA size. Chase directional DFA upper O(L^(1/3) log^7 L); elementary combined upper O(S(L)/log S(L)) (not claimed novel). Full reversal construction Lemmas 8–12 still needs audit.",
-      "references": [
-        "https://prizeproblems.org/problems/121/",
-        "https://arxiv.org/abs/2608.30928"
-      ],
-      "first_pass": "Read original 2014 problem slides and Nicol preprint; check exact requested ratio, award coverage and current record. Enumerate canonical DFA/NFA only for diagnostic bounds; seek structural separation family or asymptotic inequality. No external contact.",
-      "priority_score": 26,
-      "evidence": "problems/shallit-4/RESEARCH.md",
-      "phase": "parked",
-      "closure": "problems/shallit-4/CLOSURE.md",
-      "verification": "Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages).",
-      "revisit": "Single-exponential common suffix, weaker saturation property sufficient for powers, or different short hard-pair construction."
+      "source": "https://www.combinatorprize.org/",
+      "frontier": "Official challenge still displayed. Vatan arXiv:2210.12893 revision March 2026 argues K is not expressible by S alone; distinguish combinatory completeness from operational simulation intended by sponsor. Not an independently adjudicated prize solution.",
+      "first_pass": "Define encoding/decoding and simulation criterion, audit termination decidability and Vatan; exact rewrite engine and invariants only after scope confirmed."
     },
     {
       "rank": 3,
-      "id": "Erdos552.erdos_552.parts.ii",
-      "number": 552,
-      "title": "C4–star Ramsey deficit",
+      "id": "shallit-2014-7",
+      "title": "Primitive binary words context-free?",
+      "status": "reserve",
       "reward": {
-        "currency": "USD",
-        "amount": 100,
-        "status": "historical_offer_unverified_payout",
-        "condition": "Proof or disproof of second (infinite deficit) question only"
+        "currency": "GBP",
+        "amount": 200,
+        "status": "listed_reconfirm"
       },
-      "status": "parked",
-      "score": {
-        "opening": 2,
-        "tractability": 3,
-        "frontier": 2,
-        "eligibility": 2
-      },
-      "source": "https://www.erdosproblems.com/552",
-      "formal_target": "FormalConjectures/ErdosProblems/552.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Recent reported finite value 46 does not resolve unbounded deficit. Exact pinned second question: for all c>0 infinitely many n satisfy R(C4,S_n)<=n+sqrt(n)-c. Derived induced-polarity deletion obstruction via standard spectral identity; does not bound all C4-free graphs. General codegree spectral concentration; cyclic sum-graph converse when doubling image >2|S| and quotient autocorrelation filter. Uniform modular Sidon deficit would refute #552 within restricted construction family. Exact order-two character parity obstruction excludes maximal modular Sidon size at infinitely many moduli, not unbounded size deficit. General dense Sidon structure remains conjectural. Intact polarity core extension obstruction and quantitative edge deletion cost e>=tL(L-2)/(8q); no global construction or obstruction.",
-      "references": [
-        "https://erdosproblemaday.com/day/552-c4-star-46-vertex-witness"
-      ],
-      "first_pass": "Use C4-free maximum-minimum-degree equivalence, polarity/projective-plane constructions, degree constraints and integer rounding; seek infinite families or bounded-deficit obstruction, not just exact finite values.",
-      "priority_score": 23,
-      "evidence": "problems/erdos-552/RESEARCH.md",
-      "phase": "parked",
-      "closure": "problems/erdos-552/CLOSURE.md",
-      "verification": "Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages).",
-      "revisit": "Credible arbitrary-order near-optimal C4-free construction, constant-deficit modular Sidon construction, stronger general stability or arithmetic obstruction beyond restricted polarity and sum models."
+      "source": "https://prizeproblems.org/problems/165/",
+      "frontier": "Sponsor talk updates do not announce solution; November 2026 circuit result explicitly does not decide context-freeness (https://papex.org/problems/amarilli-monet-raphael-salvati-circuit-question).",
+      "first_pass": "Audit primitive-word literature and pumping/interchange obstructions, exploit powers and divisor-dependent counting; no proof from finite examples."
     },
     {
       "rank": 4,
-      "id": "Erdos241.erdos_241",
-      "number": 241,
-      "title": "Asymptotic B3-set size",
+      "id": "shallit-2014-14",
+      "title": "Divisibility in automatic relations",
+      "status": "reserve",
       "reward": {
-        "currency": "USD",
-        "amount": 100,
-        "status": "advertised_not_guaranteed"
+        "currency": "GBP",
+        "amount": 50,
+        "status": "listed_reconfirm"
       },
-      "status": "parked",
-      "score": {
-        "opening": 2,
-        "tractability": 3,
-        "frontier": 2,
-        "eligibility": 1
-      },
-      "source": "https://www.erdosproblems.com/241",
-      "formal_target": "FormalConjectures/ErdosProblems/241.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned repeated-multiset B3 target, Bose–Chowla lower 1, Green/White upper; Rechnitzer arXiv:2602.07292 rigorous 128-digit autoconvolution bound yields approx 1.51546117 via existing reduction. Hisatsuga–Miyazaki–Pohoata arXiv:2611.03609 ill-distribution restriction. Full proof audits pending. Signed triple packing recovers known Green bound via integer-width smoothing; weak-limit signed triple domination is a potential extra constraint. No improvement claimed. Residue-conditioned energy adds half the sum of nontrivial fourth powers of residue character masses; attaining true Green energy ceiling forces fixed-modulus equidistribution. No unconditional improvement. Explicit 64-bin rational competitor certifies pointwise signed convolution relaxation P<0.581, hence cannot alone improve upper coefficient below ~1.50991. Compactness criterion P=M iff energy minimizer satisfies global cap. Local signed packing yields K³<=6(1+eta)b²H/eta for b occupied width-H blocks and avg occupancy >=1+eta. Excludes positive density hierarchical B3 outer constructions with b->infinity and nontrivial average inner occupancy. Same modular template translated into distinct blocks: label overlap <=2 per pair, K<=q+b(b-1), K²<=q(K+2b(b-1)). No improvement over Bose–Chowla coefficient for fixed b with reserved width. Different affine line directions admit tagged modular B2, but any two full q fibers in inner group order q³-1 fail tagged modular B3 by local signed packing. Ordinary integer carries and partial fibers not ruled out. Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed.",
-      "references": [
-        "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/241.lean"
-      ],
-      "first_pass": "Audit Green's combinatorial-to-autoconvolution reduction and White 2024; seek stronger inequalities using B3-specific structure or scalable constructions with constant >1. Finite search only to test mechanisms.",
-      "priority_score": 22,
-      "evidence": "problems/erdos-241/RESEARCH.md",
-      "phase": "parked",
-      "closure": "problems/erdos-241/CLOSURE.md",
-      "verification": "Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed.",
-      "revisit": "A carry-aware integer lifting construction beating coefficient 1, partial affine fibers with an asymptotically competitive exact B3 construction, or a new discrete inequality improving the unrestricted Green/White bound beyond the certified continuous relaxation."
+      "source": "https://prizeproblems.org/problems/068/",
+      "frontier": "Sponsor 2013 slide source https://cs.uwaterloo.ca/~shallit/Fields/shallit.pdf identified; exact conventions need audit. Related Endrullis–Shallit–Smith undecidability results on automatic rationals; no resolution established from indexed searches.",
+      "first_pass": "Fix base, padding, zero and quotient conventions; explore reduction from rewriting or decidable arithmetic restrictions."
     },
     {
       "rank": 5,
-      "id": "Erdos1191.erdos_1191.parts.i",
-      "number": 1191,
-      "title": "Infinite Sidon set density obstruction",
+      "id": "sun-24",
+      "title": "Sun 24-conjecture",
+      "status": "reserve",
       "reward": {
         "currency": "USD",
-        "amount": 1000,
-        "group": "erdos-1191",
-        "status": "advertised_shared_scope_unverified"
+        "amount": 2400,
+        "status": "listed_reconfirm"
       },
-      "status": "parked",
-      "score": {
-        "opening": 2,
-        "tractability": 2,
-        "frontier": 2,
-        "eligibility": 1
-      },
-      "source": "https://www.erdosproblems.com/1191",
-      "formal_target": "FormalConjectures/ErdosProblems/1191.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Question i: liminf A(x)*sqrt(log x)/sqrt(x)=0 for every infinite Sidon set. Existing upper bound by constant; July work on infinite Sidon-type sets and recent diagnostics. O'Bryant 2026 arXiv:2606.28651 gives known constant 2/sqrt(log 2). Independent sliding-window derivation and residue variance penalty; extremal constant forces fixed-modulus L² residue stability, no unconditional improvement.  Conditional saturation yields joint localization: count of d in (alpha H,beta H] with smaller endpoint in [H^u,H^v) divided by H tends to (beta-alpha)log(v/u)/log2, 1<u<v<2. All fixed-ratio triangular moment constraints have a compatible marginal model; actual endpoint consistency unresolved.  At saturation, three separated H-windows imply Omega(H^(2-v/2)/sqrt(log H)) actual triangles on position exponents 1<u<v<2. Independent discrete endpoint model satisfies marginal localization in probability but almost surely eventually has no comparable-gap triangles along dyadic H. Correlated assignments not excluded; no improved general bound.  Conditional local m-clique upper o(H^(m/2)) and separated-window lower Omega(H^(m-1-(m-2)v/2)/(log H)^((m-2)/2)) compatible for fixed v>1. No contradiction; quantitative stability or stronger structural inequality needed. Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed.",
-      "references": [
-        "https://erdosproblemaday.com/report/1191",
-        "https://arxiv.org/abs/2607.20753"
-      ],
-      "first_pass": "Audit published liminf inequality; analyze equality/stability in scale energy and cross-scale differences. Treat part ii construction as related reserve, not a second reward.",
-      "priority_score": 19,
-      "phase": "parked",
-      "evidence": "problems/erdos-1191/RESEARCH.md",
-      "closure": "problems/erdos-1191/CLOSURE.md",
-      "verification": "Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed.",
-      "revisit": "A quantitative stability estimate on growing position bands, a new cross-scale or correlated shared-endpoint obstruction beyond the compatible clique bounds, or an explicit thick infinite Sidon construction with positive normalized liminf."
-    },
-    {
-      "rank": 6,
-      "id": "Erdos30.erdos_30",
-      "number": 30,
-      "title": "Finite Sidon-set error term",
-      "reward": {
-        "currency": "USD",
-        "amount": 1000,
-        "status": "advertised_not_guaranteed"
-      },
-      "status": "parked",
-      "score": {
-        "opening": 1,
-        "tractability": 2,
-        "frontier": 2,
-        "eligibility": 1
-      },
-      "source": "https://www.erdosproblems.com/30",
-      "formal_target": "FormalConjectures/ErdosProblems/30.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "frontier": "Pinned target h(N)=sqrt(N)+O_epsilon(N^epsilon) for every epsilon>0; both lower and upper error matter. Pinned record upper sqrt(N)+0.98183N^(1/4)+O(1). Recheck newer results. October 26 COT26 arXiv:2610.36207: explicit 0.945, asymptotic 0.94304; November certificate 0.9428095 and claimed smoothing barrier 2sqrt(2)/3 tracked at Tao constants 5a, not proof-audited. Lower construction prime-gap loss O(N^0.2625) via BHP. Exact Singer cyclic arc moments provide initial construction diagnostic; no exponent improvement. Exact containment plus cyclic variance yields uniform omitted-arc deficit delta³<=27R/4; trimming a larger Singer set with gap g>>sqrt(k) cannot attain sqrt(N)-o(g). Restricted construction barrier; no unrestricted improvement.  Exact nonnegative scalar smoothing identity separates missing-difference and occupancy variance defects. Discarding both, uniform kernel dominates all others of given support width; all widths allow fictitious cardinality sqrt(N)+c N^(1/4), fixed c<1. Restricted relaxation barrier only.  Extended exact variance identity and deficit bound to arbitrary cyclic Sidon sets with unused-residue slack t. Large-gap trimming obstruction holds for t=o(min(kg,k²/g)). Exact modular collision/hole accounting for interval lifts; no unrestricted improvement.  Macroscopic collision average for k/sqrt(N)->1: N^-2 sum_{aN<=M<=bN} C_M -> integral_a^b (2-s)^3/6 ds, 1<=a<b<=2. Positive fraction of moduli require Omega(k) deletions; exceptional/shrinking modulus windows remain uncontrolled. Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed.",
-      "references": [
-        "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB30%C2%BB/"
-      ],
-      "first_pass": "Audit upper and lower directions separately, modern diameter inequalities, and possible structured families. Avoid spending effort solely on the N^(1/4) constant unless there is a route to exponent progress.",
-      "priority_score": 15,
-      "phase": "parked",
-      "evidence": "problems/erdos-30/RESEARCH.md",
-      "closure": "problems/erdos-30/CLOSURE.md",
-      "verification": "Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed.",
-      "revisit": "Quantitative fine-scale collision control that handles exceptional moduli, a direct interval construction beyond prime-power gaps, or a genuinely stronger missing-difference or variance estimate that improves the error exponent."
+      "source": "https://prizeproblems.org/problems/021/",
+      "frontier": "Bo He arXiv:2609.13338 claims eventual result; section 10 tower cutoff T_200000000, not a practical computational completion. Full proof and effective constants unaudited.",
+      "first_pass": "Look for descent or a wholly new uniform representation argument; do not attempt brute-force completion of claimed bound."
     }
   ],
   "reserve": [
     {
-      "id": "Erdos1191.erdos_1191.parts.ii",
-      "reason": "Related stronger infinite construction, shared/uncertain $1000 offer; activate only on concrete construction route."
+      "id": "wolfram-s-combinator",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
     },
     {
-      "id": "erdos-710",
-      "reason": "Potential interval matching follow-up to #708; asymptotic problem not a finite record prize; original INR terms and exact definition need audit."
+      "id": "shallit-2014-7",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
     },
     {
-      "id": "erdos-711",
-      "reason": "One question reportedly solved by van Doorn; isolate unresolved first question and prize terms before selecting."
+      "id": "shallit-2014-14",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
+    },
+    {
+      "id": "sun-24",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
     }
   ],
   "excluded": [
     {
-      "id": "erdos-43",
-      "reason": "Reported disproof; residual variants not assumed prize-eligible."
+      "id": "sun-1-3-5",
+      "reason": "Published computational completion arXiv:2005.13526 / JNT 2021."
     },
     {
-      "id": "erdos-633",
-      "reason": "Zhang April 2026 solution paper; exclude pending any specific unresolved prize-bearing variant."
+      "id": "sun-2468",
+      "reason": "Current formal-conjectures lists formal disproof link; do not treat prize as unclaimed without exact replay and sponsor audit."
     },
     {
-      "id": "erdos-123",
-      "reason": "Formal-conjectures main marks general theorem solved."
+      "id": "shallit-2014-8",
+      "reason": "Sponsor reports solved July 31 2026; integer variant not automatically same prize."
     },
     {
-      "id": "erdos-126",
-      "reason": "September square-root prime-support claim would resolve exact target; no priority until independent status changes."
+      "id": "shallit-2014-18",
+      "reason": "Sponsor reports solved with #16 and #17 in JACM 2021."
     },
     {
-      "id": "erdos-18",
-      "reason": "Both questions have substantial resolution claims; first prize question has explicit polyloglog bound claim."
+      "id": "erdos-143",
+      "reason": "October 2026 Apicella counterexample to convergence assertion; scope and status not fully audited, avoid duplicate."
     },
     {
-      "id": "nanongkai-cut-query",
-      "reason": "Sponsor directly marks solved and discontinued €5 sub-bounties."
+      "id": "krenn-gu",
+      "reason": "September 2026 two-replica full proof claim and November sponsor-author acknowledgment; independent replay pending, prize status uncertain."
+    },
+    {
+      "id": "althoefer-collatz-game",
+      "reason": "Sponsor diary reports Pochuev proof claim; not clean new target."
     }
   ]
 }

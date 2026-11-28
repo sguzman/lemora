@@ -1,0 +1,24 @@
+# Sun A308734 — sustained campaign foundation
+
+2026-11-28 UTC. Primary selected target. Exact pinned and current-main formal statement inspected, identical blob 8666a70e9ae8be599eb97ccee4405b58f01e21f7. OeisA308734.conjecture states for n : Nat with 1<n, existence of nonnegative a,b,c,d,x,y satisfying n=(2^a 3^b)^2+(2^c 5^d)^2+x^2+y^2. Both restricted squares are strictly positive, unrestricted squares may be zero. No hidden weakening or signed-exponent variant.
+
+## Evidence
+- Pinned https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/308734.lean ; current main still marks research open at inspection.
+- https://oeis.org/A308734 indexed author July 9 2019 offer USD 2500 for first correct proof; July 30 2022 author report that Jiao-Min Lin verified all 1<n<=1.6e11. Direct OEIS retrieval returned 403, so no independent verification of that range or current payout. Do not simply repeat this finite verification.
+- Banerjee, On a conjecture of Sun about sums of restricted squares, JNT 256 (2024), 253–289, https://doi.org/10.1016/j.jnt.2023.09.004 and https://arxiv.org/abs/2202.04057. Abstract reports partial progress on restricted prime factors, ineffective three-square and effective four-square generalizations. Read full theorem statements and hypotheses first.
+- https://provetogether.ai/problems/152 Sept 11 2026 pinned open record, not an independent proof. No later full proof identified in targeted search; absence not proof of openness.
+- Original Sun references in pinned Lean file; obtain source and prize terms when available.
+
+## Milestone tree (one problem, multiple approaches)
+
+M0 — Exact scope and frontier audit. Read Banerjee full theorem/proof strategy and Sun source; document exact relationship, known results, eligible prize scope and unproved obligations. Do not misinterpret relaxed smoothness or almost-prime results as this conjecture.
+
+M1 — Exact infrastructure. Implement dependency-light Rust certificate generator/independent verification for representations and two-square predicate including zero; exact factorization for large candidate residues with explicit overflow/budget boundaries. Formalize elementary reductions against pinned target in Lean, starting with implication A(n) -> A(4n) by doubling all four roots; since A(4) holds, it suffices to cover n>1 not divisible by 4. This is an elementary reduction, not new mathematics. No repeated full scan through previously verified 1.6e11.
+
+M2 — Arithmetic structure. Use exact Fermat two-square criterion: for each smooth square pair with sum <=n, remaining positive integer represented by two squares iff primes congruent to 3 mod 4 have even valuations; treat zero separately. Study local congruences and finite coverability, identify hard valuation patterns and possible descent beyond powers of 4. Test actual derived constraints rather than generate indiscriminate data.
+
+M3 — Global route competition. A: residue/valuation covering and finite induction if mechanism survives. B: multiplicative transformations or identities (quaternions/four-square representations) that preserve restricted root supports; audit constraints. C: analytic estimates on sums of two squares along smooth-square shifts, starting from existing literature and realistic bounds. These are proposed directions, not established openings to a complete proof. Each branch requires named falsifiable intermediate goals; record exact obstructions and pursue stronger versions where credible.
+
+M4 — Proof and validation. Seek uniform result over all n>1 or a valid effective reduction to an independently verified finite range. No probabilistic heuristic, unverified arithmetic identity, unsupported assumption or finite sample counts as proof. Formalize complete arguments where possible; manuscript, independent checks and novelty assessment. Stop for credible complete prize solution, or when no concrete viable branch remains; do not manufacture further work.
+
+First action on continue: M0 full literature and exact target audit, then M1 elementary descent and exact oracle. No research claim or external submission yet.

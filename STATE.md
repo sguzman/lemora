@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 selected single sustained primary target OeisA308734.conjecture (Sun restricted four squares; historical $2500 offer, payout unverified). Exact pinned/current main target identical and marked open. Campaigns 1 and 2 archived, all prior results preserved. New shortlist in research/PRIZE_ROADMAP.md and research/prize-queue.json; four backups reserve only. Changed strategy from rapid screening to one problem, multiple technical approaches. Milestone tree in problems/oeis-308734/RESEARCH.md; next M0 audit Banerjee 2024 and Sun source then M1 exact Rust oracle and Lean descent. No new proof or experiment claimed on selection. No external contact, paid compute or submission. Stop for credible full solution or true lack of actionable approaches. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 2 complete; execution paused, no active candidate. All six ranked candidates assessed and parked: #708, Shallit #4, #552, #241, #1191(i), #30. #30 Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed. Closure: problems/erdos-30/CLOSURE.md. Campaign reassessment: research/CAMPAIGN_2_REVIEW.md. No credible new actionable asymptotic opening identified. All final per-candidate verification recorded in research/prize-queue.json. Total final candidate suites: 71 Rust tests and 22 supporting scalar Lean lemmas; these counts sum per-candidate final suites, not full conjecture proofs. Six consolidated manuscripts compiled. No full prize problem solved, no verified novelty or prize payout; full analytical formalization and independent review remain outstanding. Reserve candidates remain inactive. Resume only on explicit new direction or concrete opening. Prior state historical.
 
 ---
