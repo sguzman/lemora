@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-BL: PR #9 prior head d1f0f5f7327395807ec4922ce081835ed220cd7d both jobs passed, 110 Rust tests and existing 112 Lean checks. Added opt-in exhaustive 13-leaf campaign at 30943b8f1fe3a5462d7e4ea91322dd8e85056ee9, source blob verified true. Enumerate 208012 pure trees; use normalization table to restrict divergent cases, shared C origin classifier (40 rounds/12000 DAG nodes), then head-reachability rescue only unresolved marks (8/32/128 concrete nodes, 512 leaves). Record exact counts and residual templates; no results yet. Temporary branch-only 30-min CI job at e9cc6dd053850d832ebb9dbd305301712e834812, runs [{"id":46174805985,"name":"Bootstrap","status":"queued","conclusion":null},{"id":46174805978,"name":"Wolfram pure S","status":"queued","conclusion":null}]. PR #8 retry jobs [{"id":141068381549,"name":"lean","status":"in_progress","conclusion":null},{"id":141068382850,"name":"verifier","status":"completed","conclusion":"success"}]. Next inspect results; merge #8 only with clean 121-theorem audit, reconcile #9 workflow (remove temporary campaign job, preserve all 121 audit entries), then verify integration and investigate genuine 13-leaf residuals. No general completeness, novelty or official submission claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-BK: PR #9 Rust job 141066744719 passed 110 tests, zero failures, one ignored. Actual nocapture benchmark at budgets 8/32/128 and leaf cap 512 certifies all six known F1–F6 via C reachability; G direct 0/6, C direct 2/6, head-first solver 6/6 at eight nodes. All 18 state-set searches incomplete, no timed baseline/speedup claim. Notes b29c36486713f48e068fa5d051064dcfe69717fa. Main merged CI 46172995957 passed both jobs. PR #8 Lean run 46173149040 failed due to runner shutdown, not a reported theorem error; failed-job retry requested successfully, latest attempt jobs not yet returned. PR #9 Lean 141066744922 in progress. Next audit retry and integrate #8/#9 preserving all 121 theorem audit entries, then investigate new single-origin obstructions. Official submission eligibility unresolved, no external submission/credit. Prior state historical.
 
 ---
