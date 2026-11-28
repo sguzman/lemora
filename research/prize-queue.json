@@ -1,314 +1,214 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "campaign": 2,
   "as_of": "2026-11-28",
   "active": null,
-  "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
-  "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
+  "execution_paused": false,
+  "execution_disposition": "screening-ready",
+  "policy": "Rank concrete openings above headline rewards. Priority score 4*opening+3*tractability+2*frontier+eligibility (0..3 each). Reward is tie-break/secondary consideration, not expected income. Validate each primary statement, current frontier, offer polarity and payout terms at activation. One active campaign. No external submissions, contacts or paid compute. Preserve old queue archived; stop if no actionable directions remain.",
   "items": [
     {
       "rank": 1,
-      "number": 647,
-      "id": "Erdos647.erdos_647",
-      "title": "Divisor counts",
+      "id": "erdos-708",
+      "number": 708,
+      "title": "Erdős–Surányi interval-product cover",
       "reward": {
-        "currency": "GBP",
-        "amount": 25,
-        "group": "erdos-647",
-        "status": "advertised_not_guaranteed"
+        "currency": "USD",
+        "amount": 100,
+        "alternative": "1000 INR, whichever is more",
+        "status": "historical_offer_unverified_payout"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 60,
-        "max": 100
+      "status": "queued",
+      "score": {
+        "opening": 3,
+        "tractability": 3,
+        "frontier": 3,
+        "eligibility": 2
       },
-      "status": "parked",
-      "approach": "Modular obstructions, divisor lower bounds, certified intervals",
-      "caveat": "A reported search through 10^22 makes naive enumeration inappropriate; verify literature and offer polarity.",
-      "source": "https://lefttosolve.com/p/Erdos647.erdos_647",
-      "original": "https://www.erdosproblems.com/647",
-      "checked": "2026-11-27",
-      "parked": "2026-11-27",
-      "reason": "Two research passes: published sieve reproduced; constructive prime-cofactor finite-window method lacks a full-tail guarantee and effective simultaneous prime search. Prize explicitly rewards an example; no credible new witness route.",
-      "revisit": "New effective construction or rigorous full-window certification beyond existing frontier.",
-      "evidence": "problems/erdos-647/CONSTRUCTIVE_AUDIT.md",
-      "phase": "preliminary-screening"
+      "source": "https://www.erdosproblems.com/708",
+      "formal_target": null,
+      "frontier": "Chen reports g(n)<=12n and g(n)<=2n for max(A)>=8n^3; recent finite g(4)=5, g(5)=6 and Nov 27 partial preprint need audit.",
+      "references": [
+        "https://erdosproblems.ai/problems/708",
+        "https://github.com/chy4pro/erdos-708-explicit-upper-bounds",
+        "https://aixiv.science/abs/aixiv.261127.000002",
+        "https://aixiv.online/problems/erdos-708"
+      ],
+      "first_pass": "Audit exact historical at-most statement and new claims; reconstruct valuation-cover/hall reductions, target dense M<8n^3 and asymptotic (2+o(1))n. Avoid duplicating finite records. No pinned Lean file (404); state local exact target after source audit.",
+      "priority_score": 29
     },
     {
       "rank": 2,
-      "number": 7,
-      "id": "Erdos7.erdos_7",
-      "title": "Odd covering systems",
+      "id": "shallit-2014-4",
+      "title": "DFA versus NFA word-separation gap",
       "reward": {
-        "currency": "USD",
-        "amount": 25,
-        "group": "erdos-7",
-        "status": "advertised_not_guaranteed",
-        "condition": "Erdos $25 for nonexistence proof; historical Selfridge $300 for first explicit example, current payment availability unconfirmed."
+        "currency": "GBP",
+        "amount": 50,
+        "status": "source_stated_reconfirm"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 61,
-        "max": 100
+      "status": "queued",
+      "score": {
+        "opening": 3,
+        "tractability": 3,
+        "frontier": 2,
+        "eligibility": 1
       },
-      "status": "parked",
-      "approach": "Exact-cover/SAT constructions, CRT and prime-factor constraints",
-      "caveat": "Explicit construction and nonexistence have different historical awards; verify current terms. Recent preprint claims 45 divides LCM and minimum modulus <=9; audit before relying on it.",
-      "source": "https://lefttosolve.com/p/Erdos7.erdos_7",
-      "original": "https://www.erdosproblems.com/7",
-      "checked": "2026-11-27",
-      "parked": "2026-11-27",
-      "reason": "Three passes: exact verifier, prime-fiber and composite-fiber screens. Improved benchmark but no credible path beyond existing stronger claimed certificates.",
-      "revisit": "A demonstrably stronger obstruction, constructive architecture, or new literature reducing the frontier.",
-      "evidence": "problems/erdos-7/COMPOSITE_FIBERS.md",
-      "phase": "preliminary-screening"
+      "source": "https://cs.uwaterloo.ca/~shallit/talks.html",
+      "formal_target": null,
+      "frontier": "Sponsor records John Nicol's partial result (arXiv:2608.30928); direct abstract unavailable in search. Historical £50 listing.",
+      "references": [
+        "https://prizeproblems.org/problems/121/",
+        "https://arxiv.org/abs/2608.30928"
+      ],
+      "first_pass": "Read original 2014 problem slides and Nicol preprint; check exact requested ratio, award coverage and current record. Enumerate canonical DFA/NFA only for diagnostic bounds; seek structural separation family or asymptotic inequality. No external contact.",
+      "priority_score": 26
     },
     {
       "rank": 3,
-      "number": 128,
-      "id": "Erdos128.erdos_128",
-      "title": "Triangle-free graphs and sparse half-sets",
+      "id": "Erdos552.erdos_552.parts.ii",
+      "number": 552,
+      "title": "C4–star Ramsey deficit",
       "reward": {
         "currency": "USD",
-        "amount": 250,
-        "group": "erdos-128",
-        "status": "advertised_not_guaranteed"
+        "amount": 100,
+        "status": "historical_offer_unverified_payout",
+        "condition": "Proof or disproof of second (infinite deficit) question only"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
+      "status": "queued",
+      "score": {
+        "opening": 2,
+        "tractability": 3,
+        "frontier": 2,
+        "eligibility": 2
       },
-      "status": "parked",
-      "approach": "Graph blow-ups, optimization of sparse half-sets, SAT/ILP, structural bounds",
-      "caveat": "A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.",
-      "source": "https://lefttosolve.com/p/Erdos128.erdos_128",
-      "original": "https://www.erdosproblems.com/128",
-      "checked": "2026-11-27",
-      "phase": "frontier-reassessment-complete",
-      "parked": "2026-11-28",
-      "reason": "Replayed Anuta's order-seven certificate; exact reweighting at 0.026099 and 0.026095 fixed-direction dual barrier, full graph proof draft and exhaustive classification passed; no credible route to 0.02 with this basis. Novelty and full Lean formalization unverified.",
-      "revisit": "New flag directions or tractable stronger pointwise inequalities, credible SDP certificate strategy, analytic degree-two universal inequality, or verified relevant literature.",
-      "evidence": "problems/erdos-128/FRONTIER_REASSESSMENT.md",
-      "reactivated": "2026-11-28"
+      "source": "https://www.erdosproblems.com/552",
+      "formal_target": "FormalConjectures/ErdosProblems/552.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "frontier": "Recent reported finite value 46 does not resolve unbounded deficit. Exact pinned second question: for all c>0 infinitely many n satisfy R(C4,S_n)<=n+sqrt(n)-c.",
+      "references": [
+        "https://erdosproblemaday.com/day/552-c4-star-46-vertex-witness"
+      ],
+      "first_pass": "Use C4-free maximum-minimum-degree equivalence, polarity/projective-plane constructions, degree constraints and integer rounding; seek infinite families or bounded-deficit obstruction, not just exact finite values.",
+      "priority_score": 23
     },
     {
       "rank": 4,
-      "number": 64,
-      "id": "Erdos64.erdos_64",
-      "title": "Power-of-two cycle lengths",
+      "id": "Erdos241.erdos_241",
+      "number": 241,
+      "title": "Asymptotic B3-set size",
       "reward": {
         "currency": "USD",
-        "amount": 1000,
-        "group": "erdos-64",
+        "amount": 100,
         "status": "advertised_not_guaranteed"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 68,
-        "max": 100
+      "status": "queued",
+      "score": {
+        "opening": 2,
+        "tractability": 3,
+        "frontier": 2,
+        "eligibility": 1
       },
-      "status": "parked",
-      "approach": "Cubic graphs, cycle enumeration, symmetry breaking, structural reductions",
-      "caveat": "Published preprint reports general order <=40, cubic <=48, bipartite <=66; avoid duplicating searches. Original reward offer and direction not verified. Mathematical screening only.",
-      "source": "https://lefttosolve.com/p/Erdos64.erdos_64",
-      "original": "https://www.erdosproblems.com/64",
-      "checked": "2026-11-27",
-      "phase": "sustained-research",
-      "activated": "2026-11-27",
-      "evidence": "problems/erdos-64/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-27",
-      "reason": "Interval-score obstruction, exact ring spectrum criteria and component-quotient pruning derived; 1,041 edge deletions and 96 vertex deletions failed; no admissible two-port block, stronger global bound or general proof route found.",
-      "revisit": "Admissible dyadic-free block with narrow or modular spectrum; verified stronger degree-critical structural theorem; tractable new construction beyond existing census; or verified new literature."
+      "source": "https://www.erdosproblems.com/241",
+      "formal_target": "FormalConjectures/ErdosProblems/241.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "frontier": "Pinned theorem f(N)~N^(1/3); Bose–Chowla lower bound and Green/White upper constant about 1.5155. Recheck latest record.",
+      "references": [
+        "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/241.lean"
+      ],
+      "first_pass": "Audit Green's combinatorial-to-autoconvolution reduction and White 2024; seek stronger inequalities using B3-specific structure or scalable constructions with constant >1. Finite search only to test mechanisms.",
+      "priority_score": 22
     },
     {
       "rank": 5,
-      "number": 470,
-      "id": "Erdos470.erdos_470.parts.i",
-      "title": "Odd weird numbers",
+      "id": "Erdos1191.erdos_1191.parts.i",
+      "number": 1191,
+      "title": "Infinite Sidon set density obstruction",
       "reward": {
         "currency": "USD",
-        "amount": 10,
-        "group": "erdos-470",
-        "status": "advertised_not_guaranteed",
-        "condition": "Guy B2 reports $10 for resolving existence of odd weird numbers; original offer and payment not independently verified."
+        "amount": 1000,
+        "group": "erdos-1191",
+        "status": "advertised_shared_scope_unverified"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
+      "status": "queued",
+      "score": {
+        "opening": 2,
+        "tractability": 2,
+        "frontier": 2,
+        "eligibility": 1
       },
-      "status": "parked",
-      "approach": "Prime-power factorizations, abundance bounds, subset-sum certificates",
-      "caveat": "Audit published exclusion bounds; no blind brute force.",
-      "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.i",
-      "original": "https://www.erdosproblems.com/470",
-      "checked": "2026-11-27",
-      "phase": "sustained-research",
-      "activated": "2026-11-27",
-      "evidence": "problems/erdos-470/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-27",
-      "reason": "Inverse extensions and finite fixed-base search; bounded runs inconclusive at 5–7 bases; central interval reduction leads to established hard excess-two equation. No credible tractable new construction.",
-      "revisit": "New compatible gap in an odd deficient core, tractable fixed-excess method beyond known frontier, or new theorem on odd near-perfect numbers."
+      "source": "https://www.erdosproblems.com/1191",
+      "formal_target": "FormalConjectures/ErdosProblems/1191.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "frontier": "Question i: liminf A(x)*sqrt(log x)/sqrt(x)=0 for every infinite Sidon set. Existing upper bound by constant; July work on infinite Sidon-type sets and recent diagnostics.",
+      "references": [
+        "https://erdosproblemaday.com/report/1191",
+        "https://arxiv.org/abs/2607.20753"
+      ],
+      "first_pass": "Audit published liminf inequality; analyze equality/stability in scale energy and cross-scale differences. Treat part ii construction as related reserve, not a second reward.",
+      "priority_score": 19
     },
     {
       "rank": 6,
-      "number": 1052,
-      "id": "Erdos1052.erdos_1052",
-      "title": "Unitary perfect numbers",
+      "id": "Erdos30.erdos_30",
+      "number": 30,
+      "title": "Finite Sidon-set error term",
       "reward": {
         "currency": "USD",
-        "amount": 10,
-        "group": "erdos-1052",
-        "status": "advertised_not_guaranteed",
-        "condition": "Historical offer reported by Guy: $10 for resolution, separate 10-cent per-example offer; original payment terms unverified."
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
-      },
-      "status": "parked",
-      "approach": "Multiplicative divisor sums, prime-power constraints, valuation bounds",
-      "caveat": "Finiteness question: enumeration alone cannot settle it.",
-      "source": "https://lefttosolve.com/p/Erdos1052.erdos_1052",
-      "original": "https://www.erdosproblems.com/1052",
-      "checked": "2026-11-27",
-      "phase": "sustained-research",
-      "activated": "2026-11-27",
-      "evidence": "problems/erdos-1052/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-28",
-      "reason": "No credible uniform-bound route; reconstruction and basin constraints retained, relaxed constraints unbounded; final mathematical and manuscript CI passed.",
-      "revisit": "Realizability obstruction for exceptional basins or uniform exceptional-component bound; relevant new literature."
-    },
-    {
-      "rank": 7,
-      "number": 470,
-      "id": "Erdos470.erdos_470.parts.ii",
-      "title": "Infinitely many primitive weird numbers",
-      "reward": {
-        "currency": "USD",
-        "amount": null,
-        "group": "erdos-470-ii",
-        "status": "unverified_no_documented_offer",
-        "condition": "Maintained problem index reports no prize mentioned in Er87b for part ii; retain as queued research, not confirmed prize candidate."
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
-      },
-      "status": "queued",
-      "approach": "Parametric constructions, factor constraints, subset-sum obstructions",
-      "caveat": "No separate documented reward confirmed; reassess eligibility before activation.",
-      "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii",
-      "original": "https://www.erdosproblems.com/470",
-      "checked": "2026-11-27",
-      "phase": "eligibility-deferred",
-      "reason": "No separate documented prize; conditional infinitude known. Retain candidate, defer in prize-priority execution.",
-      "evidence": "problems/erdos-32/RESEARCH.md"
-    },
-    {
-      "rank": 8,
-      "number": 32,
-      "id": "Erdos32.erdos_32",
-      "title": "Sparse additive complements to primes",
-      "reward": {
-        "currency": "USD",
-        "amount": 50,
-        "group": "erdos-32",
-        "status": "claimed_resolution_pending_audit",
-        "condition": "Reported $50 offer concerns O(log N), not weaker target; October 2026 preprint claims disproof."
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 69,
-        "max": 100
-      },
-      "status": "queued",
-      "approach": "Covering constructions, sieves, asymptotic estimates",
-      "caveat": "October 2026 preprint claims negative O(log N) prize variant; weaker little-o(log^2 N) distinct, no verified separate offer.",
-      "source": "https://lefttosolve.com/p/Erdos32.erdos_32",
-      "original": "https://www.erdosproblems.com/32",
-      "checked": "2026-11-27",
-      "phase": "eligibility-deferred",
-      "activated": "2026-11-28",
-      "evidence": "problems/erdos-32/RESEARCH.md",
-      "reason": "Radomskii v3 claims negative resolution of the $50 variant; selected proof steps audited without immediate obstruction, full verification pending. Separate weaker question remains open; no verified prize for it.",
-      "revisit": "Specific flaw in v3, independent review changes status, or documented prize for weaker target."
-    },
-    {
-      "rank": 9,
-      "number": 159,
-      "id": "Erdos159.erdos_159",
-      "title": "Ramsey numbers R(C4,Kn)",
-      "reward": {
-        "currency": "USD",
-        "amount": 100,
-        "group": "erdos-159",
-        "status": "advertised_not_guaranteed",
-        "condition": "Original Erdős 1978 p.34 equation (5): proof or disproof; payment availability unverified."
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 71,
-        "max": 100
-      },
-      "status": "parked",
-      "approach": "Extremal graph constructions and independence bounds",
-      "caveat": "Asymptotic power saving; no finite witness suffices. Original $100 offer for proof or disproof verified from extracted 1978 text; payout unverified; live target inaccessible.",
-      "source": "https://lefttosolve.com/p/Erdos159.erdos_159",
-      "original": "https://www.erdosproblems.com/159",
-      "checked": "2026-11-28",
-      "phase": "sustained-research",
-      "activated": "2026-11-28",
-      "evidence": "problems/erdos-159/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-28",
-      "reason": "Restricted exchange, quadratic and bounded-degree obstructions documented; no credible universal proof or disproof route. Final Rust/Lean/manuscript CI passed; novelty unconfirmed.",
-      "revisit": "Uniform high-multiplicity exchange breakthrough, new CM/Sidon construction or structural theorem, or novel restricted theorem with credible fuller formalization."
-    },
-    {
-      "rank": 10,
-      "number": 86,
-      "id": "Erdos86.erdos_86",
-      "title": "C4-free hypercube subgraphs",
-      "reward": {
-        "currency": "USD",
-        "amount": 100,
-        "group": "erdos-86",
+        "amount": 1000,
         "status": "advertised_not_guaranteed"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 72,
-        "max": 100
+      "status": "queued",
+      "score": {
+        "opening": 1,
+        "tractability": 2,
+        "frontier": 2,
+        "eligibility": 1
       },
-      "status": "parked",
-      "approach": "Symmetry-reduced cube search, product constructions, extremal inequalities",
-      "caveat": "Asymptotic density target. Original offer wording not independently verified; several mathematical papers report $100 for solution. Live Left to Solve inaccessible. Recent finite constructions and odd-square subclass results must not be mistaken for resolution.",
-      "source": "https://lefttosolve.com/p/Erdos86.erdos_86",
-      "original": "https://www.erdosproblems.com/86",
-      "checked": "2026-11-28",
-      "phase": "sustained-research",
-      "activated": "2026-11-28",
-      "evidence": "problems/erdos-86/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-28",
-      "reason": "Signed-field and local-statistics limits, restricted parity-block and regular-union obstructions retained; no credible unrestricted proof or fixed-gap construction. Final Rust, Lean and manuscript CI passed.",
-      "revisit": "New global bound on the signed defect difference, tractable stronger flag-algebra certificate, dense-union lift architecture, or verified relevant literature."
+      "source": "https://www.erdosproblems.com/30",
+      "formal_target": "FormalConjectures/ErdosProblems/30.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "frontier": "Pinned target h(N)=sqrt(N)+O_epsilon(N^epsilon) for every epsilon>0; both lower and upper error matter. Pinned record upper sqrt(N)+0.98183N^(1/4)+O(1). Recheck newer results.",
+      "references": [
+        "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB30%C2%BB/"
+      ],
+      "first_pass": "Audit upper and lower directions separately, modern diameter inequalities, and possible structured families. Avoid spending effort solely on the N^(1/4) constant unless there is a route to exponent progress.",
+      "priority_score": 15
     }
   ],
-  "hold": [
+  "reserve": [
     {
-      "id": "erdos-634",
-      "number": 634,
-      "reward": {
-        "currency": "USD",
-        "amount": 25
-      },
-      "difficulty": 68,
-      "reason": "Site reports accepted proof pending human review; check original statement and eligibility before activation.",
-      "source": "https://lefttosolve.com/p/erdos-634"
+      "id": "Erdos1191.erdos_1191.parts.ii",
+      "reason": "Related stronger infinite construction, shared/uncertain $1000 offer; activate only on concrete construction route."
+    },
+    {
+      "id": "erdos-710",
+      "reason": "Potential interval matching follow-up to #708; asymptotic problem not a finite record prize; original INR terms and exact definition need audit."
+    },
+    {
+      "id": "erdos-711",
+      "reason": "One question reportedly solved by van Doorn; isolate unresolved first question and prize terms before selecting."
     }
   ],
-  "execution_paused": true,
-  "execution_disposition": "initial-queue-and-bounded-reassessment-complete"
+  "excluded": [
+    {
+      "id": "erdos-43",
+      "reason": "Reported disproof; residual variants not assumed prize-eligible."
+    },
+    {
+      "id": "erdos-633",
+      "reason": "Zhang April 2026 solution paper; exclude pending any specific unresolved prize-bearing variant."
+    },
+    {
+      "id": "erdos-123",
+      "reason": "Formal-conjectures main marks general theorem solved."
+    },
+    {
+      "id": "erdos-126",
+      "reason": "September square-root prime-support claim would resolve exact target; no priority until independent status changes."
+    },
+    {
+      "id": "erdos-18",
+      "reason": "Both questions have substantial resolution claims; first prize question has explicit polyloglog bound claim."
+    },
+    {
+      "id": "nanongkai-cut-query",
+      "reason": "Sponsor directly marks solved and discontinued €5 sub-bounties."
+    }
+  ]
 }
