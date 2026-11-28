@@ -746,3 +746,29 @@ mod private_prime_barrier_tests {
         assert_eq!(seen.len(),6);
     }
 }
+
+#[cfg(test)]
+mod greedy_near_square_tests {
+    #[test]
+    fn all_greedy_shifts_fail_at_607_despite_representation(){
+        let n=607u64;
+        assert_eq!(81+4+81+441,n);
+        let mut count=0;
+        for (a,c) in [(0u32,0u32),(1,0),(0,1)]{
+            for b in 0..{
+                let u=4u64.pow(a)*9u64.pow(b);
+                if u>=n{break;}
+                for d in 0..{
+                    let s=u+4u64.pow(c)*25u64.pow(d);
+                    if s>n{break;}
+                    count+=1;
+                    let m=n-s;
+                    let x=super::isqrt(m);
+                    let y=super::isqrt(m-x*x);
+                    assert_ne!(x*x+y*y,m,"{a},{b},{c},{d}");
+                }
+            }
+        }
+        assert_eq!(count,18);
+    }
+}

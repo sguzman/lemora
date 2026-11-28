@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-E near-square density obstruction O(sqrt N(Y+1)log² N) for some representation with min(x,y)<=Y on 7 mod8; greedy largest free square covers O(N^(3/4)log² N) integers even with adaptive smooth shifts, exact counterexample to method n=607. Global polynomial fixed norm-change maps necessarily linear similarities with zero additive change. See NEAR_SQUARE_BARRIERS.md. Previous private-prime Rust verifier 141006729641 passed; latest Lean and manuscript in progress at inspection; preceding full Sun CI 46153874002 and manuscript 46153873994 passed. New exact regression and manuscript extension pending. Next audit variable rational/auxiliary multiplier identities and reassess credible paths; no full proof, novelty, prize, or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D uniform large-prime separation: independent subset bound |U|>=|T|/(1+C K log n/(log Y)^2), yields many small-prime survivors with disjoint large-prime supports but cannot exclude private obstruction primes. Exact genuine shift-row witness n=10086935 has three residuals each a product of two distinct inert primes >625, six distinct primes. See LARGE_PRIME_SEPARATION.md. Corrected Lean CI 46153739378 passed, all nine declarations audited standard axioms (job 141005725217). Latest previous Rust suite 34/34 passed (job 141006138780), manuscript and newer Lean pending at inspection. New finite certificate test and manuscript extension pending CI. Official join protocol rechecked; live contribution and brief endpoints inaccessible; no eligible upstream submission/credit verified. Next distinct pointwise approach (near-square or nonlinear descent) and reassessment of remaining credible routes. No full proof, novelty, or prize claim. Prior state historical.
 
 ---

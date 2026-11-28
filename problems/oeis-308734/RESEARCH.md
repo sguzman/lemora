@@ -106,3 +106,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Large-prime separation
 
 [LARGE_PRIME_SEPARATION.md](LARGE_PRIME_SEPARATION.md): uniform graph independent-set bound and exact private-prime witness. Nine supporting Lean declarations verified; pointwise existence remains open.
+
+## Near-square barriers
+
+[NEAR_SQUARE_BARRIERS.md](NEAR_SQUARE_BARRIERS.md): adaptive greedy near-square density obstruction, exact finite witness and polynomial fixed-norm-change classification. Variable rational identities remain open.
