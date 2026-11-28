@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AX: corrected PR #5 run 46167872561 passed Rust and Lean jobs (141049359661 and 141049359382); all 88 Lean axiom outputs, no forbidden axioms, no errors. g_high_level_correspondence and f3_no_g_compositional_descendant use only propext, Classical.choice, Quot.sound. Merged eb3543dcc6098a78f2f09cd3cf7c2c06e28d9e91; main Foundation.lean, workflow and symbolic.rs blob SHAs match tested head 8de003585e6a881e8985cfcefdd09937e4276b73. Compositional recurrence correspondence now kernel verified for fixed normalization/head-kernel tables; provenance of the latter remains separate. Next integrate HeadKernelProvenanceDraft.lean.txt on internal verification branch and verify closure/maximality; manuscript and contribution ledger to reflect milestone. No external novelty or official eligibility/credit confirmed. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AW: recovered successful manuscript push CI through repository Actions run collection (previous PR-only workflow lookup missed it). Research manuscripts run 46166404198 at 522584e9d5e8afcb46b1e11384715449a846d037, latex job 141044795203, both pdflatex passes succeeded; final regular-separators.pdf 23 pages, 264207 bytes. Artifact lemora-research-drafts 15271817055 available, not expired. Main manuscript blob 87f02aaef3765ba1f1cec530353ba5dd06e3dc4e identical to compiled revision. Second pass has six overfull hbox warnings (largest 96.60333pt at lines 267–268); no unresolved citation warnings in final pass. Publication visual QA not performed. Corrected PR #5 CI 46167872561 Rust job 141049359661 success; Lean job 141049359382 in_progress (no final verdict). Next inspect corrected Lean results and merge only after clean 88-output audit, then integrate and verify staged head-kernel provenance proof. Update manuscript after kernel milestone. No official target/lease/credit or external submission verified. Prior state historical.
 
 ---
