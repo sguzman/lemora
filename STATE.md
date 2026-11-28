@@ -152,3 +152,7 @@ All ten revisit conditions reviewed against campaign dossiers and limited litera
 ## #128 fixed-certificate slack — 2026-11-28 UTC
 
 Independent exact BigInt permutation replay of Anuta pinned order-seven certificate matches published margin. Fixed-coefficient affine slack supports strict local negativity at beta=52199/2000000 (0.0260995), conditional on original classification and generalized bridge/positivity proof. Not a full verified bound or novel prize solution. Added Rust regression and attribution in CERTIFICATE_SLACK.md; CI pending. Next verify and evaluate substantive optimization prospects.
+
+## #128 fixed-direction reweighting — 2026-11-28 UTC
+
+Exploratory LP on six pointwise and eighteen SOS multipliers, 107 rows, eleven targets. Independent BigInt replay gives exact strict certificate at beta=26099/1000000 (0.026099), worst scaled sum -17491145487745536. No positive margin at 0.026095 and below in numerical search; not a certified impossibility. Rust exact coefficients/check committed; CI pending. Generalized bridge/positivity proof not yet independently verified. Next audit and assess exact dual barrier or substantive new directions; no full conjecture solution.

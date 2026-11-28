@@ -317,3 +317,68 @@ fn fixed_certificate_slack(){
     assert_eq!(rows.iter().filter(|&&(b,s)|b+s>=0).count(),99);
     println!("107 graphs; minimum scaled slack = {}",rows.iter().map(|&(b,s)|-(200*b+s)).min().unwrap());
 }
+
+// Nonnegative integer multipliers obtained by column-normalized LP exploration.
+// Exact validity is checked below, independently of the floating-point solver.
+const REWEIGHTED: [i128;24] = [
+  8869997,281186886,895654959869,720415008045,42972901044,90376849,
+  884953,3728613,10904076,61675221,3586968,4409757,3380091,16284435,
+  24199115,2751352,6305688,9501757,13957071,42243334,69369541,
+  5884982,11459541,44675586
+];
+fn basis(a:&Adj,p:[usize;7])->([i128;24],[i128;24]){
+    let [u,v,x1,x2,y1,y2,z]=p;
+    let mut b=[0;24];let mut s=[0;24];
+    let e=a[u][v];let ay=a[y1][y2];
+    b[0]=2*(10000*e-2088);s[0]=16;
+    if e==1{
+        let f=if ay==1 && a[u][y1]*a[v][y2]==0 && a[u][y2]*a[v][y1]==0 {1}else{0};
+        for (j,w) in [(1,1),(2,a[u][z]),(3,a[x1][x2])]{
+            b[j]=2*w*(10000*f-2088);s[j]=16*w;
+        }
+    }else{
+        let union=|x:usize|a[u][x].max(a[v][x]);
+        let x=union(x1);let y=union(x2);let uy=ay*union(y1)*union(y2);
+        let aa=a[u][z]*(1-a[v][z]);let mm=a[u][z]*a[v][z];
+        let g=968-3520*x+3520*x*y;let j=25992-91200*x+91200*x*y;
+        b[4]=2*aa*(400000*uy+(1210000-4400000*x+4000000*x*y)*ay-261*g);
+        b[5]=2*mm*(14000000*uy+(32490000-114000000*x+100000000*x*y)*ay-261*j);
+        s[4]=2*aa*g;s[5]=2*mm*j;
+    }
+    let mut add=|block:usize,c:usize,d:usize|{
+        let (tab,offset):(&[(usize,&[i128])],usize)=match block{
+            0=>(W0,6),1=>(W1,10),2=>(W2,15),3=>(W3,21),_=>unreachable!()
+        };
+        if let (Some((_,x)),Some((_,y)))=(tab.iter().find(|(k,_)|*k==c),tab.iter().find(|(k,_)|*k==d)){
+            for (j,(&x,&y)) in x.iter().zip(y.iter()).enumerate(){b[offset+j]+=x*y;}
+        }
+    };
+    add(0,code14(a,u,v,x1,x2),code14(a,u,y1,y2,z));
+    let block=if a[u][v]==0&&a[u][x1]==0 {if a[v][x1]==1 {2}else{1}}
+        else if a[u][v]==0&&a[u][x1]==1&&a[v][x1]==1 {3}else{0};
+    if block>0{add(block,code35(a,u,v,x1,x2,y1),code35(a,u,v,x1,y2,z));}
+    (b,s)
+}
+#[test]
+fn reweighted_certificate(){
+    assert!(REWEIGHTED.iter().all(|&w|w>=0));
+    let old=[700000,8820000,36229760000,29130360000,1737848000,3654700,
+        35819,150794,440965,2494156,144886,178325,136703,658511,978663,
+        111076,255157,384412,564417,1708322,2805089,238070,463351,1806567];
+    let ps=permutations::<7>();
+    let mut worst=i128::MIN;
+    for g in &GRAPHS{
+        let a=adjacency(g);let (mut base,mut slope)=([0i128;24],[0i128;24]);
+        for &p in &ps{
+            let (b,s)=basis(&a,p);
+            let dot=|x:&[i128;24],y:&[i128;24]|x.iter().zip(y).map(|(&a,&b)|a*b).sum::<i128>();
+            assert_eq!((dot(&b,&old),dot(&s,&old)),kernel(&a,p));
+            for j in 0..24{base[j]+=b[j];slope[j]+=s[j];}
+        }
+        // delta=1/100, beta=26099/1000000.
+        let value=(0..24).map(|j|REWEIGHTED[j]*(100*base[j]+slope[j])).sum::<i128>();
+        assert!(value<0);worst=worst.max(value);
+    }
+    assert_eq!(worst,-17491145487745536);
+    println!("Reweighted certificate at 26099/1000000: worst scaled sum {worst}");
+}
