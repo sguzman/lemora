@@ -27,3 +27,7 @@ Backlog screened against MILESTONE_INDEX.md; no exact full target proof identifi
 | Other parked campaigns | research/MILESTONE_INDEX.md | Supporting notes or exact eligible steps only | Local Codex: check official target matches on backlog pass, prioritize substantive candidates above |
 
 No upstream submission, desk note, official checker success, acceptance, merge or points verified in this update. Do not make a duplicate PR if Codex has already dispatched. Append exact target/lease status (no token), PR URL or note ID, verification and result to this ledger; continue Wolfram research independently.
+
+## 2026-11-28 UTC — W2-H review
+
+Live join.txt reviewed. W2-H code c396262d890c5b7e70ac504f6b7e47272b7457eb is an intermediate finite-algebra divergence filter, not a complete proof of Wolfram universality or non-universality. Four new Rust tests pending; exact published normalization table transcription failed validation and was discarded. No official target/lease match or exact official checker result verified; no upstream submission or points claimed. Include the scoped certificate construction in the existing Wolfram handoff after verification if the official board has a matching task or accepts a research note. Local Codex dispatch coordination remains in force.
