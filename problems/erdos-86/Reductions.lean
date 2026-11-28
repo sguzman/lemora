@@ -1,0 +1,26 @@
+import Mathlib
+
+namespace Lemora.Erdos86
+
+theorem face_budget (m f n : ℕ)
+    (h : m * n ≤ 3 * f) (hf : 4 * f = n * (2 * m)) :
+    4 * (m * n) ≤ 3 * (n * (2 * m)) := by omega
+
+theorem square_sign (a b c d : ℤ) (h : a*b*c*d = -1)
+    (ha : a*a = 1) (hb : b*b = 1) : c*d = -(a*b) := by
+  calc
+    c*d = (a*a)*(b*b)*(c*d) := by rw [ha,hb]; ring
+    _ = (a*b)*(a*b*c*d) := by ring
+    _ = -(a*b) := by rw [h]; ring
+
+theorem spectral_density (m e v n : ℝ)
+    (h : (4*m-2*e)^2 ≤ n*v^2) (he : 2*e=n*v) :
+    (4*m-n*v)^2 ≤ n*v^2 := by
+  rw [← he]
+  exact h
+
+#print axioms face_budget
+#print axioms square_sign
+#print axioms spectral_density
+
+end Lemora.Erdos86

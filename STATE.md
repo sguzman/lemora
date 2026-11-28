@@ -107,3 +107,7 @@ CAMPAIGN_REVIEW.md records proof/scope audit and verified five-lemma CI. Tait–
 ## #159 closure and #86 activation — 2026-11-28 UTC
 
 Final manuscript CI 46092893378 and prior extension CI 46092805746 both succeeded. #159 parked, no full solution; queue and roadmap synchronized. #86 exact pinned statement inspected, live target inaccessible, original $100 offer wording unverified (secondary sources report). Baber 0.60318 upper bound; Minamoto v5 supersedes Q8=680 with 682 and credits classical fully frustrated results. Dossier and bounded next plan preserved. No code or CI yet for #86.
+
+## #86 odd-square checkpoint — 2026-11-28 UTC
+
+Updated frontier with Wang arXiv:2611.14906 (Nov 11), reported g(9)=1532 and asymptotically sharp odd-square construction; abstract inspected, full proof not audited. Added dependency-free exact cube/face verifier, gauge enumeration and signed-field controls, three Lean supporting candidates and scoped CI. Classical spectral bound documented in ODD_SQUARE_CONTROLS.md. Verification pending. Next check CI and derive even-square defect budget; no novel result or full solution.

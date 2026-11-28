@@ -1,0 +1,128 @@
+//! Exact finite controls for the square-free hypercube problem.
+#[cfg(test)]
+mod tests {
+    struct Cube { n:usize, edges:Vec<(usize,usize)>, faces:Vec<[usize;4]>, index:Vec<Vec<usize>> }
+    impl Cube {
+        fn new(n:usize)->Self {
+            assert!((1..=8).contains(&n));
+            let v=1usize<<n;
+            let mut edges=Vec::new();
+            let mut index=vec![vec![usize::MAX;n];v];
+            for x in 0..v { for i in 0..n {
+                if x&(1<<i)==0 {
+                    let y=x^(1<<i); let k=edges.len();
+                    index[x][i]=k; index[y][i]=k; edges.push((x,y));
+                }
+            }}
+            let mut faces=Vec::new();
+            for x in 0..v { for i in 0..n {for j in i+1..n {
+                if x&((1<<i)|(1<<j))==0 {
+                    faces.push([index[x][i],index[x][j],index[x^(1<<i)][j],index[x^(1<<j)][i]]);
+                }
+            }}}
+            Self{n,edges,faces,index}
+        }
+        fn counts(&self,selected:&[bool])->[usize;5]{
+            assert_eq!(selected.len(),self.edges.len());
+            let mut hist=[0;5];
+            for face in &self.faces { hist[face.iter().filter(|&&e|selected[e]).count()]+=1; }
+            hist
+        }
+        fn signs(&self, gauge:u64)->Vec<i64>{
+            self.edges.iter().map(|&(x,y)|{
+                let i=(x^y).trailing_zeros();
+                let parity=(x&((1usize<<i)-1)).count_ones() as u64;
+                let g=((gauge>>x)^(gauge>>y))&1;
+                if (parity+g)%2==0 {1}else{-1}
+            }).collect()
+        }
+        fn apply(&self,sign:&[i64],v:&[i64])->Vec<i64>{
+            (0..1usize<<self.n).map(|x|(0..self.n).map(|i|sign[self.index[x][i]]*v[x^(1<<i)]).sum()).collect()
+        }
+        fn free_by_walk(&self,selected:&[bool])->bool{
+            for x in 0..1usize<<self.n {
+                for i in 0..self.n { for j in 0..self.n {
+                    if i==j {continue;}
+                    let y=x^(1<<i);let z=y^(1<<j);let w=z^(1<<i);
+                    if selected[self.index[x][i]] && selected[self.index[y][j]]
+                        && selected[self.index[z][i]] && selected[self.index[w][j]] {return false;}
+                }}
+            }
+            true
+        }
+    }
+    #[test]
+    fn indexing_and_layer_controls(){
+        for n in 1..=8 {
+            let c=Cube::new(n);
+            assert_eq!(c.edges.len(),n*(1<<(n-1)));
+            assert_eq!(c.faces.len(),if n>=2 {n*(n-1)/2*(1<<(n-2))}else{0});
+            let mut counts=vec![0;c.edges.len()];
+            for f in &c.faces {
+                let mut s=*f;s.sort_unstable();assert!(s.windows(2).all(|w|w[0]!=w[1]));
+                for &e in f {counts[e]+=1;}
+            }
+            assert!(counts.iter().all(|&k|k==n-1));
+            for parity in [0,1] {
+                let selected=c.edges.iter().map(|&(x,_)|x.count_ones()%2==parity).collect::<Vec<_>>();
+                assert_eq!(c.counts(&selected)[4],0);
+                assert_eq!(c.free_by_walk(&selected),true);
+            }
+        }
+    }
+    #[test]
+    fn exhaustive_edge_controls(){
+        for (n,expected) in [(1,1),(2,3),(3,9)] {
+            let c=Cube::new(n);
+            let mut best=0;
+            let mut odd=0;
+            for mask in 0..1usize<<c.edges.len(){
+                let s=(0..c.edges.len()).map(|e|mask&(1<<e)!=0).collect::<Vec<_>>();
+                let f=c.counts(&s);let m=mask.count_ones() as usize;
+                assert_eq!(f[4]==0,c.free_by_walk(&s));
+                assert_eq!(f.iter().enumerate().map(|(j,k)|j*k).sum::<usize>(),m*(n-1));
+                if f[4]==0 {best=best.max(m);}
+                if f[0]+f[2]+f[4]==0 {odd+=1;}
+            }
+            assert_eq!(best,expected);
+            assert_eq!(odd,1usize<<((1usize<<n)-1));
+            println!("Q{n}: {} masks, ex={best}, odd={odd}",1usize<<c.edges.len());
+        }
+    }
+    #[test]
+    fn gauge_and_field_controls(){
+        for (n,expected) in [(1,1),(2,3),(3,9),(4,24)] {
+            let c=Cube::new(n);let v=1usize<<n;
+            let mut best=0;
+            let mut signatures=std::collections::HashSet::new();
+            for g in 0..1u64<<(v-1) {
+                let sign=c.signs(g<<1);
+                let chosen=sign.iter().map(|&s|s==1).collect::<Vec<_>>();
+                let f=c.counts(&chosen);
+                assert_eq!(f[0]+f[2]+f[4],0);
+                let m=chosen.iter().filter(|&&x|x).count();
+                best=best.max(m);
+                assert!(signatures.insert(chosen));
+                let field=c.apply(&sign,&vec![1;v]);
+                assert_eq!(field.iter().sum::<i64>(),4*m as i64-2*c.edges.len() as i64);
+                assert_eq!(field.iter().map(|x|x*x).sum::<i64>(),(n*v) as i64);
+                assert_eq!(c.apply(&sign,&field),vec![n as i64;v]);
+                let excess=2*m as i64-c.edges.len() as i64;
+                assert!(4*excess*excess<=(n*v*v) as i64);
+            }
+            assert_eq!(best,expected);
+            println!("Q{n}: {} gauge classes, odd maximum={best}",signatures.len());
+        }
+    }
+    #[test]
+    fn canonical_matrix_square(){
+        for n in 1..=7{
+            let c=Cube::new(n);let v=1usize<<n;let s=c.signs(0);
+            for j in 0..v {
+                let mut e=vec![0;v];e[j]=1;
+                let actual=c.apply(&s,&c.apply(&s,&e));
+                assert_eq!(actual,e.iter().map(|x|x*n as i64).collect::<Vec<_>>());
+            }
+        }
+    }
+}
