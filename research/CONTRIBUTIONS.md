@@ -115,3 +115,7 @@ Simultaneous single-origin classifier with exact finite verification through ten
 ## 2026-11-28 UTC — W2-AC review
 
 Independent bounded enumeration at eleven and twelve leaves resolves 426,569 of 426,575 divergent origins; six concrete unresolved candidates retained with resource limits. Reproducible opt-in Rust regression committed edd0b9321d375bc2a45a869b8a9eeabdb8ed0a41, not executed. This is empirical frontier evidence, not a new general theorem or prize solution. Novelty, Lean formalization, official matched task/lease/checker and submission/credit unverified. Continue structural investigation before considering additional contribution dispatch.
+
+## 2026-11-28 UTC — W2-AD review
+
+Priority Wolfram obstruction: explicit twelve-leaf permanently protected F3 outside the entire unbounded certificate language B=Pre*(G), hence outside both prior closure strategies even at their common limit. Proof uses unique-redex recurrence and exact finite grammar-state exclusion; code 1017fb5e44bf4c1cc4a26618deeb5f95e0a44d84. This is a substantive negative result about our candidate language, not a proof of nonregularity, general undecidability or the prize statement. Rust execution, full Lean formalization, external novelty, official matched task/lease/checker/submission/credit unverified. Prioritize for local Codex review and eligible scoped submission if official protocol permits, without claiming an actual dispatch or accepted contribution.
