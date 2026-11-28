@@ -66,3 +66,7 @@ First action on continue: M0 full literature and exact target audit, then M1 ele
 ## Quantitative periodic tail and cylinder coverage
 
 [CYLINDER_COVERAGE.md](CYLINDER_COVERAGE.md): Fourier tail bound, positive density in compatible arithmetic cylinders, explicit lower-tail criterion. Next prime-by-prime local density analysis; positivity a.e. still open.
+
+## Prime-relative martingale
+
+[POSTERIOR_COLLISIONS.md](POSTERIOR_COLLISIONS.md): exact good-prime relative update, conditional collision variance, sufficient summability criterion. Next posterior anti-concentration and bad-prime control; no density-one claim.

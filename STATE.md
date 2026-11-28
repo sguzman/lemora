@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C prime-by-prime relative martingale: exact update at good primes (base 9 or 25 principal-unit generator), R_p=1-chi(p)/p+chi(p)alpha_p(n mod p), conditional variance C_p/p-1/p² for posterior shift collision C_p. Summable relative variances plus positive finite updates sufficient for F>0; no proof of summability or handling all bad primes. Ordinary L² energy weighted by Z² cannot substitute. See POSTERIOR_COLLISIONS.md. Prior periodic approximation CI 46103799883 and manuscript 46103799915 passed; latest jobs [[{"id":140852302531,"name":"lean","status":"completed","conclusion":"success"},{"id":140852302695,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140852302481,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Two new finite checks pending, manuscript extended. Next posterior anti-concentration/entropy comparison or exact obstruction; examine bad-prime contributions. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C quantitative periodic Fourier tail O(loglog D/log D) at Q=D!, and positive-density existence in every compatible 7 mod8 cylinder modulo M without repeated inert double-Wieferich primes. See CYLINDER_COVERAGE.md. Lower-tail criterion for density one isolated; not proved. Prior weighted variance CI 46103690449 and manuscript 46103690214 passed; latest prior jobs [[{"id":140851925900,"name":"lean","status":"in_progress","conclusion":null},{"id":140851926081,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140851925814,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Two new finite checks pending; manuscript extended. Next prime-by-prime conditional local density/lower-tail martingale analysis. No density-one or universal proof, novelty unverified, no prize or submission. Prior state historical.
 
 ---

@@ -455,3 +455,40 @@ mod periodic_tail_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod relative_martingale_tests {
+    #[test]
+    fn prime_local_update_exact(){
+        for p in [3usize,5,7,11,13,19]{
+            let q=p*p;
+            let mut rho=vec![0usize;q];
+            for x in 0..q{for y in 0..q{rho[(x*x+y*y)%q]+=1;}}
+            let chi=if p%4==1{1i64}else{-1};
+            for n in 0..p {
+                for s in 0..p{
+                    let count:usize=(0..p).map(|j|rho[(n+q-s-j*p)%q]).sum();
+                    let expected=p as i64*(p as i64-chi+if n==s{chi*p as i64}else{0});
+                    assert_eq!(count as i64,expected,"p={p},n={n},s={s}");
+                }
+            }
+        }
+    }
+    #[test]
+    fn posterior_collision_variance_identity(){
+        for p in [3i64,5,7,11,13]{
+            let chi=if p%4==1{1}else{-1};
+            for counts in [vec![1;p as usize],(1..=p).collect::<Vec<_>>(),{
+                let mut v=vec![0;p as usize];v[0]=1;v
+            }]{
+                let total:i64=counts.iter().sum();
+                // (p*total)*(R-1) = chi*(p*count-total)
+                let diffs:Vec<_>=counts.iter().map(|&c|chi*(p*c-total)).collect();
+                assert_eq!(diffs.iter().sum::<i64>(),0);
+                assert_eq!(diffs.iter().map(|d|d*d).sum::<i64>(),
+                    p*p*counts.iter().map(|c|c*c).sum::<i64>()-p*total*total);
+                assert!(diffs.iter().all(|&d|p*total+d>0));
+            }
+        }
+    }
+}
