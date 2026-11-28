@@ -242,4 +242,55 @@ mod tests {
             assert!(mic.counts(&lift)[4]>0);
         }
     }
+
+    #[test]
+    fn arbitrary_palette_random_restriction(){
+        let mac=Cube::new(2);
+        let mic=Cube::new(4);
+        let tile=Cube::new(2);
+        // Palette masks: first block union 7, second block union 15.
+        let ps=[[0usize,7,6],[1,6,8]];
+        let union=[7usize,15];
+        let w=[3i64,4i64]; // weights d_i*u_i multiplied by two
+        for code in 0..81usize{
+            let mut z=code;
+            let labels=(0..4).map(|_|{let x=z%3;z/=3;x}).collect::<Vec<_>>();
+            let assigned=mac.edges.iter().enumerate().map(|(e,&(x,y))|{
+                ps[(x^y).trailing_zeros() as usize][labels[e]]
+            }).collect::<Vec<_>>();
+            let lift=mic.edges.iter().map(|&(x,y)|{
+                let i=(x^y).trailing_zeros() as usize;
+                let block=i/2;
+                let local=(x>>(2*block))&3;
+                let parity=((x&3).count_ones() as usize%2)
+                    | ((((x>>2)&3).count_ones() as usize%2)<<1);
+                assigned[mac.index[parity][block]]&(1<<tile.index[local][i%2])!=0
+            }).collect::<Vec<_>>();
+            let free=mic.counts(&lift)[4]==0;
+            let m=lift.iter().filter(|&&x|x).count();
+            let mut all_free=true;
+            let mut weighted=0i64;
+            for e0 in 0..4 {for e1 in 0..4{
+                if union[0]&(1<<e0)==0 || union[1]&(1<<e1)==0 {continue;}
+                let s=mac.edges.iter().enumerate().map(|(i,&(x,y))|{
+                    let b=(x^y).trailing_zeros() as usize;
+                    assigned[i]&(1<<[e0,e1][b])!=0
+                }).collect::<Vec<_>>();
+                let sample_free=mac.counts(&s)[4]==0;
+                all_free &= sample_free;
+                let t=mac.edges.iter().zip(&s).filter(|(_,b)|**b)
+                    .map(|(&(x,y),_)|w[(x^y).trailing_zeros() as usize]).sum::<i64>();
+                weighted+=t;
+                if sample_free{
+                    assert!(3*t<=4*(w[0]+w[1])+2*w[1]);
+                }
+            }}
+            assert_eq!(free,all_free);
+            // 12 edge samples, density = E(weighted sum)/(2 macro edges
+            // per direction * weight scaling 2 * n=4) = weighted/192.
+            // micro density m/32, hence weighted=6m.
+            assert_eq!(weighted,6*m as i64);
+            if free {assert!(3*m as i64<=8*(w[0]+w[1])+4*w[1]);}
+        }
+    }
 }

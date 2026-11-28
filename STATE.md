@@ -123,3 +123,7 @@ Expanded verifier run 46093212557 job 140818654501 passed. LOCAL_STATISTICS.md d
 ## #86 two-palette block lift — 2026-11-28 UTC
 
 Rust verifier run 46093288617 job 140818904092 passed six tests. Derived informal obstruction for parity-dependent lifts with two nonempty palettes per block: at most one overlapping palette pair; weighted macro field gives rho<=1/2+(d_0+sqrt(sum_other d_i^2))/(2n). Thus max block size o(n) forces limsup<=1/2. Covers only specified lift architecture; empty/multiple palettes and detailed vertex dependence remain outside. BLOCK_LIFTS.md records proof; exact 4096 macro-mask lift controls added, CI pending. Next check CI and evaluate remaining variants. No novelty/full solution claim.
+
+## #86 arbitrary-palette checkpoint — 2026-11-28 UTC
+
+Prior two-palette verifier run 46093366163 job 140819159134 passed seven tests. ARBITRARY_PALETTES.md proves informal random internal-edge restriction to C4-free macro graph and weighted cube bound rho<=(2 sum d_i u_i+max d_i u_i)/(3n). Union density <=3/4 suffices asymptotically for small blocks; Baber bound yields stronger sufficient threshold. Extends two-palette theorem to empty palettes when all blocks have size >=2. Dense unions with more palettes and detailed dependencies remain open. Added 81 assignment exact sampling controls; CI pending. Next verify and investigate dense palette intersection regime, then review. No general solution or novelty claim.
