@@ -181,3 +181,7 @@ Internal PR #4 integrates formal exclusion proof against literal G table and eig
 ## 2026-11-28 UTC — W2-AR
 
 Run 46165583309 Rust job 141042267511 passed 104 tests, including exact equivalence of literal Lean G table and original materialized G. Optimized Lean proof reuses kernel-verified F3 relation, closed core {16,19,20}, and two product homomorphisms; eliminates 60-state cubic audit. Latest PR #4 head ae8fd0059e44beb3fd5c69223832522566e863da, pending 75-output Lean audit. No new official target/lease/submission/credit evidence.
+
+## 2026-11-28 UTC — W2-AS verified F3 exclusion
+
+Internal PR #4 run 46165998989: Rust 141043531452 passed 104 tests including exact G language correspondence; Lean 141043531700 passed 75 axiom outputs, no forbidden axioms. f3_no_g_table_descendant uses only propext, Classical.choice, Quot.sound; f3_permanently_protected previously verified. Merged b7b17e08542e89ab52ddaefc3820f397cc26df7c, main blobs match tested head. This is a scoped negative result about the certificate language B, not the prize problem. Updated manuscript 522584e9d5e8afcb46b1e11384715449a846d037, build pending. Full high-level G correspondence in Lean remains outstanding. Named local Codex official eligibility handoff unchanged; no exact matched target, lease, upstream checker, PR or credit verified.
