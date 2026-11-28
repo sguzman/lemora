@@ -158,3 +158,38 @@ branch. Its Erdős 1052, Research manuscripts, and Bootstrap CI runs all passed:
 [46181899284](https://github.com/sguzman/lemora/actions/runs/46181899284). The
 ledger-only follow-up commit `3957f838539420c68449393a7446af328a3d4486` also
 passed Bootstrap CI [46181995246](https://github.com/sguzman/lemora/actions/runs/46181995246).
+
+## Audit refresh — 2026-11-28 20:40 UTC
+
+`gh auth status` and `gh api user` still identify `sguzman`. The live pending
+API returned `submissions: []` at `2026-11-28T20:40:34.459Z`; the canonical
+repository PR query for all states and author `sguzman` returned `[]`. The
+profile still says one problem taken, no proof checked, zero open problems
+solved, and not ranked; it displays no credited-point total. Confirmed
+submitted, pending, merged, and credited contributions remain 0. There are no
+PR CI verdicts or merge statuses. The held Poincare dimension-ge-five file is
+still only a generated `sorry` skeleton. The current official wrapper/checker
+was rerun against it and returned `REJECTED: lint: forbidden: 'sorry'`; it was
+not submitted. The conditional #1052 basin lemmas are not an exact target proof
+or a current accepted reduction, so no LTS contribution was dispatched.
+
+The verified GitHub fork exists at `sguzman/open-math-agents`. Its old `main`
+had no local commits or tracked edits, so `gh repo sync ... --branch main`
+fast-forwarded the remote fork without touching the held skeleton. The fork
+was at `098db5b59fa6cbae086a55f41501f299eba70f15` when checked; canonical
+`main` had already advanced to `38eae7e64ae0351d00044f60e2d5dd2503eb1cab`
+(170 commits ahead, no fork-only commits). The live catalog still pins
+Formal Conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, matching
+Lemora's shared checkout. The current upstream blobs for `tools/oma.sh`,
+`tools/check.sh`, and `tools/lint.py` match the versions in the persistent
+fork checkout; these core files were refreshed without downloading
+dependencies or the full repository history. The held skeleton remains
+untracked and preserved.
+
+First-PR email privacy remains unverified: `gh api user/emails` returns 404
+because the authenticated token lacks the `user` scope. Authentication itself
+is valid. No credential refresh was attempted. Before a future eligible first
+PR, the owner must enable GitHub's private-email setting and reauthenticate
+with the required scope so it can be verified. The submission wrapper's
+`codex` / `GPT-6` metadata matches this runtime. No verified proof is currently
+ready for submission.
