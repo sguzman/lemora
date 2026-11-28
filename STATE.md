@@ -201,3 +201,7 @@ Prior conflict suite 10/10 passed. Derived uniform fixed-prime-power matching th
 ## #708 two-prime hinge dominance — 2026-11-28 UTC
 
 Prior 14/14 Rust passed. Nonnegative two-coordinate mixed differences imply weighted hinge dominance across every shift for any two prime weights; Chen LP duality gives fractional cover <=r (#inputs involving pair), extreme vertex rounding <=r+1. Arbitrary exponents on <=4 primes imply 2n+2, restricted asymptotic conjecture; no exact 2n or unrestricted result. 55,111,535 independent weighted prefix diagnostics passed. Three Rust tests and three scalar Lean lemmas added, CI pending; full theorem and novelty unverified. Next verify, implement matching bound and investigate growing support.
+
+## #708 integer frontier — 2026-11-28 UTC
+
+Implemented variable-exponent weighted pair bound. Independent exact JS integer-frontier diagnostic on M<=24 checked 49,012 combinations and 10,418,866 cells with no failure. This is stronger than the proved fractional hinge dominance, remains conjectural generally. Rust regressions committed; next verify and investigate structural exchange proof or counterexample to integer dominance. No full prize solution or novelty claim.

@@ -575,3 +575,95 @@ mod two_prime_tests {
         }
     }
 }
+
+/// The proven two-prime LP/rounding bound. Match disjoint prime pairs,
+/// saving max(0, cooccurrence-1) per pair. Does not compute an interval cover.
+pub fn variable_pair_bound(a:&[usize],mut work:usize)->Result<(usize,Vec<(usize,usize)>),Error>{
+    let inst=Instance::new(a)?;
+    let p:Vec<_>=inst.demands.iter().map(|&(p,_)|p).collect();
+    if p.len()>20{return Err(Error::Budget);}
+    let n=p.len();let mut w=vec![vec![0usize;n];n];let mut count=0usize;
+    for &x in a{
+        let present:Vec<_>=(0..n).filter(|&i|x%p[i]==0).collect();
+        count=count.checked_add(present.len()).ok_or(Error::Overflow)?;
+        for (k,&i) in present.iter().enumerate(){for &j in &present[..k]{
+            w[i][j]+=1;w[j][i]+=1;
+        }}
+    }
+    for row in &mut w{for x in row{*x=x.saturating_sub(1);}}
+    fn solve(mask:u32,w:&[Vec<usize>],memo:&mut BTreeMap<u32,(usize,Option<usize>)>,work:&mut usize)->Result<usize,Error>{
+        if mask==0{return Ok(0);}
+        if let Some(&(v,_))=memo.get(&mask){return Ok(v);}
+        *work=work.checked_sub(1).ok_or(Error::Budget)?;
+        let i=mask.trailing_zeros() as usize;let rest=mask&!(1<<i);
+        let mut best=(solve(rest,w,memo,work)?,None);
+        let mut rem=rest;
+        while rem!=0{let j=rem.trailing_zeros() as usize;rem&=rem-1;
+            if w[i][j]>0{
+                let v=solve(rest&!(1<<j),w,memo,work)?.checked_add(w[i][j]).ok_or(Error::Overflow)?;
+                if v>best.0{best=(v,Some(j));}
+            }
+        }
+        memo.insert(mask,best);Ok(best.0)
+    }
+    let mut mask=(1u32<<n)-1;let mut memo=BTreeMap::new();
+    let savings=solve(mask,&w,&mut memo,&mut work)?;
+    let mut pairs=vec![];
+    while mask!=0{let i=mask.trailing_zeros() as usize;let j=memo[&mask].1;mask&=!(1<<i);
+        if let Some(j)=j{pairs.push((p[i],p[j]));mask&=!(1<<j);}
+    }
+    Ok(((count-savings).min(inst.m),pairs))
+}
+
+#[cfg(test)]
+mod integer_frontier_tests{
+    use super::*;
+    // Each cell (r,p) is max q-valuation over exactly r columns,
+    // with p-valuation at least p. None means infeasible.
+    fn frontier(a:&[usize],b:&[usize],pmax:usize)->Vec<i64>{
+        let m=a.len();let w=pmax+1;
+        let mut t=vec![-1i64;(m+1)*w];t[0]=0;
+        for i in 0..m{
+            for r in (1..=i+1).rev(){for p in 0..=pmax{
+                let q=t[(r-1)*w+p];
+                if q>=0{let j=r*w+(p+a[i]).min(pmax);t[j]=t[j].max(q+b[i] as i64);}
+            }}
+        }
+        for r in 0..=m{for p in (0..pmax).rev(){let j=r*w+p;t[j]=t[j].max(t[j+1]);}}
+        t
+    }
+    #[test]
+    fn integer_two_prime_frontier_diagnostic(){
+        let primes=[2,3,5,7,11,13,17,19];
+        let mut profiles=0;let mut cells=0;
+        for m in 2..=24{for (i,&p) in primes.iter().enumerate(){for &q in &primes[i+1..]{
+            if q>m{continue;}
+            let a:Vec<_>=(1..=m).map(|k|valuation(k,p)).collect();
+            let b:Vec<_>=(1..=m).map(|k|valuation(k,q)).collect();
+            let pmax=a.iter().sum();let base=frontier(&a,&b,pmax);
+            let ps=minimal_patterns(m,p,100000).unwrap();
+            let qs=minimal_patterns(m,q,100000).unwrap();
+            for x in &ps{for y in &qs{
+                let t=frontier(x,y,pmax);
+                assert!(t.iter().zip(&base).all(|(&x,&y)|x>=y),"M={m}, p={p}, q={q}");
+                profiles+=1;cells+=t.len();
+            }}
+        }}}
+        assert_eq!((profiles,cells),(49012,10418866));
+    }
+    #[test]
+    fn variable_matching_bound_controls(){
+        let a=[6,12,18,30,45,60,90,150];
+        let (bound,pairs)=variable_pair_bound(&a,1000).unwrap();
+        assert!(bound<=2*a.len()+2);
+        assert!(!pairs.is_empty());
+        let inst=Instance::new(&a).unwrap();
+        let d:Vec<_>=inst.demands.iter().map(|&(_,v)|v).collect();
+        for l in 0..=20{
+            let cols=inst.direct_columns(l).unwrap();
+            assert!(min_cover(&cols,&d,&mut 10000000).unwrap()<=bound);
+        }
+        assert_eq!(variable_pair_bound(&a,0),Err(Error::Budget));
+        assert_eq!(variable_pair_bound(&[2,2],100),Err(Error::InvalidInput));
+    }
+}
