@@ -193,3 +193,7 @@ Read Chen common construction, k-split and hinge duality. Derived sorted capacit
 ## #708 conflict-graph assembly — 2026-11-28 UTC
 
 Seven prior Rust tests passed in run 46096784644. Derived coprime-overlap list-coloring criterion and exact reverse peeling characterization of the sufficient ordering condition; strict 12-input example M=60 with 24 bins passes conflict but fails global distinctness capacity. Three regressions added, CI pending. Next derive useful bin partitions/no-core conditions and test limitations; not a complete conjecture proof or novelty claim.
+
+## #708 fixed-type matching — 2026-11-28 UTC
+
+Prior conflict suite 10/10 passed. Derived uniform fixed-prime-power matching theorem, implies 2n for all inputs supported on <=4 fixed types; exact weighted matching implementation, all 32,767 subsets of four-type universe scheduled for regression. Proved fixed-pair barrier on all ten triples of five types (best 24 bins vs 20 target). Four tests pending. Next generalize flexible shared-type pairing, investigate cores and varying exponents; not full conjecture or novelty claim.

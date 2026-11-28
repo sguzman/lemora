@@ -392,3 +392,130 @@ mod conflict_tests{
         }
     }
 }
+
+/// Exact weighted matching on fixed-prime-power types, at most 20 types.
+/// A type is a prime p occurring to one fixed exponent whenever present.
+/// The returned partition is sufficient for all interval shifts.
+/// Exhausted budgets never return a partial optimum.
+#[derive(Debug,Clone,PartialEq,Eq)]
+pub struct PairPartition {
+    pub types:Vec<usize>, pub pairs:Vec<(usize,usize)>,
+    pub bins:Vec<usize>, pub savings:usize, pub states:usize,
+}
+pub fn fixed_type_partition(a:&[usize],mut work:usize)->Result<PairPartition,Error>{
+    let instance=Instance::new(a)?;
+    let n=instance.demands.len();
+    if n>20{return Err(Error::Budget);}
+    let mut types=vec![0usize;n];
+    let mut masks=Vec::with_capacity(a.len());
+    let mut atoms=0usize;
+    let mut weights=vec![vec![0usize;n];n];
+    for &x in a{
+        let mut mask=0u32;
+        for (i,&(p,_)) in instance.demands.iter().enumerate(){
+            if x%p!=0{continue;}
+            let mut q=1;
+            for _ in 0..valuation(x,p){q*=p;}
+            if types[i]!=0&&types[i]!=q{return Err(Error::InvalidInput);}
+            types[i]=q;
+            mask|=1u32<<i;
+            atoms=atoms.checked_add(1).ok_or(Error::Overflow)?;
+        }
+        for i in 0..n{if mask>>i&1!=0{
+            for j in 0..i{if mask>>j&1!=0{
+                weights[i][j]+=1;weights[j][i]+=1;
+            }}
+        }}
+        masks.push(mask);
+    }
+    fn solve(mask:u32,w:&[Vec<usize>],memo:&mut BTreeMap<u32,(usize,Option<usize>)>,work:&mut usize)
+        ->Result<usize,Error>{
+        if mask==0{return Ok(0);}
+        if let Some(&(v,_))=memo.get(&mask){return Ok(v);}
+        *work=work.checked_sub(1).ok_or(Error::Budget)?;
+        let i=mask.trailing_zeros() as usize;let rest=mask&!(1u32<<i);
+        let mut best=(solve(rest,w,memo,work)?,None);
+        let mut rem=rest;
+        while rem!=0{
+            let j=rem.trailing_zeros() as usize;rem&=rem-1;
+            if w[i][j]==0{continue;}
+            let v=solve(rest&!(1u32<<j),w,memo,work)?.checked_add(w[i][j]).ok_or(Error::Overflow)?;
+            if v>best.0{best=(v,Some(j));}
+        }
+        memo.insert(mask,best);Ok(best.0)
+    }
+    let all=(1u32<<n)-1;
+    let mut memo=BTreeMap::new();
+    let savings=solve(all,&weights,&mut memo,&mut work)?;
+    let mut mask=all;let mut pairs=vec![];
+    while mask!=0{
+        let i=mask.trailing_zeros() as usize;
+        let (_,partner)=memo[&mask];mask&=!(1u32<<i);
+        if let Some(j)=partner{pairs.push((i,j));mask&=!(1u32<<j);}
+    }
+    let mut bins=Vec::with_capacity(atoms-savings);
+    for mut mask in masks{
+        for &(i,j) in &pairs{
+            let pair=(1u32<<i)|(1u32<<j);
+            if mask&pair==pair{
+                bins.push(types[i].checked_mul(types[j]).ok_or(Error::Overflow)?);
+                mask&=!pair;
+            }
+        }
+        while mask!=0{let i=mask.trailing_zeros() as usize;mask&=mask-1;bins.push(types[i]);}
+    }
+    debug_assert_eq!(bins.len(),atoms-savings);
+    Ok(PairPartition{types,pairs,bins,savings,states:memo.len()})
+}
+
+#[cfg(test)]
+mod fixed_type_tests{
+    use super::*;
+    #[test]
+    fn all_four_type_subsets(){
+        // Fixed powers 4,9,5,7, not merely squarefree.
+        let types=[4,9,5,7];
+        let universe:Vec<_>=(1usize..16).map(|mask|(0..4).filter(|&i|mask>>i&1!=0).map(|i|types[i]).product::<usize>()).collect();
+        for mask in 1usize..(1<<15){
+            let a:Vec<_>=universe.iter().enumerate().filter_map(|(i,&x)|(mask>>i&1!=0).then_some(x)).collect();
+            let r=fixed_type_partition(&a,100).unwrap();
+            assert!(r.bins.len()<=2*a.len());
+            assert!(conflict_order(*a.iter().max().unwrap(),&r.bins).unwrap().is_some());
+        }
+    }
+    #[test]
+    fn matching_objective_and_budget(){
+        let a=[6,10,15,30,42,70,105,210];
+        let r=fixed_type_partition(&a,100).unwrap();
+        // Edges 2-3 and 5-7 have weights 4 and 3;
+        // alternative perfect matchings also have total 7.
+        assert_eq!(r.savings,7);
+        assert_eq!(r.bins.len(),a.iter().map(|&x|Instance::new(&[x]).unwrap().demands.len()).sum::<usize>()-7);
+        assert_eq!(fixed_type_partition(&a,0),Err(Error::Budget));
+        assert_eq!(fixed_type_partition(&[2,4],100),Err(Error::InvalidInput));
+    }
+    #[test]
+    fn assignment_for_multiple_shifts(){
+        let a=[30,42,66,70,105,110,165,210,330];
+        let r=fixed_type_partition(&a,1000).unwrap();
+        let inst=Instance::new(&a).unwrap();
+        let order=conflict_order(inst.m,&r.bins).unwrap().unwrap();
+        for l in 0..=100{
+            let pos=conflict_assign(inst.m,l,&r.bins,&order).unwrap().into_iter().collect::<BTreeSet<_>>();
+            for &(p,d) in &inst.demands{
+                assert!(pos.iter().map(|&j|valuation(l+j,p)).sum::<usize>()>=d);
+            }
+        }
+    }
+    #[test]
+    fn five_type_barrier_for_pairing(){
+        // All ten triples on five types: every matching has two edges,
+        // each in three triples. Thus the best partition has 24 > 20 bins.
+        let p=[2,3,5,7,11];let mut a=vec![];
+        for i in 0..5{for j in i+1..5{for k in j+1..5{a.push(p[i]*p[j]*p[k]);}}}
+        let r=fixed_type_partition(&a,1000).unwrap();
+        assert_eq!((r.savings,r.bins.len()),(6,24));
+        assert!(r.bins.len()>2*a.len());
+        assert!(conflict_order(*a.iter().max().unwrap(),&r.bins).unwrap().is_some());
+    }
+}
