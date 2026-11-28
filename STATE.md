@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-AU: PR #5 run 46166979705 Rust verifier 141046583187 passed 104 tests, zero failed, one deliberately ignored; exact G correspondence regression passed. Lean job 141046583487 in_progress; no kernel verdict claimed here. Independently checked head shape transitions, all 239 contextual pairs, 19 rejected states (7 arity below 3, 12 with rejection paths of at most 3 edges), and only 14 contextual edge witnesses needed to prove maximality. Staged uncompiled HeadKernelProvenanceDraft.lean.txt b00b98aa686dbe1703ba7d7ff17a5b529cd0b570 with shape homomorphism, relation closure and explicit witnessed maximality proof, 24 proposed axiom outputs; verified remote file contents. Do not import until PR #5 resolved; next inspect Lean job, fix and merge only after audit, then integrate provenance draft and verify; manuscript compilation pending. No official target/lease/submission/credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active. W2-AT: independently reconstructed original 37-state head kernel (239 contextual pairs, 18 accepting) and its 6-state congruence quotient; reproduced 225 reachable full compositional summaries, reduced to 80 with compact head states, 47 distinct normalization masks, and exact onto homomorphism to existing 26-state G table. All finite checks verified in independent JS enumeration; no Lean acceptance claimed. Internal draft PR #5 https://github.com/sguzman/lemora/pull/5 integrates compositional recurrence with fixed 38x38 normalization and 37-state head-kernel tables, separated 47x47 raw mask joins, 80x80 summary and quotient checks, structural induction and f3_no_g_compositional_descendant. Source cb94dd530f17e110b808d47f0ce302e5dc3fc20d, rewrite robustness 1afb913992f1508534c02ab4d4376e14953144e8, audited head a408a41d04d71b82ccdc0788381f84d31c11fa36. 13 new axiom outputs (88 total expected); CI pending. Fixed head-kernel generation/provenance is still separate from the compositional recurrence correspondence, even if CI passes; manuscript build still pending. Next check PR #5 CI, repair elaboration or resource errors, verify axioms and merge only on clean evidence, then close head-kernel provenance gap. Official target/lease/credit unresolved, no external submission. Prior state historical.
 
 ---
