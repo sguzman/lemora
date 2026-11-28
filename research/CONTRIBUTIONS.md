@@ -139,3 +139,7 @@ Priority scoped result: exact head-observation characterization of permanent pro
 ## 2026-11-28 UTC — W2-AI verification handoff
 
 Observation characterization full Lean draft, Foundation.lean commits faaabe625b4c61bfc70af59f9bb9e6c664b63c7b and 179effa6a0b211e452cc9b7560c2169762b59b9e. CI requires sixteen additional axiom outputs (f40ab085cf846e556fd314a36756160a8b91067d). Named dispatch owner: local Codex if web CI access remains unavailable; next action run Nix-first lemora Lean command and Rust tests, repair errors, inspect permitted axioms, then match official task/lease/checker. Exact official target not verified, so no submission authorized on an assumed target. No current kernel/checker/PR/credit evidence. Preserve W2-AD through AH analytical contributions in same review queue.
+
+## 2026-11-28 UTC — W2-AJ internal CI verification
+
+Internal Lemora draft PR #1 https://github.com/sguzman/lemora/pull/1 (branch verify/wolfram-observation, head a104f3561bc5d6d990cdc937572d929fac7aeb26) adds PR trigger for existing Nix-first verification workflow. Run 46163604374 in progress, Rust job 141036148740 and Lean job 141036148380. Static audit 60 declarations/60 axiom audit entries, not kernel proof. Web agent now owns retrieval of these CI results; local Codex fallback remains available but avoid duplicate verification work. No external submission/lease/official checker/credit evidence. Next inspect jobs/logs, repair failures, review exact upstream eligibility only after verified results.
