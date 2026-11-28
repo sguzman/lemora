@@ -185,3 +185,7 @@ Dependency-free Rust crate in problems/erdos-708/search; Nix CI workflow added. 
 ## #708 verifier compile correction — 2026-11-28 UTC
 
 First CI 46096625727 failed with Rust E0689 (ambiguous integer type in saturated-state DP). Explicit usize state initializer added. No tests ran in failed build. Re-run pending.
+
+## #708 adaptive assembly — 2026-11-28 UTC
+
+Read Chen common construction, k-split and hinge duality. Derived sorted capacity criterion floor(M/f_i)>=r+i and gcd reduction. Explicit 11-element example M=60 with 25 atoms satisfies 22-bin adaptive certificate while uniform threshold counts 25. Independent integer calculation passed. Two Rust tests added; CI pending. Next verify and investigate partition/Hall conditions beyond this finite example. No novel theorem or complete prize solution claimed.

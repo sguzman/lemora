@@ -239,3 +239,64 @@ mod tests {
         }
     }
 }
+
+/// Sufficient count-only condition: bins sorted by decreasing modulus, with
+/// at most reserved already-chosen positions. No claim of necessity.
+pub fn ordered_bin_bound(m: usize, reserved: usize, bins: &[usize]) -> Result<bool,Error> {
+    if m==0 || reserved>m || bins.iter().any(|&b|b<2||b>m) {return Err(Error::InvalidInput);}
+    let mut b=bins.to_vec();b.sort_unstable_by(|a,b|b.cmp(a));
+    for (i,f) in b.into_iter().enumerate(){
+        let need=reserved.checked_add(i).and_then(|x|x.checked_add(1)).ok_or(Error::Overflow)?;
+        if m/f<need{return Ok(false);}
+    }
+    Ok(true)
+}
+
+#[cfg(test)]
+mod assembly_tests{
+    use super::*;
+    #[test]
+    fn adaptive_assembly_strict_example(){
+        let a=[6,10,12,14,15,18,20,21,30,42,60];
+        let bins=[[2,3],[2,5],[4,3],[2,7],[3,5],[2,9],[4,5],[3,7],[6,5],[6,7],[12,5]];
+        for (&a,b) in a.iter().zip(bins){assert_eq!(a,b[0]*b[1]);}
+        let instance=Instance::new(&a).unwrap();
+        let atoms=a.iter().map(|&a|instance.demands.iter().filter(|&&(p,_)|a%p==0).count()).sum::<usize>();
+        assert_eq!(atoms,25);
+        assert!(instance.m/(2*a.len())<4); // any two nontrivial atoms exceed uniform threshold
+        let mut flat=bins.into_iter().flatten().collect::<Vec<_>>();
+        assert_eq!(flat.len(),2*a.len());
+        assert!(ordered_bin_bound(instance.m,0,&flat).unwrap());
+        assert!(!ordered_bin_bound(instance.m,1,&flat).unwrap());
+        flat.sort_unstable_by(|a,b|b.cmp(a));
+        for l in 0..=500{
+            let mut selected=BTreeSet::new();
+            for &f in &flat{
+                let j=(1..=instance.m).find(|&j|(l+j)%f==0&&!selected.contains(&j)).unwrap();
+                assert!(selected.insert(j));
+            }
+            assert_eq!(selected.len(),22);
+            for &(p,d) in &instance.demands {
+                assert!(selected.iter().map(|&j|valuation(l+j,p)).sum::<usize>()>=d);
+            }
+        }
+    }
+    #[test]
+    fn common_divisor_control(){
+        // Quotient interval contains floor(M/d) consecutive integers;
+        // exact cover padded to n yields an original cover.
+        let a=[6,10,14,18];let d=2;
+        let orig=Instance::new(&a).unwrap();
+        let reduced=Instance::new(&[3,5,7,9]).unwrap();
+        let demand:Vec<_>=reduced.demands.iter().map(|&(_,v)|v).collect();
+        let orig_d:Vec<_>=orig.demands.iter().map(|&(_,v)|v).collect();
+        for l in 0..50{
+            let m=orig.m/d;
+            let qcols=reduced.direct_columns(l/d).unwrap();
+            assert_eq!(qcols.len(),m);
+            let k=min_cover(&qcols,&demand,&mut 100000).unwrap().max(a.len());
+            let c=orig.direct_columns(l).unwrap();
+            assert!(min_cover(&c,&orig_d,&mut 100000).unwrap()<=k);
+        }
+    }
+}
