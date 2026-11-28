@@ -101,3 +101,5 @@ Sun follow-up: [rational descent barriers](../problems/oeis-308734/RATIONAL_DESC
 [Sun closure](../problems/oeis-308734/CLOSURE.md): 36 Rust tests, nine verified supporting Lean declarations, conditional analytic drafts and restricted barriers. No full proof, novelty or prize. [Wolfram W0](../problems/wolfram-s-combinator/RESEARCH.md): sponsor scope and new prior-art audit, no independent research solution claimed.
 
 Wolfram W0: [controller audit](../problems/wolfram-s-combinator/CONTROLLER_AUDIT.md), exact source boundaries and elementary leaf-split regular-event / bounded-size S reachability deductions. No original prize solution or novelty claim; independent source build outstanding.
+
+Wolfram W1: [independent rewrite model](../problems/wolfram-s-combinator/REWRITE_MODEL.md), twelve Rust tests and ten Lean drafts pending CI. Infrastructure, no novelty or prize claim.
