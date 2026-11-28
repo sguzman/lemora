@@ -2,7 +2,7 @@
   "schema_version": 2,
   "campaign": 2,
   "as_of": "2026-11-28",
-  "active": null,
+  "active": "erdos-708",
   "execution_paused": false,
   "execution_disposition": "screening-ready",
   "policy": "Rank concrete openings above headline rewards. Priority score 4*opening+3*tractability+2*frontier+eligibility (0..3 each). Reward is tie-break/secondary consideration, not expected income. Validate each primary statement, current frontier, offer polarity and payout terms at activation. One active campaign. No external submissions, contacts or paid compute. Preserve old queue archived; stop if no actionable directions remain.",
@@ -18,7 +18,7 @@
         "alternative": "1000 INR, whichever is more",
         "status": "historical_offer_unverified_payout"
       },
-      "status": "queued",
+      "status": "active",
       "score": {
         "opening": 3,
         "tractability": 3,
@@ -27,7 +27,7 @@
       },
       "source": "https://www.erdosproblems.com/708",
       "formal_target": null,
-      "frontier": "Chen reports g(n)<=12n and g(n)<=2n for max(A)>=8n^3; recent finite g(4)=5, g(5)=6 and Nov 27 partial preprint need audit.",
+      "frontier": "Chen 12n (reported kernel proof), Bergström <8.83n asymptotic claim, November 27 abstract claims near-dense and quadratic regimes; all require appropriate proof audit. Intermediate regime roughly 2.0001n<M<n² is primary target, conditional on latest claims.",
       "references": [
         "https://erdosproblems.ai/problems/708",
         "https://github.com/chy4pro/erdos-708-explicit-upper-bounds",
@@ -35,7 +35,9 @@
         "https://aixiv.online/problems/erdos-708"
       ],
       "first_pass": "Audit exact historical at-most statement and new claims; reconstruct valuation-cover/hall reductions, target dense M<8n^3 and asymptotic (2+o(1))n. Avoid duplicating finite records. No pinned Lean file (404); state local exact target after source audit.",
-      "priority_score": 29
+      "priority_score": 29,
+      "phase": "structural-screening",
+      "evidence": "problems/erdos-708/RESEARCH.md"
     },
     {
       "rank": 2,

@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 screening-ready. Owner authorized new candidates with credibility prioritized and prizes secondary. Read research/PRIZE_ROADMAP.md, research/prize-queue.json, AGENTS.md, config/upstream.json, research/SELECTION.md, research/RESEARCH_POLICY.md. Six ranked candidates; no active campaign yet. Next activate #708, inspect exact historical statement, Chen and November 27 partial work, decide on a bounded first research pass. No claim of solution or award; no external submission or paid compute. Campaign 1 completed and archived at research/archive/campaign-1/; retained research index research/MILESTONE_INDEX.md. Prior state below is historical, not current instructions.
+Campaign 2 active: #708. Owner authorized new candidates with credibility prioritized and prizes secondary. Read research/PRIZE_ROADMAP.md, research/prize-queue.json, AGENTS.md, config/upstream.json, research/SELECTION.md, research/RESEARCH_POLICY.md. Six ranked candidates; #708 active. Exact at-most target and reported frontier audited; minimal per-prime profiles with exact CRT realization/dominance derived and checked on 23,692 local residues. Next implement Rust generator/solver and audit intermediate regime proof sources. See problems/erdos-708/RESEARCH.md and VALUATION_PATTERNS.md. No claim of solution or award; no external submission or paid compute. Campaign 1 completed and archived at research/archive/campaign-1/; retained research index research/MILESTONE_INDEX.md. Prior state below is historical, not current instructions.
 
 ---
 
