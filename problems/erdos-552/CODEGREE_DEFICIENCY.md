@@ -27,3 +27,5 @@ He, Ma and Yang's stability result (https://researchportal.hkust.edu.hk/en/publi
 ## Verification
 
 Exact integer codegree diagnostic checks matrix symmetry/loops and at most one common neighbor, then computes degrees, missing-codegree rows, and squared Frobenius norm. Tests all 1,024 simple labeled graphs on five vertices against an independent 4-cycle predicate and direct matrix products; also checks prime-order polarity examples. Tests pending CI. Next explore whether algebraic constraints on the sparse missing-codegree matrix can force forbidden orders, or whether a construction outside induced polarity graphs can fill the gap. Do not claim near-spectral concentration implies exact finite geometry.
+
+CI 46099084393 passed all four Rust tests. Follow-up: CYCLIC_SUM_GRAPHS.md investigates a distinct construction route, without assuming all near-optimal graphs have a sum model.

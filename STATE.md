@@ -1,6 +1,6 @@
 # State — 2026-11-28 UTC
 
-Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order Rust graph diagnostic and 8,318 subset spectral checks pending CI. Derived general codegree deficiency and spectral concentration; new tests pending. Next examine B constraints or non-polarity construction; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
+Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order and codegree diagnostics passed 4/4 Rust tests. Derived cyclic sum graph converse and quotient filters; new tests pending. Next audit modular Sidon order interpolation or non-sum construction; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
 
 ---
 
@@ -273,3 +273,7 @@ Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully
 ## #552 general codegree constraints — 2026-11-28 UTC
 
 For C4-free simple A, A²=J+diag(d-1)-B (missing codegree graph). Constant min-degree deficit implies degree spread O(1), B max degree O(sqrt(m)), all nonleading eigenvalues O(m^1/4), and O(sqrt(m)/epsilon²) exceptions to squared eigenvalue concentration at delta-1 via rank-one interlacing. Known polarity stability hypotheses too narrow (indexed source audit). Two tests added: exhaustive 1,024 graphs on five vertices and polarity controls. Next verify CI and investigate B algebra or alternate construction. No global Ramsey result or novelty claim.
+
+## #552 cyclic sum graph route — 2026-11-28 UTC
+
+Four Rust tests passed 46099084393. Derived strict modular Sidon necessity for loopless sum graph when |2G|>2|S|; standard converse known. Uniform bounded modular Sidon deficit across cyclic orders would refute #552 within this construction family. Quotient residue autocorrelation bounds proved, 8190 small subset controls pending CI. No global degree obstruction or prize solution. Next investigate arbitrary-order modular Sidon constructions and arithmetic constraints, avoid unbounded finite search. Novelty unverified.

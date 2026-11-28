@@ -132,3 +132,66 @@ mod deficiency_tests {
         }
     }
 }
+
+/// Cyclic sum graph: x != y adjacent iff x+y is in S modulo m.
+/// Return difference multiplicities and the loopless adjacency matrix.
+pub fn cyclic_sum_graph(m:usize,s:&[usize],budget:usize)
+    ->Result<(Vec<usize>,Vec<Vec<bool>>),Error>{
+    if m==0||s.iter().any(|&x|x>=m){return Err(Error::InvalidSubset);}
+    if m.checked_mul(m).ok_or(Error::Budget)?>budget{return Err(Error::Budget);}
+    let mut set=vec![false;m];
+    for &x in s{if set[x]{return Err(Error::InvalidSubset);}set[x]=true;}
+    let mut diff=vec![0;m];
+    for &x in s{for &y in s{
+        let h=if x>=y{x-y}else{m-(y-x)};
+        diff[h]+=1;
+    }}
+    let a=(0..m).map(|x|(0..m).map(|y|{
+        let z=if x>=m-y{x-(m-y)}else{x+y};
+        x!=y&&set[z]
+    }).collect()).collect();
+    Ok((diff,a))
+}
+#[cfg(test)]
+mod cyclic_tests {
+    use super::*;
+    #[test]
+    fn sidon_and_loop_removal_controls(){
+        let mut checks=0;
+        let mut exceptions=0;
+        for m in 1..=12usize{
+            for mask in 0..1usize<<m{
+                let s:Vec<_>=(0..m).filter(|&x|mask>>x&1!=0).collect();
+                let (diff,a)=cyclic_sum_graph(m,&s,1000).unwrap();
+                let sidon=diff[1..].iter().all(|&r|r<=1);
+                let cert=codegree_certificate(&a);
+                if sidon{assert!(cert.is_some());}
+                if let Some((d,_,_))=cert{
+                    assert!(d.iter().all(|&x|x==s.len()||x+1==s.len()));
+                    if !sidon{
+                        exceptions+=1;
+                        assert!(m/(if m%2==0{2}else{1})<=2*s.len());
+                    }
+                }
+                if m/(if m%2==0{2}else{1})>2*s.len(){
+                    assert_eq!(sidon,codegree_certificate(&a).is_some());
+                }
+                for r in (1..=m).filter(|&r|m%r==0){
+                    let mut c=vec![0usize;r];
+                    for &x in &s{c[x%r]+=1;}
+                    for h in 0..r{
+                        let cross:usize=(0..r).map(|i|c[i]*c[(i+r-h)%r]).sum();
+                        let projected:usize=(h..m).step_by(r).map(|j|diff[j]).sum();
+                        assert_eq!(cross,projected);
+                        if sidon{
+                            assert!(cross<=m/r+if h==0{s.len()}else{1}-1);
+                        }
+                    }
+                }
+                checks+=1;
+            }
+        }
+        assert_eq!(checks,8190);
+        assert!(exceptions>0);
+    }
+}

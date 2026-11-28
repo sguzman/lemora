@@ -22,3 +22,7 @@ Audit finite-geometry constructions and prime-gap losses in the known lower boun
 ## General structural constraints
 
 [CODEGREE_DEFICIENCY.md](CODEGREE_DEFICIENCY.md) derives exact A²=J+diag(d-1)-B, bounded degree spread, O(sqrt(m)) maximum missing-codegree degree and nonleading squared eigenvalue concentration under constant minimum-degree deficit. Existing stability theorems found require special orders and much smaller edge deficit, so no polarity conclusion. New Rust regressions pending. Next examine constraints on B or independent constructions; no prize result.
+
+## Cyclic sum graph route
+
+[CYCLIC_SUM_GRAPHS.md](CYCLIC_SUM_GRAPHS.md): standard Sidon sum construction, converse if doubling image >2|S|, quotient autocorrelation capacity. Loop deletion alone cannot permit repeated differences for sufficiently large near-optimal cyclic constructions. Uniform bounded modular Sidon deficit would refute #552; not necessary for arbitrary graphs. Four previous Rust tests passed; 8,190 new subset controls pending. Next audit modular Sidon order interpolation or independent non-sum construction.
