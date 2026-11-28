@@ -92,15 +92,38 @@ component exponent that can combine with the fixed-parameter theorems.
 If no distinct route remains after a bounded pass, reassess whether #1052
 should remain active or be parked.
 
-## No-three branch bibliography lead — 2026-11-27
+## No-three branch primary-source audit — 2026-11-27
 
-OEIS A002827 and a handbook search result report strong lower bounds for
-hypothetical unitary perfect numbers not divisible by 3, citing H. A. M.
-Frei's 1978 *Elemente der Mathematik* note. The article citation is now
-located in the digitized volume, but its text and exact endpoints have not
-been verified; another bibliography spells the surname “Frey.” See
-`NO_THREE_BRANCH.md`. Do not rely on the reported bound until the article is
-checked. Even if verified, it only narrows `3 ∤ N` and gives no upper bound.
-Next: retrieve and audit pages 95–96, then determine whether the proof method
-can reach the `3 | N` branch; otherwise return to basin uniformity. No result
-or novelty claim is made.
+The E-Periodica volume OCR identifies the author as H. A. M. **Frey** and
+contains his note on page 95. Its readable theorem hypotheses are
+`N=2^m∏p_i^{a_i}` unitary perfect and `(N,3)=1`; it concludes lower bounds
+`m,r ≥ 144` and `N>10^440`. OCR damages the inequality glyphs, but the proof
+passes the bounds beyond 143 and invokes the evenness of `m` and `r` from
+Subbarao--Warren, agreeing with OEIS's “at least 144” transcription. The
+Handbook's `>144` version is not supported by that progression. Exact source,
+transcription limits, and proof outline are in `NO_THREE_BRANCH.md`.
+
+The method does not extend just by splitting off a `3^b` component. Modulo 3,
+when `3∤N`, every odd base `p≡2 (mod 3)` must have even exponent, which gives
+Frey's restricted comparison set (prime bases `1 mod 3` and squares of bases
+`2 mod 3`). When `3|N`, the sum of the component valuations
+`v_3(p_i^{a_i}+1)` equals `v_3(N)`; the positive summands come from
+`p_i≡2 (mod 3)` with odd `a_i`, including the `2^m` component when `m` is
+odd. This permits exactly the component type excluded in the reference set,
+so the cited estimate supplies no lower bound for the 3-divisible branch. It
+is a limitation of that proof, not a theorem that no adapted estimate
+exists. More precisely, LTE gives
+`v_3(N)=[m odd](1+v_3(m))+Σ_{p_i odd, p_i≡2 mod 3, a_i odd}(v_3(p_i+1)+v_3(a_i))`.
+The immediate 2-adic coupling is `|S|≤m+1`, where `S` is the set of odd
+prime-power components in that sum: each contributes at least one to
+`v_2(p_i^{a_i}+1)`, and the full target valuation is
+`m+1=Σ_{p_i odd}v_2(p_i^{a_i}+1)`. These balances connect the branches but
+do not make them uniform in `m`, the odd exponents, or the prime bases. The
+next pass should test whether order/congruence constraints on other prime
+factors of each `p_i^{a_i}+1` sharpen the coupled basin budget. No new
+theorem or novelty claim is made.
+
+Next: test whether order/congruence constraints on other prime factors of
+these 3-sources sharpen the coupled basin budget; otherwise return to the
+general exceptional-set/2-exponent uniformity gap. No Lean formalization is
+warranted until a sharper lemma is identified.
