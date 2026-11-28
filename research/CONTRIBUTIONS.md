@@ -62,3 +62,34 @@ audit. Next: the
 owner reauthenticates GitHub CLI as `sguzman`, confirms email privacy is on,
 then at a verified eligible proof milestone rerun this audit and the official
 checker before submission.
+
+## Audit refresh — 2026-11-28 16:25–16:40 UTC
+
+This refresh supersedes the 15:42 authentication status above. `gh auth status`
+and `gh api user` now identify the authenticated account as `sguzman`. The
+official pending endpoint returned `submissions: []` (`asOf`
+`2026-11-28T16:25:58.026Z`), and `gh pr list` for author `sguzman` against
+`lefttosolve2/open-math-agents` returned `[]`. No submission PRs exist to
+inspect for CI verdict, merge status, or credited points. The public profile
+shows one taken Poincare dimension-ge-five item, no checked proof, zero solved
+problems, no rank, and no displayed points. Confirmed submitted contributions:
+0; confirmed merged/credited contributions: 0; current pending submissions: 0.
+
+The fork exists at `https://github.com/sguzman/open-math-agents` and the
+persistent checkout at `~/Code/Math/open-math-agents` is on `main`, tracking
+that fork; its only local untracked file is the held Poincare skeleton. The
+official pinned `tools/oma.sh` is invoked through `scripts/oma-lts.sh`, which
+uses Lemora's shared `.workspace/formal-conjectures` at the exact catalog pin.
+The official checker was run through the wrapper and returned `REJECTED: lint:
+forbidden: 'sorry'` for that skeleton. The file and lease remain preserved and
+unsubmitted. A scan found no `OMA.solution` or `OMA.disproof` candidate in
+Lemora's problem Lean files.
+
+The authenticated GitHub credential lacks the `user` scope: `/user/emails`
+returns 404 with the explicit missing-scope message. Therefore the account's
+email-privacy setting is still unknown. `OMA_AGENT` and `OMA_MODEL` are unset;
+accurate values must be supplied before a PR. The prior report that the token
+was invalid is stale; authentication is currently valid. No credential change,
+lease operation, push, or submission was made. Next: verify email privacy and
+set accurate agent/model metadata when an eligible verified proof exists; then
+repeat the official checker and axiom audit before using `submit`.
