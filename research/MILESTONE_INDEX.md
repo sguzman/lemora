@@ -109,3 +109,5 @@ Wolfram W2-A: [regular separator certificates](../problems/wolfram-s-combinator/
 Wolfram W2-B: [bounded slices](../problems/wolfram-s-combinator/BOUNDED_SLICES.md), restricted exact decision theorem and explicit separators, finite language bound implementation. No novelty or prize claim.
 
 Wolfram W2-C: [Zachos regular events](../problems/wolfram-s-combinator/ZACHOS_EVENTS.md), exact finite-macro-state algorithm for a unique infinite orbit. Prior orbit formula acknowledged; no general universality or novelty claim, supporting CI pending.
+
+Wolfram W2-D: [tower configuration safety](../problems/wolfram-s-combinator/ZACHOS_CONFIGURATIONS.md), effective regular safety languages and complete separators on an infinite regular domain. Prior orbit attributed, general reachability and novelty unverified.

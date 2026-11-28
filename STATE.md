@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active, Sun parked. W2-D regular backward-event language on entire tower configuration family K: active pair T_k T_l and arbitrary frozen S T_r wrappers, unique redex/forward closure. Exact finite bottom-up future-state summary implies effective regular safety language and separator completeness for all inputs in K, not arbitrary S. See ZACHOS_CONFIGURATIONS.md. Rust on-demand evaluator (not full materialized automaton), 4 new tests, 3 Lean structural drafts. W2-C Rust failed E0282 missing closure argument types, fixed this commit; prior 20/20 Rust and 15 Lean verified; W2-C Lean/manuscript pending at inspection. Updated manuscript. Next extend to independent products under frozen contexts then investigate interacting redexes. No general universality, novelty, full formalization, prize or credit. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-C exact regular-event decision on unique infinite Zachos orbit, seed AA with A=S(SS)(SS). Finite macro tuple (tower state, context transformation, per-state powers, exact offset-state sets) evolves deterministically, decides all regular events on this orbit by repeat detection, no concrete size bound. Orbit closed form prior art in pinned Forage409 source inspected; finite-state algorithm independently derived, novelty unverified. See ZACHOS_EVENTS.md. Previous Rust 141010266959 passed; previous Lean and manuscript pending at inspection. New 3 Rust tests and 6 supporting Lean drafts, manuscript extended. Complete orbit/finite macro argument informal. Next actual regular inductive separator construction or counterexample on rigorous infinite orbit; no general decision, universality proof, prize or credit. Prior state historical.
 
 ---
