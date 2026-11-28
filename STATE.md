@@ -2,11 +2,11 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 eligibility/frontier audit active; #470(ii) deferred for prize priority. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 and #470(ii) deferred for prize priority; #159 next pending activation audit. Owner directed queue execution on 2026-11-27.
 
 ## Execution resumed — 2026-11-27
 
-Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 is active for eligibility/frontier audit. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 audit completed and deferred; #159 next pending activation audit. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
 
 ## Current checkpoint
 
@@ -15,7 +15,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 active for eligibility/frontier audit; no lease acquired, no external submission.
+- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 deferred; no active campaign until #159 activation audit; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
@@ -27,7 +27,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
 5. #1052 parked: final mathematical CI 46085740932 and manuscript CI 46091488308 both passed; 18 Rust tests, 14 supporting Lean lemmas. See problems/erdos-1052/CAMPAIGN_REVIEW.md.
-6. #470(ii) deferred for prize priority (no separate documented offer). Active #32 eligibility/frontier audit: pinned main little-o(log^2 N) target distinct from $50 O(log N) variant; October 2026 Radomskii preprint claims disproof of latter. Next inspect cited large-shift lemma and its proof, check independent reception and eligibility. See problems/erdos-32/RESEARCH.md. If claim stands and no verified separate prize, defer and move to #159 audit. No external submissions or costs without approval.
+6. #470(ii) and #32 deferred for prize priority. #32 v3 includes detailed large-shift proof; selected steps inspected, no immediate obstruction, full independent verification pending. Next: audit #159 original target, live status, prize polarity, and current literature before activation. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 
@@ -54,3 +54,7 @@ Primary Subbarao–Warren 1966 paper inspected, including Lemma 1, remark (3.6),
 ## Campaign transition — 2026-11-28 UTC
 
 #1052 manuscript CI 46091488308 succeeded; parked with campaign review. #470(ii) remains queued but deferred for prize priority (reported $10 concerns part i). #32 active only for eligibility/frontier audit, not an assertion of prize availability. Ruzsa 1998 Theorem 1 gives density-one, not eventual coverage; Radomskii arXiv:2610.14127 claims negative O(log N) result and leaves little-o(log^2 N) open. Imported large-shift lemma and independent reception need audit. Live target pages inaccessible; no lease or submission. Audit dossier commit ad36466a90d2de58f6aac81c8752ff324db476a3, queue commit 7055af6bffb770c6b86db118a060181af43d1efe.
+
+## #32 audit disposition — 2026-11-28 UTC
+
+Latest located Radomskii v3 dated Nov 1 includes self-contained large-shift argument. Selected CRT, correlation and application steps inspected; full proof not independently certified, no referee confirmation located. Deferred, not marked solved. See problems/erdos-32/RESEARCH.md (959129ae33df2590cb03735332381f86d07018ee). Queue has no active item pending #159 audit. Next candidate rank 9; #470(ii) and #32 retained for revisit.
