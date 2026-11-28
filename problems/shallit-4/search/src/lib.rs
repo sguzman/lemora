@@ -246,3 +246,85 @@ mod replacement_tests{
         println!("N=2 universal replacement: {rounds} blocks, {} letters, {} triples",prefix.len(),triples.len());
     }
 }
+
+/// Given explicit complete transformations on n states, find a word of
+/// minimum rank using pair-graph BFS and successive compression.
+/// Returned symbols index the supplied transformations. Budget charges
+/// pair-graph edges and image updates; no incomplete result is returned.
+pub fn minimum_rank_word(n:usize, generators:&[Vec<usize>], mut work:usize)
+    ->Result<(Vec<usize>,usize),Error>{
+    use std::collections::VecDeque;
+    if n==0 || generators.iter().any(|g|g.len()!=n || g.iter().any(|&x|x>=n)){
+        return Err(Error::InvalidInput);
+    }
+    let cells=n.checked_mul(n).ok_or(Error::Overflow)?;
+    let edges=cells.checked_mul(generators.len()).ok_or(Error::Overflow)?;
+    work=work.checked_sub(edges).ok_or(Error::Budget)?;
+    // Reverse pair graph. Canonical pair index a*n+b, a<=b.
+    let mut pred=vec![Vec::<(usize,usize)>::new();cells];
+    for a in 0..n{for b in a..n{for (i,g) in generators.iter().enumerate(){
+        let (x,y)=(g[a].min(g[b]),g[a].max(g[b]));
+        pred[x*n+y].push((a*n+b,i));
+    }}}
+    let mut next=vec![None;cells];let mut seen=vec![false;cells];
+    let mut queue=VecDeque::new();
+    for a in 0..n{seen[a*n+a]=true;queue.push_back(a*n+a);}
+    while let Some(v)=queue.pop_front(){
+        for &(u,i) in &pred[v]{
+            if !seen[u]{seen[u]=true;next[u]=Some((v,i));queue.push_back(u);}
+        }
+    }
+    let mut image:Vec<_>=(0..n).collect();
+    let mut word=vec![];
+    loop{
+        let mut pair=None;
+        for (j,&b) in image.iter().enumerate(){for &a in &image[..j]{
+            work=work.checked_sub(1).ok_or(Error::Budget)?;
+            if seen[a*n+b]{pair=Some(a*n+b);break;}
+        }if pair.is_some(){break;}}
+        let Some(mut p)=pair else{return Ok((word,image.len()));};
+        let old=image.len();
+        while let Some((v,i))=next[p]{
+            work=work.checked_sub(image.len()).ok_or(Error::Budget)?;
+            for x in &mut image{*x=generators[i][*x];}
+            image.sort_unstable();image.dedup();
+            word.push(i);p=v;
+        }
+        debug_assert!(image.len()<old);
+    }
+}
+
+#[cfg(test)]
+mod rank_tests{
+    use super::*;
+    use std::collections::{BTreeSet,VecDeque};
+    fn exhaustive_rank(n:usize,g:&[Vec<usize>])->usize{
+        let start=(1usize<<n)-1;
+        let mut seen=BTreeSet::from([start]);let mut q=VecDeque::from([start]);
+        let mut best=n;
+        while let Some(v)=q.pop_front(){
+            best=best.min(v.count_ones() as usize);
+            for t in g{
+                let u=(0..n).filter(|&j|v>>j&1!=0).fold(0,|s,j|s|(1<<t[j]));
+                if seen.insert(u){q.push_back(u);}
+            }
+        }
+        best
+    }
+    #[test]
+    fn minimum_rank_pair_graph_oracle(){
+        let n=3usize;
+        let maps:Vec<Vec<usize>>=(0..27).map(|mut i|{(0..n).map(|_|{let x=i%3;i/=3;x}).collect()}).collect();
+        for a in &maps{for b in &maps{
+            let g=[a.clone(),b.clone()];
+            let (word,rank)=minimum_rank_word(n,&g,10000).unwrap();
+            assert_eq!(rank,exhaustive_rank(n,&g));
+            assert!(word.len()<=(n-rank)*n*(n-1)/2);
+            let mut image:Vec<_>=(0..n).collect();
+            for i in word{for j in &mut image{*j=g[i][*j];}image.sort_unstable();image.dedup();}
+            assert_eq!(image.len(),rank);
+        }}
+        assert_eq!(minimum_rank_word(3,&[vec![0,1,2]],0),Err(Error::Budget));
+        assert_eq!(minimum_rank_word(3,&[],100).unwrap(),(vec![],3));
+    }
+}

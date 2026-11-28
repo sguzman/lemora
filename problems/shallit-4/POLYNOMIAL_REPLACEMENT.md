@@ -21,3 +21,5 @@ Nicol's subsequent common-suffix/minimum-rank construction (Lemma 10) and power 
 ## Verification
 
 Initial Rust verifier CI 46098211757 passed all five tests, including 1,240 independent oracle comparisons. Added tests exhaustively checking the fiber eligibility count for all maps from 3-bit strings to four labels (4^8 maps), and construct a greedy universal replacement word for N=2 across all 256 four-letter tables and 1,024 ordered triples, validating every replacement by direct transition replay. CI pending. The proof is informal; finite checks are not general formalization.
+
+Follow-up: COMMON_RANK_SUFFIX.md audits Lemma 10 and reduces each individual rank word to O(N³) blocks and the replacement alphabet to polynomial size. Universal suffix length still exp(O(N log N)).

@@ -26,3 +26,7 @@ Dependency-free Rust crate search/ enumerates labeled transition tables in mixed
 ## Replacement compression
 
 Recovered indexed Nicol section 5 Lemmas 8,9,11–13. [POLYNOMIAL_REPLACEMENT.md](POLYNOMIAL_REPLACEMENT.md) proves an O(N log³ N)-length universal replacement word via fiber counting and greedy averaging, replacing Lemma 9's enumeration-length construction. No improvement to full H(L) yet; common rank suffix remains bottleneck. Initial 5/5 tests passed; two new regressions queued. Novelty and full proof formalization pending.
+
+## Rank suffix audit
+
+Recovered Lemmas 10–11 in indexed full text. [COMMON_RANK_SUFFIX.md](COMMON_RANK_SUFFIX.md): standard pair compression gives cubic individual min-rank words; replacement witness alphabet can be restricted to polynomial size. Universal suffix still enumerates tables, so no asymptotic H improvement. Seven previous Rust tests passed; new pair graph regression pending.
