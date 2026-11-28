@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-28",
-  "active": "Erdos86.erdos_86",
+  "active": null,
   "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
   "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
   "items": [
@@ -281,15 +281,18 @@
         "score": 72,
         "max": 100
       },
-      "status": "active",
+      "status": "parked",
       "approach": "Symmetry-reduced cube search, product constructions, extremal inequalities",
       "caveat": "Asymptotic density target. Original offer wording not independently verified; several mathematical papers report $100 for solution. Live Left to Solve inaccessible. Recent finite constructions and odd-square subclass results must not be mistaken for resolution.",
       "source": "https://lefttosolve.com/p/Erdos86.erdos_86",
       "original": "https://www.erdosproblems.com/86",
       "checked": "2026-11-28",
-      "phase": "preliminary-screening",
+      "phase": "sustained-research",
       "activated": "2026-11-28",
-      "evidence": "problems/erdos-86/RESEARCH.md"
+      "evidence": "problems/erdos-86/CAMPAIGN_REVIEW.md",
+      "parked": "2026-11-28",
+      "reason": "Signed-field and local-statistics limits, restricted parity-block and regular-union obstructions retained; no credible unrestricted proof or fixed-gap construction. Final Rust, Lean and manuscript CI passed.",
+      "revisit": "New global bound on the signed defect difference, tractable stronger flag-algebra certificate, dense-union lift architecture, or verified relevant literature."
     }
   ],
   "hold": [

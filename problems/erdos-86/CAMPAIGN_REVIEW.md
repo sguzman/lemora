@@ -20,3 +20,6 @@ Baber arXiv:1201.3587v2 reports the unrestricted 0.60318 upper bound. Thomasonâ€
 
 ## Disposition and revisit triggers
 Recommend parking after final mathematical and manuscript verification. No credible currently actionable route to a universal density <=1/2 or a fixed-gap asymptotic construction was found. Revisit with a new global bound on the signed defect difference, tractable stronger flag-algebra certificate, dense-union lift architecture or verified new literature. No blind finite search. The initial queue screening then finishes; reassess all parked and eligibility-deferred candidates against their revisit triggers as mandated by the roadmap, rather than creating new scope or automatically retrying each indefinitely.
+
+## Final closure
+Final mathematical CI 46093697628 and manuscript CI 46093697621 succeeded. Four supporting Lean lemmas audited in job 140820166318; only standard axioms, no sorryAx. Nine Rust tests passed. Campaign parked, initial queue screened; queue-wide reassessment remains pending.

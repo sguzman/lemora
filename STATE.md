@@ -2,11 +2,11 @@
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 and #470(ii) deferred for prize priority; #159 parked; #86 active for mathematical screening. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 and #470(ii) deferred for prize priority; #159 parked; #86 parked; initial queue reassessment pending. Owner directed queue execution on 2026-11-27.
 
 ## Execution resumed — 2026-11-27
 
-Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 audit completed and deferred; #159 parked; #86 active for mathematical screening. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 audit completed and deferred; #159 parked; #86 parked; initial queue reassessment pending. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
 
 ## Current checkpoint
 
@@ -15,7 +15,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 deferred; #159 parked; #86 active for mathematical screening; no lease acquired, no external submission.
+- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 deferred; #159 parked; #86 parked; initial queue reassessment pending; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
@@ -28,7 +28,8 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
 5. #1052 parked: final mathematical CI 46085740932 and manuscript CI 46091488308 both passed; 18 Rust tests, 14 supporting Lean lemmas. See problems/erdos-1052/CAMPAIGN_REVIEW.md.
 6. #159 parked: final mathematical CI 46092623376 and manuscript CI 46092893378 passed, eight Rust tests and five Lean lemmas. See problems/erdos-159/CAMPAIGN_REVIEW.md.
-7. #86 active for screening after exact pinned target and literature audit. See problems/erdos-86/RESEARCH.md. Next audit odd-square prior art and implement bounded cube verification. No external submissions or costs without approval.
+7. #86 parked: final mathematical CI 46093697628 and manuscript CI 46093697621 passed; nine Rust tests, four supporting Lean lemmas with standard axioms only. See problems/erdos-86/CAMPAIGN_REVIEW.md.
+8. Initial queue screened: eight parked, two eligibility-deferred, no active campaign. Next reassess all ten recorded candidates against revisit triggers and current evidence. If no credible actionable direction, stop and report. No external submissions or costs without approval.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 
@@ -139,3 +140,7 @@ Latest regular-union verifier run 46093594533 passed nine tests. Consolidated si
 ## #86 campaign review — 2026-11-28 UTC
 
 CAMPAIGN_REVIEW.md records informal proof audit, scope boundaries, and limited prior-art search. Classical odd-square results credited to earlier work via Minamoto v5. No universal theorem, fixed-gap construction, or novelty claim. Nine-test Rust regression passed. Final corrected-Lean CI 46093697628 and manuscript CI 46093697621 must be verified before parking. Then perform initial-queue reassessment under roadmap. No external submission or new scope.
+
+## #86 closure — 2026-11-28 UTC
+
+Final corrected mathematical CI 46093697628 and manuscript CI 46093697621 succeeded; job 140820166318 axiom logs show only propext, Classical.choice and Quot.sound. No complete graph theorem formally verified. #86 parked; no active campaign. Initial queue screening complete, reassessment remains required by roadmap. No prize or submission.

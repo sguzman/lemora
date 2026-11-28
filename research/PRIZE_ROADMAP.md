@@ -15,7 +15,7 @@ Snapshot: 2026-11-27. This is an ordered research queue, not a prediction of suc
 | 7 | [#470 — Infinitely many primitive weird numbers](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii) | Unverified | 65/100 | queued; eligibility deferred |
 | 8 | [#32 — Sparse additive complements to primes](https://lefttosolve.com/p/Erdos32.erdos_32) | $50 (claimed resolution, audit pending) | 69/100 | queued; eligibility deferred |
 | 9 | [#159 — Ramsey numbers R(C4,Kn)](https://lefttosolve.com/p/Erdos159.erdos_159) | $100 | 71/100 | parked |
-| 10 | [#86 — C4-free hypercube subgraphs](https://lefttosolve.com/p/Erdos86.erdos_86) | $100 | 72/100 | active |
+| 10 | [#86 — C4-free hypercube subgraphs](https://lefttosolve.com/p/Erdos86.erdos_86) | $100 | 72/100 | parked |
 
 #470(i) has a reported $10 offer; part ii has no verified documented offer. #647, #7, #128, #64, #470(i) and #1052 are parked; #32 is deferred pending independent review; #128 and #64 are prioritized for finite-witness potential and higher advertised rewards. #634 is on hold: accepted proof pending review. Avoid known-result formalizations and already settled targets as prize campaigns. No million-dollar targets in the initial queue; reconsider only on credible new evidence and owner approval.
 
@@ -121,3 +121,5 @@ See [RESEARCH_POLICY.md](RESEARCH_POLICY.md) for the owner's clarification on br
 2026-11-28 UTC: #159 activated after original prize polarity and literature audit. $100 historical offer confirmed from extracted original text; no guarantee of payment. See [#159 dossier](../problems/erdos-159/RESEARCH.md). Next audit classical upper-bound proof and verify structural reductions.
 
 2026-11-28 UTC: #159 parked after successful mathematical CI 46092623376 and final manuscript CI 46092893378. #86 activated for mathematical screening; exact pinned target inspected, reported $100 original wording unverified. See [#159 review](../problems/erdos-159/CAMPAIGN_REVIEW.md) and [#86 dossier](../problems/erdos-86/RESEARCH.md).
+
+2026-11-28 UTC: #86 parked after final mathematical CI 46093697628 and manuscript CI 46093697621 passed. See [campaign review](../problems/erdos-86/CAMPAIGN_REVIEW.md). Initial queue screened: eight parked, two eligibility-deferred, zero active. Next reassess recorded revisit triggers before selecting any further campaign; stop if none is credible.
