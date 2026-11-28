@@ -1,5 +1,11 @@
 # State — 2026-11-28 UTC
 
+Campaign 4 Wolfram active. W2-J: exact protection-only classification for decorated infinite Zachos configurations: holes in the active pair eventually expose; holes confined to frozen tower siblings never expose. JS independent finite controls 775 marked pairs of tower levels 0..2, all exposed within 14 steps. Rust classifier and two tests committed 1a61426fd2b2c386ac3d5f4af4f7689986bae82c. Four Lean drafts of unsafe persistence/common descendant criterion committed 09bb4f2086294655088024b88b991e3fb4673c10, CI axiom checks added d81a4402c9bd8b8e542df1aad285417e8e696213. CI connector returned empty PR-triggered run lists for prior commits, so W2-G onward Rust/Lean status remains unverified. Next verify actual push CI if accessible, extend protection-only decision to broader active skeletons (fair reduction or finite-state mark tracking); full decorated theorem informal, novelty unknown. No official target/lease/checker match or submission verified; existing Codex dispatch ledger updated. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
 Campaign 4 Wolfram active, Sun parked. W2-I: recovered published Waldmann Fig.11 table (Dance of the Starlings p16) with rejecting sink 38; independently checked all 59,319 root identities and exact normal-form state set 0..37 in JS, zero discrepancies. Rust integration 4a066ca55764c74763f91358b6a635f0ada13985. New single-path finite protection decision theorem: unsafe Hole(i) u subtree persists under symbolic rewriting (non-erasing, fixed rule spine headed S); symbolic system orthogonal and strongly normalizing if erasure normalizes; every descendant reaches unique symbolic normal form. Thus combined finite/protected property needs only erasure test plus one symbolic normalization path, not full BFS. Implemented classify_protection in 43616cc26e1cd2f531d50e913c257a23f2c6ef02. Five new Rust tests pending CI; W2-G/H CI not yet confirmed. Published completeness relies on Waldmann, single-path argument informal and novelty unverified. Next verify Rust/Lean/manuscript CI, formalize persistence and investigate infinite active-region holes. Official join protocol reviewed, profile inaccessible, no exact official target/lease/submission verified; ledger handoff updated. Prior state historical.
 
 ---
