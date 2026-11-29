@@ -37,7 +37,7 @@
                                     (lemora-search:contract term (first paths) cap)))
                (lemora-search:search-error (e)
                  (if (eq (lemora-search:search-error-code e) :leaf-limit)
-                     (format t "budget~%") (error e))))) 0)
+                     (format t "budget~%") (error e))))) 0))
       ((string= command "reach")
        (unless (<= 2 (length rest) 3) (error "reach expects START TARGET [MAX_STATES]"))
        (format t "~(~A~)~%" (lemora-search:reachable
@@ -58,7 +58,7 @@
                  (lemora-search:search-error (e)
                    (if (eq (lemora-search:search-error-code e) :leaf-limit)
                        (progn (format t "budget steps=~D~%" i) (return))
-                       (error e))))))) 0)
+                       (error e))))))) 0))
       ((string= command "verify-compact")
        (unless (= (length rest) 3) (error "verify-compact expects MACHINE WITNESS INPUT"))
        (let ((machine (lemora-search:read-compact-machine (first rest)))
@@ -67,7 +67,6 @@
          (multiple-value-bind (label leaves) (lemora-search:verify-compact machine witness input)
            (format t "verified label=~D exact-leaves=~D~%" label leaves))) 0)
       (t (usage *error-output*) (error "Unknown command: ~A" command)))))
-))
 (defun main ()
   (handler-case
       (sb-ext:exit :code (run-command (cdr sb-ext:*posix-argv*)))
