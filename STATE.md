@@ -1,3 +1,9 @@
+# State — 2026-11-29 UTC — L6 preparation while verification queue is stalled
+
+L0–L3 complete; L4/L5 correctness gates pending. L6 benchmark preparation only, L7 pending. All jobs for runs 46297936055, 46298414891, 46298964767, 46299335447 still queued as of 19:15 UTC; cause not established. Last verified run 46297208568. No new migration verification claimed. Staged research/migration-bench/benchmark.sh and README.md outside migration push paths to avoid launching another redundant migration workflow. Five paired differential trials, historical census13/14 exact Rust snapshots, matched compact checker with 27 rejection controls, separate Lisp generation/export timing, GNU time wall/RSS, SBCL GC, toolchain pin and environment evidence. Harness is unexecuted; validate build/test discovery and actual metrics in full checkout Nix CI once L4/L5 pass. Do not infer performance or close L6. Continue checking latest five-job run 46299335447; if queued, avoid more speculative CI pushes. All previous math pause and migration scope preserved.
+
+---
+
 # State — 2026-11-29 UTC — L4c/L5c — native compact generation and runtime identity checks staged
 
 L0–L3 complete; L4 and L5 active; L6/L7 pending. Math paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). At turn entry runs 46297936055, 46298414891, 46298964767 all queued. Latest observed statuses: 46299335447 queued ; 46298964767 queued ; 46298414891 queued . No new CI verification claimed.
