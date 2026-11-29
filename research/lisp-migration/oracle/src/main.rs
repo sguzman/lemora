@@ -163,7 +163,7 @@ fn frontier_controls(){
     let c=u.compositional_closure(1000).unwrap().unwrap().quotient().unwrap();
     let b=u.all_single_markings(1000).unwrap().unwrap();
     let v=union_origin_completion(&u,1000).unwrap().unwrap();
-    for (i,a) in [f,o,u,c,b,v].iter().enumerate(){
+    for (i,a) in [&f,&o,&u,&c,&b,&v].iter().enumerate(){
         let d=&a.algebra;let r=if i<4 {Some(a.observation_audit().unwrap())}else{None};
         if let Some(r)=r {println!("F\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",i,d.accept.len(),d.accept.iter().filter(|&&x|x).count(),r.head_pairs,r.argument_pairs,r.head_crossings,r.argument_crossings,r.bad_accepting); }
         for (q,row) in d.delta.iter().enumerate(){println!("G\t{}\t{}\t{}\t{}",i,q,d.accept[q],row.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","));}
