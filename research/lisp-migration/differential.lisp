@@ -29,7 +29,7 @@
                     (:budget "budget")
                     (:unsafe (format nil "unsafe:~A" (encode-term witness)))
                     (:complete (format nil "complete:~A" (join-comma (mapcar #'encode-term witness)))))))))
-      (dolist (target (enumerate-trees n))
+      (dolist (target (loop for size from 1 to 6 append (enumerate-trees size)))
         (dolist (budget '(0 1 16))
           (emit "Q" (encode-term term) (encode-term target) budget
                 (string-downcase (symbol-name (reachable term target budget)))))))))

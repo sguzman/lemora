@@ -33,7 +33,7 @@ fn main(){
             let result=match explore(&m,12,20).unwrap(){Closure::Complete(ts)=>format!("complete:{}",ts.iter().map(mark_code).collect::<Vec<_>>().join(",")),Closure::Unsafe(u)=>format!("unsafe:{}",mark_code(&u)),Closure::Budget=>"budget".into()};
             println!("M\t{}\t{}",mark_code(&m),result);
         }}
-        if n<=6{for target in trees(n){for budget in [0,1,16]{
+        if n<=6{for target in (1..=6).flat_map(trees){for budget in [0,1,16]{
             println!("Q\t{}\t{}\t{}\t{}",code(&t),code(&target),budget,reach(reachable(&t,&target,budget).unwrap()));
         }}}
     }}
