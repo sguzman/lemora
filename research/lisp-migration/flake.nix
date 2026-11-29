@@ -18,8 +18,8 @@
           };
           runtime = pkgs.sbcl.withPackages (_: [ lemoraSearch ]);
           cli = pkgs.writeShellScriptBin "lemora-search" ''
-            exec \${runtime}/bin/sbcl --noinform --no-userinit --no-sysinit \\
-              --script \${./cli.lisp} "$@"
+            exec ${runtime}/bin/sbcl --noinform --no-userinit --no-sysinit \\
+              --script ${./cli.lisp} "$@"
           '';
         in {
           default = cli;
@@ -28,8 +28,8 @@
           sbcl = runtime;
         });
       apps = each (system:
-        let cli = self.packages.\${system}.lemora-search-cli;
-        in { default = { type = "app"; program = "\${cli}/bin/lemora-search"; }; });
+        let cli = self.packages.${system}.lemora-search-cli;
+        in { default = { type = "app"; program = "${cli}/bin/lemora-search"; }; });
       checks = each (system:
         let
           pkgs = import nixpkgs { inherit system; };
@@ -38,12 +38,12 @@
           unit = pkgs.runCommand "lemora-common-lisp-tests" { nativeBuildInputs = [ tests ]; } ''
             export HOME="$TMPDIR/home"
             mkdir -p "$HOME"
-            cd \${self}
+            cd ${self}
             sbcl --noinform --no-userinit --no-sysinit --script run-tests.lisp
             touch "$out"
           '';
           cli-smoke = pkgs.runCommand "lemora-cli-smoke" {
-            nativeBuildInputs = [ self.packages.\${system}.lemora-search-cli ];
+            nativeBuildInputs = [ self.packages.${system}.lemora-search-cli ];
           } ''
             lemora-search help
             test "$(lemora-search inspect S | grep '^leaves=')" = "leaves=1"
@@ -51,7 +51,7 @@
             test "$(lemora-search reach S ASS 100 | tr -d '\\r')" = no
             touch "$out"
           '';
-          release = self.packages.\${system}.lemora-search-cli;
+          release = self.packages.${system}.lemora-search-cli;
         });
       devShells = each (system:
         let pkgs = import nixpkgs { inherit system; };
