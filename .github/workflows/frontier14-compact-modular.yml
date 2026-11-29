@@ -1,0 +1,90 @@
+name: Frontier14 compact modular kernel verification
+on:
+  push:
+    branches: ['research/frontier14-compact']
+    paths:
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/**'
+      - '.github/workflows/frontier14-compact-modular.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - run: nix develop -c bash problems/wolfram-s-combinator/kernel-batches/compact-modules/compile.sh CompactBase
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-base
+          path: .workspace/compact-modules/CompactBase.olean
+  rows:
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        module: [CompactCoverage, CompactRoot0, CompactRoot5, CompactRoot10, CompactRoot15, CompactRoot20, CompactRoot25, CompactRoot30, CompactRoot35, CompactRoot40, CompactRoot45, CompactRoot50, CompactRoot55, CompactRoot60, CompactHead0, CompactArg0, CompactArg5, CompactArg10, CompactArg15, CompactArg20, CompactArg25, CompactArg30, CompactArg35, CompactArg40, CompactArg45, CompactArg50, CompactArg55, CompactArg60]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-base
+          path: .workspace/compact-modules
+      - run: nix develop -c bash problems/wolfram-s-combinator/kernel-batches/compact-modules/compile.sh ${{ matrix.module }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-shard-${{ matrix.module }}
+          path: .workspace/compact-modules/${{ matrix.module }}.olean
+  final:
+    needs: [base, rows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-base
+          path: .workspace/compact-modules
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compact-shard-*
+          merge-multiple: true
+          path: .workspace/compact-modules
+      - run: nix develop -c bash problems/wolfram-s-combinator/kernel-batches/compact-modules/compile.sh CompactFinal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact-final-proof
+          path: |
+            .workspace/compact-modules/CompactFinal.olean
+            .workspace/compact-modules/CompactFinal.log
