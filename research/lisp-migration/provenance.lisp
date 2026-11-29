@@ -53,7 +53,7 @@
 (defun dag-exposed (dag root)
   (let ((seen (make-array (length (origin-dag-nodes dag)) :element-type 'bit :initial-element 0))
         (todo (list root)) (mask 0))
-    (loop while todo for i = (pop todo) do
+    (loop for i = (pop todo) while i do
       (when (zerop (aref seen i))
         (setf (aref seen i) 1)
         (let ((node (dag-node dag i)))
