@@ -39,8 +39,8 @@
     "L0": "complete",
     "L1": "complete",
     "L2": "complete",
-    "L3": "in-progress",
-    "L4": "pending",
+    "L3": "complete",
+    "L4": "in-progress",
     "L5": "pending",
     "L6": "pending",
     "L7": "pending"
@@ -145,5 +145,28 @@
     "sha256": "51d1e5b9e0e708677e8bc47eb1bdb9fe6c8664c9fa6aaa1d58ee54d3fb4b759c",
     "strict_gate": "failed-count-script",
     "census": "success"
+  },
+  "L3_final_evidence": {
+    "run": 46297208568,
+    "job": 141453778742,
+    "census_job": 141453778532,
+    "commit": "9b2f14eadb60bf1a664648e6180eee3e1aacfb4a",
+    "checks": 188,
+    "rows": 33781,
+    "sha256": "51d1e5b9e0e708677e8bc47eb1bdb9fe6c8664c9fa6aaa1d58ee54d3fb4b759c",
+    "api_map": "research/COMMON_LISP_API_MAP.md",
+    "api_map_blob": "1d7c8c8ad0efd8dde538c8708a58eda776380019"
+  },
+  "L4a_evidence": {
+    "run": 46297208568,
+    "job": 141453778846,
+    "commit": "9b2f14eadb60bf1a664648e6180eee3e1aacfb4a",
+    "witnesses": 3,
+    "rejection_controls": 27,
+    "exact_leaf_counts": [
+      "16",
+      "26210841657763841248941665925809564824845838393072215818294653906760261111507366619276645",
+      "160826048227892323061779605365357939509509157343879588435961220669274456930840"
+    ]
   }
 }
