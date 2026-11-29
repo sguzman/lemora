@@ -17,7 +17,7 @@
            :one-step-states :symbolic-preimage :head-shield-algebra :head-shield-materialize
            :contextual-preorder :compressed-reflexive-preimage :compositional-closure
            :alternating-safety-extension :crossing-count :protection-invariant-p
-           :delayed-protection-seed :delayed-protection-family :head-predecessor :entry-distance
+           :delayed-protection-seed :delayed-protection-family :head-predecessor :entry-distance :algebra-accepts-p
            :independent-mark-audit :all-single-markings :union-origin-completion
            :f3-seed :f3-recurrence-algebra :frontier-tower :frontier-head-family
            :frontier-observation-algebra :observation-relations :observation-audit
