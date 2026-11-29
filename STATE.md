@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — W2-CO
+
+Campaign 4 Wolfram active; explicit manual continuation only, GitHub CI, no browser automation. W2-CN CI 46210722433 job 141183596315 on be6b143663f329a19ae09782c6dc4049c6bf8cbf passed (0.06s): 49 dominant macro candidates, 19 audited and direct hits, 24 rejected (all one head crossing, 1–13 argument crossings, zero bad accepting heads), 6 skipped. 84 -> 65 unknown. Exact 14-leaf totals 6,317,434 exposed, 372,891 computationally certified, 65 unknown. 19 new direct instances are not individually Lean checked. Residuals saved in problems/wolfram-s-combinator/FRONTIER14_RESIDUAL65.txt commit 6f337f04aee68c7d25256ff2bbf374bc17c76150, direct assignments in FRONTIER14_MACRO19.txt commit 7acf543127b8bbc6d1d862ee1bdd08ff27696518.
+
+W2-CO source f77b07094d937bdf4fd94518d2ab1f6c063b9d38 tests single generic G ::= Pure G production in the fixed-D recurrence grammar for the remaining 30 dominant macro cases, with exact observation audits and direct membership test against all 65 residuals. Replays and exports full deterministic automata for all 19 prior direct proofs and successful new candidates for later Lean kernel replay. CI 46211183936 in progress, earlier full and targeted replays retained. Documentation ac53b7d2f97199066a290ebc0b06ad2d1dde0e34. Next inspect exact CI log, preserve residuals and machine exports, derive broader invariant if audited, prioritize Lean proofs of confirmed cases. No new claim until CI passes. No exact Left to Solve target/lease verified, no submission. No general universality claim.
+
+---
+
 # State — 2026-11-29 UTC — W2-CN
 
 Campaign 4 Wolfram active; explicit manual continuation only, GitHub CI, no browser automation. W2-CM run 46209731269 job 141180507137 on 4ba67e959ec5e8ce6e87739efe0c4001b3fbd323 passed (356.55s). All 8 lifted languages passed exact observation audits; 4 direct + 9 reachable additional protections, 97 -> 84 unresolved. 14-leaf totals 6,317,434 exposed, 372,872 computationally certified, 84 unknown. No individual Lean verification of new 14-leaf cases. Exact 84 marked inputs committed 26182e91985a61a76ef71faa79c64d20812bb879 at problems/wolfram-s-combinator/FRONTIER14_RESIDUAL84.txt; 49 share L0((S P)(S H)) with seven-leaf P, L0=(S(SS))S. Detailed profiles/audits in FRONTIER14.md commit 9cb2b2fd504fe56bf0f92a6a58e0d4287b69ed82.
