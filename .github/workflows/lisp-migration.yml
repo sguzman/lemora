@@ -37,3 +37,18 @@ jobs:
           name: census13
           path: .workspace/lisp-migration/census13.log
           include-hidden-files: true
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: |
+          mkdir -p .workspace/lisp-migration
+          nix develop ./research/lisp-migration -c bash -o pipefail -c 'sbcl --noinform --no-userinit --no-sysinit --script research/lisp-migration/compact-replay.lisp | tee .workspace/lisp-migration/compact.log'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-replay
+          path: .workspace/lisp-migration/compact.log
+          include-hidden-files: true
