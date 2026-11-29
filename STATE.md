@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — L2b — finite algebra parity verified, symbolic quotient staged
+
+Migration active on engineering/common-lisp-migration; mathematical research paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified, 183/183 computationally witnessed). L0/L1 complete; L2 active. L2a run 46291300802 job 141435291519 succeeded: 52/52 unit checks, 18,664 differential rows (A4 E2504 M351 Q12675 R3130), both outputs SHA256 83d121b67358dc18a2ae83a5b7e0148e4dd080b43258181a89a4ccb24dbf5f90; exact commit d7184c6e758af2ac3747fa63d45c80ee31c9aedc.
+
+L2b commit 98b810d281e9d666ce3a2a1460927e7efaafd49c, symbolic-algebra.lisp blob 128dede132198576020b6eb1aef85e55d096f03d: symbolic constants, realization, contextual pair relation, unsafe-state saturation, protection kernel, generic capped materialization, compositional algebra, congruence quotient with homomorphism audit, exact language equivalence, mark-union audit. New oracle checks entire exact 51-state and 19-state tables and masks, mark-union 101 states / 10201 transitions / zero violations. Expected 18,737 total TSV rows and 63 unit checks; CI 46292047024 in_progress. No new L2b pass claimed. Check CI and fix if necessary; remaining L2 work includes exact product checks on varied automata, context-map/provenance mark diagnostics (uncertified_mark_addresses) and precise invariant slice API or classify these in L3 explicitly. Avoid large dense product allocation; current exact product used only on modest automata. Keep original Rust code and formal infrastructure. No new research campaign execution, main merge or external submission.
+
+---
+
 # State — 2026-11-29 UTC — L2a — verified rewriting kernel; finite algebra port staged
 
 Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0/L1 complete, L2 active, L3–L7 pending. L1 run 46290722712 job 141433486905 succeeded: 40/40 FiveAM checks; byte-identical 16156 TSV rows (3130 reductions, 351 marked closures, 12675 reachability), both SHA256 67a2d98202c9cdf3e782d060b98a6f51a238d38eab92ca2d168ee3de3c0375f7. Exact commit 6601a5321ac30d8013e36d94c1dea54d30841fe4. Bignum extension documented. No full engine parity yet.
