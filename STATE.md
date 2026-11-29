@@ -1,3 +1,13 @@
+# State — 2026-11-29 UTC — W2-DL — axiom-free root factorization and shared-machine audit
+
+Campaign 4 Wolfram active; manual continuation only, GitHub CI, no browser automation. 183/183 residuals computationally witnessed, 30/183 individually Lean kernel verified. **Root factorization soundness verified** run 46277402070 job 141391633375, source c70f5be14d29f47a15ec4f22fc822ce85c3166cf: all 15 expected axiom declarations standard only/none, root_of_representatives axiom-free. Sparse closure generic lemmas staged on compact branch ae9ab47e9bc06cb3e7b18cfffb28ffbebc975bb5, persisted blob 1cc99632464192cf875573988a136a8ce471840d, run 46277981703 active; expect 17 axiom declarations, inspect exact inventory and both new lemmas. Optimized concrete case14 draft remains uncompiled until sparse theorem succeeds.
+
+Independent exact audit of all 25 shared117 certificate machines: FRONTIER14_SHARED117_FACTOR_AUDIT.json commit 9346995168c845172c227b3e94d4808b716687f7, blob e605f5d3ad1803e66b1fefd34ba152136c753cc7, verified persistence. All factored root and sparse closure triples pass: 333,518 root, 25,684 head, 244,075 argument = 603,277 vs 2,373,627 original triple checks (74.58% reduction); additional 22,903 signature pairs and 45,806 pair coverage checks. This is an independent computational audit, not Lean verification or a measured runtime speedup. After successful concrete optimized witness, reuse same method for interrupted shared117 groups; do not blindly re-run old expensive checks.
+
+Shared117 run 46272274270: 1/2/4 cancelled, 3/5/6 failed (5 shutdown confirmed), 7/8/9 active, 10–12 queued. Original 63-instance matrix terminal six successes/seven interruptions, no new instance proof. Next inspect sparse generic CI, stage optimized concrete case14 if passing, address actual elaboration/runtime problems, then cases74/75 and interrupted explicit groups. Preserve successful logs. No main merge, general universality result, external submission, or enlarged frontier.
+
+---
+
 # State — 2026-11-29 UTC — W2-DK — verified block soundness and factored concrete draft
 
 Campaign 4 Wolfram active; manual continuation only, GitHub CI, no browser automation. 183/183 computationally witnessed, 30/183 individually kernel verified. **Block aggregation verified** run 46277002009 job 141390388176 at b2a843740b3d768d22555b9a3691a692f4ffad28: all 14 exact axiom lines standard only/none, checkBlocks128_sound and blockSmoke_all [propext, Quot.sound]; both partial-block controls compiled. Root factor generic lemma staged on compact branch c70f5be14d29f47a15ec4f22fc822ce85c3166cf, run 46277402070 active; expect 15 exact axiom names. Bootstrap on block/factor pushes separately failed HTTP429 download, not Lean proof error.
