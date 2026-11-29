@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — L2c — symbolic parity verified, final algebra controls staged
+
+Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0/L1 complete; L2 active. L2b run 46292047024 job 141437604614 succeeded: 63/63 FiveAM checks, 18,737 byte-identical TSV rows (A4 E2504 M351 Q12675 R3130 S2 T70 U1), SHA256 f9cb76c1da09e6f6fbe687d8cde8d8b58ded98df5c2a0643bfe84750808dfaf6. Exact 51-state and 19-state transition tables, protection masks, 101-state mark-union audit with 10201 transitions and zero violations reproduced.
+
+L2c staged at 9951000f8476c9b2c8a7c73cbf65479eeb3c1291, automata.lisp blob 6ee71f89761b67ca629a6f5fda6a7b93c0478780: reachable-pair exact language equivalence avoids dense product allocation (intersection still explicitly materialized), contextual mark-address diagnostic, invariant slice event decision with distinct unknown and budget. Added all 128 two-state table/leaf/accept models, 768 equivalence comparisons via independent Rust product emptiness, 99 marked occurrence diagnostics and 138 invariant-slice tests. Expected 19,870 rows, 70 unit checks. CI 46292243065 in_progress. No L2c pass claimed. Next inspect clean CI and exact hash/counts; correct any errors, then close L2 gate and proceed L3 (symbolic classifiers, preimages, active frontier-specific families). Provenance DAG belongs to L4 compressed execution; no mathematical frontier work until migration accepted. Original Rust source and Lean/Nix/LaTeX retained. No main merge or external submission.
+
+---
+
 # State — 2026-11-29 UTC — L2b — finite algebra parity verified, symbolic quotient staged
 
 Migration active on engineering/common-lisp-migration; mathematical research paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified, 183/183 computationally witnessed). L0/L1 complete; L2 active. L2a run 46291300802 job 141435291519 succeeded: 52/52 unit checks, 18,664 differential rows (A4 E2504 M351 Q12675 R3130), both outputs SHA256 83d121b67358dc18a2ae83a5b7e0148e4dd080b43258181a89a4ccb24dbf5f90; exact commit d7184c6e758af2ac3747fa63d45c80ee31c9aedc.

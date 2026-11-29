@@ -60,5 +60,13 @@
     "unit_checks": 52,
     "rows": 18664,
     "sha256": "83d121b67358dc18a2ae83a5b7e0148e4dd080b43258181a89a4ccb24dbf5f90"
+  },
+  "L2b_evidence": {
+    "run": 46292047024,
+    "job": 141437604614,
+    "commit": "98b810d281e9d666ce3a2a1460927e7efaafd49c",
+    "unit_checks": 63,
+    "rows": 18737,
+    "sha256": "f9cb76c1da09e6f6fbe687d8cde8d8b58ded98df5c2a0643bfe84750808dfaf6"
   }
 }
