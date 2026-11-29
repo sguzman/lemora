@@ -210,3 +210,16 @@
           (dolist (cap '(0 1 100))
             (multiple-value-bind (mask complete nodes) (head-reachable-states a m cap 100)
               (emit "AC" (encode-term m) cap mask (bool-text complete) nodes))))))))
+
+(let ((g (symbolic-quotient (head-shield-materialize 1 300))))
+  (loop for n from 1 to 8 do
+    (dolist (term (enumerate-trees n))
+      (dolist (cap '(1 64 2000))
+        (multiple-value-bind (mask rounds nodes complete) (origin-exposure term 8 cap)
+          (emit "AD" (encode-term term) cap mask rounds nodes (bool-text complete))))
+      (when (<= n 5)
+        (dolist (cap '(1 1000))
+          (multiple-value-bind (verdict rounds nodes) (classify-origins g term 8 cap)
+            (emit "AE" (encode-term term) cap
+                  (map 'string (lambda (x) (ecase x (:certified #\C) (:exposed #\E) (:unknown #\U))) verdict)
+                  rounds nodes)))))))

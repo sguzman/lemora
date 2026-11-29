@@ -23,4 +23,4 @@
            :frontier-observation-algebra :observation-relations :observation-audit
            :observation-safety-kernel :unified-frontier-certificate :head-observation-search
            :d-family-observation-grammar :t14-observation-grammar :t14-extended-certificate
-           :head-reachable-states :search-error :search-error-code))
+           :head-reachable-states :origin-exposure :classify-origins :search-error :search-error-code))

@@ -197,6 +197,20 @@ fn frontier14_controls(){
        println!("AC\t{}\t{}\t{}\t{}\t{}",mark_code(&m),cap,mask,r.complete,r.nodes);}
     }}}
 }
+fn provenance_controls(){
+    use lemora_pure_s::symbolic::{origin_exposure,classify_origins,OriginVerdict};
+    for n in 1..=8{for t in trees(n){for cap in [1,64,2000]{
+        let r=origin_exposure(&t,8,cap).unwrap();
+        let mask=r.exposed.iter().enumerate().fold(0,|m,(i,v)|if *v{m|(1usize<<i)}else{m});
+        println!("AD\t{}\t{}\t{}\t{}\t{}\t{}",code(&t),cap,mask,r.rounds,r.dag_nodes,r.complete);
+    }
+    if n<=5{for cap in [1,1000]{
+        let r=classify_origins(&t,8,cap).unwrap();
+        let v=r.origins.iter().map(|x|match x{OriginVerdict::Certified=>'C',OriginVerdict::Exposed=>'E',OriginVerdict::Unknown=>'U'}).collect::<String>();
+        println!("AE\t{}\t{}\t{}\t{}\t{}",code(&t),cap,v,r.rounds,r.dag_nodes);
+    }}
+    }}
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -224,4 +238,5 @@ fn main(){
     extension_controls();
     frontier_controls();
     frontier14_controls();
+    provenance_controls();
 }
