@@ -89,3 +89,28 @@
           (emit "I" j (encode-term term)
                 (let ((verdict (invariant-slice-event term invariant (aref models j) 8)))
                   (if verdict (string-downcase (symbol-name verdict)) "unknown"))))))))
+
+(defun templates (n)
+  (if (= n 1) (list :s (hole 0))
+      (loop for i from 1 below n append
+        (loop for l in (templates i) append
+          (loop for r in (templates (- n i)) collect (app l r))))))
+(defun result-text (verdict witness)
+  (let ((tag (string-downcase (symbol-name verdict))))
+    (case verdict
+      ((:unsafe :safe-normal) (format nil "~A:~A" tag (encode-term witness)))
+      (:complete (format nil "complete:~A" (join-comma (mapcar #'encode-term witness))))
+      (otherwise tag))))
+(let ((a (normalization-automaton)))
+  (loop for n from 1 to 6 do
+    (dolist (term (templates n))
+      (emit "V" (encode-term term)
+            (multiple-value-call #'result-text (classify-protection term 32 128 a))
+            (handler-case (encode-term (develop term 128))
+              (search-error (e) (if (eq (search-error-code e) :leaf-limit) "limit" (error e))))
+            (multiple-value-call #'result-text (exposure-trace term 3 128))
+            (bool-text (finite-protected-p term a))
+            (bool-text (certified-permanent-protection-p term a))
+            (bool-text (compositional-protection-p term a))
+            (string-downcase (symbol-name (tower-protection term)))
+            (multiple-value-call #'result-text (explore-normalization term 16 128 a))))))

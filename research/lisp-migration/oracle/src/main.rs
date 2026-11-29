@@ -85,6 +85,22 @@ fn algebra_controls(){
         println!("I\t{}\t{}\t{}",j,code(&t),x.map(reach).unwrap_or("unknown"));
     }}}
 }
+fn protection_controls(){
+    use lemora_pure_s::symbolic::{classify_protection, ProtectionVerdict, develop, exposure_trace, Exposure, finite_protected, certified_permanent_protection, compositional_protection, tower_protection, TowerProtection, explore_normalization, CertifiedClosure};
+    fn templates(n:usize)->Vec<Template>{
+        if n==1{return vec![Template::S,Template::Hole(0)];}
+        let mut out=Vec::new();
+        for i in 1..n{for l in templates(i){for r in templates(n-i){out.push(node(l.clone(),r));}}}out
+    }
+    for n in 1..=6{for t in templates(n){
+        let class=match classify_protection(&t,32,128).unwrap(){ProtectionVerdict::FiniteProtected=>"finite-protected".into(),ProtectionVerdict::Unsafe(u)=>format!("unsafe:{}",mark_code(&u)),ProtectionVerdict::ErasureDiverges=>"erasure-diverges".into(),ProtectionVerdict::Budget=>"budget".into()};
+        let dev=match develop(&t,128){Ok(u)=>mark_code(&u),Err(Error::LeafLimit)=>"limit".into(),Err(e)=>panic!("{e:?}")};
+        let exp=match exposure_trace(&t,3,128).unwrap(){Exposure::Unsafe(u)=>format!("unsafe:{}",mark_code(&u)),Exposure::SafeNormal(u)=>format!("safe-normal:{}",mark_code(&u)),Exposure::Budget=>"budget".into()};
+        let tower=match tower_protection(&t){TowerProtection::AlwaysProtected=>"always-protected",TowerProtection::EventuallyUnsafe=>"eventually-unsafe",TowerProtection::OutsideDomain=>"outside-domain"};
+        let norm=match explore_normalization(&t,16,128).unwrap(){CertifiedClosure::Complete(ts)=>format!("complete:{}",ts.iter().map(mark_code).collect::<Vec<_>>().join(",")),CertifiedClosure::Unsafe(u)=>format!("unsafe:{}",mark_code(&u)),CertifiedClosure::ErasureDiverges=>"erasure-diverges".into(),CertifiedClosure::Budget=>"budget".into()};
+        println!("V\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",mark_code(&t),class,dev,exp,finite_protected(&t),certified_permanent_protection(&t),compositional_protection(&t),tower,norm);
+    }}
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -107,4 +123,5 @@ fn main(){
     automata();
     symbolic_algebras();
     algebra_controls();
+    protection_controls();
 }

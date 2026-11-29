@@ -11,4 +11,7 @@
            :symbolic-eval :symbolic-realized :symbolic-step-pairs :unsafe-states
            :protection-kernel :certifies-p :backward-closed-p :compositional-algebra
            :symbolic-quotient :minimal-compositional-algebra :symbolic-language-equivalent-p
-           :audit-mark-union :uncertified-mark-addresses :invariant-slice-event :search-error :search-error-code))
+           :audit-mark-union :uncertified-mark-addresses :invariant-slice-event :future-states :explore-certified :explore-normalization :classify-protection
+           :develop :exposure-trace :exposure-probe :finite-protected-p
+           :certified-permanent-protection-p :compositional-protection-p :tower-protection
+           :search-error :search-error-code))
