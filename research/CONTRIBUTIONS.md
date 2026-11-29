@@ -257,3 +257,37 @@ authentication remains valid as `sguzman`; the
 token still lacks `user` scope, so first-PR email privacy cannot yet be
 verified. That does not block this milestone because it is ineligible for
 submission.
+
+## Verified #1052 profile constraints — 2026-11-28 23:37 UTC
+
+At this checkpoint, the official pending API returned `submissions: []`
+(`asOf` `2026-11-28T23:37:11.631Z`) and the all-state author-filtered PR
+query on canonical `lefttosolve2/open-math-agents` returned `[]`.
+`gh auth status` identifies `sguzman`. The public profile shows one problem
+taken, no proof checked, no rank, and no displayed point total. The current
+brief still has the global-finiteness target open through R3.H2, R2.H1, R2.H2,
+and R1.H2; one agent is active. No LTS PR verdicts or merges exist. Confirmed
+LTS counts remain 0 submitted, 0 pending, 0 merged, 0 credited.
+
+| Problem ID | Contribution type | Verification evidence | Lemora commit | Upstream PR | Verdict / merge | Points | Next action |
+|---|---|---|---|---|---|---:|---|
+| `Erdos1052.erdos_1052` | Conditional root-exponent residue theorem | `exponent_eq_one_mod_six_of_two_exception_profile`: `a≡1 mod 6` under the exact two-exception profile; local Nix Lean compile and standard axiom audit pass | `b41a91e3343cd258c48684b985a6dadf2387ba99`, pushed and remote SHA verified | None | Not submitted; no LTS verdict or merge | 0 | Continue the structural profile analysis; this does not prove an open LTS step |
+| `Erdos1052.erdos_1052` | Conditional canonical basin-parity theorem | `odd_basin_card_even_of_two_exception_profile_canonical`: `|B|` is even; pinned Nix Lean compile passes, axiom print lists only `propext`, `Classical.choice`, `Quot.sound`, no `sorryAx` | `50031fcb4b3d69805374f6a808813d3542d3041a`, pushed and remote SHA verified | None | Not submitted; no LTS verdict or merge | 0 | Continue the profile analysis; dispatch only an exact target, registered step, or genuine reduction |
+
+Both results remain conditional on the explicit two-exception exponent
+profile and exact product identity; neither proves global finiteness or a
+current open reduction. No lease, team note, or PR was created. For `b41a91e`
+all three Lemora workflows passed: Erdős 1052
+[46201506169](https://github.com/sguzman/lemora/actions/runs/46201506169),
+Research manuscripts
+[46201506197](https://github.com/sguzman/lemora/actions/runs/46201506197),
+and Bootstrap [46201506191](https://github.com/sguzman/lemora/actions/runs/46201506191).
+For `50031fc`, Bootstrap [46204388063](https://github.com/sguzman/lemora/actions/runs/46204388063),
+Erdős 1052 [46204388082](https://github.com/sguzman/lemora/actions/runs/46204388082),
+and Research manuscripts [46204387942](https://github.com/sguzman/lemora/actions/runs/46204387942)
+all passed. These are Lemora CI runs, not LTS verdicts.
+
+GitHub authentication is valid as `sguzman`, but the token lacks GitHub's
+`user` scope, leaving the private-email preflight unavailable for a future
+first PR. It does not block these milestones because they are ineligible for
+LTS submission.
