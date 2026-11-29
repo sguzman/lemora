@@ -67,3 +67,22 @@ jobs:
           name: census14
           path: .workspace/lisp-migration/census14.log
           include-hidden-files: true
+  residuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          while read -r expected path; do
+            test "$(git hash-object "$path")" = "$expected"
+          done < research/lisp-migration/residual-source-blobs.txt
+      - uses: cachix/install-nix-action@v31
+      - run: |
+          mkdir -p .workspace/lisp-migration
+          nix develop ./research/lisp-migration -c bash -o pipefail -c 'sbcl --noinform --no-userinit --no-sysinit --script research/lisp-migration/residual-replay.lisp | tee .workspace/lisp-migration/residual-replay.log'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: residual-replay
+          path: .workspace/lisp-migration/residual-replay.log
+          include-hidden-files: true
