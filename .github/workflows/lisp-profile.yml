@@ -1,0 +1,22 @@
+name: Common Lisp performance profile
+on:
+  push:
+    branches: ['engineering/common-lisp-migration']
+    paths: ['research/migration-bench/profile.sh', 'research/lisp-migration/differential-profile.lisp', '.github/workflows/lisp-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop ./research/lisp-migration -c bash research/migration-bench/profile.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile
+          path: .workspace/lisp-migration/profile/*.log
+          include-hidden-files: true
