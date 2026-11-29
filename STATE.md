@@ -1,3 +1,13 @@
+# State — 2026-11-29 UTC — W2-DO — isolated proof-row pilot
+
+Campaign 4 Wolfram active; explicit manual continuation only, GitHub CI, no browser automation. 183/183 computationally witnessed, 114/183 individually kernel verified (66 explicit and three compact pending). Optimized case14 run 46280153450 cancelled during Lean, log says operation cancelled, no concrete axiom outputs or reported Lean error; precise cause not established. Shared117 batch7 cancelled, runner shutdown confirmed in log; matrix now terminal with three successes and nine interruptions. Original matrix also terminal. Do not repeat expensive monolithic attempts unchanged.
+
+Created isolated compact-row pilot on research/frontier14-compact commit 3865bb946907d076be9a65b8f4b5764df789bd96, source CompactRowPilot.lean.txt blob c063b43571e63f9dc3a9a3df8ca7f53aaac505fe and workflow frontier14-compact-pilot.yml blob 1d92fc31a6d32fced4efe4743d9d8caf61e04c23, verified remotely. Exact named decision rows 0/32/64 from each of root/head/arg families (9 total), reduced source to data and required functions, three independent CI jobs with max parallel 2, elapsed Lean time and axiom audit. Run 46282602129 queued. Pilot is diagnostic, not a complete certificate proof. Next inspect timings and logs, then design bounded module shards with separately compiled imports and final aggregation, or optimize evaluation if single rows are too slow. Need coverage/signature and residual final certificate checks too. Preserve prior 19-axiom complete optimized draft unchanged.
+
+Updated manuscript build 46280446154 job 141401177918 succeeded, 31 pages. First pass undefined references, second pass completed; several overfull boxes (up to 58.84pt) remain, visual QA outstanding. No new protection proofs, no main merge, general universality result or external submission. Continue formal recovery before expanding frontier.
+
+---
+
 # State — 2026-11-29 UTC — W2-DN — manuscript synchronized
 
 Campaign 4 Wolfram active; manual continuation only, GitHub CI, no browser automation. 183/183 computationally witnessed, 114/183 individually Lean verified (66 explicit and three compact outstanding). No new concrete theorem this turn. Compact optimized case14 run 46280153450 job 141400264589 in progress. Shared117 run 46272274270: 10/11/12 successful, batch7 active, 1–6/8/9 interrupted; logs for 8/9 now independently confirmed runner shutdown. Original matrix terminal. No unchanged retries.
