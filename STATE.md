@@ -1,3 +1,13 @@
+# State — 2026-11-29 UTC — W2-CT
+
+Campaign 4 Wolfram active, explicit manual continuation only, GitHub CI. Current 14-leaf accounting unchanged: 6,317,434 exposed, 372,932 computationally certified protected, 24 unknown (6,690,390 total). W2-CR run 46212608913 job 141189456875 on 82bd018649dc1e33a5d99c463a510c2d24f28842 passed: 144 distinct audited compositional closures, no hits. W2-CS run 46213000586 job 141190672614 on dc2520b3231cd2bfb9ab66f19d693e366fb098be passed: exact greatest observation-safe accepting set by reverse reachability from bad-head states, 11 raw partitions + 13 products, 21 distinct audited minimized kernels, zero hits. Do not rerun unchanged. Both negative results are abstraction-relative.
+
+Pure-subterm bounded reduction of 24 templates yields 16 distinct common descendants, so at most 16 independent obligations; six nontrivial groups {4,8}, {5,6,9,10}, {12,14}, {13,15}, {20,21}, {23,24}. Five individual paths capped; all paths are finite, including capped endpoints, not a normality theorem. Exact records FRONTIER14_RESIDUAL24_PURE_NORMAL.json commit 075c4645cedeea110acbf8828a032cd044bc519b. Documentation FRONTIER14.md commit fa278924d6cc47fcd696fe2db31cc6f9a6436137. Next research: derive a new pure-prefix recurrence invariant for representatives 17–21 (L0 Q (S H), fourth/fifth share a one-step descendant) and analyze full macro exits that consume K; no indefinite cap increases.
+
+Formal verification in parallel: research/frontier14-kernel43 source 3cc071da25a59fdbff305c52bc45f9a5ece65334 run 46212089725, Rust success, Lean still executing; independent research/frontier14-kernel15 source a1aafc1896e9e7f2235725e0d741c3d15e8873e3 run 46213061748 pending, 15 exact witnessed suffix proofs, 45 new axiom outputs expected. Check both exact runs and all expected axiom declarations, integrate after verified; no new kernel theorem claim now. No exact Left to Solve target/lease, no submission; no general universality claim.
+
+---
+
 # State — 2026-11-29 UTC — W2-CR
 
 Campaign 4 Wolfram active; manual explicit continuation only, GitHub CI, no browser auto-continuation. User requested larger useful work batches. Verified 65 -> 41 -> 26 -> 24 unknown in this turn (41 additional computational protections). Current accounting: 6,317,434 exposed, 372,932 computationally certified, 24 unknown of 6,690,390 divergent 14-leaf markings. No general pure-S universality claim and no exact Left to Solve registered target/lease; no submission.
