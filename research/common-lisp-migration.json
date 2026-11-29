@@ -1,0 +1,48 @@
+{
+  "campaign": "common-lisp-migration",
+  "source_commit": "b1d4066cb9da064e74625cf6b361306f4631e3ed",
+  "research_pause_commit": "c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e",
+  "scope": {
+    "active": "problems/wolfram-s-combinator/search",
+    "historical_crates": 14,
+    "retained": [
+      "Lean",
+      "Mathlib",
+      "Nix",
+      "LaTeX",
+      "upstream checker",
+      "thin Bash/YAML",
+      "Rust oracle"
+    ]
+  },
+  "files": [
+    {
+      "path": "lib.rs",
+      "blob": "4fad36d0e0a2268149e056b39787524e50011f55",
+      "tests": 34,
+      "ignored": 0
+    },
+    {
+      "path": "symbolic.rs",
+      "blob": "b3f499ac30cc381c4fc84376783780264ec73c04",
+      "tests": 91,
+      "ignored": 12
+    },
+    {
+      "path": "compact.rs",
+      "blob": "86ac15591da2a34d22d63ccd08e2af836765c7d6",
+      "tests": 1,
+      "ignored": 0
+    }
+  ],
+  "gates": {
+    "L0": "complete",
+    "L1": "pending",
+    "L2": "pending",
+    "L3": "pending",
+    "L4": "pending",
+    "L5": "pending",
+    "L6": "pending",
+    "L7": "pending"
+  }
+}

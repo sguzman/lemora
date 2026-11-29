@@ -2,7 +2,7 @@
 
 - Read STATE.md, config/upstream.json and research/SELECTION.md before work.
 - Use Nix for commands: nix develop -c lemora ...; no system-wide installation or npm.
-  Python is supplied only for the upstream checker; prefer shell or Rust for new tooling.
+  Python is supplied only for the upstream checker. Common Lisp/SBCL is preferred for new computational research tooling; retain thin shell and Rust reference/hot kernels where documented. During owner-approved migration, read research/COMMON_LISP_MIGRATION.md and follow its gates instead of advancing the paused mathematical campaign.
 - Keep upstream pins explicit; read the live protocol at https://lefttosolve.com/join.txt
   before acquiring a lease, interacting with teammates or submitting.
 - Never silently weaken theorem statements, use unproved dependencies, or claim a proof

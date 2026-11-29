@@ -1,3 +1,9 @@
+# State — 2026-11-29 UTC — L0 — Common Lisp migration active
+
+Owner paused Wolfram research and authorized a dedicated migration until acceptance. Work exclusively on engineering/common-lisp-migration; research/frontier14 remains paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e. Read research/COMMON_LISP_MIGRATION.md and research/common-lisp-migration.json. Scope: active Wolfram Rust search/certificate tooling to Common Lisp/SBCL, Nix+ASDF+FiveAM; retain Lean/Mathlib, Nix, LaTeX, upstream checker, thin shell/YAML, and 14 parked Rust crates as historical references. Preserve Rust oracle; measured fallback only for critical kernels if necessary. L0 roadmap and inventory prepared; L1 next: pin test/API inventory, create deterministic Rust differential fixtures, implement Lisp core and clean CI. All L1–L7 acceptance gates pending; no Lisp code or tests claimed yet. Existing research checkpoint 115/183 Lean verified, 183/183 computationally witnessed; case74 diagnostic passed before pause. No further research CI launched. No main merge or external submission.
+
+---
+
 # State — 2026-11-29 UTC — W2-DT — mathematical campaign paused by owner
 
 Owner explicitly paused Wolfram research to migrate Lemora's active computational tooling to Common Lisp. Campaign 4 remains selected but execution_paused=true; do not advance mathematical frontier or launch new proof jobs until migration acceptance and explicit research resumption. Migration branch engineering/common-lisp-migration, planned roadmap research/COMMON_LISP_MIGRATION.md. Preserve Lean/Mathlib, Nix, LaTeX, existing proof results and pinned sources. Manual continuation only, GitHub CI; no browser automation.
