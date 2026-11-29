@@ -300,3 +300,23 @@ the new declarations use only `propext`, `Classical.choice`, and
 `Quot.sound`, with no `sorryAx`. Next use `a ≡ 1 (mod 6)` together with the
 even-divisor budget to constrain possible successor valuations without
 enumerating seeds.
+
+## Even cardinality of the canonical residual set
+
+The successor valuation budget is `∑_{p∈B} v₂(p+1)=a-1`. For each
+residual prime `p`, write `p+1=2^b m` with `m` the canonical odd part. The
+three-adic profile gives `p≡1 (mod 3)`; unique incoming valuation and child
+closure give `m≡1 (mod 3)`. Hence `2^b≡2 (mod 3)`, so each `b` is odd. Since
+`a` is odd, the sum `a-1` is even, and therefore the number of odd summands
+`|B|` is even.
+
+Lean proves the generic parity steps in
+`successor_v2_odd_of_three_residues` and
+`finset_sum_mod_two_eq_card_mod_two`, then composes them with the exact
+component-partition valuation balance in
+`odd_basin_card_even_of_component_partition`. The canonical specialization
+`odd_basin_card_even_of_two_exception_profile_canonical` removes the
+partition and cofactor witnesses under the two-exception profile itself.
+This parity restriction does not bound `a` or prove finiteness. Next combine
+the even basin size, `a≡1 (mod 6)`, and the individual odd successor
+valuations to seek a uniform restriction on the profile.

@@ -1826,6 +1826,122 @@ theorem odd_basin_card_bound_of_component_partition
     hidentity hsimple hodd hbasinMod3 hmOdd hmThree hfactor hchildren htotal
     h2mem h2exp
 
+/-- Summing an odd-valued function over a finite set has the same parity as
+the set's cardinality. -/
+theorem finset_sum_mod_two_eq_card_mod_two {α : Type*} [DecidableEq α]
+    (t : Finset α) (f : α → ℕ) (hodd : ∀ x ∈ t, f x % 2 = 1) :
+    (∑ x ∈ t, f x) % 2 = t.card % 2 := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp
+  | @insert x t hx ih =>
+      have hoddTail : ∀ y ∈ t, f y % 2 = 1 := by
+        intro y hy
+        exact hodd y (by simp [hy])
+      simp only [Finset.sum_insert hx, Finset.card_insert_of_notMem hx]
+      rw [Nat.add_mod, hodd x (by simp), ih hoddTail]
+      omega
+
+/-- An odd factorization `n=2^b m` with `m` odd has exact 2-adic valuation
+`b`. -/
+theorem padicValNat_two_of_factorization {b m n : ℕ}
+    (hmOdd : m % 2 = 1) (hfactor : 2^b * m = n) :
+    padicValNat 2 n = b := by
+  haveI : Fact (2 : ℕ).Prime := ⟨by norm_num⟩
+  have hmNe : m ≠ 0 := by
+    intro hm
+    subst m
+    norm_num at hmOdd
+  have hpowNe : 2^b ≠ 0 := pow_ne_zero _ (by norm_num)
+  have hmVal : padicValNat 2 m = 0 := by
+    apply padicValNat.eq_zero_of_not_dvd
+    intro hdiv
+    have hmod := Nat.mod_eq_zero_of_dvd hdiv
+    rw [hmOdd] at hmod
+    omega
+  rw [← hfactor, padicValNat.mul hpowNe hmNe, padicValNat.prime_pow,
+    hmVal]
+  simp
+
+/-- If both a residual prime and its odd successor cofactor are 1 modulo
+three, the 2-adic successor exponent is odd. -/
+theorem successor_v2_odd_of_three_residues (p b m : ℕ)
+    (hpMod3 : p % 3 = 1) (hmMod3 : m % 3 = 1)
+    (hfactor : 2^b * m = p+1) :
+    b % 2 = 1 := by
+  have hsuccMod3 : (p+1) % 3 = 2 := by
+    rw [Nat.add_mod, hpMod3]
+  have hmulMod3 : ((2^b % 3) * (m % 3)) % 3 = 2 := by
+    calc
+      ((2^b % 3) * (m % 3)) % 3 = (2^b * m) % 3 := by
+        rw [← Nat.mul_mod]
+      _ = (p+1) % 3 := by rw [hfactor]
+      _ = 2 := hsuccMod3
+  have hpowMod3 : 2^b % 3 = 2 := by
+    rw [hmMod3] at hmulMod3
+    omega
+  have hpowFormula := two_pow_mod_three b
+  by_cases hbEven : b % 2 = 0
+  · rw [hbEven] at hpowFormula
+    rw [hpowMod3] at hpowFormula
+    simp at hpowFormula
+  · have hbLt : b % 2 < 2 := Nat.mod_lt _ (by norm_num)
+    omega
+
+/-- Under the complete odd two-exception component partition, the residual
+basin has even cardinality: every successor 2-adic valuation is odd, while
+their exact sum is `a-1`, which is even. -/
+theorem odd_basin_card_even_of_component_partition
+    (s basin : Finset ℕ) (e b m : ℕ → ℕ) (a : ℕ)
+    (ha : 1 ≤ a) (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s) (h5mem : 5 ∈ s)
+    (hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin)
+    (hbasinSubset : basin ⊆ s)
+    (hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+    (hodd : ∀ p ∈ basin, p % 2 = 1)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2) (h5exp : e 5 = 1)
+    (hbasinExp : ∀ p ∈ basin, e p = 1)
+    (hmOdd : ∀ p ∈ basin, m p % 2 = 1)
+    (hfactor : ∀ p ∈ basin, 2^(b p) * m p = p ^ e p + 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    basin.card % 2 = 0 := by
+  have htotal := odd_basin_v2_sum_of_component_partition s basin e a ha
+    h2mem h3mem h5mem hpartition hbasinSubset hdisjoint hodd hprime
+    h2exp h3exp h5exp hbasinExp hidentity
+  have hprofile := odd_basin_three_adic_profile_of_component_partition
+    s basin e a haOdd h2mem h3mem h5mem hpartition hbasinSubset hdisjoint
+    hprime h2exp h3exp h5exp hbasinExp hidentity
+  have hfactorSimple : ∀ p ∈ basin, 2^(b p) * m p = p+1 := by
+    intro p hp
+    simpa [hbasinExp p hp] using hfactor p hp
+  have hmThree : ∀ p ∈ basin, m p % 3 = 1 := by
+    intro p hp
+    exact odd_basin_cofactor_one_mod_three s basin e b m p h3mem h5mem
+      hpartition hbasinSubset hdisjoint hprime h3exp h5exp hbasinExp
+      hprofile.2 hmOdd (by
+        intro q hq
+        simpa [hbasinExp q hq] using hfactor q hq) hidentity hp
+  have hval : ∀ p ∈ basin, padicValNat 2 (p+1) = b p := by
+    intro p hp
+    exact padicValNat_two_of_factorization (hmOdd p hp) (hfactorSimple p hp)
+  have hbOdd : ∀ p ∈ basin, b p % 2 = 1 := by
+    intro p hp
+    exact successor_v2_odd_of_three_residues p (b p) (m p)
+      (hprofile.2 p hp) (hmThree p hp) (hfactorSimple p hp)
+  have hsumB : (∑ p ∈ basin, b p) = a-1 := by
+    calc
+      (∑ p ∈ basin, b p) = ∑ p ∈ basin, padicValNat 2 (p+1) := by
+        apply Finset.sum_congr rfl
+        intro p hp
+        exact (hval p hp).symm
+      _ = a-1 := htotal
+  have hsumParity : (∑ p ∈ basin, b p) % 2 = basin.card % 2 :=
+    finset_sum_mod_two_eq_card_mod_two basin b hbOdd
+  rw [hsumB] at hsumParity
+  omega
+
 /-- An odd prime divisor of a component successor must itself be a component
 base. This is the basic support propagation forced by the global product
 identity. -/
@@ -2031,6 +2147,80 @@ theorem odd_basin_card_bound_of_two_exception_profile_canonical
     s e a ((2^a+1)/3) ha haOdd hquotient h2mem h3mem hprime h2exp
     h3exp hsimple hidentity
 
+/-- In the canonical residual set of the two-exception profile, the basin
+cardinality is even. This composes the component-partition parity theorem
+with the canonical 2-adic successor factorization. -/
+theorem odd_basin_card_even_of_two_exception_profile_canonical
+    (s : Finset ℕ) (e : ℕ → ℕ) (a : ℕ)
+    (ha : 3 ≤ a) (haOdd : a % 2 = 1)
+    (h2mem : 2 ∈ s) (h3mem : 3 ∈ s)
+    (hprime : ∀ p ∈ s, Nat.Prime p)
+    (h2exp : e 2 = a) (h3exp : e 3 = 2)
+    (hsimple : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ e p = 1)
+    (hidentity : (∏ p ∈ s, (p ^ e p + 1)) =
+      2 * (∏ p ∈ s, p ^ e p)) :
+    (s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)).card % 2 = 0 := by
+  let basin := s.filter (fun p => p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5)
+  let b := fun p => padicValNat 2 (p+1)
+  let m := fun p => (p+1) / 2^(b p)
+  have h5mem : 5 ∈ s :=
+    five_mem_of_two_exception_profile s e h3mem h3exp hprime hidentity
+  have h5exp : e 5 = 1 := by
+    rcases hsimple 5 h5mem with h2 | h3 | h5
+    · norm_num at h2
+    · norm_num at h3
+    · exact h5
+  have hbasinSubset : basin ⊆ s := by
+    intro p hp
+    exact (Finset.mem_filter.mp hp).1
+  have hdisjoint : ∀ p ∈ basin, p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 5 := by
+    intro p hp
+    exact (Finset.mem_filter.mp hp).2
+  have hpartition : ∀ p ∈ s, p = 2 ∨ p = 3 ∨ p = 5 ∨ p ∈ basin := by
+    intro p hp
+    by_cases hp2 : p = 2
+    · exact Or.inl hp2
+    · by_cases hp3 : p = 3
+      · exact Or.inr (Or.inl hp3)
+      · by_cases hp5 : p = 5
+        · exact Or.inr (Or.inr (Or.inl hp5))
+        · exact Or.inr (Or.inr (Or.inr
+            (Finset.mem_filter.mpr ⟨hp, ⟨hp2, hp3, hp5⟩⟩)))
+  have hbasinExp : ∀ p ∈ basin, e p = 1 := by
+    intro p hp
+    rcases hsimple p (hbasinSubset hp) with h2 | h3 | h1
+    · exact False.elim ((hdisjoint p hp).1 h2)
+    · exact False.elim ((hdisjoint p hp).2.1 h3)
+    · exact h1
+  have hodd : ∀ p ∈ basin, p % 2 = 1 := by
+    intro p hp
+    have hpPrime := hprime p (hbasinSubset hp)
+    have hpNotTwo := (hdisjoint p hp).1
+    have hpModLt := Nat.mod_lt p (by norm_num : 0 < 2)
+    have hpCases : p % 2 = 0 ∨ p % 2 = 1 := by omega
+    rcases hpCases with hp0 | hp1
+    · have hpDvd : 2 ∣ p := Nat.dvd_of_mod_eq_zero hp0
+      have hpEqTwo := hpPrime.dvd_iff_eq (by norm_num : 2 ≠ 1) |>.mp hpDvd
+      exact False.elim (hpNotTwo hpEqTwo)
+    · exact hp1
+  have hmOdd : ∀ p ∈ basin, m p % 2 = 1 := by
+    intro p hp
+    have hpNonzero : p+1 ≠ 0 := by omega
+    exact (nat_two_adic_factorization (p+1) hpNonzero).2
+  have hfactor : ∀ p ∈ basin, 2^(b p) * m p = p ^ e p + 1 := by
+    intro p hp
+    have hpNonzero : p+1 ≠ 0 := by omega
+    have hcanon := nat_two_adic_factorization (p+1) hpNonzero
+    rcases hsimple p (hbasinSubset hp) with hp2 | hp3 | hpOne
+    · exact False.elim ((hdisjoint p hp).1 hp2)
+    · exact False.elim ((hdisjoint p hp).2.1 hp3)
+    · simpa [b, m, hpOne, pow_one] using hcanon.1
+  have hparity := odd_basin_card_even_of_component_partition
+    s basin e b m a (by omega) haOdd h2mem h3mem h5mem hpartition
+    hbasinSubset hdisjoint hodd hprime h2exp h3exp h5exp hbasinExp hmOdd
+    hfactor hidentity
+  simpa [basin] using hparity
+
 /-- The powers of two modulo nine have period six, expressed in a form
 useful for an exponent split. -/
 theorem two_pow_six_mul_add_mod_nine (k r : ℕ) :
@@ -2200,4 +2390,9 @@ theorem exponent_eq_one_mod_six_of_two_exception_profile
 #print axioms odd_basin_card_bound_of_two_exception_profile_canonical
 #print axioms two_pow_six_mul_add_mod_nine
 #print axioms exponent_eq_one_mod_six_of_two_exception_profile
+#print axioms finset_sum_mod_two_eq_card_mod_two
+#print axioms padicValNat_two_of_factorization
+#print axioms successor_v2_odd_of_three_residues
+#print axioms odd_basin_card_even_of_component_partition
+#print axioms odd_basin_card_even_of_two_exception_profile_canonical
 end Lemora.Erdos1052

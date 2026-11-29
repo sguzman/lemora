@@ -344,6 +344,16 @@ profile-to-residue argument in
 This remains conditional on the two-exception profile and gives no uniform
 bound on $a$.
 
+The canonical residual set also has even cardinality. For every $p\in B$,
+write $p+1=2^b m$ with $m$ odd. The profile and incoming-valuation balance
+give $p\equiv m\equiv1\pmod3$, hence $2^b\equiv2\pmod3$ and $b$ is odd.
+The exact budget $\sum_{p\in B}b=a-1$ is even because $a$ is odd, so it is
+the sum of an even number of odd terms. Lean proves this first under an
+explicit component partition and then canonically in
+\texttt{odd\_basin\_card\_even\_of\_two\_exception\_profile\_canonical}.
+This parity condition supplies no bound on the number or size of residual
+primes and does not establish finiteness.
+
 \section{Evidence and unresolved approaches}
 The repository records eighteen passing Rust tests, including known
 example reconstruction and compressed basin checks, and fourteen

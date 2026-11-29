@@ -345,3 +345,18 @@ profile and does not bound `a`. The pinned Nix Lean compile passed; both new
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`, with no
 `sorryAx`. The next question is whether this exponent class combines with
 successor valuation budgets to force an `a`-independent restriction.
+
+## The canonical residual cardinality is even
+
+The exact 2-adic budget is
+`sum_{p in B} v₂(p+1)=a-1`. For each residual prime write its successor as
+`p+1=2^b m`, with `m` the odd part. Both `p` and `m` are 1 modulo 3, so
+`2^b≡2 (mod 3)` and `b` is odd. Thus an odd exponent `a` makes the budget an
+even sum of odd terms, forcing `|B|` even.
+
+`odd_basin_card_even_of_two_exception_profile_canonical` formalizes this
+directly from the exact product identity and exponent profile. It does not
+assume the basin partition, arbitrary factorization witnesses, or child
+residue facts: those are derived from the profile and incoming-valuation
+balance. The result is a parity restriction only; it gives no uniform bound
+on `a` and no finiteness conclusion.

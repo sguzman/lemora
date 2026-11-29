@@ -47,6 +47,23 @@ all passed. Next combine `a≡1 mod 6` with the exact successor valuation
 budget to seek an `a`-independent restriction, without bounded seed
 enumeration.
 
+Follow-on parity result: under the two-exception profile, each canonical
+residual successor exponent `v₂(p+1)` is odd. The canonical odd cofactor is
+`1 mod 3`, as is its parent prime, so modulo three forces the exponent odd.
+The exact valuation sum is `a-1`, which is even; hence the canonical basin
+cardinality is even. Lean proves this without extra partition/factorization
+hypotheses in `odd_basin_card_even_of_two_exception_profile_canonical`,
+using standard axioms only and no `sorryAx`. The profile remains assumed; no
+uniform bound or finiteness follows. The local Nix compile passed with the
+new declarations using only standard axioms and no `sorryAx`. LTS recheck at
+23:37 UTC found no pending submissions, no author PR, and no checked proof on
+the profile; the brief still has R3.H2, R2.H1, R2.H2, and R1.H2 open. The
+parity result does not match those open targets or establish an eligible
+reduction; no lease, team note, or PR was created. The updated manuscript and
+milestone documentation are included in this checkpoint. Continue by
+combining even basin size with `a≡1 mod 6` and the individual valuation
+constraints.
+
 ## Current Left to Solve audit — 2026-11-28 20:40–20:43 UTC
 
 This refresh supersedes the older delivery snapshots below. GitHub CLI is
