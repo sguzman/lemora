@@ -37,12 +37,20 @@
   ],
   "gates": {
     "L0": "complete",
-    "L1": "pending",
-    "L2": "pending",
+    "L1": "complete",
+    "L2": "in-progress",
     "L3": "pending",
     "L4": "pending",
     "L5": "pending",
     "L6": "pending",
     "L7": "pending"
+  },
+  "L1_evidence": {
+    "run": 46290722712,
+    "job": 141433486905,
+    "commit": "6601a5321ac30d8013e36d94c1dea54d30841fe4",
+    "unit_checks": 40,
+    "rows": 16156,
+    "sha256": "67a2d98202c9cdf3e782d060b98a6f51a238d38eab92ca2d168ee3de3c0375f7"
   }
 }
