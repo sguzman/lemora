@@ -37,7 +37,7 @@
           unit = pkgs.runCommand "lemora-common-lisp-tests" { nativeBuildInputs = [ tests ]; } ''
             export HOME="$TMPDIR/home"
             mkdir -p "$HOME"
-            cd ${self}
+            cd ${./.}
             sbcl --noinform --no-userinit --no-sysinit --script run-tests.lisp
             touch "$out"
           '';
