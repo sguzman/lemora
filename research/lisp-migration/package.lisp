@@ -23,4 +23,6 @@
            :frontier-observation-algebra :observation-relations :observation-audit
            :observation-safety-kernel :unified-frontier-certificate :head-observation-search
            :d-family-observation-grammar :t14-observation-grammar :t14-extended-certificate
-           :head-reachable-states :origin-exposure :classify-origins :search-error :search-error-code))
+           :head-reachable-states :origin-exposure :classify-origins :qqq :qqq-shield :reaches-qqq-shield :audit-compositional
+           :zachos-seed :zachos-event :zachos-config-states :zachos-config-event :compositional-states
+           :search-error :search-error-code))

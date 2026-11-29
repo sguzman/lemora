@@ -223,3 +223,23 @@
             (emit "AE" (encode-term term) cap
                   (map 'string (lambda (x) (ecase x (:certified #\C) (:exposed #\E) (:unknown #\U))) verdict)
                   rounds nodes)))))))
+
+(defun config-text (v m)
+  (if (eq v :exact) (format nil "exact:~D" m) (string-downcase (symbol-name v))))
+(let ((a (make-automaton 1 '((0 1) (1 0)) '(nil t))))
+  (loop for n from 1 to 8 do
+    (dolist (term (enumerate-trees n))
+      (emit "AF" (encode-term term) (bool-text (qqq term))
+            (multiple-value-call #'config-text (compositional-states a term 100)))
+      (when (<= n 6)
+        (dotimes (k n)
+          (let ((m (mark-origin term k)))
+            (emit "AG" (encode-term m) (bool-text (qqq-shield m))
+                  (bool-text (reaches-qqq-shield m 8 256))))))))
+  (dotimes (k 5) (dotimes (l 5)
+    (let ((term (app (app :s (frontier-tower 2)) (app (frontier-tower k) (frontier-tower l)))))
+      (dolist (cap '(0 100))
+        (emit "AH" k l cap (multiple-value-call #'config-text (zachos-config-states a term cap)))))))
+  (apply #'emit "AI" (audit-compositional 100))
+  (emit "AJ" (string-downcase (symbol-name (zachos-event a 0)))
+        (string-downcase (symbol-name (zachos-event a 100)))))

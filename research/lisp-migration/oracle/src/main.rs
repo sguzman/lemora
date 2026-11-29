@@ -211,6 +211,23 @@ fn provenance_controls(){
     }}
     }}
 }
+fn legacy_controls(){
+    use lemora_pure_s::{Automaton,ConfigStates};
+    use lemora_pure_s::symbolic::{qqq,qqq_shield,reaches_qqq_shield,audit_compositional};
+    let a=Automaton{leaf:1,delta:vec![vec![0,1],vec![1,0]],accept:vec![false,true]};
+    let fmt=|r:ConfigStates|match r{ConfigStates::Outside=>"outside".into(),ConfigStates::Budget=>"budget".into(),ConfigStates::Exact(v)=>format!("exact:{}",v.iter().enumerate().fold(0,|m,(i,b)|if *b{m|(1usize<<i)}else{m}))};
+    fn tower(k:usize)->Term{let b=app(Term::S,Term::S);let mut t=app(app(Term::S,b.clone()),b.clone());for _ in 0..k{t=app(b.clone(),t);}t}
+    for n in 1..=8{for t in trees(n){
+       println!("AF\t{}\t{}\t{}",code(&t),qqq(&t),fmt(a.compositional_states(&t,100).unwrap()));
+       if n<=6{for k in 0..n{let m=marked(&t,k);println!("AG\t{}\t{}\t{}",mark_code(&m),qqq_shield(&m),reaches_qqq_shield(&m,8,256).unwrap());}}
+    }}
+    for k in 0..5{for l in 0..5{let t=app(app(Term::S,tower(2)),app(tower(k),tower(l)));
+       for cap in [0,100]{println!("AH\t{}\t{}\t{}\t{}",k,l,cap,fmt(a.zachos_config_states(&t,cap).unwrap()));}
+    }}
+    let r=audit_compositional(100).unwrap().unwrap();
+    println!("AI\t{}\t{}\t{}\t{}\t{}\t{}",r.states,r.root_triples,r.contextual_pairs,r.forward_crossings,r.backward_crossings,r.unsafe_accepting);
+    println!("AJ\t{}\t{}",reach(a.zachos_event(0).unwrap()),reach(a.zachos_event(100).unwrap()));
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -239,4 +256,5 @@ fn main(){
     frontier_controls();
     frontier14_controls();
     provenance_controls();
+    legacy_controls();
 }
