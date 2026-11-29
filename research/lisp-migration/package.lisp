@@ -25,5 +25,5 @@
            :d-family-observation-grammar :t14-observation-grammar :t14-extended-certificate
            :head-reachable-states :origin-exposure :classify-origins :qqq :qqq-shield :reaches-qqq-shield :audit-compositional
            :zachos-seed :zachos-event :zachos-config-states :zachos-config-event :compositional-states
-           :read-compact-machine :read-compact-witness :verify-compact :write-compact-machine :write-compact-witness :compact-error :compact-reason
+           :read-compact-machine :read-compact-witness :verify-compact :write-compact-machine :write-compact-witness :generate-compact-witness :parse-parenthesized :compact-error :compact-reason
            :search-error :search-error-code))
