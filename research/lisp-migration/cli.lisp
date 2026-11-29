@@ -70,5 +70,5 @@
 ))
 (defun main ()
   (handler-case
-      (sb-ext:exit :code (run-command (cddr sb-ext:*posix-argv*)))
+      (sb-ext:exit :code (run-command (cdr sb-ext:*posix-argv*)))
     (error (e) (format *error-output* "lemora-search: ~A~%" e) (sb-ext:exit :code 2))))
