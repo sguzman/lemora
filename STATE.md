@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — L3g — historical census staged; test harness repaired
+
+Migration active on engineering/common-lisp-migration; mathematical research paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e. L0–L2 complete, L3 active. Last clean verified parity remains L3e run 46295568347 (173/173 checks, 30828 rows). L3f corrected provenance run 46295850456 job 141449529127 failed after 178/179 checks because FiveAM IS requires a list, not bare COMPLETE; fixed at e39bfb0fa0c121ecbea324a559369447a63d27a3. Also found and corrected malformed shell quoting in AD/AE count checks. No full provenance pass yet.
+
+Census regression staged at 2b90426e1cb77865150287eb00f6f4af04539fce; census13.lisp blob b3765f0efd7b3901904401671b6b56d4eba1b483, check.sh blob 5705cf703e49eb54f9010877cf45d5c29a612a59. Separate census13 CI job replays historical W2-BM at exact budgets (40 rounds, 12000 DAG nodes; fallback 8/32/128 nodes, 512 leaves), checks 208012 trees, 119946 divergent, 1483251 exposed, 76033 certified, 0 rescued, 14 unknown, and all exact marked prefix encodings, origin indices, rounds and DAG counts from FRONTIER13.md. Routine parity target 32752 rows and 179 unit checks. Latest CI 46296473414 in_progress. Inspect BOTH jobs next, correct actual failures, archive verified output hashes/counts and residual records, then finish L3 active API inventory before L4 compact circuit work. Census is replay of established result, not new math research. No new proofs, main merge, external submission or edits to original Rust engine. 
+
+---
+
 # State — 2026-11-29 UTC — L3f — T14/D-family parity verified; provenance prerequisite staged
 
 Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0–L2 complete; L3 active. L3e run 46295568347 job 141448653066 at f61c56e1d308935ce06ab7a82fe4a986a225588d succeeded: 173/173 unit checks, 30,828 byte-identical TSV rows, SHA256 99592485a950843d9b585a223e61539b58b249c9d11bccfb941d7a73c4ae37f5. All 13 D-family grammar entry witnesses, T14 and extended 65-state algebra, full tables and bounded head-state fixed point passed.
