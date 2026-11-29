@@ -1,3 +1,9 @@
+# State — 2026-11-29 UTC — L1b — first 30 unit checks passed; expanded parity run
+
+Migration active on engineering/common-lisp-migration; mathematical research paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e. L0 complete, L1 in progress, L2–L7 pending. SBCL corrected run 46290576023 job 141433023154: 30/30 FiveAM checks passed; Rust and Lisp TSV diff displayed only seven SBCL startup-banner lines, no mathematical discrepancy in diff. Strict overall CI failed; do not mark gate passed. Both TSV artifacts uploaded 15321702747. Corrected with --noinform, expanded cross-size reachability (all 65 trees through six leaves, all 4,225 ordered pairs and three budgets), added 10 edge-case checks, explicit row-count and sha256 checks, commit 6601a5321ac30d8013e36d94c1dea54d30841fe4, check script persisted blob 8b2bd30a01d6c188fd31a7af5e115d1bf0e5cb29. Expected R3130 + M351 + Q12675 = 16156 TSV rows. New CI 46290722712 in_progress. Next inspect exact clean diff, counts, hashes and FiveAM; if passed mark L1 complete in ledger, then L2 finite automata. No new mathematical results or research proof jobs, no change to original Rust code or Lean/Nix/LaTeX research stack. Research checkpoint remains 115/183 Lean verified.
+
+---
+
 # State — 2026-11-29 UTC — L1a — Lisp rewriting kernel and parity harness
 
 Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified, 183/183 computationally witnessed). No research proof jobs launched. L0 complete; L1 in progress, L2–L7 pending.
