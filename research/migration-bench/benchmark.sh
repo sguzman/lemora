@@ -97,7 +97,18 @@ measure compact-generation lisp 1 sbcl --noinform --no-userinit --no-sysinit --s
 grep -Fx COMPACT_REPLAY_PASS "$work/logs/compact-generation-lisp-1.out"
 grep -h 'BENCH_GC_SECONDS' "$work"/logs/*lisp*.err > "$work/gc.txt"
 # Median and full range for the five paired workload measurements.
-awk -F '\t' 'NR>1 && $1=="differential" {print $2, $4}' "$work/metrics.tsv" |
-  sort -k1,1 -k2,2n | awk '{a[$1,++n[$1]]=$2} END {for (e in n) {if(n[e]!=5)exit 1; print e,"wall median",a[e,3],"min",a[e,1],"max",a[e,5]}}' > "$work/summary.txt"
+for column in 4 5; do
+  if (( column == 4 )); then metric="wall_s"; else metric="max_rss_kib"; fi
+  awk -F '\t' -v c="$column" 'NR>1 && $1=="differential" {print $2 "\t" $c}' "$work/metrics.tsv" |
+    sort -k1,1 -k2,2n |
+    awk -F '\t' -v metric="$metric" '
+      { n[$1]++; value[$1,n[$1]]=$2 }
+      END {
+        for (e in n) {
+          if (n[e] != 5) exit 1
+          printf "%s %s median=%s min=%s max=%s\n", e, metric, value[e,3], value[e,1], value[e,5]
+        }
+      }' >> "$work/summary.txt"
+done
 cat "$work/metrics.tsv" "$work/summary.txt"
 echo BENCHMARK_PASS
