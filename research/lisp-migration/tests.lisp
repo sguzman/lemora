@@ -202,6 +202,6 @@
     (multiple-value-bind (mask rounds nodes complete) (origin-exposure term 8 1000)
       (declare (ignore rounds nodes))
       (is (= 7 mask))
-      (is complete))))
+      (is (eq t complete)))))
 (defun run-tests ()
   (unless (run! 'kernel) (error "FiveAM kernel tests failed")))
