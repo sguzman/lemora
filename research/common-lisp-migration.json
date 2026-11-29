@@ -116,5 +116,24 @@
     "unit_checks": 173,
     "rows": 30828,
     "sha256": "99592485a950843d9b585a223e61539b58b249c9d11bccfb941d7a73c4ae37f5"
+  },
+  "L3f_g_evidence": {
+    "run": 46296473414,
+    "parity_job": 141451487584,
+    "census_job": 141451487779,
+    "commit": "2b90426e1cb77865150287eb00f6f4af04539fce",
+    "unit_checks": 179,
+    "rows": 32752,
+    "sha256": "4896e31bb47d7a39b4f6e993c6197a0a307bfe3cdf24bca74d46d3d81e7cf76d",
+    "census13": {
+      "trees": 208012,
+      "divergent": 119946,
+      "exposed": 1483251,
+      "certified": 76033,
+      "rescued": 0,
+      "unknown": 14,
+      "exact_residuals": 14,
+      "resource_accounting_match": true
+    }
   }
 }
