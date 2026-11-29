@@ -65,8 +65,8 @@
                    (queue (make-array 0 :adjustable t :fill-pointer 0)))
                (setf (gethash start seen) t)
                (vector-push-extend start queue)
-               (loop for i from 0 while (< i (length queue))
-                     for node = (aref queue i) do
+               (loop for i from 0 for node = (when (< i (length queue)) (aref queue i))
+                     while (< i (length queue)) do
                        (dolist (path (redexes node :left-outer))
                          (let ((next (handler-case (contract node path cap)
                                        (search-error (e)
@@ -95,8 +95,8 @@
         (queue (make-array 0 :adjustable t :fill-pointer 0)))
     (setf (gethash start seen) t)
     (vector-push-extend start queue)
-    (loop for i from 0 while (< i (length queue))
-          for node = (aref queue i) do
+    (loop for i from 0 for node = (when (< i (length queue)) (aref queue i))
+                     while (< i (length queue)) do
             (dolist (path (redexes node :left-outer))
               (let ((next (handler-case (contract node path cap)
                             (search-error (e)

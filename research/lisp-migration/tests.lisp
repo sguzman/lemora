@@ -8,7 +8,7 @@
   (is (equal '(1 1 2 5 14 42 132 429)
              (loop for n from 1 to 8 collect (length (enumerate-trees n))))))
 (test root-rule
-  (let ((term (parse-term "AAASSASS")))
+  (let ((term (parse-term "AAASSSASS")))
     (is (equal (parse-term "AASASSASASS") (contract term nil 6)))
     (signals search-error (contract term nil 5))))
 (test strategies
