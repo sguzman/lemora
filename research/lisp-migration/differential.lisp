@@ -142,3 +142,27 @@
     (dotimes (j (automaton-n d))
       (emit "J" i j (bool-text (accepted-p d j))
             (join-comma (loop for k below (automaton-n d) collect (op d j k)))))))
+
+(let* ((g (symbolic-quotient (head-shield-materialize 1 300)))
+       (raw (compressed-reflexive-preimage g 1000))
+       (p (symbolic-quotient raw))
+       (c (compositional-closure p 1000))
+       (j (symbolic-quotient c))
+       (d (symbolic-algebra-algebra j)))
+  (flet ((n (a) (automaton-n (symbolic-algebra-algebra a))))
+    (emit "K" (n raw) (n p) (n c) (n j) (crossing-count j t)
+          (crossing-count j nil) (bool-text (protection-invariant-p j))))
+  (loop for mask across (contextual-preorder g) for i from 0 do
+    (emit "L" i (bits-text mask 26)))
+  (dotimes (i (automaton-n d))
+    (emit "X" i (bool-text (accepted-p d i))
+          (join-comma (loop for q below (automaton-n d) collect (op d i q)))))
+  (loop for n from 0 to 5 for term = (delayed-protection-family n 1000) do
+    (dolist (depth (list 0 n))
+      (dolist (cap '(1 10000))
+        (emit "Y" n depth cap
+              (multiple-value-bind (v k) (entry-distance g term depth cap 1000)
+                (if (eq v :exact) (format nil "exact:~D" k) (string-downcase (symbol-name v))))
+              (multiple-value-bind (v k w) (head-predecessor g term depth 1000)
+                (if (eq v :unknown) "unknown" (format nil "~A:~D:~A" (string-downcase (symbol-name v)) k (encode-term w))))
+              (bool-text (algebra-accepts-p j term)))))))

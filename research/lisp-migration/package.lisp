@@ -15,4 +15,7 @@
            :develop :exposure-trace :exposure-probe :finite-protected-p
            :certified-permanent-protection-p :compositional-protection-p :tower-protection
            :one-step-states :symbolic-preimage :head-shield-algebra :head-shield-materialize
+           :contextual-preorder :compressed-reflexive-preimage :compositional-closure
+           :alternating-safety-extension :crossing-count :protection-invariant-p
+           :delayed-protection-seed :delayed-protection-family :head-predecessor :entry-distance
            :search-error :search-error-code))

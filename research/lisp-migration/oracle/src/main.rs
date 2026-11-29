@@ -132,6 +132,29 @@ fn preimage_controls(){
         }
     }
 }
+fn extension_controls(){
+    use lemora_pure_s::symbolic::{HeadShieldProtection, EntryDistance, HeadProtection,delayed_protection_family};
+    let h=HeadShieldProtection::new().unwrap();
+    let g=h.materialize(1,300).unwrap().unwrap().quotient().unwrap();
+    let raw=g.compressed_reflexive_preimage(1000).unwrap().unwrap();
+    let p=raw.quotient().unwrap();
+    let c=p.compositional_closure(1000).unwrap().unwrap();
+    let j=c.quotient().unwrap();
+    println!("K\t{}\t{}\t{}\t{}\t{}\t{}\t{}",raw.algebra.accept.len(),p.algebra.accept.len(),c.algebra.accept.len(),j.algebra.accept.len(),j.forward_crossings().unwrap(),j.backward_crossings().unwrap(),j.is_protection_invariant().unwrap());
+    for (i,row) in g.contextual_preorder().unwrap().iter().enumerate(){
+        println!("L\t{}\t{}",i,row.iter().map(|x|if *x{'1'}else{'0'}).collect::<String>());
+    }
+    for (i,row) in j.algebra.delta.iter().enumerate(){
+        println!("X\t{}\t{}\t{}",i,j.algebra.accept[i],row.iter().map(|q|q.to_string()).collect::<Vec<_>>().join(","));
+    }
+    for n in 0..=5{let t=delayed_protection_family(n,1000).unwrap();
+        for depth in [0,n]{for cap in [1,10000]{
+            let d=match h.entry_distance(&t,depth,cap,1000).unwrap(){EntryDistance::Exact(k)=>format!("exact:{}",k),EntryDistance::NotWithinDepth=>"not-within-depth".into(),EntryDistance::Budget=>"budget".into()};
+            let pred=match h.head_predecessor(&t,depth,1000).unwrap(){HeadProtection::Certified{steps,witness}=>format!("certified:{}:{}",steps,mark_code(&witness)),HeadProtection::Unsafe{steps,witness}=>format!("unsafe:{}:{}",steps,mark_code(&witness)),HeadProtection::Unknown=>"unknown".into()};
+            println!("Y\t{}\t{}\t{}\t{}\t{}\t{}",n,depth,cap,d,pred,j.algebra.accept[j.eval(&t).unwrap()]);
+        }}
+    }
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -156,4 +179,5 @@ fn main(){
     algebra_controls();
     protection_controls();
     preimage_controls();
+    extension_controls();
 }
