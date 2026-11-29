@@ -18,8 +18,7 @@
           };
           runtime = pkgs.sbcl.withPackages (_: [ lemoraSearch ]);
           cli = pkgs.writeShellScriptBin "lemora-search" ''
-            exec ${runtime}/bin/sbcl --noinform --no-userinit --no-sysinit \\
-              --script ${./cli.lisp} "$@"
+            exec ${runtime}/bin/sbcl --noinform --no-userinit --no-sysinit --script ${./cli.lisp} "$@"
           '';
         in {
           default = cli;
@@ -47,8 +46,8 @@
           } ''
             lemora-search help
             test "$(lemora-search inspect S | grep '^leaves=')" = "leaves=1"
-            test "$(lemora-search reach S S 0 | tr -d '\\r')" = yes
-            test "$(lemora-search reach S ASS 100 | tr -d '\\r')" = no
+            test "$(lemora-search reach S S 0 | tr -d '\r')" = yes
+            test "$(lemora-search reach S ASS 100 | tr -d '\r')" = no
             touch "$out"
           '';
           release = self.packages.${system}.lemora-search-cli;
