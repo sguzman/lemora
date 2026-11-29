@@ -1,5 +1,10 @@
 name: Common Lisp migration benchmark
 on:
+  push:
+    branches: ['engineering/common-lisp-migration']
+    paths:
+      - 'research/migration-bench/**'
+      - '.github/workflows/lisp-migration-benchmark.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: engineering/common-lisp-migration
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
       - name: Run paired Rust and SBCL benchmarks

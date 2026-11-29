@@ -1,5 +1,4 @@
 (require :asdf)
-(asdf:load-asd (merge-pathnames "lemora-search.asd" *load-truename*))
 (asdf:load-system "lemora-search")
 (defpackage :lemora-search-cli (:use :cl))
 (in-package :lemora-search-cli)
