@@ -1,0 +1,35 @@
+(require :asdf)
+(asdf:load-asd (merge-pathnames "lemora-search.asd" *load-truename*))
+(asdf:load-system "lemora-search")
+(in-package :lemora-search)
+(defun join-comma (items) (format nil "~{~A~^,~}" items))
+(defun path-text (path) (if path (format nil "~{~A~}" path) "-"))
+(defun outcome (term path cap)
+  (handler-case (encode-term (contract term path cap))
+    (search-error (e) (ecase (search-error-code e)
+                        (:leaf-limit "limit") (:not-redex "not-redex")))))
+;; Explicit TAB formatting avoids Lisp reader syntax in the interchange format.
+(defun emit (&rest fields)
+  (loop for f in fields for first = t then nil do
+    (unless first (write-char #\Tab)) (princ f))
+  (terpri))
+(loop for n from 1 to 8 do
+  (dolist (term (enumerate-trees n))
+    (loop for order in *orders* for o from 0
+          for paths = (redexes term order) do
+      (emit "R" (encode-term term) o (join-comma (mapcar #'path-text paths))
+            (join-comma (mapcar (lambda (p) (outcome term p 32)) paths))
+            (join-comma (mapcar (lambda (p) (outcome term p n)) paths))))
+    (when (<= n 6)
+      (dotimes (origin n)
+        (let ((marked (mark-origin term origin)))
+          (multiple-value-bind (verdict witness) (explore marked 12 20)
+            (emit "M" (encode-term marked)
+                  (ecase verdict
+                    (:budget "budget")
+                    (:unsafe (format nil "unsafe:~A" (encode-term witness)))
+                    (:complete (format nil "complete:~A" (join-comma (mapcar #'encode-term witness)))))))))
+      (dolist (target (enumerate-trees n))
+        (dolist (budget '(0 1 16))
+          (emit "Q" (encode-term term) (encode-term target) budget
+                (string-downcase (symbol-name (reachable term target budget)))))))))

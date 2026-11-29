@@ -1,0 +1,654 @@
+{
+  "reference_commit": "b1d4066cb9da064e74625cf6b361306f4631e3ed",
+  "files": [
+    {
+      "file": "lib.rs",
+      "blob": "4fad36d0e0a2268149e056b39787524e50011f55",
+      "tests": [
+        {
+          "name": "catalan_sizes",
+          "ignored": false
+        },
+        {
+          "name": "root_rule",
+          "ignored": false
+        },
+        {
+          "name": "address_context",
+          "ignored": false
+        },
+        {
+          "name": "leaf_delta_exhaustive",
+          "ignored": false
+        },
+        {
+          "name": "strategy_order",
+          "ignored": false
+        },
+        {
+          "name": "bounded_reachability",
+          "ignored": false
+        },
+        {
+          "name": "bounded_budget_not_negative",
+          "ignored": false
+        },
+        {
+          "name": "normal_forms_have_no_steps",
+          "ignored": false
+        },
+        {
+          "name": "leaf_split_three_state_event",
+          "ignored": false
+        },
+        {
+          "name": "leaf_split_closure_rejects_unreachable_state",
+          "ignored": false
+        },
+        {
+          "name": "leaf_split_respects_fixed_skeleton",
+          "ignored": false
+        },
+        {
+          "name": "invalid_automaton",
+          "ignored": false
+        },
+        {
+          "name": "exact_pairs_include_all_small_contractions",
+          "ignored": false
+        },
+        {
+          "name": "duplicated_argument_correlation_is_essential",
+          "ignored": false
+        },
+        {
+          "name": "abstract_paths_are_not_concrete_paths",
+          "ignored": false
+        },
+        {
+          "name": "forward_closed_language_and_certificate",
+          "ignored": false
+        },
+        {
+          "name": "finite_and_infinite_language_bounds",
+          "ignored": false
+        },
+        {
+          "name": "invariant_finite_target_slice",
+          "ignored": false
+        },
+        {
+          "name": "invariant_finite_safe_slice_growth",
+          "ignored": false
+        },
+        {
+          "name": "neither_slice_finite_and_bad_invariant",
+          "ignored": false
+        },
+        {
+          "name": "macro_events_match_unique_concrete_orbit",
+          "ignored": false
+        },
+        {
+          "name": "parity_detector_exact_infinite_exclusion",
+          "ignored": false
+        },
+        {
+          "name": "later_macro_event",
+          "ignored": false
+        },
+        {
+          "name": "configuration_family_and_budget",
+          "ignored": false
+        },
+        {
+          "name": "future_summary_recurses_through_context",
+          "ignored": false
+        },
+        {
+          "name": "future_summary_is_inductive_on_concrete_steps",
+          "ignored": false
+        },
+        {
+          "name": "seed_agrees_with_macro_solver",
+          "ignored": false
+        },
+        {
+          "name": "finite_nested_duplication_exact",
+          "ignored": false
+        },
+        {
+          "name": "independent_descendants_after_duplication",
+          "ignored": false
+        },
+        {
+          "name": "independent_infinite_components",
+          "ignored": false
+        },
+        {
+          "name": "interaction_outside_domain",
+          "ignored": false
+        },
+        {
+          "name": "two_phase_all_four_guard_shapes",
+          "ignored": false
+        },
+        {
+          "name": "head_activation_preserves_domain_with_infinite_component",
+          "ignored": false
+        },
+        {
+          "name": "two_phase_sizes",
+          "ignored": false
+        }
+      ],
+      "public_declarations": [
+        "pub enum Term { S, App(Box<Term>, Box<Term>) }",
+        "pub fn app(l: Term, r: Term) -> Term { Term::App(Box::new(l), Box::new(r)) }",
+        "pub enum Side { L, R }",
+        "pub type Address = Vec<Side>;",
+        "pub enum Order { LeftOuter, RightOuter, LeftInner, RightInner, Breadth }",
+        "pub enum Error { SizeOverflow, NotRedex, LeafLimit, InvalidAutomaton, InvalidInvariant }",
+        "pub fn leaves(&self) -> Result<usize, Error> {",
+        "pub fn at(&self, path: &[Side]) -> Option<&Term> {",
+        "pub fn redexes(&self, order: Order) -> Vec<Address> {",
+        "pub fn contract(&self,path:&[Side],max_leaves:usize)->Result<Term,Error>{",
+        "pub fn step(&self,order:Order,max_leaves:usize)->Result<Option<Term>,Error>{",
+        "pub enum Reach { Yes, No, Budget }",
+        "pub fn reachable(start:&Term,target:&Term,max_states:usize)->Result<Reach,Error>{",
+        "pub struct Automaton { pub leaf:usize, pub delta:Vec<Vec<usize>>, pub accept:Vec<bool> }",
+        "pub fn split_states(&self,t:&Term)->Result<Vec<bool>,Error>{",
+        "pub fn split_event(&self,t:&Term)->Result<bool,Error>{",
+        "pub fn eval(&self,t:&Term)->Result<usize,Error>{",
+        "pub fn realized(&self)->Result<Vec<bool>,Error>{self.split_states(&Term::S)}",
+        "pub fn s_step_pairs(&self)->Result<Vec<Vec<bool>>,Error>{",
+        "pub fn s_forward_closed(&self)->Result<bool,Error>{",
+        "pub fn s_excludes_event(&self,start:&Term)->Result<bool,Error>{",
+        "pub enum LanguageBound { Finite(usize), Infinite }",
+        "pub fn language_bound(&self)->Result<LanguageBound,Error>{",
+        "pub fn intersection(&self,other:&Self,complement_other:bool)->Result<Self,Error>{",
+        "pub fn invariant_slice_event(start:&Term,invariant:&Automaton,event:&Automaton,max_states:usize)",
+        "pub fn zachos_seed()->Term {",
+        "pub fn zachos_event(&self,max_macros:usize)->Result<Reach,Error>{",
+        "pub enum ConfigStates { Outside, Budget, Exact(Vec<bool>) }",
+        "pub fn zachos_config_states(&self,t:&Term,max_macros:usize)->Result<ConfigStates,Error>{",
+        "pub fn zachos_config_event(&self,t:&Term,max_macros:usize)->Result<Option<Reach>,Error>{",
+        "pub fn compositional_states(&self,t:&Term,max_macros:usize)->Result<ConfigStates,Error>{",
+        "pub mod symbolic;"
+      ]
+    },
+    {
+      "file": "symbolic.rs",
+      "blob": "b3f499ac30cc381c4fc84376783780264ec73c04",
+      "tests": [
+        {
+          "name": "complete_two_phase_closure",
+          "ignored": false
+        },
+        {
+          "name": "exposed_function_position_is_rejected",
+          "ignored": false
+        },
+        {
+          "name": "infinite_protected_wrapper_is_not_certified_finite",
+          "ignored": false
+        },
+        {
+          "name": "symbolic_exact_states_agree_with_specialized_solver",
+          "ignored": false
+        },
+        {
+          "name": "erasure_preserves_symbolic_steps_and_protection_reflects_redexes",
+          "ignored": false
+        },
+        {
+          "name": "exact_normal_form_state_grammar",
+          "ignored": false
+        },
+        {
+          "name": "redex_state_is_not_a_divergence_certificate",
+          "ignored": false
+        },
+        {
+          "name": "unsafe_witness_survives_certificate_filter",
+          "ignored": false
+        },
+        {
+          "name": "certificate_is_forward_closed_and_disjoint_from_normal_forms",
+          "ignored": false
+        },
+        {
+          "name": "all_root_equations_hold",
+          "ignored": false
+        },
+        {
+          "name": "rejecting_sink_is_exact_divergence_certificate",
+          "ignored": false
+        },
+        {
+          "name": "known_examples_and_symbolic_dispatch",
+          "ignored": false
+        },
+        {
+          "name": "single_path_matches_complete_exploration_on_small_normalizing_templates",
+          "ignored": false
+        },
+        {
+          "name": "unsafe_is_preserved_by_each_small_symbolic_step",
+          "ignored": false
+        },
+        {
+          "name": "marked_active_towers_reach_unsafe_on_small_forced_orbits",
+          "ignored": false
+        },
+        {
+          "name": "frozen_marked_towers_are_not_active_marks",
+          "ignored": false
+        },
+        {
+          "name": "triangle_property_on_small_templates",
+          "ignored": false
+        },
+        {
+          "name": "nested_redexes_develop_before_duplication",
+          "ignored": false
+        },
+        {
+          "name": "unsafe_and_safe_results_are_distinct_from_budget",
+          "ignored": false
+        },
+        {
+          "name": "probe_is_normal_and_all_applications_reject",
+          "ignored": false
+        },
+        {
+          "name": "probe_agrees_with_small_path_classifier",
+          "ignored": false
+        },
+        {
+          "name": "frozen_context_certifies_infinite_safe_terms",
+          "ignored": false
+        },
+        {
+          "name": "certificate_is_forward_closed_on_small_templates",
+          "ignored": false
+        },
+        {
+          "name": "strictly_extends_frozen_certificates_to_active_duplication",
+          "ignored": false
+        },
+        {
+          "name": "compositional_certificate_is_closed_and_contains_old_domain",
+          "ignored": false
+        },
+        {
+          "name": "actual_exposure_cannot_be_certified",
+          "ignored": false
+        },
+        {
+          "name": "exact_unsafe_seed_and_context",
+          "ignored": false
+        },
+        {
+          "name": "probe_kernel_certifies_finite_protection",
+          "ignored": false
+        },
+        {
+          "name": "exact_pairs_and_unsafe_states_over_two_labels",
+          "ignored": false
+        },
+        {
+          "name": "exact_reachable_algebra_and_bidirectional_invariance",
+          "ignored": false
+        },
+        {
+          "name": "materialized_recognizer_matches_direct_classifier",
+          "ignored": false
+        },
+        {
+          "name": "minimal_nineteen_state_quotient_satisfies_s_identity",
+          "ignored": false
+        },
+        {
+          "name": "exact_union_audit",
+          "ignored": false
+        },
+        {
+          "name": "independent_marks_locate_uncertified_occurrences",
+          "ignored": false
+        },
+        {
+          "name": "independent_mark_diagnostic_agrees_with_combined_classifier",
+          "ignored": false
+        },
+        {
+          "name": "provenance_agrees_with_independent_symbolic_developments",
+          "ignored": false
+        },
+        {
+          "name": "duplication_retains_origin_identity",
+          "ignored": false
+        },
+        {
+          "name": "direct_counterexample_to_compositional_completeness",
+          "ignored": false
+        },
+        {
+          "name": "nine_leaf_predecessor_counterexample",
+          "ignored": false
+        },
+        {
+          "name": "qqq_closed_under_all_small_contextual_reductions",
+          "ignored": false
+        },
+        {
+          "name": "exact_head_kernel_audit",
+          "ignored": false
+        },
+        {
+          "name": "shield_accepts_both_prior_counterexamples_without_rewriting",
+          "ignored": false
+        },
+        {
+          "name": "shield_composes_with_active_duplication",
+          "ignored": false
+        },
+        {
+          "name": "remaining_two_nine_leaf_cases_have_certified_head_descendants",
+          "ignored": false
+        },
+        {
+          "name": "exact_one_step_summary_matches_concrete_successor_states",
+          "ignored": false
+        },
+        {
+          "name": "head_shield_and_first_preimage_counts",
+          "ignored": false
+        },
+        {
+          "name": "materialized_exact_and_reflexive_preimages",
+          "ignored": false
+        },
+        {
+          "name": "exact_backward_growth_with_dominance_compression",
+          "ignored": false
+        },
+        {
+          "name": "preorder_is_compatible_and_preserves_acceptance",
+          "ignored": false
+        },
+        {
+          "name": "frozen_family_exact_distances",
+          "ignored": false
+        },
+        {
+          "name": "entry_distance_budget_is_not_negative",
+          "ignored": false
+        },
+        {
+          "name": "first_compositional_extension_is_small_and_inductive",
+          "ignored": false
+        },
+        {
+          "name": "closure_cap_is_not_an_empty_language",
+          "ignored": false
+        },
+        {
+          "name": "second_alternating_extension_is_inductive_but_not_backward_closed",
+          "ignored": false
+        },
+        {
+          "name": "base_g_is_already_substitution_closed",
+          "ignored": false
+        },
+        {
+          "name": "concrete_j2_j3_boundary",
+          "ignored": false
+        },
+        {
+          "name": "head_shield_independent_marks_exact_audit",
+          "ignored": false
+        },
+        {
+          "name": "single_marking_transform_handles_vacuous_and_multiple_marks",
+          "ignored": false
+        },
+        {
+          "name": "exposed_and_certified_origins_on_normalizing_example",
+          "ignored": false
+        },
+        {
+          "name": "nine_leaf_hard_case_resolved_on_shared_orbit",
+          "ignored": false
+        },
+        {
+          "name": "exhaustive_eleven_twelve_origin_frontier",
+          "ignored": true
+        },
+        {
+          "name": "f3_macro_preserves_unique_redex_and_protection",
+          "ignored": false
+        },
+        {
+          "name": "all_v_states_force_active_rejection",
+          "ignored": false
+        },
+        {
+          "name": "exact_f3_grammar_is_inductive",
+          "ignored": false
+        },
+        {
+          "name": "macro_and_spawned_side_identity",
+          "ignored": false
+        },
+        {
+          "name": "f1_and_f5_enter_common_head_family",
+          "ignored": false
+        },
+        {
+          "name": "observations_find_exposure_and_certify_finite_closure",
+          "ignored": false
+        },
+        {
+          "name": "frontier_head_phases_have_only_the_specified_observation_arguments",
+          "ignored": false
+        },
+        {
+          "name": "finite_observation_certificate",
+          "ignored": false
+        },
+        {
+          "name": "finite_product_excludes_all_future_g_entry",
+          "ignored": false
+        },
+        {
+          "name": "literal_lean_g_table_recognizes_materialized_g",
+          "ignored": false
+        },
+        {
+          "name": "exact_unified_observation_and_origin_completion",
+          "ignored": false
+        },
+        {
+          "name": "compositional_extension_restores_origin_independence",
+          "ignored": false
+        },
+        {
+          "name": "nine_leaf_single_origin_outside_compact_certificate",
+          "ignored": false
+        },
+        {
+          "name": "finite_head_graph_matches_contextual_reachability",
+          "ignored": false
+        },
+        {
+          "name": "compact_certificate_head_predecessor_found_without_dense_preimage",
+          "ignored": false
+        },
+        {
+          "name": "compare_six_known_frontier_cases",
+          "ignored": false
+        },
+        {
+          "name": "fourteen_leaf_full_frontier_replay",
+          "ignored": true
+        },
+        {
+          "name": "exact_t14_observation_grammar",
+          "ignored": false
+        },
+        {
+          "name": "exact_extended_compositional_certificate",
+          "ignored": false
+        },
+        {
+          "name": "all_thirteen_d_family_inputs_have_exact_observation_certificates",
+          "ignored": false
+        },
+        {
+          "name": "fourteen_leaf_macro19_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_generic24_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_suffix15_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_tower2_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_new_lift_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_safety_kernel_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_pure_prefix5_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_macro_exit_partition_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_pure_operand7_replay",
+          "ignored": true
+        },
+        {
+          "name": "fourteen_leaf_extended_frontier",
+          "ignored": true
+        }
+      ],
+      "public_declarations": [
+        "pub enum Template {",
+        "pub fn node(l:Template,r:Template)->Template{Template::App(Box::new(l),Box::new(r))}",
+        "pub fn erase(&self)->Term{",
+        "pub fn protected(&self)->bool{",
+        "pub enum Closure { Complete(Vec<Template>), Unsafe(Template), Budget }",
+        "pub fn explore(start:&Template,max_states:usize,max_leaves:usize)->Result<Closure,Error>{",
+        "pub enum Future { Exact(Vec<bool>), Unsafe(Template), Budget }",
+        "pub fn future_states(a:&Automaton,t:&Template,holes:&[Vec<bool>],max_states:usize,max_leaves:usize)->Result<Future,Error>{",
+        "pub fn normal_form_states(a:&Automaton)->Result<Vec<bool>,Error>{",
+        "pub fn certified_divergent_states(a:&Automaton)->Result<Vec<bool>,Error>{",
+        "pub enum CertifiedClosure { Complete(Vec<Template>), Unsafe(Template), ErasureDiverges, Budget }",
+        "pub fn explore_certified(a:&Automaton,start:&Template,max_states:usize,max_leaves:usize)->Result<CertifiedClosure,Error>{",
+        "pub fn normalization_automaton()->Automaton{",
+        "pub fn normalizes(t:&Term)->bool{",
+        "pub fn explore_normalization(start:&Template,max_states:usize,max_leaves:usize)->Result<CertifiedClosure,Error>{",
+        "pub enum ProtectionVerdict { FiniteProtected, Unsafe(Template), ErasureDiverges, Budget }",
+        "pub fn classify_protection(start:&Template,max_steps:usize,max_leaves:usize)->Result<ProtectionVerdict,Error>{",
+        "pub enum TowerProtection { AlwaysProtected, EventuallyUnsafe, OutsideDomain }",
+        "pub fn tower_protection(t:&Template)->TowerProtection{",
+        "pub fn develop(t:&Template,cap:usize)->Result<Template,Error>{",
+        "pub enum Exposure { Unsafe(Template), SafeNormal(Template), Budget }",
+        "pub fn exposure_trace(start:&Template,max_rounds:usize,cap:usize)->Result<Exposure,Error>{",
+        "pub fn exposure_probe()->Term{",
+        "pub fn finite_protected(t:&Template)->bool{",
+        "pub fn certified_permanent_protection(t:&Template)->bool{",
+        "pub fn compositional_protection(t:&Template)->bool{",
+        "pub struct SymbolicAlgebra {",
+        "pub fn eval(&self,t:&Template)->Result<usize,Error>{",
+        "pub fn realized(&self)->Result<Vec<bool>,Error>{",
+        "pub fn step_pairs(&self)->Result<Vec<Vec<bool>>,Error>{",
+        "pub fn unsafe_states(&self)->Result<Vec<bool>,Error>{",
+        "pub fn protection_kernel(&self)->Result<Vec<bool>,Error>{",
+        "pub fn certifies(&self,t:&Template)->Result<bool,Error>{",
+        "pub fn compositional_algebra(hole_labels:usize,max_states:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub struct CompositionalAudit{",
+        "pub fn audit_compositional(max_states:usize)->Result<Option<CompositionalAudit>,Error>{",
+        "pub fn minimal_compositional_algebra(max_states:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub struct MarkUnionAudit {",
+        "pub fn audit_mark_union(max_states:usize)->Result<Option<MarkUnionAudit>,Error>{",
+        "pub fn uncertified_mark_addresses(t:&Template)->Result<Vec<Vec<Side>>,Error>{",
+        "pub struct OriginExposure{",
+        "pub fn origin_exposure(t:&Term,max_rounds:usize,max_nodes:usize)->Result<OriginExposure,Error>{",
+        "pub fn qqq(t:&Term)->bool{",
+        "pub fn qqq_shield(t:&Template)->bool{",
+        "pub fn reaches_qqq_shield(start:&Template,max_steps:usize,cap:usize)->Result<bool,Error>{",
+        "pub fn head_shield_algebra()->Result<Automaton,Error>{",
+        "pub struct HeadShieldProtection { head:Automaton, norm:Automaton }",
+        "pub fn new()->Result<Self,Error>{",
+        "pub fn certifies(&self,t:&Template)->bool{",
+        "pub enum HeadProtection {",
+        "pub fn head_predecessor(&self,start:&Template,max_steps:usize,cap:usize)->Result<HeadProtection,Error>{",
+        "pub fn one_step_states(&self,t:&Template)->Result<Vec<bool>,Error>{",
+        "pub fn materialize(&self,hole_labels:usize,cap:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub fn preimage(&self,include_zero:bool,cap:usize)->Result<Option<Self>,Error>{",
+        "pub fn quotient(&self)->Result<Self,Error>{",
+        "pub fn backward_closed(&self)->Result<bool,Error>{",
+        "pub fn contextual_preorder(&self)->Result<Vec<Vec<bool>>,Error>{",
+        "pub fn compressed_reflexive_preimage(&self,cap:usize)->Result<Option<Self>,Error>{",
+        "pub fn backward_crossings(&self)->Result<usize,Error>{",
+        "pub fn delayed_protection_seed()->Template{",
+        "pub fn delayed_protection_family(n:usize,cap:usize)->Result<Template,Error>{",
+        "pub enum EntryDistance { Exact(usize), NotWithinDepth, Budget }",
+        "pub fn entry_distance(&self,start:&Template,max_depth:usize,max_states:usize,",
+        "pub fn compositional_closure(&self,cap:usize)->Result<Option<Self>,Error>{",
+        "pub fn forward_crossings(&self)->Result<usize,Error>{",
+        "pub fn is_protection_invariant(&self)->Result<bool,Error>{",
+        "pub fn alternating_safety_extension(&self,cap:usize)->Result<Option<Self>,Error>{",
+        "pub fn language_equivalent(&self,other:&Self)->Result<bool,Error>{",
+        "pub fn independent_mark_audit(&self,cap:usize)->Result<Option<MarkUnionAudit>,Error>{",
+        "pub fn all_single_markings(&self,cap:usize)->Result<Option<Self>,Error>{",
+        "pub enum OriginVerdict { Certified, Exposed, Unknown }",
+        "pub struct OriginClassification {",
+        "pub fn classify_origins(t:&Term,max_rounds:usize,max_nodes:usize)",
+        "pub fn f3_seed()->Template{",
+        "pub fn f3_recurrence_algebra(hole_labels:usize,cap:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub fn frontier_tower(n:usize)->Template{",
+        "pub fn frontier_head_family(i:usize,j:usize,h:Template)->Result<Template,Error>{",
+        "pub enum ObservationVerdict {",
+        "pub fn head_observation_search(start:&Template,max_states:usize,max_leaves:usize)",
+        "pub struct ObservationAudit {",
+        "pub fn observation_audit(&self)->Result<ObservationAudit,Error>{",
+        "pub fn observation_safety_kernel(&self)->Result<Self,Error>{",
+        "pub fn frontier_observation_algebra(hole_labels:usize)->SymbolicAlgebra{",
+        "pub fn unified_frontier_certificate(cap:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub fn union_origin_completion(a:&SymbolicAlgebra,cap:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub struct HeadReachableStates {",
+        "pub fn head_reachable_states(a:&SymbolicAlgebra,start:&Template,",
+        "pub fn t14_observation_grammar(cap:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub fn t14_extended_certificate(cap:usize)->Result<Option<SymbolicAlgebra>,Error>{",
+        "pub fn d_family_observation_grammar(case:usize,cap:usize)->Result<Option<SymbolicAlgebra>,Error>{"
+      ]
+    },
+    {
+      "file": "compact.rs",
+      "blob": "86ac15591da2a34d22d63ccd08e2af836765c7d6",
+      "tests": [
+        {
+          "name": "fourteen_leaf_compact_proof_replay",
+          "ignored": false
+        }
+      ],
+      "public_declarations": []
+    }
+  ]
+}

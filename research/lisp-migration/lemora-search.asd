@@ -1,0 +1,12 @@
+(asdf:defsystem "lemora-search"
+  :version "0.1.0"
+  :serial t
+  :components ((:file "package") (:file "kernel"))
+  :in-order-to ((asdf:test-op (asdf:test-op "lemora-search/tests"))))
+(asdf:defsystem "lemora-search/tests"
+  :depends-on ("lemora-search" "fiveam")
+  :serial t
+  :components ((:file "tests"))
+  :perform (asdf:test-op (op system)
+             (declare (ignore op system))
+             (uiop:symbol-call :lemora-search-tests :run-tests)))
