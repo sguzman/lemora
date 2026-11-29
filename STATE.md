@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — L3b — protection parity verified; exact preimage port staged
+
+Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0–L2 complete, L3 active. L3a run 46292472571 job 141438947531 succeeded: 85/85 unit checks, 23,108 byte-identical TSV rows, SHA256 abdcb50345364d0fdf9f2d27ab73e0187fd48663bbb947ee59bd3e349cab535e; all 3238 binary marked templates agree on protection, complete development, exposure and normalization verdicts.
+
+L3b commit 5bfd0ac84defb1c7cf87849365fe7b64b064d443, preimage.lisp blob cb96a623aae78e625c012c6f681a14e2976c8da6: exact short S-spine summaries, one-step successor state sets, exact and reflexive preimage materialization, head-shield kernel and recognizer materialization. New oracle W rows for all 3873 three-label templates through five leaves, checks direct future-states, successor sets and preimage/quotient acceptance; H summary and J83 full transition rows for 26- and 57-state head-shield quotients, with intermediate expected sizes 37,225,1379. Expected total 27,065 TSV rows and 92 unit checks. CI 46293440893 in_progress. L3b unverified. Inspect exact logs and fix issues, then port contextual preorder/compressed preimage, head predecessor and entry distance, compositional closure/alternating extension/all-single-markings, active frontier observation grammars and classifiers. L4 handles provenance DAG and compact circuit tooling. Preserve existing Rust and proof stack; no mathematical frontier expansion, main merge or external submission.
+
+---
+
 # State — 2026-11-29 UTC — L3a — finite algebra gate complete; protection classifiers staged
 
 Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0–L2 complete, L3 active, L4–L7 pending. L2 final run 46292243065 job 141438219999 at 9951000f8476c9b2c8a7c73cbf65479eeb3c1291 succeeded: 70/70 unit checks, 19,870 byte-identical TSV rows, SHA256 ca236a73aa3d021fbf007450c5895a0b985518af628f1c38e6b5ca7a019db538. All 128 two-state automata, 768 equivalence tests, mark diagnostics and invariant slices passed.
