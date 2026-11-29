@@ -39,8 +39,6 @@ test "$(grep -c $'^N\t' .workspace/lisp-migration/rust.tsv)" = 351
 test "$(grep -c $'^AA\t' .workspace/lisp-migration/rust.tsv)" = 16
 test "$(grep -c $'^AB\t' .workspace/lisp-migration/rust.tsv)" = 598
 test "$(grep -c $'^AC\t' .workspace/lisp-migration/rust.tsv)" = 1053
-test "$(grep -c 
-^AD\t' .workspace/lisp-migration/rust.tsv)" = 1878
-test "$(grep -c 
-^AE\t' .workspace/lisp-migration/rust.tsv)" = 46
+test "$(grep -c $'^AD\t' .workspace/lisp-migration/rust.tsv)" = 1878
+test "$(grep -c $'^AE\t' .workspace/lisp-migration/rust.tsv)" = 46
 echo L3_PROVENANCE_DIFFERENTIAL_PASS
