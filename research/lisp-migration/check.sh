@@ -24,4 +24,7 @@ test "$(grep -c '^C' .workspace/lisp-migration/rust.tsv)" = 768
 test "$(grep -c '^P' .workspace/lisp-migration/rust.tsv)" = 99
 test "$(grep -c '^I' .workspace/lisp-migration/rust.tsv)" = 138
 test "$(grep -c '^V' .workspace/lisp-migration/rust.tsv)" = 3238
-echo L3_PROTECTION_DIFFERENTIAL_PASS
+test "$(grep -c '^W' .workspace/lisp-migration/rust.tsv)" = 3873
+test "$(grep -c '^H' .workspace/lisp-migration/rust.tsv)" = 1
+test "$(grep -c '^J' .workspace/lisp-migration/rust.tsv)" = 83
+echo L3_PREIMAGE_DIFFERENTIAL_PASS

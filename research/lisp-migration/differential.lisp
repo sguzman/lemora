@@ -114,3 +114,31 @@
             (bool-text (compositional-protection-p term a))
             (string-downcase (symbol-name (tower-protection term)))
             (multiple-value-call #'result-text (explore-normalization term 16 128 a))))))
+
+(defun three-templates (n)
+  (if (= n 1) (list :s (hole 0) (hole 1))
+      (loop for i from 1 below n append
+        (loop for l in (three-templates i) append
+          (loop for r in (three-templates (- n i)) collect (app l r))))))
+(let* ((a (make-symbolic-algebra (make-automaton 0 '((1 0 1) (2 1 1) (1 0 0)) '(nil t nil)) '(1 2)))
+       (d (symbolic-algebra-algebra a))
+       (p (symbolic-preimage a nil 5000)) (r (symbolic-preimage a t 5000))
+       (q (symbolic-quotient r)))
+  (flet ((accept (m term) (bool-text (accepted-p (symbolic-algebra-algebra m) (symbolic-eval m term)))))
+    (loop for n from 1 to 5 do
+      (dolist (term (three-templates n))
+        (emit "W" (encode-term term) (one-step-states a term)
+              (accept p term) (accept r term) (accept q term)
+              (multiple-value-bind (v w) (future-states d term '(3 6) 12 32)
+                (if (eq v :exact) (format nil "exact:~D" w) (result-text v w))))))))
+(let* ((h (head-shield-algebra)) (g (head-shield-materialize 1 300 h))
+       (gq (symbolic-quotient g)) (gp (symbolic-preimage gq t 1500))
+       (gpq (symbolic-quotient gp)))
+  (flet ((n (a) (automaton-n (symbolic-algebra-algebra a)))
+         (count-accept (a) (logcount (accepting-mask (symbolic-algebra-algebra a)))))
+    (emit "H" (automaton-n h) (logcount (accepting-mask h))
+          (n g) (count-accept g) (n gq) (n gp) (count-accept gp) (n gpq)))
+  (loop for m in (list gq gpq) for i from 0 for d = (symbolic-algebra-algebra m) do
+    (dotimes (j (automaton-n d))
+      (emit "J" i j (bool-text (accepted-p d j))
+            (join-comma (loop for k below (automaton-n d) collect (op d j k)))))))

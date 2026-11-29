@@ -14,4 +14,5 @@
            :audit-mark-union :uncertified-mark-addresses :invariant-slice-event :future-states :explore-certified :explore-normalization :classify-protection
            :develop :exposure-trace :exposure-probe :finite-protected-p
            :certified-permanent-protection-p :compositional-protection-p :tower-protection
+           :one-step-states :symbolic-preimage :head-shield-algebra :head-shield-materialize
            :search-error :search-error-code))

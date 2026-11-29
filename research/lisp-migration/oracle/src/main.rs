@@ -101,6 +101,37 @@ fn protection_controls(){
         println!("V\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",mark_code(&t),class,dev,exp,finite_protected(&t),certified_permanent_protection(&t),compositional_protection(&t),tower,norm);
     }}
 }
+fn preimage_controls(){
+    use lemora_pure_s::Automaton;
+    use lemora_pure_s::symbolic::{SymbolicAlgebra,HeadShieldProtection,head_shield_algebra,future_states,Future};
+    fn templates(n:usize)->Vec<Template>{
+        if n==1{return vec![Template::S,Template::Hole(0),Template::Hole(1)];}
+        let mut out=Vec::new();
+        for i in 1..n{for l in templates(i){for r in templates(n-i){out.push(node(l.clone(),r));}}}
+        out
+    }
+    let a=SymbolicAlgebra{algebra:Automaton{leaf:0,delta:vec![vec![1,0,1],vec![2,1,1],vec![1,0,0]],accept:vec![false,true,false]},hole_states:vec![1,2]};
+    let p=a.preimage(false,5000).unwrap().unwrap();
+    let r=a.preimage(true,5000).unwrap().unwrap();
+    let q=r.quotient().unwrap();
+    let mask=|v:&[bool]|v.iter().enumerate().fold(0,|m,(i,b)|if *b{m|(1usize<<i)}else{m});
+    for n in 1..=5{for t in templates(n){
+        let f=match future_states(&a.algebra,&t,&[vec![true,true,false],vec![false,true,true]],12,32).unwrap(){
+            Future::Exact(v)=>format!("exact:{}",mask(&v)),Future::Unsafe(u)=>format!("unsafe:{}",mark_code(&u)),Future::Budget=>"budget".into()};
+        println!("W\t{}\t{}\t{}\t{}\t{}\t{}",mark_code(&t),mask(&a.one_step_states(&t).unwrap()),p.algebra.accept[p.eval(&t).unwrap()],r.algebra.accept[r.eval(&t).unwrap()],q.algebra.accept[q.eval(&t).unwrap()],f);
+    }}
+    let h=head_shield_algebra().unwrap();
+    let g=HeadShieldProtection::new().unwrap().materialize(1,300).unwrap().unwrap();
+    let gq=g.quotient().unwrap();
+    let gp=gq.preimage(true,1500).unwrap().unwrap();
+    let gpq=gp.quotient().unwrap();
+    println!("H\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",h.accept.len(),h.accept.iter().filter(|&&b|b).count(),g.algebra.accept.len(),g.algebra.accept.iter().filter(|&&b|b).count(),gq.algebra.accept.len(),gp.algebra.accept.len(),gp.algebra.accept.iter().filter(|&&b|b).count(),gpq.algebra.accept.len());
+    for (i,m) in [gq,gpq].iter().enumerate(){
+        for (j,row) in m.algebra.delta.iter().enumerate(){
+            println!("J\t{}\t{}\t{}\t{}",i,j,m.algebra.accept[j],row.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","));
+        }
+    }
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -124,4 +155,5 @@ fn main(){
     symbolic_algebras();
     algebra_controls();
     protection_controls();
+    preimage_controls();
 }
