@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — W2-DN — manuscript synchronized
+
+Campaign 4 Wolfram active; manual continuation only, GitHub CI, no browser automation. 183/183 computationally witnessed, 114/183 individually Lean verified (66 explicit and three compact outstanding). No new concrete theorem this turn. Compact optimized case14 run 46280153450 job 141400264589 in progress. Shared117 run 46272274270: 10/11/12 successful, batch7 active, 1–6/8/9 interrupted; logs for 8/9 now independently confirmed runner shutdown. Original matrix terminal. No unchanged retries.
+
+Updated manuscript regular-separators.tex at 7dbe54243873d53766b7ea40d67bf60126bb0fb5, exact persisted blob 532b588801a6e76640b6c1d2d1f46c4bf72452ff: 114 verified/69 pending, exact batch and axiom counts, verified bounded block and root/sparse soundness, mathematical signature argument, independent check counts with explicit distinction from measured runtime. Manuscript build run 46280446154 queued, visual review outstanding. Next inspect concrete optimized case14 and shared batch7, archive any newly verified cases, check paper build, then large cases74/75 and optimized explicit recovery. No larger frontier, main merge, general universality claim or external submission.
+
+---
+
 # State — 2026-11-29 UTC — W2-DM — 114 residual proofs verified and optimized compact CI
 
 Campaign 4 Wolfram active; manual continuation only, GitHub CI, no browser automation. **114/183 individual residual protection theorems kernel verified** (previous 30 + 84 new; 69 pending). Shared117 run 46272274270 head da64198b1017c7a57459288d7dabb8ff0855f7d3: batches 10/11/12 succeeded, jobs 141375617178/141375617246/141375617123, respectively 41/7/36 protection theorems, 87/18/76 axiom lines, exact expected names and only standard axioms or none. No duplicate protection names against prior 30. Exact archive FRONTIER14_KERNEL_VERIFIED114.json commit 20c45ef3dfc42a566b23910defd256550a94ef71, persisted blob a115037e76c0005ee2f4e7013613959a5bf2e6d6. Prior archive retained. Original 63-instance matrix six successes/seven interruptions (33 pending); shared117 84 verified, 33 pending including 4 active batch7, eight interrupted batches1–6/8/9. Three compressed witnesses pending. 183/183 computationally resolved.
