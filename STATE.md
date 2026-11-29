@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — W2-DT — mathematical campaign paused by owner
+
+Owner explicitly paused Wolfram research to migrate Lemora's active computational tooling to Common Lisp. Campaign 4 remains selected but execution_paused=true; do not advance mathematical frontier or launch new proof jobs until migration acceptance and explicit research resumption. Migration branch engineering/common-lisp-migration, planned roadmap research/COMMON_LISP_MIGRATION.md. Preserve Lean/Mathlib, Nix, LaTeX, existing proof results and pinned sources. Manual continuation only, GitHub CI; no browser automation.
+
+Research checkpoint: 183/183 computationally witnessed, 115/183 individually kernel verified, 68 pending (66 explicit and two compressed). The previously launched case74 four-block diagnostic run 46289170548 job 141428584843 completed successfully before pause: 51 s data compile, 41 s four-block proof compile, exact row0/123 axiom-free, label0/159 standard propext/Classical.choice/Quot.sound only. Pinned source 243706395d33b487b36a5a05b9437458eb5d1d3c. Cross-run artifact reuse demonstrated; no full new residual theorem. On resume: stage case74 284 and case75 228 bounded checks with imported verified machine modules, complete aggregation and interrupted explicit groups; preserve prior archive and paper. All research CI relevant to this checkpoint terminal. No new general theorem, merge or external submission.
+
+---
+
 # State — 2026-11-29 UTC — W2-DS — first compressed witness verified
 
 Campaign 4 Wolfram active; explicit manual continuation only, GitHub CI, no browser automation. **115/183 individual residual proofs Lean verified** (114 prior + compressed case14); 68 outstanding (66 explicit, two compact); 183/183 computationally witnessed. Modular case14 run 46283958333 at 6e7458c6be6a3603ab4249d157f67abc38de5f9e completed all 30 jobs successfully. All 195 unique decision rows and 218 exact axiom declarations independently audited, only standard axioms or none. Final job 141426856421 (52 s Lean command) verifies witnessMachine and case14_protected, both [propext, Classical.choice, Quot.sound]. Complete archive FRONTIER14_COMPACT_MODULE_AUDIT_COMPLETE.json commit 83e9f84ba1ff2bb0e6c0674f496dc665ed9fead9, persisted blob 3ec35fe9d603949f9dee068b44bf8e5a6459f818. Partial archive retained.

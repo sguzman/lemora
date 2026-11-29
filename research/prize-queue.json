@@ -3,8 +3,8 @@
   "campaign": 4,
   "as_of": "2026-11-28",
   "active": "wolfram-s-combinator",
-  "execution_paused": false,
-  "execution_disposition": "sustained-wolfram-independent-rewrite",
+  "execution_paused": true,
+  "execution_disposition": "paused-owner-directed-common-lisp-migration",
   "policy": "Single sustained target; rotate approaches within it, not candidates. Reserve is not an execution queue. Rank by viable proof mechanisms and available evidence, not prize alone. No external submissions, contact or paid compute. Stop for credible full proof or genuine exhaustion of concrete approaches, not number of turns.",
   "items": [
     {
