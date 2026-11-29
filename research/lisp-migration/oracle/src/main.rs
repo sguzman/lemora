@@ -53,6 +53,38 @@ fn symbolic_algebras(){
     let audit=audit_mark_union(1000).unwrap().unwrap();
     println!("U\t{}\t{}\t{}",audit.states,audit.transitions,audit.violations);
 }
+fn algebra_controls(){
+    use lemora_pure_s::{Automaton,invariant_slice_event};
+    use lemora_pure_s::symbolic::uncertified_mark_addresses;
+    // Deterministic exhaustive two-state tables and acceptance masks.
+    let mut models=Vec::new();
+    for code in 0..16 {for leaf in 0..2{for mask in 0..4{
+        let delta=(0..2).map(|i|(0..2).map(|j|(code>>(2*i+j))&1).collect()).collect();
+        models.push(Automaton{leaf,delta,accept:(0..2).map(|i|mask&(1<<i)!=0).collect()});
+    }}}
+    for (i,a) in models.iter().enumerate(){
+        let mask=|v:&[bool]|v.iter().enumerate().fold(0,|m,(q,b)|if *b{m|(1usize<<q)}else{m});
+        let bound=match a.language_bound().unwrap(){lemora_pure_s::LanguageBound::Finite(n)=>n.to_string(),lemora_pure_s::LanguageBound::Infinite=>"infinite".into()};
+        println!("B\t{}\t{}\t{}\t{}\t{}",i,mask(&a.realized().unwrap()),a.s_step_pairs().unwrap().iter().map(|r|mask(r).to_string()).collect::<Vec<_>>().join(","),a.s_forward_closed().unwrap(),bound);
+        for j in [0,1,7,31,63,127]{
+            let b=&models[j];
+            // Symmetric difference is empty iff the languages agree.
+            let eq=a.intersection(b,true).unwrap().language_bound().unwrap()==lemora_pure_s::LanguageBound::Finite(0)
+                &&b.intersection(a,true).unwrap().language_bound().unwrap()==lemora_pure_s::LanguageBound::Finite(0);
+            println!("C\t{}\t{}\t{}",i,j,eq);
+        }
+    }
+    for n in 1..=5{for t in trees(n){for origin in 0..n{
+        let m=marked(&t,origin);
+        let paths=uncertified_mark_addresses(&m).unwrap();
+        println!("P\t{}\t{}",mark_code(&m),paths.iter().map(|p|addr(p)).collect::<Vec<_>>().join(","));
+    }}}
+    let invariant=Automaton{leaf:0,delta:vec![vec![0]],accept:vec![true]};
+    for j in [0,1,7,31,63,127]{for n in 1..=5{for t in trees(n){
+        let x=invariant_slice_event(&t,&invariant,&models[j],8).unwrap();
+        println!("I\t{}\t{}\t{}",j,code(&t),x.map(reach).unwrap_or("unknown"));
+    }}}
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -74,4 +106,5 @@ fn main(){
     }}
     automata();
     symbolic_algebras();
+    algebra_controls();
 }

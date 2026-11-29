@@ -11,4 +11,4 @@
            :symbolic-eval :symbolic-realized :symbolic-step-pairs :unsafe-states
            :protection-kernel :certifies-p :backward-closed-p :compositional-algebra
            :symbolic-quotient :minimal-compositional-algebra :symbolic-language-equivalent-p
-           :audit-mark-union :search-error :search-error-code))
+           :audit-mark-union :uncertified-mark-addresses :invariant-slice-event :search-error :search-error-code))

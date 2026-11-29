@@ -59,3 +59,33 @@
         (bits-text (protection-kernel a) n))
   (dotimes (q n) (emit "T" i q (join-comma (loop for r below n collect (op d q r))))))
 (apply #'emit "U" (audit-mark-union 1000))
+
+(let ((models (coerce
+                (loop for code below 16 append
+                  (loop for leaf below 2 append
+                    (loop for mask below 4 collect
+                      (make-automaton leaf
+                        (loop for i below 2 collect
+                          (loop for j below 2 collect (ldb (byte 1 (+ (* 2 i) j)) code)))
+                        (loop for i below 2 collect (logbitp i mask))))))
+                'vector)))
+  (loop for a across models for i from 0 do
+    (let ((bound (language-bound a)))
+      (emit "B" i (realized a) (join-comma (coerce (s-step-pairs a) 'list))
+            (bool-text (s-forward-closed-p a)) (if (eq bound :infinite) "infinite" bound)))
+    (dolist (j '(0 1 7 31 63 127))
+      (emit "C" i j (bool-text (language-equivalent-p a (aref models j))))))
+  (let ((a (minimal-compositional-algebra 100)))
+    (loop for n from 1 to 5 do
+      (dolist (term (enumerate-trees n))
+        (dotimes (origin n)
+          (let ((m (mark-origin term origin)))
+            (emit "P" (encode-term m)
+                  (join-comma (mapcar #'path-text (uncertified-mark-addresses m a)))))))))
+  (let ((invariant (make-automaton 0 '((0)) '(t))))
+    (dolist (j '(0 1 7 31 63 127))
+      (loop for n from 1 to 5 do
+        (dolist (term (enumerate-trees n))
+          (emit "I" j (encode-term term)
+                (let ((verdict (invariant-slice-event term invariant (aref models j) 8)))
+                  (if verdict (string-downcase (symbol-name verdict)) "unknown"))))))))

@@ -19,4 +19,8 @@ test "$(grep -c '^E' .workspace/lisp-migration/rust.tsv)" = 2504
 test "$(grep -c '^S' .workspace/lisp-migration/rust.tsv)" = 2
 test "$(grep -c '^T' .workspace/lisp-migration/rust.tsv)" = 70
 test "$(grep -c '^U' .workspace/lisp-migration/rust.tsv)" = 1
-echo L2_SYMBOLIC_DIFFERENTIAL_PASS
+test "$(grep -c '^B' .workspace/lisp-migration/rust.tsv)" = 128
+test "$(grep -c '^C' .workspace/lisp-migration/rust.tsv)" = 768
+test "$(grep -c '^P' .workspace/lisp-migration/rust.tsv)" = 99
+test "$(grep -c '^I' .workspace/lisp-migration/rust.tsv)" = 138
+echo L2_COMPLETE_DIFFERENTIAL_PASS
