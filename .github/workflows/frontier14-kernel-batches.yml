@@ -1,0 +1,56 @@
+name: Frontier14 kernel batches
+on:
+  push:
+    branches: ['research/frontier14-kernel-batches']
+    paths:
+      - 'problems/wolfram-s-combinator/kernel-batches/**'
+      - '.github/workflows/frontier14-kernel-batches.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        batch: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - name: Verify independent certificate batch
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          base=problems/wolfram-s-combinator/kernel-batches
+          mkdir -p .workspace/frontier14
+          src=".workspace/frontier14/Batch${BATCH}.lean"
+          log=".workspace/frontier14/Batch${BATCH}.log"
+          cat "$base/Core.lean.txt" > "$src"
+          awk -v batch="$BATCH" '/^-- BATCH / {show=($3==batch)} show' "$base/Proofs.lean.txt" >> "$src"
+          printf '\nend Lemora.PureS\n' >> "$src"
+          expected=5
+          if [ "$BATCH" = 13 ]; then expected=3; fi
+          test "$(grep -Ec '^def f14(Direct|Suffix|Prefix)[0-9]+Certificate :' "$src")" = "$expected"
+          test "$(grep -Ec '^theorem f14(Direct|Suffix|Prefix)[0-9]+_protected :' "$src")" = "$expected"
+          nix develop -c lemora lean "$src" | tee "$log"
+          while read -r theorem; do
+            grep -Fq "'Lemora.PureS.$theorem'" "$log"
+          done < <(awk '/^#print axioms / {print $3}' "$src")
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' "$log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier14-kernel-${{ matrix.batch }}
+          path: .workspace/frontier14/Batch${{ matrix.batch }}.*
