@@ -7,4 +7,8 @@
            :automaton-eval :realized :split-states :split-event-p :s-step-pairs
            :s-forward-closed-p :s-excludes-event-p :normal-form-states :certified-divergent-states
            :language-bound :automaton-intersection :language-equivalent-p :normalization-automaton :normalizes-p
-           :search-error :search-error-code))
+           :make-symbolic-algebra :symbolic-algebra-algebra :symbolic-algebra-holes
+           :symbolic-eval :symbolic-realized :symbolic-step-pairs :unsafe-states
+           :protection-kernel :certifies-p :backward-closed-p :compositional-algebra
+           :symbolic-quotient :minimal-compositional-algebra :symbolic-language-equivalent-p
+           :audit-mark-union :search-error :search-error-code))

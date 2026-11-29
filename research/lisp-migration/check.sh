@@ -16,4 +16,7 @@ test "$(grep -c '^Q' .workspace/lisp-migration/rust.tsv)" = 12675
 sha256sum .workspace/lisp-migration/{rust,lisp}.tsv
 test "$(grep -c '^A' .workspace/lisp-migration/rust.tsv)" = 4
 test "$(grep -c '^E' .workspace/lisp-migration/rust.tsv)" = 2504
-echo L2_ALGEBRA_DIFFERENTIAL_PASS
+test "$(grep -c '^S' .workspace/lisp-migration/rust.tsv)" = 2
+test "$(grep -c '^T' .workspace/lisp-migration/rust.tsv)" = 70
+test "$(grep -c '^U' .workspace/lisp-migration/rust.tsv)" = 1
+echo L2_SYMBOLIC_DIFFERENTIAL_PASS

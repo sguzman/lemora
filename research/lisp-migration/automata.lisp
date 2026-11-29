@@ -49,9 +49,9 @@
         finally (return mask)))
 (defun split-event-p (a term)
   (not (zerop (logand (accepting-mask a) (split-states a term)))))
-(defun s-step-pairs (a)
+(defun s-step-pairs (a &optional (live (realized a)))
   "Exact abstract image of a single contextual step, not concrete descendants."
-  (let* ((n (automaton-n a)) (qs (mask-states (realized a) n))
+  (let* ((n (automaton-n a)) (qs (mask-states live n))
          (pairs (make-array n :initial-element 0))
          (queue (make-array 0 :adjustable t :fill-pointer 0)))
     (labels ((add (x y)

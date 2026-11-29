@@ -38,6 +38,21 @@ fn automata(){
        }}
     }
 }
+fn symbolic_algebras(){
+    use lemora_pure_s::symbolic::{compositional_algebra,minimal_compositional_algebra,audit_mark_union};
+    let full=compositional_algebra(1,100).unwrap().unwrap();
+    let minimal=minimal_compositional_algebra(100).unwrap().unwrap();
+    for (i,a) in [full,minimal].iter().enumerate(){
+        let d=&a.algebra;
+        let bits=|v:&[bool]|v.iter().map(|x|if *x{'1'}else{'0'}).collect::<String>();
+        println!("S\t{}\t{}\t{}\t{}\t{}\t{}",i,d.leaf,a.hole_states[0],bits(&d.accept),bits(&a.unsafe_states().unwrap()),bits(&a.protection_kernel().unwrap()));
+        for (q,row) in d.delta.iter().enumerate(){
+            println!("T\t{}\t{}\t{}",i,q,row.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","));
+        }
+    }
+    let audit=audit_mark_union(1000).unwrap().unwrap();
+    println!("U\t{}\t{}\t{}",audit.states,audit.transitions,audit.violations);
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -58,4 +73,5 @@ fn main(){
         }}}
     }}
     automata();
+    symbolic_algebras();
 }

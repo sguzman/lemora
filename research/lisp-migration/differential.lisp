@@ -49,3 +49,13 @@
       (let ((q (automaton-eval a term)))
         (emit "E" i (encode-term term) q (bool-text (accepted-p a q))
               (split-states a term) (bool-text (split-event-p a term)))))))
+
+(defun bits-text (mask n)
+  (coerce (loop for q below n collect (if (logbitp q mask) #\1 #\0)) 'string))
+(loop for a in (list (compositional-algebra 1 100) (minimal-compositional-algebra 100))
+      for i from 0 for d = (symbolic-algebra-algebra a) for n = (automaton-n d) do
+  (emit "S" i (automaton-leaf d) (aref (symbolic-algebra-holes a) 0)
+        (bits-text (accepting-mask d) n) (bits-text (unsafe-states a) n)
+        (bits-text (protection-kernel a) n))
+  (dotimes (q n) (emit "T" i q (join-comma (loop for r below n collect (op d q r))))))
+(apply #'emit "U" (audit-mark-union 1000))
