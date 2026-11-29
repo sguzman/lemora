@@ -67,6 +67,7 @@
          (multiple-value-bind (label leaves) (lemora-search:verify-compact machine witness input)
            (format t "verified label=~D exact-leaves=~D~%" label leaves))) 0)
       (t (usage *error-output*) (error "Unknown command: ~A" command)))))
+))
 (defun main ()
   (handler-case
       (sb-ext:exit :code (run-command (cddr sb-ext:*posix-argv*)))
