@@ -42,7 +42,7 @@
     "L3": "complete",
     "L4": "complete",
     "L5": "complete",
-    "L6": "pending",
+    "L6": "in-progress",
     "L7": "pending"
   },
   "L1_evidence": {
@@ -238,5 +238,15 @@
       "all_original_inputs_matched": true,
       "pass": true
     }
+  },
+  "L6_tooling": {
+    "benchmark_script": "research/migration-bench/benchmark.sh",
+    "workflow_run": 46308655867,
+    "package_workflow_run": 46308655885,
+    "cli": "research/lisp-migration/cli.lisp",
+    "package_flake": "research/lisp-migration/flake.nix",
+    "latest_commit": "d4f5f9676b9f9ea0ef0e67fde0a50ee08a499137",
+    "status": "queued",
+    "measurements": "not yet collected"
   }
 }

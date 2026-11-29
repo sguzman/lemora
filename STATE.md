@@ -1,3 +1,17 @@
+# State — 2026-11-29 UTC — L6 — correctness gates closed; package and benchmark CI running
+
+L0–L5 COMPLETE. L6 measured performance and reproducible package validation in progress. L7 cutover pending. The five-job historical correctness run 46299335447 succeeded:
+- Differential 141460412727: 188/188 checks, 33781 byte-identical TSV records, Rust/Lisp SHA256 51d1e5b9e0e708677e8bc47eb1bdb9fe6c8664c9fa6aaa1d58ee54d3fb4b759c.
+- Census13 141460412705: 208012 trees, 119946 divergent, 1483251 exposed, 76033 certified, 0 rescued, 14 residuals; exact pass.
+- Census14 141460412736: 742900 trees, 477885 divergent, 6317434 exposed, 372773 certified, 0 rescued, 183 residuals; exact pass.
+- Compact 141460412642: canonical machine byte roundtrip; generated and reloaded all 3 certificates (14,74,75), passed 27 circuit rejection controls and 6 malformed parser cases.
+- Residuals 141460412498: 180 contextual + 3 compact witnesses replayed, all 183 exact originals matched and accepted.
+
+L6 work committed: matched Rust/SBCL benchmark with five paired differential trials, original Rust snapshot census13/census14, compact replay, separate native generation; wall time, peak RSS and SBCL GC evidence with medians/ranges. Nix package/ASDF system and CLI now available in research/lisp-migration, pinned to exact root flake lock. CLI commands: inspect, step, reach, normalize, verify-compact. Added Nix ASDF build and CLI smoke workflow, benchmark workflow on relevant pushes and manual dispatch. Package build uses sbcl.buildASDFSystem and Nix cache layer.
+
+Latest commit d4f5f9676b9f9ea0ef0e67fde0a50ee08a499137. CI runs created and queued: parity/bootstrap 46308655807, benchmark 46308655867, package/CLI 46308655885. No build or performance result from new package/CLI yet. L6 remains open until Nix build, test suite, CLI smoke, benchmark completes and raw evidence is inspected. Do not claim <=2x target unless observed. After L6, review package outputs/ASDF cache registration, CLI interface, run cross-architecture checks where supported, then L7 clean checkout, docs, release packaging/cutover. No Rust removal until all gates pass. Preserve historical Rust oracle, Lean, Nix and LaTeX. Mathematical campaign remains paused at research/frontier14 checkpoint c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e with 115/183 residuals formally Lean-verified, 183/183 computationally witnessed. Do not continue mathematical proofs until cutover and owner resumes research.
+
+---
 # State — 2026-11-29 UTC — L6 — correctness gates L4/L5 complete
 
 L0–L5 COMPLETE. L6 performance gate active; L7 release/cutover pending. The entire five-job run 46299335447 succeeded:
