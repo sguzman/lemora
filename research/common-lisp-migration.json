@@ -135,5 +135,15 @@
       "exact_residuals": 14,
       "resource_accounting_match": true
     }
+  },
+  "L3h_evidence": {
+    "run": 46296876976,
+    "parity_job": 141452753482,
+    "census_job": 141452753672,
+    "unit_checks": 188,
+    "matched_rows": 33781,
+    "sha256": "51d1e5b9e0e708677e8bc47eb1bdb9fe6c8664c9fa6aaa1d58ee54d3fb4b759c",
+    "strict_gate": "failed-count-script",
+    "census": "success"
   }
 }
