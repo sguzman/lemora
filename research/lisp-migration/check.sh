@@ -36,4 +36,7 @@ test "$(grep -c '^G' .workspace/lisp-migration/rust.tsv)" = 1611
 test "$(grep -c '^D' .workspace/lisp-migration/rust.tsv)" = 2
 test "$(grep -c '^Z' .workspace/lisp-migration/rust.tsv)" = 25
 test "$(grep -c '^N' .workspace/lisp-migration/rust.tsv)" = 351
-echo L3_FRONTIER_DIFFERENTIAL_PASS
+test "$(grep -c '^AA' .workspace/lisp-migration/rust.tsv)" = 16
+test "$(grep -c '^AB' .workspace/lisp-migration/rust.tsv)" = 598
+test "$(grep -c '^AC' .workspace/lisp-migration/rust.tsv)" = 1053
+echo L3_FRONTIER14_DIFFERENTIAL_PASS

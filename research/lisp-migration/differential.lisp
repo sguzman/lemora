@@ -191,3 +191,22 @@
                   (:protected (format nil "protected:~D" w))
                   (:exposed (format nil "exposed:~A" (encode-term w)))
                   (:unknown "unknown"))))))))
+
+(let* ((e (t14-extended-certificate 1000)) (c (symbolic-quotient (compositional-closure e 1000)))
+       (models (append (list (t14-observation-grammar 100) e c)
+                       (loop for id from 1 to 13 collect (d-family-observation-grammar id 100)))))
+  (loop for a in models for i from 0 for d = (symbolic-algebra-algebra a) do
+    (apply #'emit "AA" i (automaton-n d) (logcount (accepting-mask d)) (observation-audit a))
+    (dotimes (q (automaton-n d))
+      (emit "AB" i q (bool-text (accepted-p d q))
+            (join-comma (loop for k below (automaton-n d) collect (op d q k)))))))
+(let ((a (make-symbolic-algebra
+           (make-automaton 0 (loop for i below 7 collect (loop for j below 7 collect (mod (+ (* 2 i) (* 3 j) 1) 7)))
+                           (make-list 7 :initial-element nil)) '(1))))
+  (loop for n from 1 to 6 do
+    (dolist (term (enumerate-trees n))
+      (dotimes (k n)
+        (let ((m (mark-origin term k)))
+          (dolist (cap '(0 1 100))
+            (multiple-value-bind (mask complete nodes) (head-reachable-states a m cap 100)
+              (emit "AC" (encode-term m) cap mask (bool-text complete) nodes))))))))

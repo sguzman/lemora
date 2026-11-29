@@ -22,4 +22,5 @@
            :f3-seed :f3-recurrence-algebra :frontier-tower :frontier-head-family
            :frontier-observation-algebra :observation-relations :observation-audit
            :observation-safety-kernel :unified-frontier-certificate :head-observation-search
-           :search-error :search-error-code))
+           :d-family-observation-grammar :t14-observation-grammar :t14-extended-certificate
+           :head-reachable-states :search-error :search-error-code))

@@ -179,6 +179,24 @@ fn frontier_controls(){
        println!("N\t{}\t{}",mark_code(&m),r);
     }}}
 }
+fn frontier14_controls(){
+    use lemora_pure_s::Automaton;
+    use lemora_pure_s::symbolic::{SymbolicAlgebra,d_family_observation_grammar,t14_observation_grammar,t14_extended_certificate,head_reachable_states};
+    let e=t14_extended_certificate(1000).unwrap().unwrap();
+    let c=e.compositional_closure(1000).unwrap().unwrap().quotient().unwrap();
+    let mut models=vec![t14_observation_grammar(100).unwrap().unwrap(),e,c];
+    for id in 1..=13{models.push(d_family_observation_grammar(id,100).unwrap().unwrap());}
+    for (i,a) in models.iter().enumerate(){
+        let r=a.observation_audit().unwrap();let d=&a.algebra;
+        println!("AA\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",i,d.accept.len(),d.accept.iter().filter(|&&v|v).count(),r.head_pairs,r.argument_pairs,r.head_crossings,r.argument_crossings,r.bad_accepting);
+        for (q,row) in d.delta.iter().enumerate(){println!("AB\t{}\t{}\t{}\t{}",i,q,d.accept[q],row.iter().map(|q|q.to_string()).collect::<Vec<_>>().join(","));}
+    }
+    let a=SymbolicAlgebra{algebra:Automaton{leaf:0,delta:(0..7).map(|i|(0..7).map(|j|(2*i+3*j+1)%7).collect()).collect(),accept:vec![false;7]},hole_states:vec![1]};
+    for n in 1..=6{for t in trees(n){for k in 0..n{let m=marked(&t,k);
+       for cap in [0,1,100]{let r=head_reachable_states(&a,&m,cap,100).unwrap();let mask=r.states.iter().enumerate().fold(0,|m,(i,v)|if *v{m|(1usize<<i)}else{m});
+       println!("AC\t{}\t{}\t{}\t{}\t{}",mark_code(&m),cap,mask,r.complete,r.nodes);}
+    }}}
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -205,4 +223,5 @@ fn main(){
     preimage_controls();
     extension_controls();
     frontier_controls();
+    frontier14_controls();
 }
