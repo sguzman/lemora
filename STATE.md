@@ -1,3 +1,9 @@
+# State — 2026-11-29 UTC — L3e supplement — unified frontier verification confirmed
+
+L3d isolated export-fix run 46295437236 job 141448235907 at 32e63c194a59986542f8204fec8fc311250cff81 is verified successful: 116/116 FiveAM checks, 29,161 exact TSV rows, both SHA256 4529331e4538cbda024127eacf0844fe3d7dabe8ae1c6fd23769b4cf8c9c79ac. All six algebra tables, four observation audits, independent-mark audits and bounded observation results match. This supersedes prior uncertainty about L3d only. L3e T14/D-family and head-state tests remain pending at run 46295568347 (source f61c56e1d308935ce06ab7a82fe4a986a225588d); do not mark L3 complete until remaining inventory and 13-leaf census regression. Original math pause and scope remain unchanged.
+
+---
+
 # State — 2026-11-29 UTC — L3e — frontier14 grammars and head-state fixed point staged
 
 Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified, 183/183 computationally witnessed). L0–L2 complete, L3 active. Last complete parity remains L3c run 46293684079, 103/103 checks, 27168 rows. L3d corrected Rust adapter run 46295322320 job 141447868104 failed FiveAM after 105 passing checks due to unexported ALGEBRA-ACCEPTS-P in test package; no differential results. Fixed export commit 32e63c194a59986542f8204fec8fc311250cff81, verified blob 06f5e936884877be71ad33927f6a0cf0f8de85c9. Isolated fix CI 46295437236 completed success.

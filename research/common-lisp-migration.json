@@ -100,5 +100,13 @@
     "unit_checks": 103,
     "rows": 27168,
     "sha256": "d3a2b943c0722bc66f23f647638a9ae98f68df6abb00d15fce73b7390c9a1e65"
+  },
+  "L3d_evidence": {
+    "run": 46295437236,
+    "job": 141448235907,
+    "commit": "32e63c194a59986542f8204fec8fc311250cff81",
+    "unit_checks": 116,
+    "rows": 29161,
+    "sha256": "4529331e4538cbda024127eacf0844fe3d7dabe8ae1c6fd23769b4cf8c9c79ac"
   }
 }
