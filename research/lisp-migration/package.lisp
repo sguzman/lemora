@@ -1,7 +1,7 @@
 (defpackage :lemora-search
   (:use :cl)
   (:shadow :step)
-  (:export :app :hole :hole-p :app-p :leaves :redexes :contract :step
+  (:export :app :term-at :hole :hole-p :app-p :leaves :redexes :contract :step
            :reachable :erase-term :protected-p :explore :parse-term :encode-term
            :enumerate-trees :mark-origin :*orders* :make-automaton :automaton-n :automaton-leaf :op :accepted-p
            :automaton-eval :realized :split-states :split-event-p :s-step-pairs
@@ -25,5 +25,5 @@
            :d-family-observation-grammar :t14-observation-grammar :t14-extended-certificate
            :head-reachable-states :origin-exposure :classify-origins :qqq :qqq-shield :reaches-qqq-shield :audit-compositional
            :zachos-seed :zachos-event :zachos-config-states :zachos-config-event :compositional-states
-           :read-compact-machine :read-compact-witness :verify-compact :compact-error :compact-reason
+           :read-compact-machine :read-compact-witness :verify-compact :write-compact-machine :write-compact-witness :compact-error :compact-reason
            :search-error :search-error-code))
