@@ -1,3 +1,8 @@
+# State — L6 benchmark baseline recorded
+
+Run 46312842930 job 141502938660 passed all correctness comparisons. Differential five-trial medians Rust 1.07s / 25584 KiB, Lisp 17.47s / 672128 KiB. Census13 single trial 4.85s vs 6.12s, 63264 vs 252360 KiB; census14 22.41s vs 26.58s, 226032 vs 278688 KiB; compact replay 0.06s vs 0.77s, 19620 vs 204924 KiB. Native Lisp generation 1.01s / 230556 KiB (no Rust comparator). End-to-end measurements include process startup. Differential target missed; census14 within 2x both metrics. L6 remains open. Next profile differential sections and allocation/GC, separate startup, optimize or retain scoped Rust kernels. Package 46313271134 and regression 46313271152 queued. CLI fixes at 9b5eab4cc061a97891c74c3e57c9fefb24caecb8. No cutover yet.
+
+---
 # State — 2026-11-29 UTC — L6 — correctness gates closed; package and benchmark CI running
 
 L0–L5 COMPLETE. L6 measured performance and reproducible package validation in progress. L7 cutover pending. The five-job historical correctness run 46299335447 succeeded:

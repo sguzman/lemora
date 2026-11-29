@@ -248,5 +248,52 @@
     "latest_commit": "d4f5f9676b9f9ea0ef0e67fde0a50ee08a499137",
     "status": "queued",
     "measurements": "not yet collected"
+  },
+  "L6_benchmark": {
+    "run": 46312842930,
+    "job": 141502938660,
+    "source": "c815a85eab487707aed5e24f7a53e66e3a61b9a0",
+    "status": "passed-correctness-performance-target-not-met",
+    "metrics": [
+      {
+        "workload": "differential",
+        "trials": 5,
+        "rust_seconds": 1.07,
+        "lisp_seconds": 17.47,
+        "rust_rss_kib": 25584,
+        "lisp_rss_kib": 672128
+      },
+      {
+        "workload": "census13",
+        "trials": 1,
+        "rust_seconds": 4.85,
+        "lisp_seconds": 6.12,
+        "rust_rss_kib": 63264,
+        "lisp_rss_kib": 252360
+      },
+      {
+        "workload": "census14",
+        "trials": 1,
+        "rust_seconds": 22.41,
+        "lisp_seconds": 26.58,
+        "rust_rss_kib": 226032,
+        "lisp_rss_kib": 278688
+      },
+      {
+        "workload": "compact",
+        "trials": 1,
+        "rust_seconds": 0.06,
+        "lisp_seconds": 0.77,
+        "rust_rss_kib": 19620,
+        "lisp_rss_kib": 204924
+      },
+      {
+        "workload": "compact-generation",
+        "trials": 1,
+        "lisp_seconds": 1.01,
+        "lisp_rss_kib": 230556
+      }
+    ],
+    "next": "Profile differential workload by section; separate startup and allocation overhead, optimize or retain scoped Rust kernels based on measured evidence."
   }
 }
