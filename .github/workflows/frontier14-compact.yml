@@ -1,0 +1,44 @@
+name: Compact parallel circuit soundness
+on:
+  push:
+    branches: ['research/frontier14-compact']
+    paths:
+      - 'problems/wolfram-s-combinator/kernel-batches/CompactParallel.lean.txt'
+      - '.github/workflows/frontier14-compact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - name: Check generic compact circuit soundness
+        run: |
+          set -euo pipefail
+          base=problems/wolfram-s-combinator/kernel-batches
+          mkdir -p .workspace/frontier14
+          src=.workspace/frontier14/CompactParallel.lean
+          log=.workspace/frontier14/CompactParallel.log
+          cat "$base/Core.lean.txt" "$base/CompactParallel.lean.txt" > "$src"
+          printf '\nend Lemora.PureS\n' >> "$src"
+          nix develop -c lemora lean "$src" | tee "$log"
+          for decl in local_sound circuit_sound labels_sound chain_sound accepted_chain_protected; do
+            grep -Fq "'Lemora.PureS.CompactParallel.$decl'" "$log"
+          done
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' "$log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-parallel-soundness
+          path: .workspace/frontier14/CompactParallel.*
