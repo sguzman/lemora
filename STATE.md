@@ -1,3 +1,21 @@
+# State — 2026-11-29 UTC
+
+Campaign 4 Wolfram active. User explicitly prohibited auto-continue scripts and browser UI automation; continue only on explicit user turns, using repo-backed work and GitHub CI.
+
+W2-CK complete: PR #14 merged at 762c0786744649a57857b646c8beed6aa2dde138. All fourteen original thirteen-leaf divergent-origin residuals T1–T14 have Lean-checked permanent-protection proofs. Successful CI run 46202281179: Rust verifier passed; Lean log has 173 `#print axioms` outputs and zero forbidden dependencies. Manuscript build 46203815900 job 141161770099 passed; 26-page PDF artifact 15286562514 uploaded. First-pass citation/cross-reference warnings resolved; remaining overfull boxes need later typography QA.
+
+W2-CL initial fourteen-leaf sweep: branch `research/frontier14`. CI run 46204023460 job 141162430942 passed the exhaustive 742,900-tree sweep. There are 477,885 divergent erasures and 6,690,390 single-origin markings: 6,317,434 exposed, 372,773 certified, zero rescued by compact-C head reachability, and 183 unknown. Unknown positions are 11:2, 12:26, 13:155; positions 0–10 have none. Exact inputs are saved in `problems/wolfram-s-combinator/FRONTIER14_UNKNOWN.txt`; structural summaries are in `FRONTIER14.md`.
+
+T14-extended follow-up: CI run 46204439397 job 141163744238 passed (234.79s). The stronger 65-state compositional certificate raises certified markings by only two to 372,775; 181 remain unknown (positions 11:2, 12:26, 13:153). Head-first caps 128, 512, 2,048 and 8,192, leaf cap 1,024, rescued none. This is not evidence that the remaining terms are protected or exposed.
+
+Current follow-up: commit 7d5f885e6ce0dc6c12f0c14f2c6e8319f0975f43 adds a focused retry on the 183 original residuals: T14-extended certificate, 80 rounds / 48,000-node shared development, then the T14 grammar and seven audited D-family observation languages. GitHub Actions run 46204737613 job 141164688502 is in progress; Lean/verifier jobs intentionally skipped for this isolated research sweep. Branch documentation was updated at 0eb9daee0c6b3a59760ae49006d08e3b64e1e4b8.
+
+An intermediate run 46204445962 on commit c9336b90e35af70da9adfe665bfc01658fba560f executed zero tests because the workflow filter no longer matched the renamed test. Do not count it as verification. The test was renamed to the expected `fourteen_leaf_extended_frontier` in commit 7d5f885, which is the head tested by run 46204737613.
+
+No PR for the fourteen-leaf campaign yet; wait for the focused run, analyze remaining residuals, then decide whether to open a PR. No general regularity, decidability, pure-S universality, or prize solution claim. Left to Solve has no exact matching registered target/lease for this Wolfram campaign; do not create an arbitrary submission. No auto-continue scripts.
+
+---
+
 # State — 2026-11-28 UTC
 
 Campaign 4 Wolfram active. User explicitly prohibited auto-continue scripts/browser UI automation; work only on explicit user `continue`, repo-backed, GitHub CI only. W2-CK: final PR #14 merged 762c0786744649a57857b646c8beed6aa2dde138. Exact merged Foundation blob matches tested head a59820a62c6759e7d7ca1d22a9a45391e67ca30d. Successful CI run 46202281179: Lean job 141156965171 and verifier 141156965365 both success; Lean log 173 `#print axioms` declarations, zero forbidden dependencies. All fourteen original thirteen-leaf divergent-origin residuals T1–T14 now kernel-verified permanently protected. Manuscript updated f127b178c6ec270d9199003e94c89afa3e85ec55; paper CI run 46203815900 job 141161770099 in progress. Contribution ledger 100954832faf90d7c654318da5394edce6987688 records complete formal milestone and Left to Solve process boundary. PR14 duplicate run 46202276459 was still running at merge; not required because full successful run on identical head exists. Next verify manuscript build, then initiate next mathematical frontier only after review of current research plan; likely 14-leaf origin classification, but estimate compute/size before enabling expensive sweep. No general regularity/decidability/universality or prize solution claim. No exact Left to Solve target/lease, no arbitrary submission. Prior state historical.
