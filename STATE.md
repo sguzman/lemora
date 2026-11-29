@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — W2-CN
+
+Campaign 4 Wolfram active; explicit manual continuation only, GitHub CI, no browser automation. W2-CM run 46209731269 job 141180507137 on 4ba67e959ec5e8ce6e87739efe0c4001b3fbd323 passed (356.55s). All 8 lifted languages passed exact observation audits; 4 direct + 9 reachable additional protections, 97 -> 84 unresolved. 14-leaf totals 6,317,434 exposed, 372,872 computationally certified, 84 unknown. No individual Lean verification of new 14-leaf cases. Exact 84 marked inputs committed 26182e91985a61a76ef71faa79c64d20812bb879 at problems/wolfram-s-combinator/FRONTIER14_RESIDUAL84.txt; 49 share L0((S P)(S H)) with seven-leaf P, L0=(S(SS))S. Detailed profiles/audits in FRONTIER14.md commit 9cb2b2fd504fe56bf0f92a6a58e0d4287b69ed82.
+
+W2-CN source be6b143663f329a19ae09782c6dc4049c6bf8cbf implements candidate recurrence grammar synthesis from opaque macro trace P Z, fixed D and generalized G/J/K/Phase rules, finite state cap and exact observation audits before classification. Targeted opt-in CI run 46210722433 in progress; old complete sweep still available under fourteen_leaf_full_frontier_replay. Next inspect actual test/compile log, fix any issues, preserve all hit/residual records, compare rejected exit shapes and formalize successful certificates. No new classification claimed from unverified experiment. No Left to Solve matching registered target/lease, no submission. No general universality claim.
+
+---
+
 # State — 2026-11-29 UTC — W2-CM
 
 Campaign 4 Wolfram active; manual explicit continuation only, GitHub CI, no browser automation. W2-CK complete (PR #14, run 46202281179, 173 Lean audit outputs, all 14 original thirteen-leaf residuals formally protected). W2-CL exhaustive 14-leaf sweep and focused run 46204737613 (job 141164688502, exact tested commit 7d5f885e6ce0dc6c12f0c14f2c6e8319f0975f43) succeeded: 183 -> 181 -> 179 -> 97 unknown, 82 D-family first-hit certificates; 6,317,434 exposed, 372,859 computationally certified, 97 unknown. Only 32 final residuals printed in that log. No individual Lean proofs for the new 14-leaf instances.
