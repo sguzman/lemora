@@ -1,3 +1,17 @@
+# State — 2026-11-29 UTC — L6 — correctness gates L4/L5 complete
+
+L0–L5 COMPLETE. L6 performance gate active; L7 release/cutover pending. The entire five-job run 46299335447 succeeded:
+- Parity job 141460412727: 188/188 FiveAM checks, 33781 byte-identical TSV records, Rust/Lisp SHA256 51d1e5b9e0e708677e8bc47eb1bdb9fe6c8664c9fa6aaa1d58ee54d3fb4b759c.
+- Census13 job 141460412705: 208012 trees, 119946 divergent, 1483251 exposed, 76033 certified, 0 rescued, 14 exact residuals; CENSUS13_EXACT_PASS.
+- Census14 job 141460412736: 742900 trees, 477885 divergent, 6317434 exposed, 372773 certified, 0 rescued, 183 exact residuals; CENSUS14_EXACT_PASS.
+- Compact job 141460412642: original machine byte-round-trip, native generated proof circuits cases 14/74/75; exact sizes/verification, 27 malformed circuit rejection controls; six malformed parser controls rejected.
+- Residual job 141460412498: 180 contextual + 3 compact original witnesses, all 183 identities matched and verified; RESIDUAL_REPLAY_PASS.
+
+The earlier full proof replay and census are now confirmed, not just staged. Mathematical research stays paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e with 115/183 Lean verified; migration doesn't change proof semantics. Correctness gates L4 and L5 closed.
+
+L6 harness at research/migration-bench/benchmark.sh is staged but unexecuted. Next validate its historical Rust build/test discovery, snapshots, paths and paired comparison, then add a dedicated benchmark workflow only when queue clear. Measure exact 33781-row differential, 13/14 census and compact replay on same runner, wall/RSS, GC, environment. The <=2x aspiration is not a result. Then improve build system/Nix release packaging and test clean install, CLI and reproducibility before L7. No performance claims, main merge, or external submissions. 
+
+---
 # State — 2026-11-29 UTC — L6 preparation while verification queue is stalled
 
 L0–L3 complete; L4/L5 correctness gates pending. L6 benchmark preparation only, L7 pending. All jobs for runs 46297936055, 46298414891, 46298964767, 46299335447 still queued as of 19:15 UTC; cause not established. Last verified run 46297208568. No new migration verification claimed. Staged research/migration-bench/benchmark.sh and README.md outside migration push paths to avoid launching another redundant migration workflow. Five paired differential trials, historical census13/14 exact Rust snapshots, matched compact checker with 27 rejection controls, separate Lisp generation/export timing, GNU time wall/RSS, SBCL GC, toolchain pin and environment evidence. Harness is unexecuted; validate build/test discovery and actual metrics in full checkout Nix CI once L4/L5 pass. Do not infer performance or close L6. Continue checking latest five-job run 46299335447; if queued, avoid more speculative CI pushes. All previous math pause and migration scope preserved.

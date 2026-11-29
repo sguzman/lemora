@@ -40,8 +40,8 @@
     "L1": "complete",
     "L2": "complete",
     "L3": "complete",
-    "L4": "in-progress",
-    "L5": "pending",
+    "L4": "complete",
+    "L5": "complete",
     "L6": "pending",
     "L7": "pending"
   },
@@ -171,6 +171,72 @@
     "independent_manifest_match": {
       "path": "problems/wolfram-s-combinator/FRONTIER14_BACKLOG_DEVELOPMENT_AUDIT.json",
       "blob": "e4fe64f6d1cc4179a648efa0cf36971c19e7e082"
+    }
+  },
+  "L4_L5_final_evidence": {
+    "run": 46299335447,
+    "parity_job": 141460412727,
+    "census13_job": 141460412705,
+    "census14_job": 141460412736,
+    "compact_job": 141460412642,
+    "residual_job": 141460412498,
+    "parity": {
+      "checks": 188,
+      "rows": 33781,
+      "sha256": "51d1e5b9e0e708677e8bc47eb1bdb9fe6c8664c9fa6aaa1d58ee54d3fb4b759c",
+      "identical": true
+    },
+    "census13": {
+      "trees": 208012,
+      "divergent": 119946,
+      "exposed": 1483251,
+      "certified": 76033,
+      "rescued": 0,
+      "unknown": 14,
+      "exact_pass": true
+    },
+    "census14": {
+      "trees": 742900,
+      "divergent": 477885,
+      "exposed": 6317434,
+      "certified": 372773,
+      "rescued": 0,
+      "unknown": 183,
+      "exact_pass": true
+    },
+    "compact": {
+      "witnesses": 3,
+      "rejections": 27,
+      "parser_rejections": 6,
+      "machine_roundtrip": true,
+      "native_generation": true,
+      "cases": [
+        {
+          "id": 14,
+          "nodes": 14,
+          "rows": 8,
+          "rounds": 1
+        },
+        {
+          "id": 74,
+          "nodes": 20461,
+          "rows": 15826,
+          "rounds": 25
+        },
+        {
+          "id": 75,
+          "nodes": 16438,
+          "rows": 12603,
+          "rounds": 25
+        }
+      ]
+    },
+    "residuals": {
+      "contextual": 180,
+      "compact": 3,
+      "total": 183,
+      "all_original_inputs_matched": true,
+      "pass": true
     }
   }
 }
