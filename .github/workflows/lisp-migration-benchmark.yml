@@ -1,32 +1,35 @@
-name: Common Lisp package and CLI
+name: Common Lisp migration benchmark
 on:
   push:
     branches: ['engineering/common-lisp-migration']
     paths:
-      - 'research/lisp-migration/**'
-      - '.github/workflows/lisp-migration-package.yml'
+      - 'research/migration-bench/**'
+      - 'research/lisp-migration/flake.nix'
+      - 'research/lisp-migration/flake.lock'
+      - 'research/lisp-migration/oracle/**'
+      - 'research/lisp-migration/differential.lisp'
+      - 'research/lisp-migration/census13.lisp'
+      - 'research/lisp-migration/census14.lisp'
+      - 'research/lisp-migration/compact*.lisp'
+      - '.github/workflows/lisp-migration-benchmark.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  nix-package:
+  matched-benchmarks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: cachix/install-nix-action@v31
-      - name: Build ASDF package and CLI
-        run: nix build ./research/lisp-migration#lemora-search-cli --show-trace
-      - name: Run FiveAM tests
-        run: nix build ./research/lisp-migration#checks.x86_64-linux.unit --show-trace
-      - name: Exercise packaged CLI
-        run: |
-          bin="$(nix build --no-link --print-out-paths ./research/lisp-migration#lemora-search-cli)"
-          "$bin/bin/lemora-search" help
-          test "$("$bin/bin/lemora-search" inspect S | grep '^leaves=')" = "leaves=1"
-          test "$("$bin/bin/lemora-search" reach S S 0 | tr -d '\r')" = yes
-          test "$("$bin/bin/lemora-search" reach S ASS 100 | tr -d '\r')" = no
-          if "$bin/bin/lemora-search" inspect 'A#.(quit)' >/dev/null 2>&1; then
-            echo 'unsafe input unexpectedly accepted' >&2
-            exit 1
-          fi
+      - name: Run paired Rust and SBCL benchmarks
+        run: nix develop ./research/lisp-migration -c bash research/migration-bench/benchmark.sh
+      - name: Upload raw benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lemora-common-lisp-matched-benchmarks
+          path: .workspace/lisp-migration/bench/
+          include-hidden-files: true
