@@ -1,3 +1,11 @@
+# State — 2026-11-29 UTC — L3c — exact preimage parity verified; compressed safety extensions staged
+
+Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0–L2 complete, L3 active, L4–L7 pending. L3b run 46293440893 job 141441980264 succeeded: 92/92 checks, 27,065 byte-identical TSV rows, SHA256 4747687f791a198bb8054eebbd1eea5816c578d8d3e385b08a31aa597386ddea; exact one-step/future-state/preimage comparisons on 3873 three-label templates, exact 26/57-state quotient tables and intermediate 37/225/1379 counts.
+
+L3c commit 5f4bbe7e0674f3c2e3edeffe1749b28579379b27, extensions.lisp blob ece9c62473fae2c4795674c0a280a28727796f2a: contextual preorder, dominance compression, substitution closure, alternating safety extension, crossing/invariance audit, delayed protection family, head predecessor and BFS entry distance. Staged differential K1 L26 X52 Y24 rows, expected total 27,168 and 103 unit checks. CI 46293684079 in_progress. Verifies first compressed preimage 776 states -> 57 quotient, compositional closure 53 -> 52 quotient, zero forward and 17 backward crossings, full 52-state transition table, delayed-family witnesses and depth/budget outcomes. L3c unverified; inspect CI, correct errors, then continue all-single-markings and independent mark audit, frontier observation/family algorithms. The larger second alternating construction is not yet tested; materialization uses dense tables and hash-backed edges, so benchmark/optimize if needed. No mathematical research advancement, main merge or external submission. Original Rust and Lean/Nix/LaTeX retained.
+
+---
+
 # State — 2026-11-29 UTC — L3b — protection parity verified; exact preimage port staged
 
 Migration active on engineering/common-lisp-migration; mathematical campaign paused at c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e (115/183 Lean verified; 183/183 computationally witnessed). L0–L2 complete, L3 active. L3a run 46292472571 job 141438947531 succeeded: 85/85 unit checks, 23,108 byte-identical TSV rows, SHA256 abdcb50345364d0fdf9f2d27ab73e0187fd48663bbb947ee59bd3e349cab535e; all 3238 binary marked templates agree on protection, complete development, exposure and normalization verdicts.
