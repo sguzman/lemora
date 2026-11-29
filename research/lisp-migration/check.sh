@@ -31,4 +31,9 @@ test "$(grep -c '^K' .workspace/lisp-migration/rust.tsv)" = 1
 test "$(grep -c '^L' .workspace/lisp-migration/rust.tsv)" = 26
 test "$(grep -c '^X' .workspace/lisp-migration/rust.tsv)" = 52
 test "$(grep -c '^Y' .workspace/lisp-migration/rust.tsv)" = 24
-echo L3_EXTENSION_DIFFERENTIAL_PASS
+test "$(grep -c '^F' .workspace/lisp-migration/rust.tsv)" = 4
+test "$(grep -c '^G' .workspace/lisp-migration/rust.tsv)" = 1611
+test "$(grep -c '^D' .workspace/lisp-migration/rust.tsv)" = 2
+test "$(grep -c '^Z' .workspace/lisp-migration/rust.tsv)" = 25
+test "$(grep -c '^N' .workspace/lisp-migration/rust.tsv)" = 351
+echo L3_FRONTIER_DIFFERENTIAL_PASS

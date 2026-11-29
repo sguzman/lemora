@@ -155,6 +155,30 @@ fn extension_controls(){
         }}
     }
 }
+fn frontier_controls(){
+    use lemora_pure_s::symbolic::{f3_recurrence_algebra,frontier_observation_algebra,unified_frontier_certificate,union_origin_completion,head_observation_search,ObservationVerdict,frontier_head_family};
+    let f=f3_recurrence_algebra(1,100).unwrap().unwrap();
+    let o=frontier_observation_algebra(1);
+    let u=unified_frontier_certificate(1000).unwrap().unwrap();
+    let c=u.compositional_closure(1000).unwrap().unwrap().quotient().unwrap();
+    let b=u.all_single_markings(1000).unwrap().unwrap();
+    let v=union_origin_completion(&u,1000).unwrap().unwrap();
+    for (i,a) in [f,o,u,c,b,v].iter().enumerate(){
+        let d=&a.algebra;let r=if i<4 {Some(a.observation_audit().unwrap())}else{None};
+        if let Some(r)=r {println!("F\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",i,d.accept.len(),d.accept.iter().filter(|&&x|x).count(),r.head_pairs,r.argument_pairs,r.head_crossings,r.argument_crossings,r.bad_accepting); }
+        for (q,row) in d.delta.iter().enumerate(){println!("G\t{}\t{}\t{}\t{}",i,q,d.accept[q],row.iter().map(|x|x.to_string()).collect::<Vec<_>>().join(","));}
+    }
+    for (i,a) in [&u,&c].iter().enumerate(){
+       let r=a.independent_mark_audit(4000).unwrap().unwrap();println!("D\t{}\t{}\t{}\t{}",i,r.states,r.transitions,r.violations);
+    }
+    for i in 0..=4{for j in 0..=4{let t=frontier_head_family(i,j,Template::Hole(0)).unwrap();
+        println!("Z\t{}\t{}\t{}\t{}",i,j,mark_code(&t),o.algebra.accept[o.eval(&t).unwrap()]);
+    }}
+    for n in 1..=6{for t in trees(n){for k in 0..n{let m=marked(&t,k);
+       let r=match head_observation_search(&m,32,128).unwrap(){ObservationVerdict::Protected{states}=>format!("protected:{}",states),ObservationVerdict::Exposed(t)=>format!("exposed:{}",mark_code(&t)),ObservationVerdict::Unknown=>"unknown".into()};
+       println!("N\t{}\t{}",mark_code(&m),r);
+    }}}
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -180,4 +204,5 @@ fn main(){
     protection_controls();
     preimage_controls();
     extension_controls();
+    frontier_controls();
 }

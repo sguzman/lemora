@@ -166,3 +166,28 @@
               (multiple-value-bind (v k w) (head-predecessor g term depth 1000)
                 (if (eq v :unknown) "unknown" (format nil "~A:~D:~A" (string-downcase (symbol-name v)) k (encode-term w))))
               (bool-text (algebra-accepts-p j term)))))))
+
+(let* ((f (f3-recurrence-algebra 1 100)) (o (frontier-observation-algebra 1))
+       (u (unified-frontier-certificate 1000))
+       (c (symbolic-quotient (compositional-closure u 1000)))
+       (b (all-single-markings u 1000)) (v (union-origin-completion u 1000)))
+  (loop for a in (list f o u c b v) for i from 0 for d = (symbolic-algebra-algebra a) do
+    (when (< i 4) (apply #'emit "F" i (automaton-n d) (logcount (accepting-mask d)) (observation-audit a)))
+    (dotimes (q (automaton-n d))
+      (emit "G" i q (bool-text (accepted-p d q))
+            (join-comma (loop for k below (automaton-n d) collect (op d q k))))))
+  (loop for a in (list u c) for i from 0 do
+    (apply #'emit "D" i (independent-mark-audit a 4000)))
+  (dotimes (i 5) (dotimes (j 5)
+    (let ((term (frontier-head-family i j (hole 0))))
+      (emit "Z" i j (encode-term term) (bool-text (algebra-accepts-p o term)))))))
+(loop for n from 1 to 6 do
+  (dolist (term (enumerate-trees n))
+    (dotimes (k n)
+      (let ((m (mark-origin term k)))
+        (emit "N" (encode-term m)
+              (multiple-value-bind (v w) (head-observation-search m 32 128)
+                (ecase v
+                  (:protected (format nil "protected:~D" w))
+                  (:exposed (format nil "exposed:~A" (encode-term w)))
+                  (:unknown "unknown"))))))))
