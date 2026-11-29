@@ -33,3 +33,19 @@
         (dolist (budget '(0 1 16))
           (emit "Q" (encode-term term) (encode-term target) budget
                 (string-downcase (symbol-name (reachable term target budget)))))))))
+
+(defun bool-text (x) (if x "true" "false"))
+(loop for a in (list (make-automaton 0 '((1 0 1) (2 1 1) (1 0 0)) '(nil nil t))
+                    (make-automaton 1 '((0 1) (1 0)) '(t nil))
+                    (make-automaton 0 '((1 1) (1 1)) '(t nil))
+                    (normalization-automaton))
+      for i from 0 do
+  (let ((bound (language-bound a)))
+    (emit "A" i (realized a) (normal-form-states a) (certified-divergent-states a)
+          (join-comma (coerce (s-step-pairs a) 'list)) (bool-text (s-forward-closed-p a))
+          (if (eq bound :infinite) "infinite" bound)))
+  (loop for n from 1 to 8 do
+    (dolist (term (enumerate-trees n))
+      (let ((q (automaton-eval a term)))
+        (emit "E" i (encode-term term) q (bool-text (accepted-p a q))
+              (split-states a term) (bool-text (split-event-p a term)))))))

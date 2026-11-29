@@ -18,6 +18,26 @@ fn mark_code(t:&Template)->String{match t{Template::S=>"S".into(),Template::Hole
 fn addr(p:&[Side])->String{if p.is_empty(){return "-".into();}p.iter().map(|s|match s{Side::L=>'L',Side::R=>'R'}).collect()}
 fn outcome(r:Result<Term,Error>)->String{match r{Ok(t)=>code(&t),Err(Error::LeafLimit)=>"limit".into(),Err(Error::NotRedex)=>"not-redex".into(),Err(e)=>panic!("{e:?}")}}
 fn reach(r:Reach)->&'static str{match r{Reach::Yes=>"yes",Reach::No=>"no",Reach::Budget=>"budget"}}
+fn automata(){
+    use lemora_pure_s::{Automaton, LanguageBound};
+    use lemora_pure_s::symbolic::{normalization_automaton, normal_form_states, certified_divergent_states};
+    fn mask(v:&[bool])->u64{v.iter().enumerate().fold(0,|m,(i,b)|if *b{m|(1u64<<i)}else{m})}
+    let models=[
+       Automaton{leaf:0,delta:vec![vec![1,0,1],vec![2,1,1],vec![1,0,0]],accept:vec![false,false,true]},
+       Automaton{leaf:1,delta:vec![vec![0,1],vec![1,0]],accept:vec![true,false]},
+       Automaton{leaf:0,delta:vec![vec![1,1],vec![1,1]],accept:vec![true,false]},
+       normalization_automaton()
+    ];
+    for (i,a) in models.iter().enumerate(){
+       let pairs=a.s_step_pairs().unwrap();
+       let bound=match a.language_bound().unwrap(){LanguageBound::Finite(n)=>n.to_string(),LanguageBound::Infinite=>"infinite".into()};
+       println!("A\t{}\t{}\t{}\t{}\t{}\t{}\t{}",i,mask(&a.realized().unwrap()),mask(&normal_form_states(a).unwrap()),mask(&certified_divergent_states(a).unwrap()),pairs.iter().map(|r|mask(r).to_string()).collect::<Vec<_>>().join(","),a.s_forward_closed().unwrap(),bound);
+       for n in 1..=8{for t in trees(n){
+          let q=a.eval(&t).unwrap();
+          println!("E\t{}\t{}\t{}\t{}\t{}\t{}",i,code(&t),q,a.accept[q],mask(&a.split_states(&t).unwrap()),a.split_event(&t).unwrap());
+       }}
+    }
+}
 fn main(){
     let orders=[Order::LeftOuter,Order::RightOuter,Order::LeftInner,Order::RightInner,Order::Breadth];
     for n in 1..=8 {for t in trees(n){
@@ -37,4 +57,5 @@ fn main(){
             println!("Q\t{}\t{}\t{}\t{}",code(&t),code(&target),budget,reach(reachable(&t,&target,budget).unwrap()));
         }}}
     }}
+    automata();
 }

@@ -1,7 +1,7 @@
 (asdf:defsystem "lemora-search"
   :version "0.1.0"
   :serial t
-  :components ((:file "package") (:file "kernel"))
+  :components ((:file "package") (:file "kernel") (:file "automata"))
   :in-order-to ((asdf:test-op (asdf:test-op "lemora-search/tests"))))
 (asdf:defsystem "lemora-search/tests"
   :depends-on ("lemora-search" "fiveam")

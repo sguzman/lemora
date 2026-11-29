@@ -53,5 +53,24 @@
   (is (eq :unsafe (explore (app (hole 0) :s) 0 0)))
   (is (equal "H123456789012345678901234567890;"
              (encode-term (parse-term "H123456789012345678901234567890;")))))
+(test finite-algebras
+  (let* ((a (make-automaton 0 '((1 0 1) (2 1 1) (1 0 0)) '(nil nil t)))
+         (n (normalization-automaton)))
+    (is (= 7 (realized a)))
+    (is (equalp #(3 7 7) (s-step-pairs a)))
+    (is (= (ash 1 38) (certified-divergent-states n)))
+    (is (normalizes-p :s n))
+    (is (language-equivalent-p a a))
+    (is (not (language-equivalent-p a n)))
+    (is (= 1 (language-bound (make-automaton 0 '((1 1) (1 1)) '(t nil)))))
+    (is (eq :infinite (language-bound n)))
+    (signals search-error (make-automaton 0 '((1)) '(t)))
+    (signals search-error (make-automaton 0 '((0 0)) '(t nil)))
+    (signals search-error (automaton-eval a (hole 0)))
+    (is (loop for x below 39 always
+          (loop for y below 39 always
+            (loop for z below 39 always
+              (= (op n (op n (op n 0 x) y) z)
+                 (op n (op n x z) (op n y z)))))))))
 (defun run-tests ()
   (unless (run! 'kernel) (error "FiveAM kernel tests failed")))
