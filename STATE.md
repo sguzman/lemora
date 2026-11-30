@@ -1,5 +1,41 @@
 # State — 2026-11-30 UTC — W2-DV — cases 74 and 75 kernel verified
 
+## W2-DY — local shared-117 proof-shard pilot
+
+User requested completion of the remaining Frontier 14 protections on this
+machine, with bounded RAM and cached results; no CI runs or later leaf-count
+frontiers. The audited count remains 117/183, with 66 residual theorems open.
+The Shared117 source covers 33 of those 66; the other 33 are not mapped to
+that source bundle.
+
+Compiled and cached `Frontier14Machine11.olean` from the shared-117 batch-1
+source using the pinned Lean 4.33.1 Nix environment. Split the machine's
+ternary root closure condition by its first quantified state and successfully
+kernel-compiled rows 0, 1, and 2 (2,401 pairs per row). Each row audit reports
+only `propext`, `Classical.choice`, and `Quot.sound`. A second invocation on
+row 1 reported `CACHED` and reused its `.olean` and saved audit log. Pilot
+artifacts and idempotent script are under
+`kernel-batches/local-shards/`; generated inputs, logs, cache keys, and `.olean`
+files are under `.workspace/formal-conjectures`. The first measured slice
+used 7.6 GB RSS; a corrected row-1 compile used 11.4 GB RSS. No concurrent
+Lean jobs were launched.
+
+Correction recorded: the initial pilot generator placed the row value in the
+fixed initial state instead of the quantified first argument. Those erroneous
+row-1/row-2 trials were discarded and are not used as evidence. Cache key v2
+fixes the substitution. The direct finite check of the apparent counterexample
+was false, so no certificate defect or counterexample is claimed.
+
+This shard pilot proves no residual protection theorem and does not increase
+117/183. It validates one memory-bounded proof decomposition for one field of
+one candidate certificate. Next compile and cache more rows serially, assemble
+and verify the full root field, then check the other certificate fields before
+counting any of the 33 shared-117 instances. Separately map the remaining 33
+residuals outside this bundle. Preserve the universality pivot and its
+Minsky-dispatcher plan; do not resume it until the explicit Frontier 14
+milestone is actually verified, as directed. No remote CI was checked or
+started in this checkpoint.
+
 ## W2-DX — pivot from leaf frontiers to S universality
 
 Owner directive on 2026-11-30 stops exhaustive leaf-count enumeration after the
