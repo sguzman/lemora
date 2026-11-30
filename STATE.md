@@ -311,14 +311,14 @@ Lean and axiom logs; only on success update the 115/183 verified residual count
 and resume the explicit backlog. Do not expand to fifteen leaves.
 
 Final-only run 46491929431 imported all required artifacts, then Lean elaborated
-the assembled case74 module and reported maximum recursion depth at the
-aggregate `case74RowChecks`/`case74LabelChecks` proofs (before reaching the
-protection theorem). This is a resource-setting failure, not a proof result.
-The individual blocks remain verified, but neither combined witness is
-counted. The assembler now applies the established high recursion-depth and
-unlimited-heartbeat options to those aggregate finite-index lemmas. Next rerun
-the final-only workflow against the same artifacts and inspect both exact
-protection theorem axiom logs.
+the assembled case74 module and reported maximum recursion depth in the large
+`interval_cases` proof of the aggregate block lemma, before reaching the
+protection theorem. Applying a higher limit to the full 124/160-way split did
+not resolve it (run 46492590336). This is a proof-term size issue, not a
+mathematical result. The assembler now splits block aggregation into chunks of
+at most 16 and combines only the chunk lemmas. Individual blocks remain
+verified; neither combined witness is counted. Next rerun final-only CI and
+inspect both exact protection theorem axiom logs.
 
 ---
 
