@@ -94,10 +94,10 @@
             (setf (aref next i)
                   (multiple-value-bind (v found) (gethash sig ids)
                     (if found v (setf (gethash sig ids) (hash-table-count ids)))))))
-        (let ((stable (loop for i below n always
-                       (loop for j below n always
-                         (eql (= (aref part i) (aref part j))
-                              (= (aref next i) (aref next j)))))))
+        ;; Each signature includes its previous class, so refinement
+        ;; cannot merge classes. Equal class counts imply stability.
+        (let ((stable (= (length (remove-duplicates part :test #'eql))
+                         (hash-table-count ids))))
           (setf part next)
           (when stable (return)))))
     (let* ((k (1+ (reduce #'max part))) (reps (make-array k :initial-element nil)))
