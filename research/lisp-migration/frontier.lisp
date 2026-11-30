@@ -126,7 +126,8 @@
     (make-list hole-labels :initial-element 1)))
 (defun observation-relations (a)
   (let* ((d (symbolic-algebra-algebra a)) (n (automaton-n d))
-         (qs (mask-states (symbolic-realized a) n))
+         (live (symbolic-realized a))
+         (qs (mask-states live n))
          (s (automaton-leaf d))
          (hp (make-array n :initial-element 0)) (ap (make-array n :initial-element 0))
          (hq (make-array 0 :adjustable t :fill-pointer 0))
@@ -148,7 +149,7 @@
           (dolist (r qs) (add ap aq (op d x r) y)))))
     (loop for h across (symbolic-algebra-holes a) do
       (dolist (q qs) (setf bad (logior bad (singleton (op d h q))))))
-    (loop for next = (logior bad (combine-states d bad (symbolic-realized a)))
+    (loop for next = (logior bad (combine-states d bad live))
           when (= next bad) return (values hp ap bad) do (setf bad next))))
 (defun observation-audit (a)
   (multiple-value-bind (hp ap bad) (observation-relations a)
