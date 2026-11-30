@@ -334,6 +334,15 @@ this is the suspected cause of the repeated limit error, not a mathematical
 failure. The local proof argument names remain in place. Rerun final-only CI
 and inspect the generated source and both final axiom audits.
 
+Run 46497336459 compiled both `case74_protected` and `case75_protected` in
+seven seconds each, but its generated source omitted their `#print axioms`
+commands: the filter had treated the sole final axiom print as belonging to a
+preceding individual block theorem. Thus the proof terms compile, but the
+required final axiom audit is not yet evidenced and the residual count remains
+115/183. The filter now removes only per-block axiom-print commands, preserving
+the two protection theorem audits. Rerun and require both outputs with no
+forbidden dependencies before updating the count.
+
 ---
 
 # State — 2026-11-29 UTC
