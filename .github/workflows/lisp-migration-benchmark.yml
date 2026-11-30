@@ -7,10 +7,8 @@ on:
       - 'research/lisp-migration/flake.nix'
       - 'research/lisp-migration/flake.lock'
       - 'research/lisp-migration/oracle/**'
-      - 'research/lisp-migration/differential.lisp'
-      - 'research/lisp-migration/census13.lisp'
-      - 'research/lisp-migration/census14.lisp'
-      - 'research/lisp-migration/compact*.lisp'
+      - 'research/lisp-migration/*.lisp'
+      - 'research/lisp-migration/*.asd'
       - '.github/workflows/lisp-migration-benchmark.yml'
   workflow_dispatch:
 permissions:
