@@ -11,14 +11,15 @@ that source bundle.
 Compiled and cached `Frontier14Machine11.olean` from the shared-117 batch-1
 source using the pinned Lean 4.33.1 Nix environment. Split the machine's
 ternary root closure condition by its first quantified state and successfully
-kernel-compiled rows 0, 1, and 2 (2,401 pairs per row). Each row audit reports
-only `propext`, `Classical.choice`, and `Quot.sound`. A second invocation on
-row 1 reported `CACHED` and reused its `.olean` and saved audit log. Pilot
+kernel-compiled rows 0–8 (2,401 pairs per row). Each row audit reports only
+`propext`, `Classical.choice`, and `Quot.sound`. A second invocation on row 1
+reported `CACHED` and reused its `.olean` and saved audit log. Rows 3–8 took
+33–40 seconds each; sampled peak RSS ranged from 8.1 to 11.3 GiB. Pilot
 artifacts and idempotent script are under
 `kernel-batches/local-shards/`; generated inputs, logs, cache keys, and `.olean`
 files are under `.workspace/formal-conjectures`. The first measured slice
-used 7.6 GB RSS; a corrected row-1 compile used 11.4 GB RSS. No concurrent
-Lean jobs were launched.
+used 7.6 GB RSS; a corrected row-1 compile used 11.4 GB RSS. The initial pilot
+ran serially; later expansion is capped at two serial batches concurrently.
 
 Correction recorded: the initial pilot generator placed the row value in the
 fixed initial state instead of the quantified first argument. Those erroneous
@@ -28,10 +29,15 @@ was false, so no certificate defect or counterexample is claimed.
 
 This shard pilot proves no residual protection theorem and does not increase
 117/183. It validates one memory-bounded proof decomposition for one field of
-one candidate certificate. Next compile and cache more rows serially, assemble
+one candidate certificate. Remaining root rows 9–48 are being compiled in two
+disjoint serial batches (two Lean processes maximum). After they pass, assemble
 and verify the full root field, then check the other certificate fields before
-counting any of the 33 shared-117 instances. Separately map the remaining 33
-residuals outside this bundle. Preserve the universality pivot and its
+counting any of the 33 shared-117 instances. Separately, the read-only backlog
+audit confirms those 33 shared117 theorem names and inputs are recoverable in
+`Frontier14Shared117.lean.txt`; another 33 residual records in the classification
+ledger still lack a mapping to source theorem names, Lean input declarations,
+and the required certificate fields. Build that target-to-proof crosswalk
+without repeating searches. Preserve the universality pivot and its
 Minsky-dispatcher plan; do not resume it until the explicit Frontier 14
 milestone is actually verified, as directed. No remote CI was checked or
 started in this checkpoint.
