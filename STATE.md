@@ -1,5 +1,24 @@
 # State — 2026-11-30 UTC — W2-DV — cases 74 and 75 kernel verified
 
+## W2-DW — isolate shared-117 retries after runner shutdowns
+
+The targeted rerun of shared-117 batches 1–9, run 46272274270 attempt 2,
+finished without a new verified proof. Batches 1, 3, 4, 5, 6, and 7 have
+captured logs explicitly reporting GitHub runner shutdown and exit code 143;
+no Lean error is present in those logs. Batches 2, 8, and 9 were cancelled
+before usable verifier output. The preserved batches 10–12 remain the prior
+84 audited theorems. The 14-leaf count therefore remains 117/183, with 66
+explicit residual proofs outstanding.
+
+To reduce matrix contention, job 142133504059 (batch 1) was rerun alone with
+`gh run rerun 46272274270 --job 142133504059`. New job 142192474444 is queued
+on the same pinned source commit. Do not count it until its exact theorem axiom
+outputs pass the batch inventory and forbidden-axiom audit. At the latest
+poll, the isolated job had started and was still in dependency-cache setup.
+Next inspect this single-job attempt; if it completes, archive the batch and
+proceed one job at a time through the remaining nine batches. The wider mathematical gap remains:
+these finite residual proofs do not establish the S-combinator conjecture.
+
 The owner has resumed Wolfram S-combinator research. On isolated branch
 `research/frontier14-proof-resume`, exact final-only CI run 46497874151 at
 source commit `3044b3d3adea0a7976e86544c49bc14bcbe79980` passed both generated
