@@ -89,14 +89,16 @@
       (let ((ids (make-hash-table :test 'equal)) (next (make-array n)))
         (dotimes (i n)
           (let ((sig (cons (aref part i)
-                         (append (loop for j below n collect (aref part (op d i j)))
+                         (nconc (loop for j below n collect (aref part (op d i j)))
                                  (loop for j below n collect (aref part (op d j i)))))))
             (setf (aref next i)
                   (multiple-value-bind (v found) (gethash sig ids)
                     (if found v (setf (gethash sig ids) (hash-table-count ids)))))))
         ;; Each signature includes its previous class, so refinement
         ;; cannot merge classes. Equal class counts imply stability.
-        (let ((stable (= (length (remove-duplicates part :test #'eql))
+        (let ((stable (= (loop with seen = 0 for q across part
+                               do (setf seen (logior seen (ash 1 q)))
+                               finally (return (logcount seen)))
                          (hash-table-count ids))))
           (setf part next)
           (when stable (return)))))
