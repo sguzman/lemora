@@ -326,6 +326,14 @@ that application, to reduce elaboration depth. Neither protection theorem is
 verified; the 115/183 count is unchanged. Next rerun final-only CI and inspect
 both theorem axiom logs.
 
+Run 46496347580 still hit recursion depth on the row/label arguments. Its
+uploaded generated source showed the original high-depth options were lost
+when the assembler skipped the draft's aggregate declarations. The filtering
+logic now explicitly emits those options around the final protection theorem;
+this is the suspected cause of the repeated limit error, not a mathematical
+failure. The local proof argument names remain in place. Rerun final-only CI
+and inspect the generated source and both final axiom audits.
+
 ---
 
 # State — 2026-11-29 UTC
