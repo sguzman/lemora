@@ -1,3 +1,33 @@
+# State — 2026-11-30 UTC — W2-DV — cases 74 and 75 kernel verified
+
+The owner has resumed Wolfram S-combinator research. On isolated branch
+`research/frontier14-proof-resume`, exact final-only CI run 46497874151 at
+source commit `3044b3d3adea0a7976e86544c49bc14bcbe79980` passed both generated
+Lean proof modules and their axiom audits. It reused certified machine
+artifacts from run 46283958333 and all 512 bounded row/label block proofs from
+run 46475772570. `case74_protected` and `case75_protected` each print axioms
+`[propext, Classical.choice, Quot.sound]`; neither has forbidden
+`sorryAx`, `Lean.ofReduceBool`, or `trustCompiler` dependencies. The generated
+Lean source, `.olean`, and logs are preserved in CI artifact
+`compact-large-protection-proofs`.
+
+This raises the 14-leaf individual protection count from 115/183 to 117/183;
+66 explicit residual proofs remain, and all 183 still have computational
+witnesses. Current exact large-proof provenance is in
+`problems/wolfram-s-combinator/compact-witnesses/LARGE_KERNEL_BATCH_MANIFEST.json`.
+The explicit backlog audit found that shared-117 run 46272274270 at source
+`da64198b1017c7a57459288d7dabb8ff0855f7d3` finished only groups 10–12 (84
+protection theorems); their artifacts are still available and the committed
+axiom archive records all 84. The other nine matrix jobs were cancelled by
+GitHub runner shutdown, with no Lean errors in their logs. A targeted rerun of
+only those failed/cancelled jobs is now active; batches 10–12 were preserved.
+Do not count the remaining 33 explicit instances until the rerun outputs and
+axiom logs are audited.
+Do not expand to fifteen leaves, claim universality, or treat the standard
+classical axioms as an axiom-free theorem.
+
+---
+
 # State — 2026-11-29 UTC — W2-DT — mathematical campaign paused by owner
 
 Owner explicitly paused Wolfram research to migrate Lemora's active computational tooling to Common Lisp. Campaign 4 remains selected but execution_paused=true; do not advance mathematical frontier or launch new proof jobs until migration acceptance and explicit research resumption. Migration branch engineering/common-lisp-migration, planned roadmap research/COMMON_LISP_MIGRATION.md. Preserve Lean/Mathlib, Nix, LaTeX, existing proof results and pinned sources. Manual continuation only, GitHub CI; no browser automation.
