@@ -4,7 +4,17 @@ on:
     branches: ['research/frontier14-proof-resume']
     paths:
       - 'problems/wolfram-s-combinator/compact-witnesses/Case7*.lean.txt'
-      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/**'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactArg*.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactBase.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactCoverage.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactFinal.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactHead*.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactRoot*.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/CompactLargePilot.lean.txt'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/compile.sh'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/assemble-data.sh'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/assemble-check.sh'
+      - 'problems/wolfram-s-combinator/kernel-batches/compact-modules/compile-shard.sh'
       - '.github/workflows/frontier14-large-kernel.yml'
   workflow_dispatch:
 permissions:

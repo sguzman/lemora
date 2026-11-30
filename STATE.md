@@ -298,6 +298,18 @@ The shard wrapper now copies each generated module to the compile wrapper's
 expected source path; rerun the same bounded workflow and inspect actual Lean
 results.
 
+Second run 46475772570: both case data modules passed and all six bounded-check
+shards passed. Their logs contain 129 modules (22, 22, 22, 21, 21, 21) and
+zero forbidden-axiom hits, covering all 512 row/label blocks. This validates
+the blocks only. The final job failed before Lean elaboration because the
+generated aggregate proof source also was not copied to the compiler wrapper's
+expected source path. No `case74_protected` or `case75_protected` theorem is
+claimed. The assembly script now stages that generated module correctly, and a
+final-only workflow reuses the successful data/check artifacts from run
+46475772570 plus certified modules from 46283958333. Next inspect the final
+Lean and axiom logs; only on success update the 115/183 verified residual count
+and resume the explicit backlog. Do not expand to fifteen leaves.
+
 ---
 
 # State — 2026-11-29 UTC
