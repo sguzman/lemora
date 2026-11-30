@@ -13,7 +13,7 @@
             pname = "lemora-search";
             version = "0.1.0";
             src = ./.;
-            systems = [ "lemora-search" ];
+            systems = [ "lemora-search" "lemora-search/cli" ];
             lispLibs = [ ];
           };
           runtime = pkgs.sbcl.withPackages (_: [ lemoraSearch ]);
