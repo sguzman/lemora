@@ -18,7 +18,7 @@
           };
           runtime = pkgs.sbcl.withPackages (_: [ lemoraSearch ]);
           cli = pkgs.writeShellScriptBin "lemora-search" ''
-            exec ${runtime}/bin/sbcl --noinform --no-userinit --no-sysinit --script ${./cli.lisp} "$@"
+            exec ${runtime}/bin/sbcl --noinform --no-userinit --no-sysinit --script ${./cli-entry.lisp} "$@"
           '';
         in {
           default = cli;

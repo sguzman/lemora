@@ -1,3 +1,8 @@
+# State — L6 profile verified, compiler sweep launched
+
+Profile run 46315750368 passed exact parity in three trials. Median sections 8/9/10: 12.957/2.753/6.249 seconds; allocations approximately 1.020/0.386/0.553 GB. GC ~0.44s combined. Focus head-shield preimage, compressed reflexive preimage and frontier observation. Regression 46315750296 all five jobs passed. Compiler sweep default/speed/space separate caches, three trials each, exact output gate; no production policy change yet. CLI still fails because script defines main without invoking it; add separate entry script. All new changes pending CI.
+
+---
 # State — L6 optimization campaign
 
 Profile differential by top-level workload section, wall time, allocated bytes and GC; three warm-cache trials with exact Rust TSV parity. Then sweep compiler policies with separate caches, specialize measured hotspots, repeat full benchmarks. No safety reductions or arbitrary precision changes without proof. Package build and FiveAM passed but CLI smoke still failed run 46313271134 (exit 1, no command output); separate unresolved issue. Profile is unverified until CI passes.
