@@ -1,5 +1,33 @@
 # State — 2026-11-30 UTC — W2-DV — cases 74 and 75 kernel verified
 
+## W2-DX — pivot from leaf frontiers to S universality
+
+Owner directive on 2026-11-30 stops exhaustive leaf-count enumeration after the
+14-leaf frontier: do not start Frontier 15 or any later n-leaf sweep. The
+frontier archive has 183 residual inputs with computational witnesses, of which
+117/183 have individual Lean protection theorems; 66 explicit residual proofs
+remain. The observation-machine families classify protection certificates,
+not executable universal-machine roles. The operational audit and ranked
+architecture hypotheses are in
+`problems/wolfram-s-combinator/UNIVERSALITY_PIVOT.md`.
+
+First pivot milestone: added `ztower_counter_macro`, formalizing the Zachos
+countdown/reset macro with one frozen `S r _` frame per countdown. An isolated
+Lean check of the exact theorem and defining relations succeeded;
+`#print axioms` reports no dependencies. The full Foundation command reached
+the theorem and printed the same axiom result but was interrupted while
+processing the existing large axiom audit list; whole-file compilation is not
+claimed. A 12-step release Rust trace in `search/examples/zachos_counter.rs`
+observed exactly one redex at each step, countdown/reset on the active tower
+pair, and accumulating frozen frames. This is a verified counter-like
+recurrence and sampled trace, not a conditional selector or universality
+result. Primary next action: search for a tower-shape zero/nonzero dispatcher
+and test exact reduction paths.
+
+The pre-existing single shared-117 batch-1 CI attempt remains live, but no
+research work waits on it; it does not change the pivot or verified count. No
+new leaf enumeration or large CI shard was launched.
+
 ## W2-DW — isolate shared-117 retries after runner shutdowns
 
 The targeted rerun of shared-117 batches 1–9, run 46272274270 attempt 2,
