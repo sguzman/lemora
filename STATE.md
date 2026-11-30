@@ -283,12 +283,20 @@ proof-row data, checks every 128-entry row and observation block (284 for case74
 the checked blocks. Source blob IDs are recorded in
 `problems/wolfram-s-combinator/compact-witnesses/LARGE_KERNEL_BATCH_MANIFEST.json`.
 
-No new proof or CI result is claimed yet. Next: inspect shell/workflow changes,
-push this isolated branch, then inspect all data, shard and final aggregation
-jobs. Only count a witness after its final `case74_protected` or
+No new protection theorem is proved yet. Next inspect all data, shard and final
+aggregation jobs. Only count a witness after its final `case74_protected` or
 `case75_protected` theorem and axiom audit succeed. Preserve the explicit
 remaining 66-case backlog; do not expand to fifteen leaves. No prize,
 universality, novelty, or external-submission claim.
+
+First CI attempt 46473991865: both case data modules compiled successfully.
+All six check shards stopped before Lean elaboration because generated source
+was written to the temporary module directory while the existing compile
+wrapper expected it in the source directory. No row or label proposition was
+evaluated, so this is not a mathematical counterexample or failed certificate.
+The shard wrapper now copies each generated module to the compile wrapper's
+expected source path; rerun the same bounded workflow and inspect actual Lean
+results.
 
 ---
 
