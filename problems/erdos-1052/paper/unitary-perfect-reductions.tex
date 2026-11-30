@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\title{Dependency cuts and exceptional-component reconstruction\\for unitary perfect numbers}
+\author{Lemora research notes}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We collect necessary conditions and an exact reconstruction reduction for
+unitary perfect numbers. Weighted dependency cuts, exponent congruences,
+a parity-budget envelope, and squarefree dependency forests constrain
+candidate factorizations. Fixing all nonsquarefree odd components and
+the even component determines at most one completion. Compressing the
+forest yields exceptional smooth integers with strict ratio bounds.
+These reductions do not establish finiteness. This is an internal
+AI-assisted technical draft; originality and publication suitability
+have not been established.
+\end{abstract}
+
+\section{Problem and notation}
+A positive integer is unitary perfect if the sum of its proper unitary
+divisors equals itself. For distinct prime bases $p_i$ and components
+$q_i=p_i^{e_i}$, $e_i\geq1$, this is equivalent to
+\[
+ \prod_i(q_i+1)=2\prod_i q_i.
+\]
+The target of Erd\H{o}s problem 1052 is finiteness, not merely the
+discovery of a further example. Every such integer is even: an odd
+integer with at least two components has a successor product divisible
+by four, whereas twice the integer is not; the single-component
+equation gives $q=1$, impossible, and the empty product fails.
+Write $q_0=2^a$, $a\geq1$.
+Fixed-component-count finiteness and the squarefree odd-part case have
+prior literature; our notes do not claim to improve those classifications.
+
+\section{Weighted cuts}
+Define a directed arc $i\to j$ with weight $v_{p_j}(q_i+1)>0$.
+The product identity ensures every successor factor is supported on
+the given bases. There are no loops.
+\begin{proposition}
+For a nonempty proper subset $U$, put $Q=\prod_{i\in U}q_i$,
+$S=\prod_{i\in U}(q_i+1)$, and let $I,O$ be the products of weighted
+prime factors entering and leaving $U$, respectively. Then
+\[
+ IS=2^{[0\in U]}OQ,\qquad 1<S/Q<2.
+\]
+If $0\notin U$, then $I<O<2I$; otherwise $O<I<2O$.
+The graph is strongly connected.
+\end{proposition}
+\begin{proof}
+For every prime inside $U$, the total received valuation is its exponent,
+plus one at the even base. Internal and external incoming factors account
+for this total; external outgoing factors are the remaining factors of
+$S$. Cancelling the internal factors yields the identity. Each component
+ratio exceeds one, and the full product of ratios is two. Substitution
+gives the strict inequalities. Either $I=1$ or $O=1$ contradicts these
+inequalities and integrality; thus every proper cut has both directions
+of crossing, which implies strong connectivity.
+\end{proof}
+
+\section{Congruence and parity filters}
+For odd prime power $r^h$ coprime to $p$, write
+$d=\operatorname{ord}_{r^h}(p)$. Since the only square roots of unity
+modulo an odd prime power are $\pm1$,
+$r^h\mid p^e+1$ is equivalent to $d$ even and $e\equiv d/2\pmod d$.
+For simultaneously required outgoing factors, the resulting congruences
+are compatible precisely when all orders are even and their 2-adic
+valuations coincide. Indeed with $L$ their least common multiple, all
+$L/d$ are odd, and the simultaneous domain is $e=(L/2)t$ for positive
+odd $t$. In particular $p^{L/2}+1$ is a guaranteed divisor of $p^e+1$.
+This argument does not apply to a mere lower bound on $e$.
+
+Let $P$ be the fixed odd support, $k=|P|$, $b=a+1-k$.
+For odd $p$, the 2-adic contribution of $p^e+1$ is one if $e$ is even
+and $v_2(p+1)$ if $e$ is odd. Thus $b\geq0$ and the additional costs of
+odd exponents sum exactly to $b$. The corresponding abundance factors
+are at most $1+1/p^2$ or $1+1/p$, respectively. Maximizing their product
+over parity assignments of exact cost $b$ yields a sound necessary
+envelope; if this product times $1+2^{-a}$ is less than two, the
+support is impossible. Dynamic programming over cost is valid because
+all factors are positive. It is not a sufficient test.
+
+The exact finite diagnostic in the repository considers supports of
+size two through five from the first thirteen odd primes and
+$a=k-1,\ldots,k+3$. Of 11830 configurations, 265 pass the ordinary
+abundance upper bound, and 241 of those are excluded by the exact-cost
+envelope. The remaining 24 are not certified examples. This experiment
+does not extend the known search frontier.
+
+\section{Squarefree reconstruction}
+Let $E$ contain the even component and every odd component of exponent
+at least two; let $F$ contain the remaining odd components.
+\begin{theorem}
+For fixed $E$, there is at most one unitary perfect completion with
+all remaining components squarefree.
+\end{theorem}
+\begin{proof}
+Each $r\in F$ has total incoming valuation one, hence a unique parent.
+For a parent $p\in F$, $r\mid p+1$ with $r$ odd and $p+1$ even, so
+$r\leq(p+1)/2<p$. The induced squarefree graph is acyclic and each
+vertex reaches $E$ on its backwards parent chain. Consequently,
+factor the successors of $E$ and recursively factor $r+1$ for every
+new odd prime outside $E$. Every discovered such prime must occur to
+exponent one; no other squarefree prime can occur since every one
+is reachable from $E$. Recursion terminates because every squarefree
+edge descends strictly and the initial root set is finite.
+Finally check all incoming valuation targets, including $a+1$ at two.
+The discovered set is forced, so it either gives the unique completion
+or none.
+\end{proof}
+For a nonempty $F$, let $R$ be the product of its roots. The cut input
+is exactly $R$ and its output $O$ satisfies $R<O<2R$.
+Every squarefree vertex contributes at least one factor of two to
+$O$, so $2^{|F|}\leq O<2R$. This bounds the size of the forest
+in terms of the fixed exceptional components, not uniformly.
+Resource limits in the implementation mean inconclusive, not rejection.
+
+\section{Exceptional basin compression}
+Partition $F$ into sets $F_i$ by their unique exceptional ancestor
+$q_i\in E$. Define
+\[
+ M_i=(q_i+1)\prod_{r\in F_i}(r+1)/\prod_{r\in F_i}r .
+\]
+\begin{proposition}
+Each $M_i$ is a positive integer supported on the exceptional bases,
+and $\prod_i M_i=2\prod_{q_i\in E}q_i$. If $|E|\geq2$ then
+$q_i<M_i<2q_i$. Every odd exceptional base receives at least one
+valuation unit from another basin; the even base receives at least two.
+\end{proposition}
+\begin{proof}
+Every squarefree denominator is supplied exactly once by a successor
+inside the same basin. No squarefree factor can leave its basin,
+by uniqueness of its parent. The remaining numerator therefore
+contains only exceptional factors. Multiplication gives the stated
+product identity. The ratio $M_i/q_i$ is the product of component
+ratios in that basin; it is strictly between one and two for a proper
+basin. Thus $q_i$ cannot divide $M_i$, so at most $e_i-1$ units of
+its own prime valuation are supplied internally. The required targets
+are $e_i$ for odd bases and $a+1$ for the even base, giving the
+external-supply claims.
+\end{proof}
+For two exceptional components $2^a,p^e$, write
+$M_0=2^up^v$, $M_1=2^{a+1-u}p^{e-v}$. Necessarily $u<a$,
+$1\leq v\leq e$, and $2^{a-u}<p^v<2^{a+1-u}$.
+These relative inequalities do not alone bound the parameters:
+for instance $p=3$, $v=1$, $u=a-1$ satisfy the interval and yield
+$M_1=4\cdot3^{e-1}$ in the second strict interval for all
+$a\geq1,e\geq2$. This is only a family of relaxed compressed
+constraints, not actual unitary perfect numbers.
+The missing information is realizability of the basins or some
+other uniform restriction on exceptional components.
+
+\section{Evidence and unresolved approaches}
+The repository records eighteen passing Rust tests, including known
+example reconstruction and compressed basin checks, and fourteen
+kernel-checked supporting arithmetic lemmas in run
+\href{https://github.com/sguzman/lemora/actions/runs/46085740932}{46085740932}.
+The printed axiom lists contain only standard Lean axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound})
+or none. The full graph and reconstruction theorems above remain
+informal proofs, not Lean-certified theorems. Reproduction sources:
+\texttt{problems/erdos-1052/Reductions.lean} and \texttt{search/}.
+The parity envelope, fixed-support congruence filters and descent
+argument do not give an absolute bound. No new example, full proof,
+or award is claimed.
+
+The campaign's inspection of Maciejewski's preprint flagged two
+invalid inference patterns: $r\mid p-1$ for odd $r$ does not imply
+$r\mid p^e+1$ (the latter is $2\bmod r$); increasing a provisional
+exponent does not monotonically increase successor valuations
+($v_2(3+1)=2$ but $v_2(3^2+1)=1$).
+These observations invalidate those inference steps, not all
+conclusions of the preprint. The campaign's detailed audit is in
+\texttt{EDGE\_ORDERS.md}. Prior-art overlap, including the classical
+squarefree odd-part classification, needs further review before any
+publication or originality claim.
+
+\begin{thebibliography}{9}
+\bibitem{sw} Subbarao and Warren, \emph{Canadian Mathematical Bulletin}
+9 (1966), 147--153. \url{https://doi.org/10.4153/CMB-1966-018-4}.
+\bibitem{wall} Wall, \emph{Canadian Mathematical Bulletin} (1975).
+\url{https://doi.org/10.4153/CMB-1975-021-9}.
+\bibitem{mac} Maciejewski, arXiv:2605.20475v2 (2026).
+\url{https://arxiv.org/abs/2605.20475v2}.
+\bibitem{index} Erd\H{o}s Problems, problem 1052.
+\url{https://www.erdosproblems.com/1052}.
+\bibitem{report} Community working report, problem 1052 (2026).
+\url{https://www.erdosproblemaday.com/report/1052}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Exchange inequalities and quadratic-map obstructions\\for the cycle--complete Ramsey problem}
+\author{Lemora research notes}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine the question of whether $R(C_4,K_t)=O(t^{2-c})$ for some
+$c>0$. We derive restricted independence-set exchange estimates,
+exhibit an aggregate relaxation that prevents these estimates alone
+from proving a power saving, and obtain a uniform independence lower
+bound for full sum graphs of affine quadratic maps in odd characteristic, with extensions to dense induced subgraphs and bounded ordinary degree.
+The general Ramsey question remains unresolved. This is an internal
+AI-assisted research draft; novelty and publication suitability have
+not been established.
+\end{abstract}
+
+\section{Problem and classical scale}
+The target is equivalent to $\alpha(G)\ge bN^{1/2+\delta}$ for every
+$C_4$-free graph on $N$ vertices, for some absolute $b,\delta>0$.
+The known upper bound $R(C_4,K_t)=O(t^2/\log^2 t)$ is reviewed in
+\cite{survey}. Distinct vertices have at most one common neighbor;
+hence $\sum_v\binom{d(v)}2\le\binom N2$. By convexity the average
+degree is $O(\sqrt N)$. At least half the vertices have degree
+$O(\sqrt N)$, and their induced graph has maximum degree
+$D=O(\sqrt N)$. Every neighborhood induces a matching plus isolated
+vertices, so it contains at most $D/2$ edges. The sparse-neighborhood
+coloring theorem \cite{aks} gives $O(D/\log D)$ colors when the degree
+bound is chosen of order $\sqrt N$, yielding the classical
+$\Omega(\sqrt N\log N)$ independence bound. Improving constants alone
+does not give a power saving.
+
+\section{Exchange estimates}
+Fix a maximum independent set $I$, $|I|=k$, and write $B=V(G)\setminus I$,
+$A_v=N(v)\cap I$, $r_v=|A_v|$. Then $r_v\ge1$ and
+$|A_u\cap A_v|\le1$ for distinct vertices in $B$.
+For $H\subseteq B$ and $S\subseteq I$ put
+$W(S)=\{v\in H:A_v\subseteq S\}$. Maximality in cardinality gives
+$\alpha(G[W(S)])\le |S|$, since an independent subset can replace $S$.
+
+\begin{proposition}
+If $m_r$ counts vertices outside $I$ with exactly $r$ neighbors in $I$,
+then $m_1\le2k$, and for every fixed $r\ge2$,
+\[
+m_r\le 2(2r)^{r-1}k^{2-1/r}.
+\]
+In particular $m_2\le2k^{3/2}$.
+\end{proposition}
+\begin{proof}
+For $r=1$, vertices with the same sole neighbor form a clique by the
+exchange condition, and a neighborhood is a matching. For $r\ge2$
+restrict $H$ to the multiplicity-$r$ class. The sets $A_u$ for neighbors
+$u$ of any fixed vertex in $B$ are pairwise disjoint. Thus the degree in
+$H$ is at most $k/r$. At most $r$ neighbors have an $I$-neighbor in
+common with that vertex. Let $E_1$ count edges sharing one such neighbor
+and $E_0$ edges sharing none. Then $E_1\le rm_r/2$ and
+$E_0\le km_r/(2r)$.
+Choose $S$ by independent sampling with probability $p$. Taking
+expectations of $|W|-e(W)\le|S|$ gives
+\[
+p^r m_r-p^{2r-1}E_1-p^{2r}E_0\le pk.
+\]
+For $p=(2rk^{1/r})^{-1}$, each edge term after dividing by $p^r$
+is at most $m_r/4$. This proves the first estimate.
+For $r=2$ and $k\ge16$, choose $p=k^{-1/2}$; both losses are again
+at most $m_2/4$. For smaller $k$, the unique-pair bound
+$m_2\le\binom k2$ suffices.
+\end{proof}
+A positive fraction of vertices of bounded multiplicity would therefore
+give a power saving. The multiplicities need not be bounded.
+
+\subsection{Nonuniform sampling}
+Choose $i\in I$ independently with probability $p_i\in(0,1]$, and let
+$P_v=\prod_{i\in A_v}p_i$. The expectation inequality becomes
+\[
+ \sum_{v\in H}P_v\le \sum_{i\in I}p_i+
+ \sum_{uv\in E(H)}\prod_{i\in A_u\cup A_v}p_i.
+\]
+The random-ordering independent-set bound
+$\alpha(F)\ge\sum_{v\in V(F)}(1+d_F(v))^{-1}$ and convexity, conditional
+on $v\in W$, also give
+\[
+\sum_{v\in H}\frac{P_v}{1+
+ \sum_{u\in N(v)\cap H}\prod_{i\in A_u\setminus A_v}p_i}
+ \le\sum_{i\in I}p_i .
+\]
+No independence between the conditional neighbor events is needed.
+The local incidence sets $B_i=\{v\in B:i\in A_v\}$ intersect pairwise
+in at most one vertex, and every vertex of $B$ has at most one neighbor
+in each $B_i$. In particular $\sum_{v\in B_i}d_B(v)\le |B|$.
+
+\subsection{An aggregate barrier}
+For integer $r\ge4$, consider scalar parameters
+$k=r2^r$, $m=2^{2r-2}$, $d=2^{r-2}$, all outside multiplicities equal
+to $r$, and zero intersections assigned to adjacent pairs.
+These are relaxed parameters, not a graph. They satisfy
+$m r(r-1)\le k(k-1)$, $dr\le k$, and $d(d-1)\le m-1$.
+For the whole population the strengthened averaged condition reads
+$m p^r/(1+dp^r)\le kp$.
+If $p^r\le 1/d$, then $p^{r-1}\le 2^{3-r}$ and
+$m p^{r-1}\le 2^{r+1}\le k$. Otherwise $p\ge1/2$ and
+$m/d=2^r\le k/2\le kp$. The edge-average inequality also holds:
+if $p^r\ge2/d$ its edge term $mdp^{2r}/2$ suffices, and otherwise
+$p^{r-1}\le2^{4-r}$ gives $mp^{r-1}\le k$.
+Thus these aggregate conditions permit $m=\Theta(k^2/\log^2 k)$.
+This is not a counterexample to the conjecture or a barrier to all
+localized exchange conditions.
+
+\section{Quadratic sum graphs}
+Let $V=\mathbb F_p^n$, $p$ odd, $q=p^n$. The full sum graph of
+$Q:V\to V$ has vertex set $V\times V$, with distinct $(x,y),(z,w)$
+adjacent when $y+w=Q(x+z)$. Affine terms $L(x)+c$ can be removed by
+subtracting $L(x)+c/2$ from the second coordinate.
+
+\begin{theorem}
+There is an absolute $b>0$ such that for every affine quadratic map
+$Q$, its full sum graph has an independent set of size at least
+$bq^{5/4}=bN^{5/8}$.
+\end{theorem}
+\begin{proof}
+It suffices to consider a homogeneous quadratic map. For $n\ge3$,
+choose a nonzero linear functional $\ell:V\to\mathbb F_p$ and
+consider the scalar quadratic form $f=\ell\circ Q$.
+It has a totally isotropic subspace $H$ of dimension at least
+$\lfloor(n-1)/2\rfloor\ge n/4$.
+Indeed include the radical and diagonalize the nondegenerate quotient.
+Every nondegenerate ternary diagonal form $ax^2+by^2+cz^2$ is
+isotropic: set $z=1$ and intersect the two subsets
+$\{ax^2\}$ and $\{-c-by^2\}$ of the field, each of cardinality
+$(p+1)/2$. In dimension at least three restrict to three coordinates.
+A nonzero isotropic vector $u$ can be paired with $v$ having nonzero
+polar pairing; adding a multiple of $u$ to $v$ makes it isotropic.
+Split off this hyperbolic plane and repeat until the remaining
+anisotropic dimension is at most two. One isotropic line per plane,
+together with the radical, gives the dimension bound.
+
+Take a set $T$ containing one representative of each nonzero opposite
+pair in $\mathbb F_p$; then $0\notin T+T$. Put $Y=\ell^{-1}(T)$.
+For $x,z\in H$ we have $\ell(Q(x+z))=0$, whereas for $y,w\in Y$,
+$\ell(y+w)\ne0$. Hence $H\times Y$ is independent, with cardinality
+at least $p^{n/4}q(p-1)/(2p)\ge q^{5/4}/3$.
+
+For $n=2$, take nonzero $u$ and choose nonzero $\ell$ annihilating
+$Q(u)$. The line spanned by $u$ is totally isotropic for $\ell\circ Q$,
+giving at least $q^{3/2}/3$ vertices by the same rectangle.
+For $n=1$ the zero quadratic case is immediate by opposite-pair
+representatives. Otherwise scale the second coordinate to reduce
+to $Q(x)=x^2$. For large primes the integer rectangle
+$1\le x\le\lfloor\sqrt p/8\rfloor$, $p/4<y<p/2$ is independent:
+first-coordinate sums square to at most $p/16$, whereas second-coordinate
+sums lie in $(p/2,p)$. This is the known parabola-grid mechanism
+\cite{wig}. Its size is $\Omega(p^{3/2})$ with an absolute constant.
+Absorb finitely many small primes by decreasing the constant.
+\end{proof}
+
+Planarity is not needed for this independence lower bound. In particular
+it applies to full graphs of Dembowski--Ostrom planar polynomials,
+since Frobenius powers are linear over the prime field.
+The next subsections give further restricted results for dense induced subgraphs and bounded ordinary degree.
+
+For comparison, a planar function $f:\mathbb F_q\to\mathbb F_q$ has
+bijective differences for every nonzero shift. The symmetric adjacency
+matrix $M$ of its looped sum graph has row sum $q$ and satisfies
+$M^2=qI+J-B$, where $B$ consists of all-ones blocks for equal first
+coordinates. Distinct vertices share at most one neighbor. The
+nonconstant eigenvalues have absolute value at most $\sqrt q$.
+For a loopless independent set of size $s$, spectral decomposition
+gives $s\ge s^2/q-\sqrt q\,s$, hence $s\le q(\sqrt q+1)$.
+This certificate is not strong enough for a disproof of the general
+Ramsey conjecture, and does not exclude all nonquadratic constructions.
+
+
+\subsection{Dense induced subgraphs}
+For a homogeneous quadratic planar map in dimension $n\ge3$, put
+$t=y-2Q(x)$ on each vertex. The quadratic identity transforms adjacency
+to $t+s=-Q(x-z)$. Planarity implies $Q(u)\ne0$ for $u\ne0$: otherwise
+the difference map for shift $u$ takes the same value at $0$ and $-u$.
+Thus vertices with $t=0$ form an independent set.
+For a subset $U$ of $M$ vertices, if at least half have $t=0$ there is
+nothing further to prove. Otherwise choose a uniformly random nonzero
+linear functional $\ell:V\to\mathbb F_p$. For each nonzero $t$,
+the probability that $\ell(t)$ belongs to fixed opposite-pair
+representatives $T$ is
+$(p-1)p^{n-1}/(2(q-1))\ge1/3$.
+Some $\ell$ therefore retains at least $M/6$ vertices.
+Take a totally isotropic subspace $H$ for $\ell\circ Q$ as above and
+partition the retained vertices by first-coordinate cosets of $H$.
+Each part is independent: $\ell(Q(x-z))=0$, whereas
+$\ell(t+s)\ne0$. There are $q/|H|$ cosets, so
+\[
+\alpha(G[U])\ge\frac{Mp^{\lfloor(n-1)/2\rfloor}}{6q}
+\ge\frac{M}{6q^{3/4}}.
+\]
+In particular if $M\ge q^{3/2+\epsilon}$, where
+$0<\epsilon\le1/2$, this yields
+$\alpha(G[U])\ge M^{1/2+\epsilon/4}/6$ since $M\le q^2$.
+For fixed $p$ the first bound is at least $M/(6p\sqrt q)$.
+These statements do not cover all sparse induced subsets.
+
+\subsection{Nonquadratic monomials and bounded ordinary degree}
+The classification survey \cite{planar} lists Coulter--Matthews
+monomials $x^{(3^i+1)/2}$, $i$ odd and $\gcd(i,n)=1$, as known
+nonquadratic planar functions over $\mathbb F_{3^n}$ at publication.
+This is not a classification of all possible planar functions.
+For any monomial of positive exponent and coefficient one, a proper
+subfield $K\subset\mathbb F_q$ is closed under the monomial.
+This is the subfield rectangle mechanism of Tait and Timmons
+\cite{tait}, Theorem 1.1 and its proof, for quadratic extensions;
+we record its direct bounded-index extension, not a novelty claim.
+A linear functional annihilating $K$ then gives an independent
+rectangle $K\times\ell^{-1}(T)$ of size at least $q|K|/3$.
+Subfields of bounded index give a fixed power saving.
+
+A second obstruction handles fixed ordinary exponents even when
+the extension degree is prime. For fixed odd $p$, $n\ge2$ and
+$f(x)=ax^D$, $D\ge1$, choose a power basis
+$1,\theta,\ldots,\theta^{n-1}$ of $\mathbb F_{p^n}$ over $\mathbb F_p$.
+Set $h=\lfloor(n-2)/D\rfloor+1$ and let $H$ be the span of the first
+$h$ basis elements. The span of $f(H)$ is contained in $a$ times
+the span of $1,\theta,\ldots,\theta^{D(h-1)}$, a proper subspace.
+Choose a nonzero $\ell$ annihilating it. The independent rectangle
+$H\times\ell^{-1}(T)$ has size at least
+$q p^h/3\ge q^{1+1/D}/(3p^{1/D})$.
+Here $h\ge(n-1)/D$. This handles fixed $i$ in the Coulter--Matthews
+family, regardless of extension degree.
+
+More generally remove the constant term of an ordinary degree-$D$
+polynomial. For $A=D(D+1)/2$ and $n>D$, take
+$h=\lfloor(n-1-D)/A\rfloor+1$. For coefficients $a_j$ the span
+of its image on $H$ lies in the sum of the $a_j$-scaled spans
+of powers through degree $j(h-1)$, of total dimension at most
+$D+A(h-1)\le n-1$. The same rectangle gives
+$\Omega_{p,D}(q^{1+1/A})$ for fixed $p,D$. This is bounded ordinary
+degree, not bounded algebraic degree over the prime field.
+
+Neither restriction handles general Coulter--Matthews sequences
+with simultaneously growing exponent and prime extension degree,
+nor arbitrary Sidon-set constructions. No universal power-saving
+proof or near-square-root counterexample has been obtained.
+
+\section{Verification and limits}
+The repository's Rust suite checked all 33,867 labeled graphs on
+one through six vertices (8,597 are $C_4$-free). Exact independence
+numbers of orthogonal polarity graphs of orders $7,13,31$ were
+$3,5,10$, respectively. The eight-test run
+\href{https://github.com/sguzman/lemora/actions/runs/46092524943}{46092524943}
+passed its verifier job. These checks are finite regression evidence.
+Five supporting Lean lemmas (common-neighbor uniqueness, degree budget,
+rectangle certificate, rectangle cardinality, and dimension arithmetic)
+passed in run
+\href{https://github.com/sguzman/lemora/actions/runs/46092623376}{46092623376}.
+The axiom audit found only standard Lean axioms, no \texttt{sorryAx}. The
+quadratic-form decomposition, exchange estimates and complete
+restricted theorem have not been formally verified in Lean.
+No full prize solution, novel publication claim, or payout is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{survey} J. Verstraete, Recent progress in Ramsey Theory,
+\url{https://arxiv.org/abs/2503.22094}.
+\bibitem{aks} N. Alon, M. Krivelevich and B. Sudakov,
+Coloring graphs with sparse neighborhoods, J. Combin. Theory Ser. B
+77 (1999), 73--82.
+\bibitem{wig} Y. Wigderson, Paley-like graphs for the Ramsey number
+$r(C_4,K_t)$, corrected preprint,
+\url{https://arxiv.org/abs/2108.08753}.
+\bibitem{tait} M. Tait and C. Timmons, Independent sets in polarity
+graphs, SIAM J. Discrete Math. 30 (2016).
+\url{https://doi.org/10.1137/16M1057656}.
+\bibitem{planar} Andreoli et al., On a classification of planar functions
+in characteristic three, Cryptography and Communications 17 (2025),
+823--853. \url{https://doi.org/10.1007/s12095-025-00781-y}.
+\bibitem{index} Erd\H{o}s Problems, problem 159,
+\url{https://www.erdosproblems.com/159}.
+\end{thebibliography}
+\end{document}

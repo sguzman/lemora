@@ -1,12 +1,777 @@
+# State — 2026-11-29 UTC
+
+Campaign 4 Wolfram active. User explicitly prohibited auto-continue scripts/browser UI automation; work only on explicit user `continue`, repo-backed, GitHub CI only. W2-CK: PR #14 merged 762c0786744649a57857b646c8beed6aa2dde138. Exact merged Foundation blob matches tested head a59820a62c6759e7d7ca1d22a9a45391e67ca30d. Successful CI run 46202281179: Lean 141156965171 and Rust verifier 141156965365 both success; Lean log 173 axiom audits, zero forbidden. All fourteen original thirteen-leaf divergent-origin residuals T1–T14 now kernel-verified permanently protected. Manuscript updated f127b178c6ec270d9199003e94c89afa3e85ec55; LaTeX build 46203815900 job 141161770099 passed, 26-page PDF artifact 15286562514. First-pass citation/reference warnings resolved on second pass; remaining overfull boxes need later typography QA.
+
+W2-CL fourteen-leaf frontier: branch `research/frontier14`. First exact exhaustive run 46204023460 job 141162430942, commit 7d978e099cf486d2a4f6101d3aab532200c42bfc, passed in 22.56s. Catalan total 742900; divergent 477885; single-origin markings 6690390; exposed 6317434; current certificate 372773; rescued by head reachability caps 8/32/128 leaf cap512 = 0; unknown 183. Unknown origins histogram: preorder 11=2, 12=26, 13=155; none at 0–10. All exact unknown trees preserved in `problems/wolfram-s-combinator/FRONTIER14_UNKNOWN.txt` (commit 86fa0a25...) and summary in `FRONTIER14.md` (commit 9ccd0313..., later structural profile commit ab46a978...). Structural clue: root splits 1+13(14), 4+10(63), 5+9(55), 6+8(17), 12+2(9), 13+1(25); root spine arities 1(14),3(97),4(67),5(5); 183 marks all in final 3 preorder positions and mostly right spine. New extended-certificate test uses T14-extended 65-state compositional recognizer plus head-first budgets 128/512/2048/8192 and leaf cap1024. Its workflow run 46204439397 job 141163744238 is currently running on head ac25db05389e21692330f146300ed8d365e17dd0; Lean/verifier skipped intentionally for isolated frontier campaign. Next inspect extended results, then test stronger D-family recognizers/deeper budgets on the 183 inputs and derive a common terminal-suffix grammar. No 14-leaf protection claim yet; unknown means budget/recognizer inconclusive. Left to Solve exact desk lease/pinned target or reviewed formalize statement required; no exact Wolfram target found, no arbitrary submission. No general regularity/decidability/universality or prize solution claim.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. User explicitly prohibited auto-continue scripts/browser UI automation; work only on explicit user `continue`, repo-backed, GitHub CI only. W2-CK: PR #14 merged 762c0786744649a57857b646c8beed6aa2dde138. Exact merged Foundation blob matches tested head a59820a62c6759e7d7ca1d22a9a45391e67ca30d. Successful CI run 46202281179: Lean 141156965171 and Rust verifier 141156965365 both success; Lean log 173 axiom audits, zero forbidden. All fourteen original thirteen-leaf divergent-origin residuals T1–T14 now kernel-verified permanently protected. Manuscript updated f127b178c6ec270d9199003e94c89afa3e85ec55; LaTeX build 46203815900 job 141161770099 passed, 26-page PDF generated and artifact 15286562514 uploaded. First-pass citations/cross-references warnings resolved on second pass; remaining overfull boxes need later typography QA.
+
+W2-CL next frontier: branch `research/frontier14`, head 7d978e099cf486d2a4f6101d3aab532200c42bfc. Added ignored exhaustive 14-leaf single-origin classification and isolated branch-specific CI job. Catalan total expected 742900. Run 46204023460 job 141162430942 currently running; verifier/Lean deliberately skipped on that push to avoid duplicate work. Earlier intermediate commit run 46204021687 has redundant Lean/verifier jobs; final head run is the authoritative frontier14 campaign. No PR opened until results inspected. After campaign: collect exact divergent/exposed/certified/rescued/unknown counts, analyze any residuals, then open PR with Rust tests and workflow. Manuscript build passed; fix only material layout issues after inspection. Contribution ledger latest 100954832faf90d7c654318da5394edce6987688. Left to Solve process researched: exact desk lease/pinned target or reviewed formalize statement required; no exact Wolfram target found, so no arbitrary submission. No general regularity/decidability/universality or prize solution claim.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. User explicitly prohibited auto-continue scripts/browser UI automation; work only on explicit user `continue`, repo-backed, GitHub CI only. W2-CK: final PR #14 merged 762c0786744649a57857b646c8beed6aa2dde138. Exact merged Foundation blob matches tested head a59820a62c6759e7d7ca1d22a9a45391e67ca30d. Successful CI run 46202281179: Lean job 141156965171 and verifier 141156965365 both success; Lean log 173 `#print axioms` declarations, zero forbidden dependencies. All fourteen original thirteen-leaf divergent-origin residuals T1–T14 now kernel-verified permanently protected. Manuscript updated f127b178c6ec270d9199003e94c89afa3e85ec55; paper CI run 46203815900 job 141161770099 in progress. Contribution ledger 100954832faf90d7c654318da5394edce6987688 records complete formal milestone and Left to Solve process boundary. PR14 duplicate run 46202276459 was still running at merge; not required because full successful run on identical head exists. Next verify manuscript build, then initiate next mathematical frontier only after review of current research plan; likely 14-leaf origin classification, but estimate compute/size before enabling expensive sweep. No general regularity/decidability/universality or prize solution claim. No exact Left to Solve target/lease, no arbitrary submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. User explicitly prohibited further auto-continue scripts/browser UI automation; all progress is manual on explicit `continue`, repo-backed, GitHub CI only. W2-CI: PR #13 merged 1a403430b54af86fd791a5e99ee7842301c6de6c after both CI runs 46180632110/46180625492 passed; 156 Lean audit lines, zero forbidden. Seven original residuals now kernel-verified protected: T1,T2,T3,T4,T6,T7,T14; all 14 computationally certified. Paper commit 0e7227ed197071c6fe2ec841f38717bf5168f652 and contribution ledger 5cc4283fbb1d3ff7886336596b93f9bbef3449e2. PR #14 adds final seven T5,T8,T9,T10–T13, head a59820a62c6759e7d7ca1d22a9a45391e67ca30d, expected 173 audit declarations; CI runs 46202281179, 46202281198, 46202276461, 46202276459; at last check both Lean jobs in progress, verifiers and bootstraps passed. New process note in contribution ledger 3b39e5bd834885418045f1e6944f884565a28600: Left to Solve accepts only one-file PRs for exact pinned target under a desk lease, or reviewed formalize statement; current Lemora artifacts cannot be uploaded there directly. No indexed exact Wolfram S-combinator target found; don't create arbitrary PR. Need map exact target or formalize source-backed statement before submission. Next check PR14 CI; merge only after 173 clean axiom outputs and verifier success; then update manuscript and final handoff. No prize/general solution claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-CH: PR #13 merged 1a403430b54af86fd791a5e99ee7842301c6de6c after two CI runs 46180632110/46180625492 both Lean and verifier passed. Lean audit 156 declarations, zero forbidden; main source matches tested head. Seven original residuals formally protected in Lean: T1,T2,T3,T4,T6,T7,T14; all fourteen computationally certified. Paper updated 0e7227ed197071c6fe2ec841f38717bf5168f652 and contribution ledger 5cc4283fbb1d3ff7886336596b93f9bbef3449e2. PR #14 final seven formal proofs T5,T8,T9,T10–T13, head a59820a62c6759e7d7ca1d22a9a45391e67ca30d, runs [{"id":46202281179,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46202281198,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46202276461,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46202276459,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Next verify batch3 and merge after 173 clean audit outputs; then update final paper/counts and assess official submission eligibility. No more auto-continue scripts or browser UI automation. No general decision/prize claim; official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-CE: PR #12 run 46179387185 passed both jobs, 148 Lean audit outputs zero forbidden. T1,T2,T7 original seed protection kernel checked with propext, Classical.choice, Quot.sound; all three entry paths axiom-free, two certificates only propext. Merged f5b2d0b2fd0ac6fd7e4f2bd09d71009e2b3e598a; main Foundation matches tested head. Four of fourteen residual original seed proofs formally verified (all fourteen independently computationally certified). Staged PR #13 https://github.com/sguzman/lemora/pull/13 batch 2 (T3,T4,T6), source 0160d6918e227e85110801b4ca31dda2809259f9, head 92353efc3107cd39367d6278d249f46f1880c571, expected 156 audits, CI pending. Workflow verified contains new audit: true. Next check batch 2; then integrate remaining three families T5,T8/T9,T10–T13 (17 further audit entries) using Frontier13Draft.lean.txt. Manuscript confluence build 46179601891 success, no visual QA. Official eligibility/credit unresolved, no general decision or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-CC: updated manuscript to include kernel-verified generic observation certificates, complete-development confluence and backward protection, original T14 theorem and 140 clean audit outputs; paper commit b58ee0f073e47f0482453bb4102405b151685051 verified, build pending. Updated contribution ledger c9b5a089b0baa484ff45a873bc63e56cde73ba57. PR #12 first D batch at 3d39c2e1e1a0e916e70f91efb2db7f5140cffb57, run 46179387185 jobs [{"id":141085273633,"name":"lean","status":"in_progress","conclusion":null},{"id":141085273974,"name":"verifier","status":"completed","conclusion":"success"}]. Next check batch 1 and paper, integrate additional five family tables after first batch verifies; no general decision, prize solution or external novelty claim, official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-CB: PR #11 corrected confluence run 46178116994 passed both jobs; Lean 141081333130 140 audit outputs, zero forbidden; symbolic_steps_confluent, permanently_protected_predecessor and t14_seed_protected depend only on propext, Classical.choice, Quot.sound. Merged 24c69580f220474d29291f6b3340db7092715d17; main tested blobs [{"path":"problems/wolfram-s-combinator/Foundation.lean","match":true},{"path":".github/workflows/wolfram-s-combinator.yml","match":true}]. PR #12 draft https://github.com/sguzman/lemora/pull/12 batch 1 of D-family tables: T1,T7,T2 with 2 minimized 24-state certificates and six entry/protected proofs, source 94c131d73f7236467ceefa505066d6024a79727a, head 3d39c2e1e1a0e916e70f91efb2db7f5140cffb57, expected 148 audit outputs, CI pending. Remaining five family definitions and ten case proofs in Frontier13Draft.lean.txt. Next check batch1, then stage additional batches preserving prior checks; update manuscript/official handoff on verified milestone. No general decision or prize claim, official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BY: PR #11 earlier head c7d06cee3ed1dde7b0a6d7a75f508b232847c80f run 46177075811 both jobs passed; 129 Lean audit outputs, zero forbidden. All eight new declarations verified: head/argument/bad/closure soundness and T14 seed step axiom-free, observation_certificate_sound, t14Certificate and t14_reduct_protected only propext. Later confluence run 46177171471 Lean job 141078391383 failed exactly two sizeOf termination inequalities in parallel_development_triangle (x,y after source decomposition); remainder depends on sorryAx as consequence. Replaced recursive theorem with explicit induction on natural size bound, using source equality before arithmetic; new commit a2f617d3d46fec78abb02938bd4af2e9f403b76d verified remote, runs [{"id":46178116997,"name":"Bootstrap","status":"queued","conclusion":null},{"id":46178116994,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46178112399,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46178112312,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Not yet kernel verified; possible simp size arithmetic errors require actual log. PR #11 remains draft, 140 checks expected. Seven D-family drafts ready; do not integrate until confluence passes. No new general decision/prize/novelty claim or official eligibility. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BX: PR #10 CI 46176913583 passed 113 Rust tests, 2 ignored, 121 Lean outputs, zero forbidden. Merged 853d5a3a814d64f3393b97069aa9689cbc9aaa9a, tested main blobs [{"path":"problems/wolfram-s-combinator/search/src/symbolic.rs","match":true},{"path":"problems/wolfram-s-combinator/Foundation.lean","match":true},{"path":".github/workflows/wolfram-s-combinator.yml","match":true}]. Contribution ledger 972ce6370aa69523b8ed2ad676b3173f52f7426b. PR #11 confluence/observation proof run 46177171471 jobs [{"id":141078391049,"name":"verifier","status":"completed","conclusion":"success"},{"id":141078391383,"name":"lean","status":"in_progress","conclusion":null}]. Seven minimized D-family Lean table drafts ready in Frontier13Draft.lean.txt, wait for prerequisite confluence check; no new Lean result yet. Next repair actual CI errors or merge #11 after 140 clean checks; then stage minimized tables in batches. Official eligibility/credit unresolved, no general decision or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BW: extracted seven tested D-family binary/unit grammars from integration head 55894d81a21ad23f66124370c06f68ea825a4156; independently minimized to 24,24,28,22,23,24,23 states (168 total vs 238 raw), exact observation closure re-audited with zero violations, head/argument pair counts 20/151,19/152,27/216,19/108,19/135,20/154,19/132. Generated literal Lean tables, 13 concrete contextual entry paths as nested SymbolicStep constructors and predecessor protection statements, 33 proposed audit entries. Persisted verified uncompiled insertion problems/wolfram-s-combinator/Frontier13Draft.lean.txt at 90776914a61862f17ad55a2483b78fa39147cc47. Depends on PR #11 generic observation certificate and confluence/backward theorem; keep draft out of CI until those pass. PR #11 latest push 46177171471 jobs [{"id":141078391049,"name":"verifier","status":"completed","conclusion":"success"},{"id":141078391383,"name":"lean","status":"in_progress","conclusion":null}]; PR #10 integration jobs [{"id":141077576820,"name":"lean","status":"in_progress","conclusion":null},{"id":141077577010,"name":"verifier","status":"completed","conclusion":"success"}]. Next inspect actual Lean errors or clean audits; merge #10 when passed, then #11 when verified, then integrate seven minimized tables in batches if kernel cost requires. No new kernel verification claimed, no general decision/prize/novelty claim, official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BV: drafted completeDevelopment, parallel_two_prefix inversion, triangle property by recursive source-size proof, diamond, ParallelSteps equivalence with SymbolicSteps, strip lemma, finite confluence, backward permanent protection and original T14 seed theorem. Source ad8f2e9d18be0a0584a2d6d12cb54d5841468ebe verified true. Added 11 audit entries (140 total), PR #11 head df698855ee5d1f987e705fbd7bbfaded24216782, runs []. Not yet compiled; possible dependent pattern matching/termination tactic errors in triangle, inspect CI before claiming proof. PR #10 Rust 113 passed, Lean 141077576820 last in progress. Next verify confluence proof, repair actual errors, then formalize seven minimized D tables and explicit finite entry witnesses via generic observation certificate/backward theorem. No general decision, prize or external novelty claim; official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BU: combined PR #10 Rust job 141077577010 passed 113 tests, zero failures, two ignored; Lean 141077576820 pending. Staged generic ObservationCertificate with head/arg/bad soundness and closure/safety theorems; minimized 11-state T14 table and concrete seed head step plus reduct protection in c4613c94fa61cc5cd0e816cb6f7ccc17c1285949. Audit eight new declarations, PR #11 https://github.com/sguzman/lemora/pull/11 head c7d06cee3ed1dde7b0a6d7a75f508b232847c80f, runs [{"id":46177075968,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46177075811,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Crucial formalization gap: current Lean protected_common_descendant only assumes common normal form; full symbolic confluence not formalized, so proving predecessor protection from a protected reduct requires parallel diamond/strip lemma and persistence. Next prove parallel diamond (e.g. complete development triangle), finite confluence and backward protection in Lean, then add seven minimized D tables and explicit entry paths, reuse generic certificate; do not claim seed theorem until kernel passes. Manuscript jobs [{"id":141077645588,"name":"latex","status":"completed","conclusion":"success"}]. No general decision or prize claim; official eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BT: grammar-only run 46176698693 Rust job 141076917366 passed 110 tests, including all three new T14 and D-family exact audit/entry tests. Integrated grammar additions on fresh branch from merged solver main, preserving previous content, commit 55894d81a21ad23f66124370c06f68ea825a4156 verified remote. Draft PR #10 https://github.com/sguzman/lemora/pull/10, runs [{"id":46176913583,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46176913765,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Updated paper with axiom-free finite factorization and complete thirteen-leaf divergent-origin classification at 9027add03de3eb94bfafbecdb4abdbcca7347fe1; contribution ledger 79e10da79310c457ee4fc5afb56c38ffb5a3412e. Next check combined CI and manuscript, merge #10 after clean 121 checks, then formalize new grammar certificates via efficient compact literal table audit or shared generic theorem. All 14 residuals resolved, but no general completeness or prize solution; normalization attributed, official target/lease/checker/submission/credit unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BS: all 14 thirteen-leaf residuals resolved by exact independent finite observation certificates and contextual entry witnesses. Seven D-family grammars 30/30/38/32/39/40/29 raw states, zero observation crossings/bad accepting heads; T1–13 entry depths 1,0,0,0,0,1,2,3,4,1,2,3,3. T14 previously 11-state minimum. Updated divergent-origin counts 1483251 exposed,76047 permanently protected,0 unknown,total1559298. Notes 9b37ff9d7fdc4815725768f01f8e0f992b767eb9. Rust grammar binary/unit production constructor and entry/audit tests 27869cbbc2678500db7137376b5681333da74f25 on research/wolfram-t14-grammar, runs [{"id":46176698693,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46176698629,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Rust and new Lean formalization pending. Solver PR #9 merged 8857205e17037873ebc69ec4660602c667454ef9 after clean 121-audit and Rust success. Grammar branch predates solver merge; integrate preserving both implementations and 121 checks, resolve append conflict if needed. Next verify exact grammar regressions, unify certificates (avoid dense blowup), update paper/ledger, then consider structural completeness vs further frontier. No general decision, novelty, original prize solution or official target/lease/submission/credit claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BR: analytical generalized D macro proof resolves T10–T13 with one mutually inductive grammar. B=SS, P=S((SS)S)S, D=S P(S H), K(z)=S H z; macro D z ->* z(S z)((S z)(S z))K(z). Compressed grammar G ::= D | S G | S S G | S B G | S(S G)S | G G | J K(G); J ::= D G | (G G)G | J G | J K(G). Simultaneous structural proof of G closure and J active-prefix closure, expanded observation class including all intermediate macro phases/suffixes, gives protection for B D, (S B)D, S(S D)S seeds and D application. All four T10–13 protected by finite entry, together with T14 five resolved of original fourteen; T1–9 remain (six representatives). Detailed proof FRONTIER13.md 01272c85f7b5588c65f13f795cfc4724e01c0067, remote verified. New D proof not independently finite-audited or Lean formalized; check concrete regular grammar exact observation closure before integration. Solver PR #9 jobs [{"id":141074168881,"name":"verifier","status":"completed","conclusion":"success"},{"id":141074169108,"name":"lean","status":"completed","conclusion":"success"}]; T14 extension CI [{"id":141075831663,"name":"lean","status":"in_progress","conclusion":null},{"id":141075831879,"name":"verifier","status":"completed","conclusion":"success"}]. Next materialize D grammar and audit exact closure, adapt macro exit types to six remaining P variants. Official submission eligibility/credit and novelty unresolved, no original prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BQ: independent exact JS saturation adds minimized T14 grammar to U: 93-state union (already minimal), Comp union 107 reachable summaries, 65 minimum, 64 accepted. All T1–T14 original terms reject direct extended certificate; T14 head reduct accepted by analytical grammar proof. No negative Pre* inference. New Rust constructor/regression on research/wolfram-t14-grammar 1ae6ed3df94d989be23c708689a6c7887926329d verified remote; runs [{"id":46176348195,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46176348219,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Notes bad85677063cd33bcedc3ef86f6815ef3b6477a7. PR #9 still awaiting final Lean at last check. Next prioritize new structural D-family invariant (T10–12 arity-two initial seeds not in old V grammar); check solver/grammar CI and integrate independently, preserving 121 audits. 13 unresolved origins, nine representative obligations. No official target/lease/submission/credit or novelty/prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BP: independent JS materialization of T14 R/A/E grammar yields 13 raw states (12 accepting), 11 minimal (10 accepting), exact head/spine argument pairs 6/50 raw, 6/41 minimum, zero head/argument crossings and accepting bad heads. Notes 9b4bd8519a4be263a9287ea7679d02276d955630 verified true. Rust constructor/regression branch research/wolfram-t14-grammar b885c320a358bcc559999f36c884fa69ee5d2b6e remote verified, runs [{"id":46176224246,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46176224309,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. T14 analytically and independently finite-checked, not Lean formalized; Rust execution pending. No exclusion from Pre*(C). PR #9 Lean 141074169108 still running last check. Next verify grammar regression and integrate #9 before grammar branch, unify T14 with existing C, return to D-family structural safety. 13 residuals, nine representative obligations. Official target/lease/checker/credit unresolved; no prize/novelty claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BO: T14 analytically permanently protected. Let B=SS,V=S B,X=S V V; T14=S(S V)(S V)V H -> X X H. Mutually recursive pure grammar R ::= X | V R | A, A ::= R R | S S R A | S A A. Structural induction proves all R/A head arity>=2, A head closed and either arity>=3 or S A A. E ::= A H | E E has arity>=3 and is head closed; all its spine args pure/H/E, hence O=pure union H union E observation closed. Exact proof in FRONTIER13.md commit f9a832e3e07bfd424cadd6014dbb9dae56060599, remote verified; not yet Lean/computational grammar audit. Residual 13 origins, nine representative obligations. Next materialize grammar and exact observation audit, investigate generalized D recurrence T1–13. Do not infer exclusion from Pre*(C). PR #9 jobs [{"id":141074168881,"name":"verifier","status":"completed","conclusion":"success"},{"id":141074169108,"name":"lean","status":"in_progress","conclusion":null}]. Official target/lease/checker/submission/credit unresolved, novelty unverified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BN: normalized pure L/P factors of T1–12 (FRONTIER13.md), yielding common descendants for T1/T7, T4/T6, T8/T9, T11/T12. Confluence and persistent unsafety make protection equivalent across each pair, reducing 14 unresolved origins to 10 representative obligations (8 F3-like, T13,T14); no residual yet resolved. Exact head macros: L0=S(SS)S applied to D=S P(S H) reaches S(S D)(D(S D)) in two; T10 seed z=(SS)D, T11/12 seed z=(S(SS))D, same wrapper shape S z(D z). Six distinct opaque-variable P Z terminal forms derived; notes 147e1cb828aaf7205ca25b74bd248b3835cde620 verified remote. Several require Z in function position, old F3 V grammar insufficient, new closure needed. T13 seed S(S D)S with suffix; T14 active pure head prefix with trailing H. Next build generalized safe argument grammar for representative forms, checking observation closure; investigate actual exposure if closure fails. PR #9 fresh run 46175839098 jobs [{"id":141074168881,"name":"verifier","status":"completed","conclusion":"success"},{"id":141074169108,"name":"lean","status":"in_progress","conclusion":null}]. Official target/lease/checker/submission/credit unresolved, no prize or novelty claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BM: PR #8 retry 46173149040 Lean 141068381549 passed 121 axiom outputs, zero forbidden, all nine new head-first theorems axiom-free; merged e85cbf49fb3fcd552096c94547922f3ef60b17b9, main Foundation blob matches tested head. PR #9 research run 46174805978 all jobs passed, frontier13 job 141070993604: 208012 trees, 119946 divergent, 1559298 origins, 1483251 exposed, 76033 certified, 0 fallback rescues, 14 unknown; 4.76s sweep, no speedup benchmark. Exact residuals and grouping persisted in problems/wolfram-s-combinator/FRONTIER13.md commit 1aed40148b907fb3ef03c2336afa583dec0a2db0. T1–T12=L(S P(S H)); T1–9 fixed L=S(SS)S, P six leaves; T10–12 fixed five-leaf P=S((SS)S)S and varying five-leaf L. T13 related enclosing context, T14 tower-like. No safety/exclusion proof for any residual yet. PR #9 workflow restored to merged 121-theorem audit and temporary expensive campaign job removed, branch head 878486a0ddf559a8f91583f03ca1dcd6c9209d31; fresh PR run 46175839098 pending. Next develop common F3-like recurrence for T1–12, isolate T13/14 separately, check PR #9 and merge after clean audit, update paper/ledger as appropriate. Official target/lease/checker/submission/credit unresolved. No original prize solution or external novelty claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BL: PR #9 prior head d1f0f5f7327395807ec4922ce081835ed220cd7d both jobs passed, 110 Rust tests and existing 112 Lean checks. Added opt-in exhaustive 13-leaf campaign at 30943b8f1fe3a5462d7e4ea91322dd8e85056ee9, source blob verified true. Enumerate 208012 pure trees; use normalization table to restrict divergent cases, shared C origin classifier (40 rounds/12000 DAG nodes), then head-reachability rescue only unresolved marks (8/32/128 concrete nodes, 512 leaves). Record exact counts and residual templates; no results yet. Temporary branch-only 30-min CI job at e9cc6dd053850d832ebb9dbd305301712e834812, runs [{"id":46174805985,"name":"Bootstrap","status":"queued","conclusion":null},{"id":46174805978,"name":"Wolfram pure S","status":"queued","conclusion":null}]. PR #8 retry jobs [{"id":141068381549,"name":"lean","status":"in_progress","conclusion":null},{"id":141068382850,"name":"verifier","status":"completed","conclusion":"success"}]. Next inspect results; merge #8 only with clean 121-theorem audit, reconcile #9 workflow (remove temporary campaign job, preserve all 121 audit entries), then verify integration and investigate genuine 13-leaf residuals. No general completeness, novelty or official submission claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BK: PR #9 Rust job 141066744719 passed 110 tests, zero failures, one ignored. Actual nocapture benchmark at budgets 8/32/128 and leaf cap 512 certifies all six known F1–F6 via C reachability; G direct 0/6, C direct 2/6, head-first solver 6/6 at eight nodes. All 18 state-set searches incomplete, no timed baseline/speedup claim. Notes b29c36486713f48e068fa5d051064dcfe69717fa. Main merged CI 46172995957 passed both jobs. PR #8 Lean run 46173149040 failed due to runner shutdown, not a reported theorem error; failed-job retry requested successfully, latest attempt jobs not yet returned. PR #9 Lean 141066744922 in progress. Next audit retry and integrate #8/#9 preserving all 121 theorem audit entries, then investigate new single-origin obstructions. Official submission eligibility unresolved, no external submission/credit. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BJ: Rust head-first solver push run 46173233773 job 141066131342 passed 109 tests, zero failed, one ignored; exact contextual BFS and compact predecessor regressions passed. Added six-case known frontier benchmark (F1–F6, budgets 8/32/128 concrete nodes, leaf cap 512) in 290a0438b64fdc2427c3968c6dc6ccc0c84fa141; CI nocapture diagnostic d1f0f5f7327395807ec4922ce081835ed220cd7d. Internal draft PR #9 https://github.com/sguzman/lemora/pull/9 at latter head, runs [{"id":46173427159,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46173427125,"name":"Bootstrap","status":"queued","conclusion":null}]. Benchmark results pending; do not infer speedup. PR #8 Lean job 141065851850 status in_progress. Next inspect PR #8/9, merge #8 only after clean 121-output audit, then reconcile PR #9 workflow with merged theorem audit before integration (retain all 121 checks; temporary extra diagnostic step may be removed after recording actual counts). Official submission eligibility unresolved; no general decision or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BI: implemented bounded memoized head-first state reachability in Rust, using concrete dependency equations, independently chosen argument states and reverse-dependency least fixed point. Sound lower bound under cuts, exact on uncut graph or saturation of all globally realized states; no negative claims for incomplete results. Two new regression tests compare small exact contextual BFS and nine-leaf compact-certificate predecessor. Branch research/wolfram-head-reachability head 148322259eba0af6cabc586189eeace851636823, verified persistence, runs [{"id":46173233759,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46173233773,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Notes a773366c32bdf6946379df6062b390410921802e. PR #8 run 46173149040 Rust passed; Lean 141065851850 in progress. Updated manuscript build 46173025358 passed, artifact 15274336932 available (not visually inspected). Next verify PR #8 121 declarations and new Rust solver, repair and merge only on success; compare budget and coverage on established frontier. No general decision or novelty claim; official submission eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BH: extended finite head-first factorization from one parallel round to arbitrary symbolic reductions. HeadSteps followed by pointwise SpineSteps iff SymbolicSteps, via pullback of finite head prefix through SpineParallel using existing spine_parallel_head and parallel_head_factor. Reachable abstract states equal union over finite head descendants of independent argument reachable-state folds; least recursive witness relation complete by target-size induction, not a negative decision procedure. Notes 86d72404600c089fe021b1798f1bde16f224f837. Internal draft PR #8 https://github.com/sguzman/lemora/pull/8 head 08c868deef82423846a7d94f38acef352602343a, nine new audit declarations (121 total), runs [{"id":46173149040,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46173149070,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Not yet kernel checked. Main merged CI 46172995957 jobs [{"id":141065370681,"name":"lean","status":"in_progress","conclusion":null},{"id":141065370794,"name":"verifier","status":"completed","conclusion":"success"}]. Manuscript runs [{"id":46173025358,"name":"Research manuscripts","status":"in_progress","conclusion":null},{"id":46173025448,"name":"Bootstrap","status":"completed","conclusion":"success"}]. Next verify PR #8, then implement a fair memoized goal-directed state-reachability semidecision or structural predecessor refinement; no claim of classical standardization novelty or prize solution. Official contribution target/lease/credit unresolved, local Codex dispatch unchanged. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BG: corrected PR #6 run 46172053710 both jobs passed; Lean 141062441532 emitted all 112 clean declarations, including 24 new head shape/closure/maximality theorems and 14 concrete contextual edge witnesses. Merge 91d76a0200baf7ed479c3965349ef3a538b506c1. PR #7 run 46171762877 both jobs passed (107 Rust tests established on exact branch head c87e54f23175e849a8a2eee819feafe12698ecb3); merged 3069796322fa0a4f7e305e8ec19a54c0117d543e. Main Foundation.lean and workflow match tested PR #6 head 010c11baf210ea453be084c1490b43ab7238ebdc, symbolic.rs matches tested PR #7 head. Combined main CI not yet verified. Manuscript updated 5e9b4c07a62e1f6fdd599a6b0b0d6a57b03fab21, build pending; contribution ledger 21e87123d3b8692999c0e755f4e1c06be211046d. Next resume structural investigation of single-origin safety beyond C=Comp(U), prioritizing exact backward/observation methods over arbitrary cap escalation. Check merged CI and manuscript build when registered. No general completeness or prize solution; normalization table is attributed input. Official target/lease/checker/submission/credit unresolved, coordinated local Codex dispatch unchanged. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BF: optimized PR #6 run 46171002538 Rust passed; Lean 141059174281 failed, log shows root parser error at reserved field `prefix` (1489) causing structure/Decidable cascade, plus doc comment before scoped set_option (1655). All 88 prior theorem outputs clean; 100-error cap prevented new audit outputs. Renamed field hasPrefix and changed misplaced documentation comment to ordinary comment, preserving definitions and intended theorems. Corrected head 010c11baf210ea453be084c1490b43ab7238ebdc, remote blob verified; new runs [{"id":46172053710,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46172053660,"name":"Bootstrap","status":"in_progress","conclusion":null}]. PR #7 fresh run 46171762877 Rust 141061536383 passed, Lean 141061536080 in progress; push already verified 107 Rust tests and 88 existing Lean axioms. Next audit corrected PR #6 and repair any remaining independent errors, then merge verified branches. No mathematical counterexample found by failed Lean run, but new theorems not kernel verified. Official target/lease/credit unresolved, no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BE: unified research branch head c87e54f23175e849a8a2eee819feafe12698ecb3 push run 46170898142 passed both jobs: 107 Rust tests (one ignored), 88 existing Lean axiom outputs without forbidden axioms. Opened internal draft integration PR #7 https://github.com/sguzman/lemora/pull/7; fresh PR runs [{"id":46171762854,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46171762877,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. New unified results not themselves formalized in Lean. Milestone index updated 6f4bdbd57720a9e5f296aae50980d5d2d6b35447, verified. Optimized head-provenance PR #6 run 46171002538 Lean 141059174281 in_progress (no verdict). Next inspect PR #6, audit 112 declarations and merge only if clean; then verify/merge PR #7, keeping exact tested blobs, and resume structural single-origin research. No exact official Left to Solve target/lease or external submission/credit verified. Prior state historical.
+
+---
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BD: PR #6 initial Lean proof step 141054560321 was cancelled before verdict (log retrieval BlobNotFound; no mathematical error identified, cause unconfirmed). Replaced expensive full 37-state relation closure with independently saturated seven-pair six-state quotient relation (row masks 0,0,52,8,48,32). Each cubic check now 216 instead of 50653 tuples. Existing verified gHeadProjection_op and gHeadProjection_accept transfer closure to full states by induction on StateStep; 14 concrete edge witnesses and full 37-state greatest-predicate statement retained unchanged. Corrected branch head e1973c267559ce0748c7f36d069e5582b64fa710, remote source verified; CI [{"id":46171002538,"name":"Wolfram pure S","status":"queued","conclusion":null},{"id":46171002576,"name":"Bootstrap","status":"in_progress","conclusion":null}]. No new Lean acceptance yet. Unified research branch run 46170898142 Rust job 141058851569 passed including nine-leaf head-predecessor regression; inspect full result and Lean status. Next verify corrected PR #6, audit all 112 declarations, merge only if clean, then integrate verified unified branch. Official contribution target/lease/credit remains unresolved; no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BC: independent exact leaf-size summary search finds strict one-head predecessor of 55-state compact C=Comp(U) at nine leaves, none through eight. B=SS,A=BS,X=SA,t=S X B S H -> (X S)(B S) H; t rejects C, reduct accepts C, hence t permanently protected by confluence/persistent unsafety. Exact single-mark summary counts 1,2,5,12,21,38,73,129,184 through size nine, one gain at nine. This proves C incomplete, not exclusion from Pre*(C) or any general result. Both dense ordinary/head-only preimage constructions exceed 3000-state cap; use structural/on-demand approaches rather than arbitrary cap escalation. Notes f9a5a245e5b4f9684709acb7ac0cd8711306ab4f, Rust witness regression c87e54f23175e849a8a2eee819feafe12698ecb3 on research/wolfram-unified-certificate, runs [{"id":46170898142,"name":"Wolfram pure S","status":"in_progress","conclusion":null},{"id":46170898082,"name":"Bootstrap","status":"in_progress","conclusion":null}]. Prior fixed-point Rust job 141058413686 success; PR #6 Lean 141054560321 still in progress. Next inspect verification runs, merge verified head provenance, then integrate verified unified research branch. Explore structural backward/observation closure for C; avoid claiming full prize resolution. Official contribution target/lease/credit unresolved, no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BB: unified branch initial Rust push run 46170626070 job 141058003233 passed 105 tests, zero failed, one ignored; exact W2-BA regression passed. Independent finite calculation gives C=Comp(U): 91 reachable antichain summaries, 55 minimal (54 accepting), 29 head and 498 argument pairs, zero observation violations; 98 ordinary contextual pairs, 13 forward crossings (not ordinary inductive). Comp(C) quotient same size, M(C) 218 reachable summaries/55 minimal and exact joint 218-state saturation with zero acceptance disagreements; C=M(C). Thus C contains both U and U union M(U), is strictly stronger than U and smaller than either previous minimum. No exclusion from Pre*(U) by joint 165-state ordinary abstract reachability; inconclusive concrete entry, no general completeness. New regression branch research/wolfram-unified-certificate head 81fec0ce0e3e315c19b78f3a6c3639e72b868aa6 push run 46170751942 queued/in progress; unverified. Proof notes 3dfded9b675da4745706d091451c7a065c5cb561 verified remote. PR #6 Lean job 141054560321 in_progress (no verdict). Next inspect both runs, repair/merge head provenance first, then integrate verified unified branch; investigate single-origin obstructions to C and predecessor recognition. Official exact target/lease/credit still unresolved; no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-BA: PR #6 run 46169531736 Rust job 141054560151 success; Lean job 141054560321 still in progress, no kernel verdict. Updated manuscript build 46169542297 passed twice (23 pages, 264754 bytes), artifact 15273491394. Owner renewed official submission instruction; ledger 659009b7d2532030d42a6a7c08f0eac3db84fdd6, no exact matching official target/lease/credit or external submission. Resumed structural research: independently reconstructed U=G union F3 union O exact 84-state product, 83 accepting, 55 head pairs/1316 argument pairs, zero observation violations; no enlargement possible by fixed-table observation acceptance. Independent-mark audit 640 triples, 48 violations (36 projection losses, 12 mixed gains); M(U) 626 reachable/72 minimal; U union M(U) 797 reachable/93 minimal, 38 newly accepting joint states. Comp(U) strictly extends U on a 13-leaf single-origin witness p(S H), p=(ZZ)S, Z=S(SS)(SS). Proof/counts in SYMBOLIC_CERTIFICATION.md W2-BA commit c4c6f188422c03957e9bf32faf12c4734edc4fc9. Reusable Rust code and regression on separate branch research/wolfram-unified-certificate commit 28cdc2f1456100508d4685e424e5df131a95d78a, push run 46170626070 in progress, no Rust execution verdict yet. Do not claim ordinary inductiveness of origin completion or general completeness. Next inspect PR #6 and branch CI; repair/merge verified provenance, reconcile updated manuscript, then rebase/integrate verified unified branch via internal PR. Use Comp(U) for new single-origin structural obstructions, not arbitrary bound escalation. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AY: verified compositional correspondence merged (W2-AX below). Internal draft PR #6 https://github.com/sguzman/lemora/pull/6 integrates staged head-kernel shape homomorphism, relation closure and greatest forward-closed arity-safe predicate proof; source 6c4d8f8467b6b2be6503f2b61d4e3226712deaa1, 24 new axiom audit declarations (112 total), head a0dfbe58f2fef72631fd6100b52d698128f960a8. Runs [{"id":46169531742,"name":"Bootstrap","status":"in_progress","conclusion":null},{"id":46169531736,"name":"Wolfram pure S","status":"in_progress","conclusion":null}]. Kernel acceptance not yet verified. Updated manuscript 9c138507c9f348c8c5dd15706136fdf7c1aa71ee (new build pending), contribution ledger 7eb2ca4bceef710ecc3621555f6c5f6b41c0139a. Next inspect PR #6 CI, fix any errors, check all 112 axiom outputs, merge only on clean verification; then reconcile manuscript and remaining structural research obligations. No official target/lease/submission/credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AX: corrected PR #5 run 46167872561 passed Rust and Lean jobs (141049359661 and 141049359382); all 88 Lean axiom outputs, no forbidden axioms, no errors. g_high_level_correspondence and f3_no_g_compositional_descendant use only propext, Classical.choice, Quot.sound. Merged eb3543dcc6098a78f2f09cd3cf7c2c06e28d9e91; main Foundation.lean, workflow and symbolic.rs blob SHAs match tested head 8de003585e6a881e8985cfcefdd09937e4276b73. Compositional recurrence correspondence now kernel verified for fixed normalization/head-kernel tables; provenance of the latter remains separate. Next integrate HeadKernelProvenanceDraft.lean.txt on internal verification branch and verify closure/maximality; manuscript and contribution ledger to reflect milestone. No external novelty or official eligibility/credit confirmed. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AW: recovered successful manuscript push CI through repository Actions run collection (previous PR-only workflow lookup missed it). Research manuscripts run 46166404198 at 522584e9d5e8afcb46b1e11384715449a846d037, latex job 141044795203, both pdflatex passes succeeded; final regular-separators.pdf 23 pages, 264207 bytes. Artifact lemora-research-drafts 15271817055 available, not expired. Main manuscript blob 87f02aaef3765ba1f1cec530353ba5dd06e3dc4e identical to compiled revision. Second pass has six overfull hbox warnings (largest 96.60333pt at lines 267–268); no unresolved citation warnings in final pass. Publication visual QA not performed. Corrected PR #5 CI 46167872561 Rust job 141049359661 success; Lean job 141049359382 in_progress (no final verdict). Next inspect corrected Lean results and merge only after clean 88-output audit, then integrate and verify staged head-kernel provenance proof. Update manuscript after kernel milestone. No official target/lease/credit or external submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AV: PR #5 initial run 46166979705 Rust 141046583187 passed 104 tests, zero failed, one ignored; Lean 141046583487 failed solely at Foundation.lean:1451 gSummary_accept (maximum recursion depth). Ten of 13 new declarations emitted clean axiom results including gFastJoin_correct, gSummaryOp_checked, gSummaryOp_hom, and both projection/evaluation chains. Remaining three (gSummary_accept, g_high_level_correspondence, f3_no_g_compositional_descendant) affected by sorryAx from the failed finite acceptance check. All 88 axiom outputs emitted; do not claim successful overall verification. Corrected acceptance check to fin_cases x <;> decide under scoped maxRecDepth 100000 / maxHeartbeats 0; branch commit 8de003585e6a881e8985cfcefdd09937e4276b73, remote source verified. Latest head CI []. Next inspect corrected head CI, verify all axioms, merge only after clean results. HeadKernelProvenanceDraft.lean.txt remains staged, uncompiled; manuscript compilation and official eligibility/credit still outstanding. No external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AU: PR #5 run 46166979705 Rust verifier 141046583187 passed 104 tests, zero failed, one deliberately ignored; exact G correspondence regression passed. Lean job 141046583487 in_progress; no kernel verdict claimed here. Independently checked head shape transitions, all 239 contextual pairs, 19 rejected states (7 arity below 3, 12 with rejection paths of at most 3 edges), and only 14 contextual edge witnesses needed to prove maximality. Staged uncompiled HeadKernelProvenanceDraft.lean.txt b00b98aa686dbe1703ba7d7ff17a5b529cd0b570 with shape homomorphism, relation closure and explicit witnessed maximality proof, 24 proposed axiom outputs; verified remote file contents. Do not import until PR #5 resolved; next inspect Lean job, fix and merge only after audit, then integrate provenance draft and verify; manuscript compilation pending. No official target/lease/submission/credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AT: independently reconstructed original 37-state head kernel (239 contextual pairs, 18 accepting) and its 6-state congruence quotient; reproduced 225 reachable full compositional summaries, reduced to 80 with compact head states, 47 distinct normalization masks, and exact onto homomorphism to existing 26-state G table. All finite checks verified in independent JS enumeration; no Lean acceptance claimed. Internal draft PR #5 https://github.com/sguzman/lemora/pull/5 integrates compositional recurrence with fixed 38x38 normalization and 37-state head-kernel tables, separated 47x47 raw mask joins, 80x80 summary and quotient checks, structural induction and f3_no_g_compositional_descendant. Source cb94dd530f17e110b808d47f0ce302e5dc3fc20d, rewrite robustness 1afb913992f1508534c02ab4d4376e14953144e8, audited head a408a41d04d71b82ccdc0788381f84d31c11fa36. 13 new axiom outputs (88 total expected); CI pending. Fixed head-kernel generation/provenance is still separate from the compositional recurrence correspondence, even if CI passes; manuscript build still pending. Next check PR #5 CI, repair elaboration or resource errors, verify axioms and merge only on clean evidence, then close head-kernel provenance gap. Official target/lease/credit unresolved, no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AS: optimized internal PR #4 run 46165998989 passed both jobs. Rust 141043531452: 104 passed, 0 failed, 1 intentionally ignored (previously separately passed). Lean 141043531700: 75 axiom outputs, no forbidden axioms; f3_no_g_table_descendant uses only propext, Classical.choice, Quot.sound. Merged b7b17e08542e89ab52ddaefc3820f397cc26df7c; main source/workflow blobs identical to tested ae8fd0059e44beb3fd5c69223832522566e863da. F3 permanent protection and all-future non-entry into literal G table are now kernel verified; exact Rust correspondence connects table to original high-level G recognizer. Fully Lean high-level G construction/correspondence is still outstanding. Corrected historical W2-AF side macro transcription b431abdea6c471c5bf21d93484efdef17359736b; manuscript updated 6995eb691578a4174d31f61d5e62dfa1aff8faed and 522584e9d5e8afcb46b1e11384715449a846d037, current manuscript compilation unverified. Next formalize high-level G materialization correspondence using a 225-state summary table with checked operations and acceptance, or a smaller equivalent finite representation; avoid claiming high-level Lean theorem until verified. Official exact target/lease/credit remains unresolved; no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AR: PR #4 run 46165583309 Rust job 141042267511 SUCCESS: 104 passed, zero failed, one deliberately ignored (previously passed separately); exact literal_lean_g_table_recognizes_materialized_g passed. Lean job 141042267280 still running on costly 60-state cubic audit. Optimized exclusion proof on same branch: the product F projection is uniquely consistent on all 60 realized states; F3 table states {16,19,20} form a closed core under already kernel-verified F3 relation, and exactly product states {53,56,57} map into core, each projecting to rejected G state 3. Thus only two 60x60 homomorphism checks, core closure on 23x23, disjointness on 60, and seed acceptance are needed; no cubic product relation audit. Code 83c192c1af8a293ad56b35e9bfa5f2445d7e146c, updated CI audit 75 names ae8fd0059e44beb3fd5c69223832522566e863da. Latest head pending CI. Older run may finish but latest optimized head must be checked before merge. Rust exact correspondence is verified; Lean full high-level G definition is not formalized. Next retrieve latest PR head runs and inspect axiom results, merge if clean. No new official submission/credit evidence.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AQ: internal PR #4 https://github.com/sguzman/lemora/pull/4 on verify/wolfram-exclusion integrates ExclusionDraft.lean.txt into Foundation.lean (94385f14bc74c35fafb37ff9a0045ec07b8912ca), with finite root/context/projection checks sliced by outer index via fin_cases and ordinary decide. CI audit extended to 74 declarations (470ac25eaeea190c3b3216dd5d6015f2d65c949a). Added exact Rust language-equivalence test literal_lean_g_table_recognizes_materialized_g comparing literal 26-state Lean G table against original 225-state compositional materialization, using reachable synchronous pairs (not bounded input enumeration); head cbc4bc81851218157f877bca0fd8ecc10c60a5b3. Initial PR run 46165549667 was in progress before Rust correspondence change; latest head run pending lookup. Next poll current head CI, repair errors, merge verified changes, distinguish cross-language exact Rust correspondence from Lean-only theorem against literal G table. No official submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AP final: corrected PR #3 run 46165079479 passed both jobs. Rust job 141040688901: 103 passed, 0 failed, 1 intentionally ignored (previously separately passed); Lean job 141040689171: all 66 axiom outputs, zero forbidden axioms. f3Certificate, symbolic_certificate_sound and f3_permanently_protected depend only on propext. PR #3 merged as b5e7983b7753ac73d5035fbfc0fcd86b7bf99ef5; main Foundation.lean, symbolic.rs and workflow blob SHAs verified identical to tested head f23ce67fe820a77fcd26d9e811a9aef6dfba75ce. ExclusionDraft.lean.txt at dfe8fffc859923eddc074c444b5c47bf8174dbae remains uncompiled, with literal G quotient and product projection. Next integrate and verify exclusion proof on internal branch; distinguish literal G-table language from original compositional G until correspondence established. Optimize finite checks if resource usage demands. No official matched target/lease/submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AP: corrected PR #3 run 46165079479 Rust job 141040688901 passed 103 tests, zero failed, one intentionally ignored; new finite_product_excludes_all_future_g_entry passed. Lean job 141040689171 still in progress at axiom check; no final verdict available. Staged exclusion proof draft in problems/wolfram-s-combinator/ExclusionDraft.lean.txt, commit dfe8fffc859923eddc074c444b5c47bf8174dbae: literal 26-state G quotient, 60-state product, pair masks and projection, generic forward certificate and evaluation homomorphism, theorem f3_no_g_table_descendant. This is NOT yet compiled or imported; the finite proof obligations via decide may need optimization (60^3 enumeration), and the literal G table still needs correspondence with the high-level compositional recognizer. Keep draft separate until positive F3 proof PR #3 resolves. Next poll Lean job, verify axioms and merge if clean; then integrate/verify exclusion draft, preferably using a smaller certificate or efficient finite checks if needed. Official target/lease/credit unresolved; no new submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AO: simplified F3 exclusion by finite product. Independent JS reconstructed 26-state G and 23-state F3 recurrence language F; reachable product has 60 states, exact 55 contextual pairs. F intersect complement G accepts exactly three realized pairs (G,F)=(3,16),(3,19),(3,20), zero forward crossings, seed (3,16). Thus F intersect complement G itself is a regular inductive safety certificate separating F3 from all future G entry, no infinite recurrence required for exclusion. Quotient 23 states, three accepting, 14 contextual pairs. Rust regression committed 5774743fd4538927dff989e6aebe9e49eabe1aea, also copied to verification branch f23ce67fe820a77fcd26d9e811a9aef6dfba75ce. Lean PR #3 initial run 46164718512: Rust passed; Lean job 141039593574 failed only final seed Decidable synthesis; four generic certificate theorems and f3Certificate construction emitted clean axioms (only propext where applicable). Fix e951b47c3417eaaea55764a2bb592619973a134b exposes f3Accept (symbolicEval 0 1 f3Op f3Seed). Corrected PR head f23ce67fe820a77fcd26d9e811a9aef6dfba75ce, rerun pending. Next inspect jobs; merge verified fix, then encode product exclusion in Lean with concrete G table and explicit correspondence to G (do not claim full original G definition formalized by table alone). Official target/lease/credit unresolved; no new external submission.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AN: exhaustive PR #2 run 46164309258 succeeded (Rust 141038335366, Lean 141038335394). Routine 102 tests plus the ignored frontier test passed separately; exact Rust reproduction: n=11 divergent=6829 exposed=72772 certified=2346 unknown=1, n=12 divergent=29288 exposed=337180 certified=14271 unknown=5; same six origin/tree cases as W2-AC. PR #2 closed without merge. Started F3 positive-half formalization: generic SymbolicSafetyCertificate and four theorems in 14b6507e6b8645319efd1c2127773d9d34b71f33, 23-state F3 table and theorem f3_permanently_protected in adaea4407b9c459e55e0669daf1309cfdd9887a3, audit extension 253890dca97f788ecb253243691f8b689374b346. Independently reconstructed 23-state quotient, 14 contextual pairs, bad set {3}, seed state 16 accepted, accept mask 8126455; no unsafe accepting or forward crossing. Lean finite obligations via decide, not native_decide, still unverified. Internal draft PR #3 https://github.com/sguzman/lemora/pull/3, branch verify/wolfram-f3, head df90624bcccd4a207e3121427ab7eb797aec73b3, additionally audits f3Certificate construction, 66 total axiom outputs. Next poll CI head; repair proof elaboration/decide resource errors; merge only verified fixes. Exclusion of F3 from B=Pre*(G) remains separate unformalized proof. Official target/lease/credit unresolved; local Codex dispatch handoff persists. No new external submission.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AM: refreshed official Left to Solve join.txt and current upstream tools/oma.sh, confirmed exact registered target/leased team step required for proofs/notes; no matching Wolfram S-combinator target found in site indexed search or upstream code/PR search (not proof of absence). Site /api/problems?q=Wolfram, q=combinator, /a/sguzman and /api/pending inaccessible here; upstream author:sguzman PR search returned zero results, credit unknown. Official target, lease, checker and email privacy cannot be verified here; no external action taken. Named local Codex dispatch owner with exact verified theorem and bounded query/check instructions in contribution ledger. Started separate internal draft PR #2 https://github.com/sguzman/lemora/pull/2, branch verify/wolfram-frontier, head 81f3fbd8aae2430613d3994d76cc84499a14718b, to run opt-in exhaustive Rust test exhaustive_eleven_twelve_origin_frontier against W2-AC recorded counts. Do not merge expensive trigger into routine CI. Next fetch PR head workflow runs and inspect verifier results; retain ordinary 102/102 passing and 60/60 Lean baseline. No new official submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AL: verified corrected internal PR #1 run 46163889271. Rust job 141037029429 SUCCESS: 102 passed, 0 failed, 1 intentionally ignored exhaustive regression. Lean job 141037029687 SUCCESS: all 60 axiom outputs, no forbidden axioms, only propext, Quot.sound, Classical.choice across the file. parallel_head_factor and observation_parallel_closed axiom-free; observation_safe_iff_permanently_protected depends only on propext. Verified PR head bb82696d31c13c4364b13bb9d9f7f062cf584180 merged as 73191583c5fec3a73871c1f2902e41bf1355fbae; main Foundation.lean, symbolic.rs and workflow blob SHAs match tested head. Formal observation equivalence now kernel checked. Analytical F3 exclusion, frontier classification and novelty not fully Lean formalized; ignored exhaustive Rust regression has not run. Next actively reconcile official Left to Solve target/lease/checker and prepare eligible scoped contribution, then run opt-in frontier regression or formalize F3 recurrence. Do not claim prize solution, novelty or official credit without evidence. No upstream submission verified.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AK: internal PR #1 run 46163604374 completed. Rust job 141036148740 SUCCESS: 102 passed, 0 failed, 1 ignored (opt-in exhaustive frontier regression), doc tests 0. Lean job 141036148380 failed at Foundation.lean:736 because spine_argument_unsafe_lift induction hypothesis requires SymbolicSteps argument hs. All 60 axiom outputs emitted, 57 no sorryAx; three affected by this error (spine_argument_unsafe_lift, permanently_protected_observation_closed, observation_safe_iff_permanently_protected). Head factorization and observation_parallel_closed reported axiom-free. Fixed exact error on verification branch in commit bb82696d31c13c4364b13bb9d9f7f062cf584180 (ih hs instead of ih); new kernel check pending. Next fetch PR workflow runs for corrected head SHA, then job logs and verify all 60 axiom entries, zero forbidden axioms; merge/reconcile verified fix to main only after evidence. Do not expand frontier before verified results. Rust warnings: unused variable n and frontier_side dead code; no test failure. Official matched target/lease/checker/credit and novelty unverified, no external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AJ: solved CI visibility blocker using an internal draft verification PR #1 (https://github.com/sguzman/lemora/pull/1), branch verify/wolfram-observation, workflow-only commit a104f3561bc5d6d990cdc937572d929fac7aeb26 enabling existing Nix-first jobs on internal PRs. Verified PR-triggered run 46163604374 (https://github.com/sguzman/lemora/actions/runs/46163604374) is in progress; Rust verifier job 141036148740 running cargo test, Lean job 141036148380 restoring cache before setup/check. Bootstrap run 46163604449 also in progress. Static audit of branch: 60 theorem declarations with matching print axioms and CI names, zero missing and zero standalone sorry/admit/axiom lines; 69 symbolic.rs test declarations including opt-in exhaustive test. This is static inspection only, not successful compilation/kernel acceptance. Main still contains prior proofs; workflow change not merged. Next poll run jobs by ID, obtain logs for failures and repair on verification branch, then reconcile verified changes to main. No need for human action; no external PR, official submission or credit. Do not expand frontier before checking actual results. Local executables cargo/rustc/lean/lake/nix/gh absent; direct Actions webpage unavailable, but PR connector now works. Novelty and official eligibility unresolved.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AI: drafted full Lean formalization of W2-AG observation characterization using existing Template, SymbolicStep, SymbolicSteps, Parallel and Unsafe. New HeadStep/HeadSteps, SpineParallel, SpineArgument, BadHead, ObservationClosed, ObservationSafe (union of all observation-closed predicates), PermanentlyProtected. Sixteen theorem drafts including parallel_head_factor, spine_parallel_head, observation_parallel_closed, observation_safe_left, observation_safe_not_unsafe, spine_argument_unsafe_lift and observation_safe_iff_permanently_protected. Commits faaabe625b4c61bfc70af59f9bb9e6c664b63c7b and 179effa6a0b211e452cc9b7560c2169762b59b9e; CI axiom audit extended f40ab085cf846e556fd314a36756160a8b91067d. No sorry or new axioms introduced in drafts. Lean/Cargo/Nix unavailable in current container, and existing workflow lookup only exposes PR runs; no kernel or current Rust execution verified. Next obtain actual CI results if available, fix compile/elaboration errors, and audit historical Rust tests, then prioritize eligible scoped official contribution delivery. Do not expand frontier until verification backlog addressed. Novelty and official target/lease/checker/credit unresolved; no submission verified.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AH: relaxed correlated tower parameters in W2-AG to independent regular grammar, determinized 37 reachable states, minimized to 24 (23 accepting). Exact head relation 22 pairs, argument relation 177 pairs, zero accepting-to-rejecting observation edges and zero accepting applied-hole heads. Ordinary contextual relation has 44 pairs and three forward crossings, so language is observation closed, NOT ordinary inductive; W2-AG gives permanent protection nevertheless. Initial 25-state grammar failed one minimized head crossing because first F argument was restricted to positive tower; broadened to full Z and removed redundant F1 production, verified exact audit. F5 and F(0,0) directly accepted, F1 reaches F5; F2/F4/F6 safe via earlier lifting/substitution. Generic observation_audit and literal 24-state table committed 8f763183bb9b4990fffb52b41b5caa139533c3bf, Rust test not executed. Next consolidate current theorem/CI backlog and formalize observation theorem or its key factorization; do not expand frontier enumeration before verification. Novelty, official eligibility and submissions unverified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AG: head-observation characterization of permanent protection proved using parallel-step head factorization. Each parallel reduct t=>u factors as finitely many head steps t->h* v then pointwise parallel reductions of the arguments of an identical head spine. The greatest observation-safe class (head contraction and descent into any spine argument, no applied-hole head) is parallel closed by coinduction, hence exactly actual permanent protection. Applied to W2-AF: finite phase schemes F/K/W plus pure terms, inert leaves, and pure QQQ shields; append any finite list of members to head-active phases/shields. All phases head-closed and spine args pure/H/spawned W or trailing members; W0 transitions to shield. Thus F1,F5 permanently protected, F2 frozen wrapper, F4 protected substitution, F6 appended pure S. Together with F3 all six frontier cases are now proved safe. Full actual protection classification through 12 leaves: 426,575 divergent origins at 11–12 leaves, 409,952 exposed and 16,623 protected, including six analytical resolutions; normalizing and multi-mark cases follow earlier theorems. Not completeness of B (F3 outside B). Independent checks: 34,491 templates /40,026 parallel pairs through six leaves, all factorized; 335 phase/argument controls. Rust head_observation_search and two tests committed 507824fd47a9ca4f75cc12d7fa74f3cc974c53af, unexecuted. Next derive a regular head-observation certificate for generalized frontier family using independent tower parameters or analyze exclusion from B, then consolidate the milestone and formalization/CI backlog. Novelty, Lean formalization, push CI and official eligibility unresolved; no submission verified.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AF: exact head macro recurrence for F1/F5 remaining frontier family. Define Z0=S(SS)(SS), Z_(n+1)=SS Z_n; F(i,j)=S x (z x) S H, z=Z_i, x=Z_(j+1). F1 enters F(0,0) in 3 head steps, F5 in 2. In 5 head steps for i>0 or 6 for i=0, F(i,j) -> F(i-1,j) W or F(j+1,j+1) W, where W=(Z_j S)((z x)S)H. Infinite protected head-only trace proved, NOT arbitrary-contextual protection. Side obligations W_k=(Z_k S)((z x)S)H for fixed i,j satisfy W_k ->^3 K W_(k-1) (k>0), K=z x S H; K reaches next F in 1/2 steps; W0 -> (SSS)(SSS)((z x)S)H, QQQ-shielded. Independent JS 25 F macros, 25 K macros, 20 side identities verified. Rust constructors and two tests committed c18b63eea27ad8c618761301b3e377a494dc10f8, fixed fixed-x side index dd832e5df1d8dbd83c1cdc3aa24ff64f46af074b; unexecuted. Pure prefix of F1 reaches head arity 2 after 6 steps, so earlier pure-left shield approach cannot solve it. Next prove contextual safety of recursively spawned F/K/W components, e.g. establish a sound head decomposition theorem or regular inductive invariant; F2 frozen wrapper, F4 protected substitution if F1 safe, F6 extra application requires head-boundary argument. Five candidates still unknown; F3 resolved. Novelty, CI, full formalization and official eligibility unresolved; no submission verified.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AE: converted F3 recurrence into a regular inductive safety language using normal forms N, V grammar, active-prefix class C, and frozen contexts F. Independent JS powerset grammar saturation: 25 reachable states, 23 accepting; minimum 23 states, zero unsafe accepting states, zero forward crossings. F3 accepted; the other five frontier cases rejected by this new direct recognizer (not classified unsafe). Rust f3_recurrence_algebra and regression committed b96dbde7ab292194d13fd8e463eb3d8bc419b503, unexecuted. Union with G is a strictly stronger regular inductive certificate since F3 lies outside Pre*(G); closure under substitution and predecessors is sound, not known complete. Next analyze F1/F5 common head-divergence family; derive recurrence or stronger invariant and use F2/F4/F6 context relations. Full formalization, novelty, CI and official eligibility unresolved; no submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AD: rigorous counterexample to completeness of B=Pre*(G). F3 = (S (S S) S) D, D=S P (S H), P=S A S, A=SSS. Two contractions yield S(SD)(D(SD)). V ::= S D | S V (S V), independent children. Each D z (z in V) has a finite unique-redex protected macro to D w (w in V) with normal trailing arguments; proof by descent along first V child. All active stages have exactly one redex; frozen outer contexts preserve uniqueness. Thus permanent protection. Independent G quotient calculation: V states exactly {4,1}, D state 1, both D z states 3 rejecting; G forward closed, hereditary. Every macro endpoint rejects, so no intermediate or initial term enters G. F3 safe outside B and every G_k/J_k, including unbounded union. Five concrete macro controls independently verified (max 7 steps). Rust seed and two regression tests committed 1017fb5e44bf4c1cc4a26618deeb5f95e0a44d84, unexecuted. Next generalize the V recurrence into a regular safety certificate, examine remaining five related head-family frontier candidates. External novelty, Lean formalization, current CI and official contribution eligibility unverified; no full prize solution or submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AC: exhaustive eleven/twelve-leaf divergent classification, independent JS from committed tables: 6,829/29,288 divergent trees, 75,119/351,456 origins; respectively 72,772/337,180 exposed, 2,346/14,271 entered G, 1/5 unknown. Combined 426,575 origins, 409,952 exposed, 16,617 certified, six unknown, no conflicts. Initial cap 40 rounds / 12,000 nodes; deeper single-mark DAG checks (300 rounds /180,000 nodes) still unresolved, five related to one head trajectory, sixth slower-growth case. Exact six inputs/indices and budgets retained in SYMBOLIC_CERTIFICATION.md. Opt-in Rust regression reuses materialized G across enumeration, commit edd0b9321d375bc2a45a869b8a9eeabdb8ed0a41; not executed. Next analyze sixth case, 12-leaf (((S(SS))S)((S((S((SS)S))S))(SS))) with final origin marked, whose head path stalls after two steps; look for regular inductive safety and G exclusion. Then analyze common 11-leaf head family and wrappers. No unknown is a counterexample yet. General completeness, novelty, CI, formalization and official eligibility unresolved; no new submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AB: simultaneous G-entry/exposure classification on a shared labeled pure development DAG, caching the 26-state G evaluation of each single-origin projection per node. Independent JS enumeration through ten leaves: 6,918 pure terms, 1,800 divergent by Waldmann table, 17,636 initial origins in divergent terms; 329 certified by entry into G (109 immediately), 17,307 exposed, zero unknown/conflicts/node caps, at most 22 rounds (40-round/12,000-node budget). Thus B agrees with actual permanent protection on every template with pure erasure through ten leaves, by W2-AA/W2-P and the already proved normalizing case. Separate exclusion search: products of pure head summaries retaining 3/4/5 argument flags with G restricted to pure terms, excluding arity <3 and G(LH) acceptance, had 68/104/170 states, 269/777/2,600 exact contextual pairs, empty inductive kernel in each; no exclusion witness, not proof of completeness. Rust classify_origins and two tests committed 4338762c1a94936f6d4698782d12ded5f27adf63, not executed. Next extend the bounded classification to eleven and twelve leaves and inspect any unresolved single-origin trajectory; search stronger exclusion invariants if needed. General B completeness/regularity, external novelty, formalization, CI and official eligibility unresolved. No new submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-AA: exact independent-mark property for G (26-state minimum): 136 reachable triples, 18,496 ordered applications, zero acceptance-equivalence violations; independent JS also verifies zero forward crossings. For B=Pre*(G), membership iff each single-initial-occurrence projection belongs to B. Necessity projects a witnessing path; sufficiency uses actual permanent-protection independence, lifts each projected witness to the original safe template, and joins all finitely many paths by confluence. Forward closure and mark independence of G then certify the joined descendant. Thus regularity/decidability of B equivalent to regularity/decidability on single-occurrence inputs; explicit bottom-up all-single-markings transform (erased state and set of all single-mark states). Rust independent_mark_audit, all_single_markings and two tests committed 5266f6dde5bfa95f00285cf485d6b0704789e4ab, unexecuted. B is also semidecidable by cofinal complete development, including simultaneous per-origin certificate tracking. Next analyze single-mark residual paths, especially divergent examples not reaching G, with a new invariant or nonregularity argument; no need to construct multi-mark alternating automata. General protection completeness, B regularity, novelty, formalization, CI and official submission eligibility unresolved. No new submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-Z: independently checked Comp(G)=G by exact synchronous product of the two 26-state minimized algebras, 26 realized product states, zero acceptance disagreements. Consequently B=Pre*(G) is substitution closed: normalize the certified fillers into G first, lift the permanently protected skeleton path into G, then use Comp(G)=G for the resulting instance. B is backward closed by definition, hence contains every J_k; conversely G_k subset J_k by monotonicity. Thus the ordinary and alternating sequences have identical unbounded unions, even though no fixed G_k contains J1. Concrete nine-leaf J2/J3 separating witness extracted, rejected by J2 and one contextual contraction reaches J2: (((((S(SS))S)((SS)S))S)H) -> (((((SS)((SS)S))(S((SS)S)))S)H). Independent JS weighted realizability/pair closure; Rust exact language_equivalent and two tests committed 23d2c4fca4e7ad16babfd181faef95adf5b77a1f, not executed. Next investigate whether B is a regular language or whether there are permanently protected terms outside B; use a structural obstruction rather than growing alternating automata. General protection decidability, eventual alternating stabilization, novelty, full formalization, current CI and official contribution eligibility unresolved. No new submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-Y: second alternating extension J2=Comp(J1 union Pre(J1)) completed by independent JS saturation of committed tables. J1 minimum 52 states; reflexive preimage 3,058 compressed summaries, minimum 183; compositional closure 178 summaries, minimum 168 (167 accepting). Exact contextual relation: zero unsafe accepting states, zero forward crossings, 79 backward crossings. J2 is a strict regular inductive enlargement of J1, and J3 strictly enlarges J2; third preimage construction hit 4,000-state cap before completion. No conclusion of eventual stabilization or general completeness. Rust alternating_safety_extension and second-stage regression committed f6616df8986bcdd455e4e8df161408c17457fdc5; tests not executed. GitHub combined status and PR-only workflow lookup for W2-X state commit both returned empty lists, not evidence of passing push CI. Next extract a concrete J2-to-J3 boundary witness and analyze single-mark delayed head activation, or find a smaller stable certificate; avoid simply increasing the global construction cap. Full formalization, novelty and official contribution eligibility unresolved; no submission or prize solution verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-X: generic regular substitution closure of any regular language of permanently protected skeletons. Bottom-up pruning states, cut an entire subtree to a hole only after membership proved, compress by contextual implication. Protected-skeleton projection/lifting works without finite closure: every outside contraction is a skeleton step, and filler reductions preserve their own protection. Thus closure is sound even if seed is not inductive. Independent JS from committed tables: G1 minimum 57 states; its compositional closure J1 has 53 reachable compressed summaries (52 accepting), minimized to 52 states (refinement 19,43,52,52). Exact contextual relation has zero accepting-to-rejecting pairs and 17 rejecting-to-accepting pairs; J1 is inductive by soundness and closure audit, but incomplete by backward crossing. J1 contains G1 and all T_n from W2-W, even n arbitrarily large, so no fixed G_k contains J1. Independent finite controls T_1..T_12 all accepted, G1 only T_1. Rust generic compositional_closure / forward_crossings / is_protection_invariant and two tests committed 8938aa0b9b34023e05a260f96066ff54fbfdcc47; Rust tests unexecuted. Next test alternating exact preimage and compositional closure J2=Comp(J1 union Pre(J1)), determine whether language stabilizes or find an analytical obstruction. CI, full Lean formalization, novelty and official contribution eligibility unresolved; no prize solution or submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-W: proved strict growth of G_k (bounded contextual predecessors of G) for every finite k, not just through G3. G is hereditary under subtrees (noncertified child has empty mask and is not pure, forcing empty parent mask), and S u v belongs to G iff u,v in G. Frozen composition S u v reduces only inside u,v, so minimum entry distance to G is additive (including infinity). Base T=(((B B) S) H), B=S(S A), A=SSS, is rejected by G and has exactly one immediate contraction to an accepted term (independent JS checks from committed tables). Define T_0=S, T_(n+1)=S T T_n; exact entry depth n. Independent BFS n=1..6 verified depths 1..6, visited 2,6,20,70,252,924 states respectively. Rust family constructor and bounded exact entry-distance BFS committed 8f5a6f606f2e588758b2155687b5d2e5bedfce33; two tests drafted, not run. The chain NEVER stabilizes at a finite stage; this does NOT imply its union is nonregular (indeed this witness family is regular). Next avoid global bounded-step iterations: construct substitution-closed regular enlargement of G1 or a certificate for unbounded independently evolving components, prove soundness and investigate remaining hard marks. Current CI, full formalization, external novelty and official contribution eligibility unverified; no full prize solution. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-V: contextual-implication preorder compresses exact reflexive preimage summaries by retaining maximal representatives of successor-state sets, while original state and short head spine remain exact. Independent JS from committed tables: G minimum 26 states; first compressed preimage 776 raw vs 1,379 uncompressed, minimum 57; second compressed preimage 3,494 raw, minimum 166. Both 57- and 166-state automata have exactly five rejecting-to-accepting contextual pairs; strict extensions G0 < G1 < G2 < G3 proved (G3 not materialized). Concrete nine-leaf boundary witnesses extracted for G1 and G2, see SYMBOLIC_CERTIFICATION.md. Generic Rust preorder, compressed_reflexive_preimage and backward_crossings committed 6287618143306a1a7bd9e439059d0746a599498f; two tests unexecuted. Next investigate whether strict growth persists for all k by parameterized delaying families or a stable alternative regular certificate; avoid escalating explicit materialization without reason. General protection decision, novelty, full Lean formalization, CI and official contribution eligibility unresolved. No new official submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-U: materialized G head-shield automaton: 225 reachable states (189 accepting), minimized to 26 by contextual congruence (refinement 12,23,26,26); exact contextual relation contains five rejecting-to-accepting pairs. First reflexive preimage G union Pre(G): 1,379 reachable states (1,277 accepting), minimized to 57 (28,50,57,57); strict inclusion proved by exact reachable summaries. Second preimage exceeded 1,500-state cap; no stabilization conclusion. Generic materialization/preimage/quotient/backward_closed implemented d51cb6f9e674fba72ca15eb4538de30a90806936, two Rust tests unexecuted. Independent small multi-label materialization 81 states; all 3,873 templates and 432 contextual contractions agree with concrete successor-state sets. Next determine strictness of second extension via exact 57-state pair relation, investigate sparse/on-demand or symbolic subset compression before attempting much larger explicit automata. No unbounded regularity, general protection decision, novelty, formalization, current CI or official contribution eligibility verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-T: settled both remaining initial nine-leaf hard cases from W2-R. B=SS, A=SSS; terms (A B S B)H and (S B S S S B)H. Pure prefixes reach head arity two in 9/10 head contractions, so perpetual head divergence cannot certify them. Full marked terms reach G-certified 52-leaf descendants in 10/11 head contractions respectively (independent JS execution; all intermediate terms protected). Confluence and persistent unsafety certify initial safety, although G rejects both initial terms. Bounded head_predecessor and generic exact one-step concrete successor-state summary implemented c53df6292e8061ff2e45f9b91d01d1bbcbe7382d; two Rust tests unexecuted. Independent 3,873 templates / 432 contextual steps, zero exact summary discrepancies. Exact one-step preimages of arbitrary regular languages are regular; finite bounded preimages via iteration, no unbounded closure theorem. Next materialize budgeted generic preimage automata and test whether bounded preimages stabilize or further hard counterexamples remain. Current Rust/Lean CI, full formalization, novelty and official contribution eligibility unverified; no new submission or prize solution. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-S: 37-state pure head-shield algebra, retaining Q, first three head-argument Q flags, QQ and QQQ-prefix. Exact contextual saturation 239 pairs; maximal forward-closed kernel excluding arity <3 has 18 states, including both QQQ-prefix and new guarded states. Extended regular class G generated by pure terms, inert leaves, finite protected skeleton substitution and applications of certified left/right operands with left erasure in head kernel. Proof by membership derivation and no boundary contraction. Both W2-R counterexamples now certified without rewriting. Independent JS enumeration through 11 leaves: 23,714 pure trees, 8,629 divergent, 92,755 single-origin markings of divergent inputs; old rejects 91,913, new rejects 91,779, 134 gains (1 at nine,14 at ten,119 at eleven), zero losses. Rust head_shield_algebra / HeadShieldProtection + three tests committed d9bbec4e15126a3858d636db9b4601ba23dd2645; tests not executed. First of previous three hardest prefixes certified; second and third remain outside current head kernel. Full theorem informal, current CI and novelty unverified. Next characterize their head obligations / enlarge kernel with stronger argument features, test generic safety completeness; no prize solution or official submission confirmed. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-R: COUNTEREXAMPLE to completeness of compositional C / 19-state certificate. Let A=SSS, H inert. The 9-leaf term (S A S A) H is rejected by C but reduces inside its pure left operand in one step to ((A A)(S A)) H. Left operand belongs to Waldmann QQQ (Q contains pre-redex S x y); Q and QQQ proved closed under all contextual steps, so its spine stays >=3, blocking the outer H application forever. Confluence and persistent unsafety lift safety backwards to the 9-leaf input. Simpler direct witness (A A A) H has 10 leaves. Independent JS verified both C rejections and QQQ membership; 6,918 pure trees through 10 leaves, 6,733 Q steps including 15 QQQ steps, zero violations. Provenance search through 11 leaves: 23,714 pure trees, 8,629 divergent, 91,913 uncertified origins, 1,834 unresolved under 64 rounds/20k DAG cap; extended first three nine-leaf cases to 209/81/82 rounds under 500k nodes without exposure of rightmost mark. Only first rigorously classified here. QQQ criterion attributed to Waldmann 2000 as reproduced in Dance of the Starlings Theorem 4 pp10–11, inspected PDF images. Rust shield classifier and three tests 650fb3aebba24e9ae6988c67f59be5b3820bee43, unexecuted. Full formalization and novelty unknown. Next incorporate QQQ shielding into a larger regular compositional invariant, distinguish prior art vs own results, and check whether it captures other unresolved cases. General protection decision, prize problem, CI and official submission eligibility unresolved. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-Q: exact simultaneous single-origin exposure semidecision on the pure complete-development orbit, by tracking original leaf identities through duplication and deletion. Before first exposure, each single-hole projection commutes with a full development; hence first exposure is detected at the same round as in its inert symbolic trajectory. Unexposed origins at a pure normal form are permanently protected; divergent unexposed origins remain unknown. Hash-consed provenance DAG implementation 0f7f076d6182e3fd5802b1c602fad0d9c0192c44, cumulative node/round caps, two Rust tests unexecuted. Independent JS unfolded enumeration through seven leaves: 197 pure terms, 1,275 marked projections, zero discrepancies through eight rounds, 193 normalizing trajectories completed. Next analyze unresolved rejected single origins on divergent pure trajectories, derive finite residual/context obligations or prove a permanently protected rejected example. General completeness, novelty, full Lean formalization, current push CI and official submission eligibility remain unverified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-P: exact independent-mark reduction for actual permanent protection (projection/lifting at protected templates); C likewise decomposes over initial marks by exhaustive 19-state quotient triple product, 101 reachable states / 10,201 ordered applications / zero acceptance equivalence violations (66 first-coordinate accepting, 35 rejecting). Hence C completeness iff complete on single initial marked occurrences, so multi-mark counterexample searches redundant. Implemented audit_mark_union and uncertified_mark_addresses with bottom-up pure state/top-down context maps in 5dcfb492b84827cc9ebf98a955701dea32c687b8; three Rust tests unexecuted, prior push CI unverified. Full proof informal, novelty unverified. Next derive exact single-mark residual/context obligations or find a distinct invariant certifying a rejected single-mark term. General permanent-protection completeness and prize problem unresolved. No new official submission or credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-O exact finite audit of compositional C: 51 realized summary states, 132,651 root triples, 35 contextual pairs; zero forward/backward acceptance crossings and zero unsafe accepting states. Minimization refinement 10,17,19,19 yields minimal 19-state recognizing algebra, all 6,859 S identities hold. Independent JS checks, Rust materialization 3c90fb3d5098ed54fc7dc8be5718f67aeb4fd866 and minimizer 39e637aa823b6ccaad20682de3ff4ac223612444; three Rust tests pending. This rigorously excludes the W2-N predecessor-separation strategy at any size. General safety of rejecting terms unresolved; next direct exposure proof or distinct invariant witnessing permanently protected rejected term. Generic exact preimage for other languages still unfinished. Local Rust/Lean absent, CI unverified, novelty pending. Official protocol checked, profile inaccessible and no exact official target/lease/submission verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-N: exact multi-constant finite-algebra contextual state relation and unsafe states; maximal protected forward-closed state union via backwards closure. Existence of a certificate in some finite algebra iff regular inductive separator exists. Implemented SymbolicAlgebra 030645ecde24a0944b73c106ba0a33036128dc9e with three Rust tests pending CI. Independent 3,873 templates / 432 steps agree with exact three-state example. Separation search: 90,316 protected single-hole templates through 11 leaves rejected by C; none had a one-step C successor. Not a completeness proof. Next exact one-step preimage automata / inverse contraction with differing duplicated-subtree prunings, or invariant beyond C. Local Rust/Lean tools absent, push CI unverified, full proof informal, novelty unknown. Official join.txt retrieved; profile unavailable, no matched target/lease/submission/credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-M: regular substitution-closed perpetual-protection class C generated by pure terms, inert leaves and arbitrary finite protected skeletons with certified fillers. Exact bottom-up probe-state mask recognizer, linear time for fixed algebra; forward closure proof by protected skeleton projection. Strictly extends frozen domain: S S S (S H Z) with Z pure divergent Zachos seed, actively duplicates infinite marked component, old rejects/new accepts; both immediate successors certified. Independent JS 20,134 small templates, 838 certified, 273 outgoing steps, zero invariant violations; small range alone no strict gain. Rust 0a2200d75659e9ec2142cd53d2d3996ae9969fbb and three tests pending CI. No Rust/Lean toolchain in container; Actions web page unavailable. Full proof informal, novelty unverified. Next generic multi-constant regular safety certificates / exact bounded backward exposure and example outside C. Official join protocol reread; profile inaccessible and no matched task/lease/dispatch confirmed. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-L: stronger exact regular finite protected closure classifier using normal probe p=S(S((SS)S))(SS), seven leaves, state 30 of published normalization algebra; p applied to any pure S argument rejects. Substitute p for all holes: substituted normalization iff finite protected closure; linear-time bottom-up recognizer without reduction. Also regular sufficient perpetual-protection domain closed under frozen S unary/binary contexts with arbitrary pure divergent and finite protected arguments. Implementation 48aa93f3f7d3bf44089b7c8375689b4f2fce925f. Independent 20,134 templates through 7 leaves (836 accepted, 19,298 rejected; 256 nonnormalizing erasures), zero discrepancies. Four new Rust tests pending CI; full proof informal, prior normalization theorem attributed, novelty unverified. Next exact multi-constant algebra certificates and completeness/interaction frontier; verify outstanding push CI when accessible. Contribution ledger updated; no verified official submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-K: complete-development trajectory cofinal for symbolic S via parallel triangle property; persistent exposure reachable iff witnessed on that single trajectory, with no normalization premise. This is a semidecision only. Independent JS 3,238 templates / 3,998 parallel pairs, zero failures. Rust implementation 43796036cd62288c1d1728ebba78a96b47e23ce4, three new tests; six supporting Lean drafts 1ec297613c1ad00e2b83ad567cbcfe67659173f8. CI audit extended; push CI not independently verified. Full triangle/cofinality proof informal, standard technique acknowledged, novelty unknown. Next build exact multi-constant finite-algebra safety certificates and investigate completeness on infinite symbolic domains. Contribution ledger: no verified official match/dispatch. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active. W2-J: exact protection-only classification for decorated infinite Zachos configurations: holes in the active pair eventually expose; holes confined to frozen tower siblings never expose. JS independent finite controls 775 marked pairs of tower levels 0..2, all exposed within 14 steps. Rust classifier and two tests committed 1a61426fd2b2c386ac3d5f4af4f7689986bae82c. Four Lean drafts of unsafe persistence/common descendant criterion committed 09bb4f2086294655088024b88b991e3fb4673c10, CI axiom checks added d81a4402c9bd8b8e542df1aad285417e8e696213. CI connector returned empty PR-triggered run lists for prior commits, so W2-G onward Rust/Lean status remains unverified. Next verify actual push CI if accessible, extend protection-only decision to broader active skeletons (fair reduction or finite-state mark tracking); full decorated theorem informal, novelty unknown. No official target/lease/checker match or submission verified; existing Codex dispatch ledger updated. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-I: recovered published Waldmann Fig.11 table (Dance of the Starlings p16) with rejecting sink 38; independently checked all 59,319 root identities and exact normal-form state set 0..37 in JS, zero discrepancies. Rust integration 4a066ca55764c74763f91358b6a635f0ada13985. New single-path finite protection decision theorem: unsafe Hole(i) u subtree persists under symbolic rewriting (non-erasing, fixed rule spine headed S); symbolic system orthogonal and strongly normalizing if erasure normalizes; every descendant reaches unique symbolic normal form. Thus combined finite/protected property needs only erasure test plus one symbolic normalization path, not full BFS. Implemented classify_protection in 43616cc26e1cd2f531d50e913c257a23f2c6ef02. Five new Rust tests pending CI; W2-G/H CI not yet confirmed. Published completeness relies on Waldmann, single-path argument informal and novelty unverified. Next verify Rust/Lean/manuscript CI, formalize persistence and investigate infinite active-region holes. Official join protocol reviewed, profile inaccessible, no exact official target/lease/submission verified; ledger handoff updated. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-H: derived exact normal-form state grammar and maximal realized-state forward-closed divergence certificate for any finite algebra; implemented normal_form_states, certified_divergent_states and explore_certified with four regression tests in c396262d890c5b7e70ac504f6b7e47272b7457eb. W2-F Lean job 141012318533 confirmed all 32 audited declarations, permitted axioms. W2-G CI still unverified. Published normalization automaton located (Barendregt et al. Fig. 11, https://www.cs.ru.nl/~henk/BEKW.pdf, printed p16); inspected screenshot. Initial manual transcription failed 141 of 39^3 model identities and was discarded; direct PDF download blocked by DNS. Do not treat approximate table as exact. Next obtain/check exact table (or primary regular grammar), test model and normal-form acceptance, then integrate complete finite protected classifier; inspect active-hole infinite skeletons thereafter. Official join protocol reviewed; no exact official target/lease or qualifying submission verified. No universality, novelty or credit claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-G: finite protected symbolic closure is decidable via erasure to S and Waldmann's normalization theorem (weak=strong), no cycles and finite branching; protection alone for nonnormalizing erasures remains open. Implemented general Rust symbolic closure explorer and conditional exact future-state union (Complete/Unsafe/Budget), not total normalization precheck. See SYMBOLIC_CERTIFICATION.md. W2-F verifier 141012318724 and manuscript 141012318610 passed, Lean 141012318533 pending at inspection. Added five Rust tests and two supporting Lean drafts, updated manuscript. Next integrate exact published normalization grammar; investigate infinite protected skeletons with active-region holes. No general universality, prize, novelty or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-F protected-hole symbolic skeleton theorem: exact descendant-state sets by union over protected symbolic descendants with independently reduced hole occurrences. Finite protected closure gives regular domain construction and exact safety languages. Specialized two-phase head activation S(SS)yz with y,z arity<=1 now implemented; root contraction creates another active root, then frozen skeleton. See PROTECTED_SKELETONS.md. W2-E Rust 31/31 passed (141011772199), W2-D Lean 24 passed; W2-E Lean and manuscript pending at inspection. Three new Rust tests, three Lean drafts, manuscript updated. General explorer not implemented and full automata proof informal. Next bounded symbolic explorer, then unbounded protected skeletons/function-position interaction. No novelty, general universality, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-E compositional regular domain D with arbitrary independent active components and nested guarded duplication of nonnormalizing terms: D includes K, S, S u, S u v, S S y z for y=S or S a, all child configurations in D. Exact future-state set for guarded duplicator is union of pre-root states and independently reduced post-root copies. Relative backward-event and safe languages effectively regular, separator completeness on D, not arbitrary pure S or fixed scheduling. See COMPOSITIONAL_DOMAINS.md. Previous corrected Rust 27/27 passed (141011309598); W2-C Lean 21 declarations passed; W2-D Lean/manuscript pending at inspection. Four new Rust tests, five Lean drafts, manuscript extension pending. Next investigate head activation with spine-one first argument and phase closure. No novelty, general universality, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-D regular backward-event language on entire tower configuration family K: active pair T_k T_l and arbitrary frozen S T_r wrappers, unique redex/forward closure. Exact finite bottom-up future-state summary implies effective regular safety language and separator completeness for all inputs in K, not arbitrary S. See ZACHOS_CONFIGURATIONS.md. Rust on-demand evaluator (not full materialized automaton), 4 new tests, 3 Lean structural drafts. W2-C Rust failed E0282 missing closure argument types, fixed this commit; prior 20/20 Rust and 15 Lean verified; W2-C Lean/manuscript pending at inspection. Updated manuscript. Next extend to independent products under frozen contexts then investigate interacting redexes. No general universality, novelty, full formalization, prize or credit. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-C exact regular-event decision on unique infinite Zachos orbit, seed AA with A=S(SS)(SS). Finite macro tuple (tower state, context transformation, per-state powers, exact offset-state sets) evolves deterministically, decides all regular events on this orbit by repeat detection, no concrete size bound. Orbit closed form prior art in pinned Forage409 source inspected; finite-state algorithm independently derived, novelty unverified. See ZACHOS_EVENTS.md. Previous Rust 141010266959 passed; previous Lean and manuscript pending at inspection. New 3 Rust tests and 6 supporting Lean drafts, manuscript extended. Complete orbit/finite macro argument informal. Next actual regular inductive separator construction or counterexample on rigorous infinite orbit; no general decision, universality proof, prize or credit. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-B complete bounded-slice event subclass: for a checked regular inductive invariant I containing t, if I∩H or I minus H is finite, compute exact leaf bound via live grammar cycle detection and DP, then finite BFS (crossing bound is negative pruning or positive event respectively). Negative cases have explicit regular inductive separators. Both detector/complement can be infinite; general completeness unresolved. See BOUNDED_SLICES.md. Previous 16-test Rust verifier 141009593020 passed, manuscript 141009592617 passed; previous 3 new Lean theorems pending at inspection. New 4 Rust tests, 2 Lean drafts, updated manuscript pending. Next broad invariant construction or rigorously characterized infinite orbit obstruction. No novelty, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W2-A: exact existential one-step finite-algebra pair saturation (shared duplicated z-state), exact regular forward-closure test, sound negative certificates; product refinement proves existence of such a certificate iff regular inductive separator exists. Unbounded S regular-event decidability remains unresolved: no general separator-completeness theorem. Concrete three-state diagonal counterexample and parity false-positive diagnostic. Waldmann 2000 Theorems 55–56 and deterministic diagonal backward closure inspected in full extracted text; PDF screenshots blocked 403. Genet 2018 general completion prior art noted. Initial Rust job 141008979510 passed 12/12; Lean 141008979809 pending at inspection. Four new Rust tests, three Lean drafts, first LaTeX draft pending CI. See REGULAR_SEPARATORS.md. Next investigate constructive separator families or obstruction to regular separability, not generic completion assumptions. No novelty, prize or official contribution credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W1 independent Rust and Lean model committed: exact address contraction, five fixed orders, size-preflight and budget-aware fixed-target BFS, separate leaf-split automaton closure. Twelve Rust tests and ten supporting Lean declarations drafted; CI pending, no verification claimed. See problems/wolfram-s-combinator/REWRITE_MODEL.md. Corrected stale top-level active/campaign queue fields from transition. Next verify CI and study regular-event automata for S, especially duplicated-argument correlation; audit Waldmann prior art. No full prize solution or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 4 Wolfram active, Sun parked. W0 controller audit at pinned Forage409 fd31dfb0: inspected actual pfSelectAddress/pfSelect/PFTrace, halt/readback, trivial-rule controller theorem and shortcut monograph sections. Selected trace equivalence not unrestricted reachability. Independent elementary results: unrestricted leaf splitting regular-event reachability decidable by bottom-up possible-state closure; finite/bounded accepted-size pure-S event reachability decidable by nondecreasing leaf count. Unbounded regular-event S and ordinary fixed-order dynamics remain unresolved; no independent competitor kernel replay, committee adjudication, or novelty/prize claim. See problems/wolfram-s-combinator/CONTROLLER_AUDIT.md. Next W1 independent minimal Rust/Lean rewriting model and exact bounded reachability, leaf-split regular-event reference control; W2 pursue substantive detector reachability or fixed-order compiler. No external submission, no human action required. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 Sun A308734 parked after sustained approach review, no full proof or disproof. Closure and explicit reopening criteria: problems/oeis-308734/CLOSURE.md. Final research head 8fdf24d, 26 commits since selection including policy updates, 36/36 Rust and nine supporting Lean declarations passed in 46154216440; latest manuscript jobs [{"id":141007626945,"name":"latex","status":"completed","conclusion":"success"}]. All files retained, analytical drafts unreviewed, novelty/payout/credit unverified. Campaign 4 Wolfram S-combinator now sole active target per prior owner authorization. W0: sponsor interpretation of ongoing computation, known Waldmann normalizability and Vatan no-K result, very recent public formalization at Forage409/pure-s-combinator-universality-lean4@fd31dfb0f018e41fef08f6d5ddef6344a10d29b1 (Nov 27) verified repository/source, not independently built. Read problems/wolfram-s-combinator/RESEARCH.md; next audit exact controlled universality, trivial-rule controller separation, spurious multiway halts and intrinsic frontier against sponsor criteria. No duplication or external submission; no human action required. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-E rational descent audit: integer-valued rational functions over Q on an entire infinite Cartesian integer grid must be polynomial; universally integral rational fixed norm-change maps reduce to linear similarities and zero additive change. Rational free coordinates with fixed integer smooth roots are equivalent to integral free coordinates, and dividing a smooth integral witness by a common integer denominator only permits powers of two. See RATIONAL_DESCENT_BARRIERS.md. Adaptive/variable-multiplier maps not excluded; no concrete well-founded integral identity found. Previous near-square Rust verifier job 141007164706 passed; Lean and manuscript pending at inspection. Manuscript extended, no new finite test claimed. Next substantive campaign exhaustion review: audit the remaining actual pointwise/positivity/adaptive-identity leads, preserve results and reopen triggers, switch to Wolfram only when credible leads exhausted as owner authorized. No full proof, novelty, prize or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-E near-square density obstruction O(sqrt N(Y+1)log² N) for some representation with min(x,y)<=Y on 7 mod8; greedy largest free square covers O(N^(3/4)log² N) integers even with adaptive smooth shifts, exact counterexample to method n=607. Global polynomial fixed norm-change maps necessarily linear similarities with zero additive change. See NEAR_SQUARE_BARRIERS.md. Previous private-prime Rust verifier 141006729641 passed; latest Lean and manuscript in progress at inspection; preceding full Sun CI 46153874002 and manuscript 46153873994 passed. New exact regression and manuscript extension pending. Next audit variable rational/auxiliary multiplier identities and reassess credible paths; no full proof, novelty, prize, or official credit verified. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D uniform large-prime separation: independent subset bound |U|>=|T|/(1+C K log n/(log Y)^2), yields many small-prime survivors with disjoint large-prime supports but cannot exclude private obstruction primes. Exact genuine shift-row witness n=10086935 has three residuals each a product of two distinct inert primes >625, six distinct primes. See LARGE_PRIME_SEPARATION.md. Corrected Lean CI 46153739378 passed, all nine declarations audited standard axioms (job 141005725217). Latest previous Rust suite 34/34 passed (job 141006138780), manuscript and newer Lean pending at inspection. New finite certificate test and manuscript extension pending CI. Official join protocol rechecked; live contribution and brief endpoints inaccessible; no eligible upstream submission/credit verified. Next distinct pointwise approach (near-square or nonlinear descent) and reassessment of remaining credible routes. No full proof, novelty, or prize claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D uniform pointwise small-prime parity sieve in collision-free exponent boxes: Q_y=lcm p²(p-1) over inert p<=y, fresh p-primary component gives conditional survival >=(p-1)/p² at good primes, yielding explicit lower bound (log n)^(h-c/2+o(1)) for y=c loglog n, c<1/2, subject to finite good-prime hypothesis. See POINTWISE_PARITY_SIEVE.md. Every failing survivor must have at least two distinct inert primes >y with odd valuation. No large-prime coverage bound, no universal solution. Previous corrected Rust verifier 141005725030 passed; Lean 141005725217 pending at inspection. Two new finite tests pending, manuscript extended. Contribution ledger unchanged: no official eligibility/credit verified. Next uniform shared-divisor/large-prime covering estimate or specific barrier. No novelty or prize. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D strengthened necessary exponent growth using greedy CRT sieve: max(b,d)>=c sqrt(log n)/(loglog n)^(1/4) along an infinite sequence n=7 mod8 (if represented). See GREEDY_CRT_BARRIER.md. This excludes bounded menus more efficiently, not the full logarithmic range. Pointwise signed divisor tail remains unresolved. Overnight Rust 31/31 passed (job 140855632415); Lean 140855632633 failed solely on doc comment before set_option, with all six new declarations reporting standard axioms; moved option before doc comment, rerun pending. New finite greedy-cover test pending. Previous manuscript compiled (9 pages). Official Left to Solve join instructions read at resume; credit endpoints inaccessible, contribution count unknown, ledger initialized, backlog audit and official checker eligibility outstanding; no submission attempted. Next verify Lean and investigate full-range pointwise methods. No full proof, novelty or prize. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-D exact pointwise common-cutoff character formula with O(1) boundary error, uniform small-denominator orbit approximation O(KD²/log n), exact inert-prime cutoff sqrt(n/kappa). Signed divisor tail is the concrete pointwise gap; no density argument closes it. See POINTWISE_CHARACTER_SUM.md. Added Lean drafts primitive_complete, square_residues_eight, seven_square_pattern, high_two_exponent_zero, positive_two_exponent_four_dvd, restricted_seven_exponents; explicit CI axiom audit pending. Previous full CI 46104735682 and manuscript 46104735713 passed; latest prior CI was in progress at inspection. Added finite common-cutoff test. Next verify Lean and pursue uniform signed-tail bound or a specific obstruction. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C non-isolated order-factor theorem: intervening inert primes delete at most M_r indices per line, split interveners >p/2 yield bounded distortion B, giving R_p >= (1+1/p) max(0,r-(t+1)M_r)/(rB) even for Wieferich exceptions. See NONISOLATED_ORDER_FACTORS.md. Verified explicit order examples 43,67,139 by JS. Previous full CI 46104543977 passed; isolated-factor verifier job 140854835737 passed, Lean and manuscript pending at inspection. Added one finite test, manuscript extended. Next review the remaining pointwise analytic gap and independently audit promising formalizable reductions; do not mistake conditional density one for prize resolution. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next after credible exhaustion only. M3-C isolated order-factor theorem: exact affine-line posterior conditioning yields max atom O(r^-1/2) and R_p>=1/3 for inert primes whose two base orders share an isolated prime factor of valuation one (including safe primes), regardless of Wieferich status. See ISOLATED_ORDER_FACTORS.md. Conditional density-one argument now only requires control of simultaneous Wieferich inert primes without isolated factors. No unconditional distribution theorem or density-one proof. Previous Rust verifier 140854238878 and manuscript 140854238922 passed; previous Lean pending at inspection. Added finite line test, manuscript extended. Next non-isolated order-factor distortion and pointwise analytic gap. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C extended analytic theory to five other primitive residues using collision-free K~log³ N shifts 4^a9^b+C25^d. Triple-Wieferich exceptional set E3 suffices there; E2 still needed on 7 mod8. Conditional absence E3 implies global lower density >=5/6, absence E2 implies global density one; reciprocal sums give upper exception density bound (5 min(1,S3)+min(1,S2))/6. Literature audit Dorais–Klyve 2011 finite common search ~9.7e14, no infinite theorem found; two base-3 candidate modular checks independently passed. See THREE_EXPONENT_DENSITY.md. Corrected full CI 46104234063 passed. Previous manuscript CI pending at inspection, updated manuscript and finite parity control pending. Next exceptional-prime comparisons and pointwise analytic gap; no unconditional density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C conditional density-one theorem: conditional absolute variance tail O(A_p/(sqrt(p)log p)) and quiet multiplicative intervals force eventual super-polynomial collapse on any surviving extinction path; truncated log-loss estimate implies infinitely many severe updates at exceptional inert double-Wieferich primes. If their reciprocal sum converges, all finite-survival paths are positive a.e.; if absent, relative-density-one Sun existence on 7 mod8. Neither prime hypothesis nor exceptional finite zeros resolved. See CONDITIONAL_DENSITY_ONE.md. Corrected Rust verifier 140853278320 passed; Lean pending at inspection; previous failed run superseded. Manuscript extended. Next audit prime-distribution inputs and bypass exceptional primes via alternate shift families; retain pointwise global gap. No unconditional density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after credible exhaustion. M3-C all-prime relative collision variance formula (no Wieferich hypothesis); second-likelihood martingale pathwise A_p=O(log p), posterior Cauchy bound, small-order prime reciprocal summability. Derived polynomial-collapse alternative: if F=0 and no finite update vanishes, limsup -log z_<p/log p>=1/4. See POLYNOMIAL_COLLAPSE.md. Prior posterior collision CI jobs [[{"id":140852697239,"name":"verifier","status":"completed","conclusion":"failure"},{"id":140852697352,"name":"lean","status":"in_progress","conclusion":null}],[{"id":140852697318,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Previous verifier failed solely on prime_local_update_exact: the test's expected lifted count missed a factor p (each mod-p pair has p² lifts). Corrected expected normalization; 746 independent JS finite checks passed. Prior manuscript compiled (5 pages). New CI pending; manuscript extended. Next exclude collapse with a genuine lower bound/stopping argument or compare parity branches, and handle finite zeros. No density-one/full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C prime-by-prime relative martingale: exact update at good primes (base 9 or 25 principal-unit generator), R_p=1-chi(p)/p+chi(p)alpha_p(n mod p), conditional variance C_p/p-1/p² for posterior shift collision C_p. Summable relative variances plus positive finite updates sufficient for F>0; no proof of summability or handling all bad primes. Ordinary L² energy weighted by Z² cannot substitute. See POSTERIOR_COLLISIONS.md. Prior periodic approximation CI 46103799883 and manuscript 46103799915 passed; latest jobs [[{"id":140852302531,"name":"lean","status":"completed","conclusion":"success"},{"id":140852302695,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140852302481,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Two new finite checks pending, manuscript extended. Next posterior anti-concentration/entropy comparison or exact obstruction; examine bad-prime contributions. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C quantitative periodic Fourier tail O(loglog D/log D) at Q=D!, and positive-density existence in every compatible 7 mod8 cylinder modulo M without repeated inert double-Wieferich primes. See CYLINDER_COVERAGE.md. Lower-tail criterion for density one isolated; not proved. Prior weighted variance CI 46103690449 and manuscript 46103690214 passed; latest prior jobs [[{"id":140851925900,"name":"lean","status":"in_progress","conclusion":null},{"id":140851926081,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140851925814,"name":"latex","status":"completed","conclusion":"success"}]] at inspection. Two new finite checks pending; manuscript extended. Next prime-by-prime conditional local density/lower-tail martingale analysis. No density-one or universal proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C periodic approximation theorem: Fourier Gauss/Ramanujan kernel exactly matches Chamizo singular series in averaged limit, giving L² convergence of periodic conditional means to nonnegative profinite martingale F and vanishing double-limit mean-square error against W_N. Sun exceptional upper density on 7 mod8 bounded by Haar mass of F=0 on that progression. Positivity a.e. unresolved. See PERIODIC_APPROXIMATION.md. Prior CI jobs [[{"id":140851587739,"name":"lean","status":"in_progress","conclusion":null},{"id":140851588007,"name":"verifier","status":"completed","conclusion":"success"}],[{"id":140851586447,"name":"latex","status":"in_progress","conclusion":null}]] at inspection. Two finite kernel tests pending; analytic manuscript extended. Next conditional second moments/local convolution lower-tail bounds, all parity branches if needed. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734, Wolfram next after credible exhaustion. M3-C weighted sparse-shift variance: audited Chamizo 2022 Thm 1.1, derived exact convergent characterization of full-average second moment via divisor/order tail and fixed residue histograms. On n=7 mod8, mod3 conditional means 2pi/3 and 8pi/3 twice imply variance liminf >=8pi²/9 about 2pi. Constant-centered variance insufficient; no claim of positive-density zero set. See WEIGHTED_VARIANCE.md. Prior sparse-shift Rust verifier job 140851131212 passed; Lean pending at inspection. Added residue-density test, consolidated analytic manuscript draft. Next match periodic conditional means to singular-series limit, then positivity on target progression with all parity branches. No density-one or full proof, novelty unverified, no prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734, Wolfram next only after credible exhaustion. M3-C: literature-guided positive-proportion theorem for n=7 mod8, >=cN integers <=N each have Omega(log^(3/2) N) exact Sun representations counted by distinct shifts with primitive odd two-square residuals. Derived using Radomskii arXiv:2504.09954v1 Example 2 and Lemma 2.1, separated exponent box and convergent order-weight sum. See SPARSE_SHIFT_DENSITY.md. Latest prior CI jobs [{"id":140850775678,"name":"lean","status":"in_progress","conclusion":null},{"id":140850775855,"name":"verifier","status":"completed","conclusion":"success"}] at inspection. Added two finite controls pending CI. Next conditioned local factors and weighted r2 variance; audit Chamizo full theorem. No density-one, pointwise solution, novelty confirmation, prize or submission. Preserve draft manuscript at next substantive checkpoint. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M3-B strengthened finite rational similarity menu obstruction to represented integers: relative density zero on n=7 mod8 even with adaptive initial representations, via classical S-unit finiteness and Landau–Ramanujan. See REPRESENTED_DENSITY.md. Latest prior CI jobs [{"id":140850523455,"name":"verifier","status":"completed","conclusion":"success"},{"id":140850523696,"name":"lean","status":"in_progress","conclusion":null}] at inspection. Added finite ratio diagnostic, CI pending. Next M3-C analytic sparse-shift correlation/exceptional sets, with O(log² N) candidate shifts on primitive 7 mod8. Retain nonlinear/infinite adaptive algebraic possibilities; no full conjecture proof, verified novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M3-B extended fixed linear obstruction to finite rational similarity menus with adaptive output assignment, integer norm multipliers not powers of four; mixed rows excluded by zero-density exponent argument and free rows by box counting. Inert-prime odd valuation gives fixed-root input density barrier. Explicit norm-2/5 special subclasses work but no universal descent. See ADAPTIVE_SIMILARITIES.md. Prior 11 Rust tests passed; current previous CI jobs [{"name":"verifier","status":"completed","conclusion":"success"},{"name":"lean","status":"in_progress","conclusion":null}] at inspection. Two new controls pending. Next determine whether special subclasses cover enough represented integers for a descent; then analytic sparse-shift branch. No global proof, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next after genuine exhaustion. Local lifting CI 46103066954 passed, third-base verifier passed (full Lean pending). M2-A sharpened CRT exponent lower bound on n=7 mod8 to Omega(sqrt(log n/loglog n)) along a sequence, and recorded weak short-window order criterion. M3-B classified universal fixed integer linear similarities preserving assigned smooth-root types on all inputs: norm multiplier must be 4^j. See PRIMITIVE_AND_LINEAR.md. Added two Rust controls, pending CI. Next investigate adaptive coordinate assignments and special-subclass multiplicative identities; later analytic sparse-shift branch. No full solution, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next only after genuine exhaustion. M2-A refined simultaneous-local theorem: a free base-2 exponent except primitive 7 mod8, repeated triple-Wieferich primes are then the only exceptions to this sufficient condition. Fixed prior nonunit base 25 preservation detail at p=5. Canonical local exponents <=max(h,e3,e5)+phi(M)-1, insufficient for size-limited integer representations. See THIRD_BASE.md. Two Rust controls added; CI pending. Next targeted short-exponent avoidance/order coverage, then multiplicative four-square transformations and analytic branch. No global proof, novelty, prize or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active Sun A308734; Wolfram next after exhaustion only. Initial foundation CI 46102859555 passed; local arithmetic CI 46102974480 running at inspection. Derived simultaneous local solvability theorem for moduli without repeated inert primes simultaneously Wieferich to bases 3 and 5, via increasing-prime exponent lifting. See SIMULTANEOUS_LOCAL.md. Two Rust diagnostics added, CI pending. Next examine exceptional prime conditions and quantitative exponent cost; then algebraic branch. No global integer solution or novelty claim. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active: Sun A308734, sustained; Wolfram next only after exhaustion. M1 Rust verifier 140849005022 passed; Lean pending at inspection. M2-A quantified CRT exponent lower bound along an unbounded sequence, and proved every individual prime power locally solvable. Exact composite-modulus closure diagnostic: 19 selected moduli full in JS; Rust regression pending. See problems/oeis-308734/LOCAL_ARITHMETIC.md. Next verify CI, pursue simultaneous-local exponent coupling (all composite moduli or counterexample), then stronger variable-exponent mechanisms and algebraic/analytic branches. No novelty claim, full proof, prize payout or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 active: Sun A308734, sustained one-problem research. Owner explicitly approved exhausting credible Sun leads before moving to Wolfram S-combinator. M0 source audit: Banerjee preprint theorem statements and sieve cutoff proof sections inspected; published full text blocked, full independent proof audit outstanding. Almost-prime result does not solve exact smoothness. Elementary four-adic reduction and CRT finite-menu obstruction recorded in FOUNDATION.md. M1 initial exact Rust representation/certificate library and three Lean arithmetic lemmas, CI pending. Next verify tests and formal proofs, then M2 quantify finite-menu obstruction and explore variable-exponent congruence constraints. No new full proof or novelty claim, no prize payout or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 3 selected single sustained primary target OeisA308734.conjecture (Sun restricted four squares; historical $2500 offer, payout unverified). Exact pinned/current main target identical and marked open. Campaigns 1 and 2 archived, all prior results preserved. New shortlist in research/PRIZE_ROADMAP.md and research/prize-queue.json; four backups reserve only. Changed strategy from rapid screening to one problem, multiple technical approaches. Milestone tree in problems/oeis-308734/RESEARCH.md; next M0 audit Banerjee 2024 and Sun source then M1 exact Rust oracle and Lean descent. No new proof or experiment claimed on selection. No external contact, paid compute or submission. Stop for credible full solution or true lack of actionable approaches. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 complete; execution paused, no active candidate. All six ranked candidates assessed and parked: #708, Shallit #4, #552, #241, #1191(i), #30. #30 Final CI 46102170864 passed (8 Rust tests and three supporting scalar Lean lemmas with standard axioms only); manuscript CI 46102170865 passed (3 pages); Bootstrap 46102170866 passed. Closure: problems/erdos-30/CLOSURE.md. Campaign reassessment: research/CAMPAIGN_2_REVIEW.md. No credible new actionable asymptotic opening identified. All final per-candidate verification recorded in research/prize-queue.json. Total final candidate suites: 71 Rust tests and 22 supporting scalar Lean lemmas; these counts sum per-candidate final suites, not full conjecture proofs. Six consolidated manuscripts compiled. No full prize problem solved, no verified novelty or prize payout; full analytical formalization and independent review remain outstanding. Reserve candidates remain inactive. Resume only on explicit new direction or concrete opening. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer CI 46101908976 passed 3 Rust and 3 scalar Lean lemmas, standard axioms only; smoothing verifier 46101986449 passed 5 Rust tests. Cyclic slack CI pending at inspection. Derived macroscopic cyclic collision average for asymptotically optimal interval Sidon families: positive fraction of moduli in [N,(1+eta)N] require Omega(k) deletion; no control of rare or shrinking modulus windows. See COLLISION_AVERAGE.md. Consolidated manuscript and collision-convolution test, final CI pending. Final Rust 8/8 passed in 46102170864; remaining Lean/manuscript/bootstrap verification pending. Campaign 2 reassessment saved in research/CAMPAIGN_2_REVIEW.md; no new concrete opening identified. Next finish final CI, park #30 and close approved queue. No unconditional exponent improvement, novelty, prize solution or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer containment and scalar smoothing barriers; previous Rust verifier jobs 46101908976 and 46101986449 passed, full Lean pending at inspection. Generalized cyclic arc variance/deficit bound with slack t and extended restricted large-gap trimming barrier to t=o(min(kg,k²/g)). Exact collision/hole accounting for interval lifts. See problems/erdos-30/CYCLIC_SLACK.md. Two finite regressions added; new CI pending. Next verify and reassess asymptotic routes, consolidate manuscript and park absent credible opening. No unconditional improvement, novelty or prize solution. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Singer arc deficit cube bound; CI 46101908976 still running at inspection. Derived exact scalar convolution defect identity and showed all defect-discarding nonnegative scalar kernels cannot improve exponent 1/4 or leading correction coefficient 1. See problems/erdos-30/SMOOTHING.md. Modern vector-valued barrier claims tracked but not proof-audited. Two Rust controls added, new CI pending. Next verify; seek new defect or cyclic lift estimate; consolidate/park if no credible asymptotic mechanism. No unrestricted improvement, novelty or prize solution. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. Five prior candidates parked. Derived deterministic Singer omitted-arc deficit delta³<=27R/4 via nested-arc variance; if gap g=k-sqrt(N)>>sqrt(k), no cut/unit multiplier of that order attains sqrt(N)-o(g). Restricted barrier only. See problems/erdos-30/SINGER_ARCS.md. New exact Rust field and arc diagnostics, 3 scalar Lean lemmas and CI pending. Next verify, audit upper smoothing/exponent barriers and alternatives beyond perfect difference trimming. No novelty or prize solution; prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos30.erdos_30, rank 6, historical $1000 offer unverified. #708, Shallit #4, #552, #241, #1191(i) parked. #1191 Final CI 46101633863 passed (7 Rust tests, 3 supporting scalar Lean lemmas with standard axioms only); manuscript CI 46101633860 passed (3 pages); Bootstrap 46101633894 passed. Closure: problems/erdos-1191/CLOSURE.md. #30 exact two-sided target h(N)=sqrt(N)+O_epsilon(N^epsilon) for all epsilon>0. October/November 2026 coefficient updates (not fully proof-audited) and Singer arc moments recorded in problems/erdos-30/RESEARCH.md. Next implement exact Singer arc controls and assess rare sparse arcs, then audit upper smoothing restrictions and alternative mechanisms for exponent progress. No prize solution, novelty claim or external submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. 46101370200 passed (3 Rust tests and three scalar Lean lemmas, standard axioms only); localization verifier 46101446885 passed 5 Rust tests. Triangle CI pending at inspection. At saturation, local m-clique upper and lower estimates compatible for fixed position exponents; see CLIQUES.md. No correlated-model contradiction or improved unconditional bound. Consolidated manuscript and added clique incidence control; new CI pending. Next verify all and park absent a new quantitative stability or structural mechanism; then activate #30. #30 pre-screen preserved in problems/erdos-30/RESEARCH.md (pinned target, October/November frontier, Singer arc moments and prime-gap diagnostic). Full literature comparison, novelty and full analytic formalization outstanding. No prize solution or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. Known O'Bryant constant 2/sqrt(log2); conditional residue energy, L² stability and localization. Rust verifier jobs in 46101370200 and 46101446885 succeeded; Lean pending at inspection. Derived conditional triangle abundance and independent-endpoint model obstruction in problems/erdos-1191/TRIANGLES.md. Added finite incidence/map consistency regression; new CI pending. Next verify and assess correlated endpoint constraints, then consolidate/park if no credible asymptotic mechanism. Full primary proof audit, novelty and prize solution outstanding; no submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. Known O'Bryant constant 2/sqrt(log2); residue energy and conditional L² stability. Previous CI 46101370200 still in progress at inspection. Derived conditional joint short-difference localization in problems/erdos-1191/LOCALIZATION.md: if extremal constant attained, normalized count for difference band (alpha H,beta H] and smaller endpoint in [H^u,H^v) tends to (beta-alpha)log(v/u)/log2; almost all differences realized. A compatible marginal model exists, no shared-endpoint consistency or unconditional improvement. Added two Rust regression tests; CI pending. Next verify, examine triangle/endpoint consistency or stronger mechanism, reassess. Full primary proof, novelty, prize solution and submission outstanding. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer unverified. #708, Shallit #4, #552, #241 parked. O'Bryant 2026 known upper constant 2/sqrt(log2) identified (indexed abstract; full primary proof pending). Independent sliding-window proof, exact residue energy budget and conditional extremal L² stability derived in problems/erdos-1191/RESIDUE_ENERGY.md. New Rust and three supporting Lean scalar lemmas CI pending. Next verify, study compatibility of scale profiles and possible stronger obstruction. No unconditional improvement, novelty, prize solution or submission. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos1191.erdos_1191.parts.i, rank 5, historical shared $1000 offer, payout unverified. #708, Shallit #4, #552, #241 parked. #241 Final CI 46100377362 passed (9 Rust tests and three supporting Lean arithmetic lemmas, standard axioms only); manuscript CI 46100377321 passed (3 pages); Bootstrap 46100377383 passed. Closure: problems/erdos-241/CLOSURE.md. #1191 pinned target audited: for all infinite Sidon sets liminf A(x)sqrt(log x/x)=0. Known finite constant upper bound, not zero. Indexed 2026 sources screened, primary historical proof and live award scope pending. Dossier problems/erdos-1191/RESEARCH.md. Next reconstruct classical short-difference packing and scale-energy argument; study equality/stability and cross-scale differences; exact controls for concrete inequalities. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos241.erdos_241, rank 4, historical $100. #708, Shallit #4, #552 parked; Final CI 46099446156 passed (9 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46099446347 passed (3 pages). #241 exact repeated-multiset B3 target. Signed triple packing and direct smoothing recover Green/White upper constant via M=inf unit interval autoconvolution energy; weak-limit signed triple measure bounded by (2/c³) Lebesgue. See problems/erdos-241/SIGNED_PACKING.md. Initial Rust CI failed 1/2 due to ordered good triple count assertion; corrected to k(k-1)^2. Derived conditional residue energy penalty; corrected CI passed 3/3. Pointwise certificate CI passed 4/4. Local packing CI passed 6/6. Translated template CI passed 8/8. Different affine directions yield tagged modular B2 but full two-fiber B3 fails. Consolidated manuscript, scalar Lean and field tests pending; next verify and reassess; avoid claiming novelty or improved upper constant. No prize solution or submission. Read AGENTS.md and research/RESEARCH_POLICY.md. Prior state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: Erdos552.erdos_552.parts.ii, rank 3, historical $100. Shallit #4 parked; Final CI 46098671315 passed (11 Rust tests and three supporting Lean lemmas, standard axioms only); manuscript CI 46098671280 passed (2 pages). #708 previously parked. #552 exact equivalent max-min degree deficit unbounded, pinned theorem audited. Derived induced-polarity spectral deletion barrier t=O(q) necessary for constant deficit if retaining >=half; see problems/erdos-552/POLARITY_DELETION.md. Prime-order and codegree diagnostics passed 4/4 Rust tests. Cyclic sum graph CI passed 5/5. Parity CI passed 7/7. Derived intact polarity extension and edge-edit barrier; consolidated manuscript and scalar Lean, new CI pending. Next verify and reassess; no assertion that near-optimal arbitrary graphs are polarity graphs. No prize solution, novelty or award. Read AGENTS.md, research/RESEARCH_POLICY.md and current dossier. Earlier state historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: shallit-2014-4 (rank 2, historical £50). #708 parked with 27 Rust tests, seven supporting Lean lemmas and compiled three-page manuscript; full theorem-level Lean/novelty pending, unrestricted prize unsolved. See problems/erdos-708/CLOSURE.md for revisit triggers. Shallit dossier problems/shallit-4/RESEARCH.md: Nicol directional NFA convention (one initial, partial transitions, epsilon-free), exact-length lower Omega(log L/(log log L)^2), exponential-in-q gap verified in indexed §4.2, full reversal construction not audited. Chase upper O(L^(1/3) log^7 L), elementary H upper O(L^(1/3) log^6 L) recorded, no novelty claim. Implemented bounded exact labeled transition-table search, directional singleton-final witnesses and five regression tests in problems/shallit-4/search; Nix CI passed 5/5. Recovered Nicol Lemma 9 and derived polynomial universal replacement word O(N log³N), with seven Rust tests passed. Audited Lemmas 10–11, reduced individual rank words to cubic block count and restricted replacement alphabet to polynomial size. Rank regression passed. Derived O(N log² N) refined replacement and exponential full-suffix obstruction; manuscript, one Rust regression and three supporting Lean lemmas added. Next verify and reassess campaign; overall lower bound unchanged. Read AGENTS.md and research/RESEARCH_POLICY.md. No external submission/contact, prize claim or paid compute. Prior entries below historical.
+
+---
+
+# State — 2026-11-28 UTC
+
+Campaign 2 active: #708. Owner authorized new candidates with credibility prioritized and prizes secondary. Read research/PRIZE_ROADMAP.md, research/prize-queue.json, AGENTS.md, config/upstream.json, research/SELECTION.md, research/RESEARCH_POLICY.md. Six ranked candidates; #708 active. Exact at-most target and reported frontier audited; minimal per-prime profiles with exact CRT realization/dominance derived and checked on 23,692 local residues. Rust solver, conflict graph and fixed-type matching passed 14 tests. New two-prime hinge dominance gives <=2n+2 for arbitrary exponents supported on <=4 primes; new Rust and supporting Lean checks pending. Next verify and implement variable-exponent pair grouping, investigate larger supports. See problems/erdos-708/RESEARCH.md and VALUATION_PATTERNS.md. No claim of solution or award; no external submission or paid compute. Campaign 1 completed and archived at research/archive/campaign-1/; retained research index research/MILESTONE_INDEX.md. Prior state below is historical, not current instructions.
+
+---
+
 # State — 2026-11-27
 
 Goal: prize-focused original mathematical research, reproducible Lean verification and eventual contribution to Left to Solve.
 
-Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64 and #470(i) parked; #1052 is lead, with owner-authorized parallel #32 research. Owner directed queue execution on 2026-11-27.
+Prize queue: research/PRIZE_ROADMAP.md and research/prize-queue.json. Ten ordered candidates; #647, #7, #128, #64, #470(i) and #1052 parked; #32 and #470(ii) deferred for prize priority; #159 parked; #86 parked; initial queue and bounded reassessment complete; all campaigns parked or eligibility-deferred. Owner directed queue execution on 2026-11-27.
 
 ## Execution resumed — 2026-11-27
 
-Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64 and #470(i) have since been parked; #1052 is active. Owner explicitly resumed. Queue execution_paused=false; revised research-depth policy applies.
+Owner paused research and clarified broad research autonomy, Lean formalization and LaTeX publication milestones. See research/RESEARCH_POLICY.md. #647 and #7 are parked after preliminary screening, not abandoned. #128, #64, #470(i) and #1052 have since been parked; #32 audit completed and deferred; #159 parked; #86 parked; initial queue and bounded reassessment complete; all campaigns parked or eligibility-deferred. Owner explicitly resumed. Queue execution_paused=true; initial queue and bounded reassessment complete.
 
 ## Current checkpoint
 
@@ -15,7 +780,7 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 - Initial Nixpkgs SHA was rejected by GitHub HTTP 422. The intermediate 25.11 branch was superseded at the owner's request by nixos-26.05, reusing Aevral and IntegraX's exact locked revision 0dc498bfe49baeb18b0f9891e800b53bb2603193 and existing narHash. Local Nix shell subsequently succeeded using this lock; exact cache reuse is not measured.
 - Lean/Lake currently managed through Nix-provided elan, using the upstream
   lean-toolchain file; full Nix-store packaging is not yet implemented.
-- Erdős #647, #7, #128, #64 and #470(i) parked under authorized queue rotation; #1052 active for mathematical screening; no lease acquired, no external submission.
+- Erdős #647, #7, #128, #64, #470(i) and #1052 parked under authorized queue rotation; #32 deferred; #159 parked; #86 parked; initial queue and bounded reassessment complete; all campaigns parked or eligibility-deferred; no lease acquired, no external submission.
 - Verification: initial CI failed at lock generation (run 46062008570); local setup failed at the same step. Replacement lock and lightweight setup passed CI and local browsing; see recovery checkpoint below.
 - Lockfile: copied verified source metadata from Aevral's existing lock; validated by local shell setup and CI.
 - Local setup target: x86_64 Linux, Arch/EndeavourOS; NixOS and aarch64 unverified.
@@ -26,8 +791,10 @@ Owner paused research and clarified broad research autonomy, Lean formalization 
 2. #128 parked after sustained research. Final run 46076669222 both Rust (40 tests) and Lean passed; preserve campaign review and revisit trigger.
 3. #64 parked after final CI 46081974192 (both jobs passed). See problems/erdos-64/CAMPAIGN_REVIEW.md for results and revisit triggers.
 4. #470(i) parked; final mathematical CI 46083669788 and manuscript CI 46083873915 passed. See problems/erdos-470/CAMPAIGN_REVIEW.md.
-5. Active #1052: squarefree reconstruction Rust passed 17 tests. EXCEPTIONAL_BASINS.md compresses squarefree trees into exceptional smooth integer factors with strict ratio and external supply requirements; no absolute bound. Cut Lean failed typeclass cancellation; revised contradiction proof queued. Next: consolidate manuscript and assess parking; no full solution.
-6. Pursue sustained research when credible, treating initial screening as a checkpoint rather than a hard cap. Reassess parked candidates; formalize and draft manuscripts at promising milestones. No external submissions or costs without approval.
+5. #1052 parked: final mathematical CI 46085740932 and manuscript CI 46091488308 both passed; 18 Rust tests, 14 supporting Lean lemmas. See problems/erdos-1052/CAMPAIGN_REVIEW.md.
+6. #159 parked: final mathematical CI 46092623376 and manuscript CI 46092893378 passed, eight Rust tests and five Lean lemmas. See problems/erdos-159/CAMPAIGN_REVIEW.md.
+7. #86 parked: final mathematical CI 46093697628 and manuscript CI 46093697621 passed; nine Rust tests, four supporting Lean lemmas with standard axioms only. See problems/erdos-86/CAMPAIGN_REVIEW.md.
+8. Queue screening and bounded reassessment complete. #128 reparked after exact certificate refinement and dual barrier; all ten dispositions recorded. No active work within approved scope. See research/MILESTONE_INDEX.md. Revisit only on credible new evidence or owner-directed scope.
 
 No new mathematical solution or award. Remote research is independent of local setup.
 
@@ -43,7 +810,271 @@ Owner's local log confirms Formal Conjectures and Lean 4.33.1 (544 MiB) installe
 
 Owner terminal transcript confirms all nine pinned Lake dependencies were reused, Lean/Lake 4.33.1 reused, and Mathlib decompressed 8,689 already-cached files with zero downloads. Cache command completed successfully; core Lean smoke reported no axioms and Mathlib smoke reported only `propext`. Local setup acceptance passed on the owner's EndeavourOS host. Keep `.workspace/` and the Mathlib cache intact; no further setup required for these pins. Full upstream submission verification, other platforms and byte-level Git transfer resumption remain outside this verification. Research queue unchanged.
 
-## Research continuation — 2026-11-27
+## #1052 mathematical checkpoint — 2026-11-28 UTC
+
+Run 46085740932 at e5e4a4688f18c6d43bde2b1f2d1cf7f37d52d7cd passed. Lean job 140794757480 audited fourteen supporting arithmetic lemmas; printed dependencies were propext, Classical.choice, Quot.sound or none, with no sorryAx. Rust job 140794757823 passed 18/18. Full graph theorems remain informal. Manuscript consolidates cuts, congruences, exact parity budget, deterministic squarefree reconstruction and basin compression, including an explicit unbounded family of relaxed basin constraints (not actual UPNs). Originality unconfirmed. No external submission. Manuscript CI not yet verified. Queue unchanged.
+
+## #1052 campaign review — 2026-11-28 UTC
+
+Primary Subbarao–Warren 1966 paper inspected, including Lemma 1, remark (3.6), and Theorems 3–4. Exact parity budget and fixed-count/fixed-even-exponent finiteness are classical. No uniform bound or credible remaining route identified. Campaign review preserves explicit relaxed-basin counterfamily and revisit triggers. Manuscript run 46091488308 last observed in progress; #1052 remains active until verified. No owner action required.
+
+## Campaign transition — 2026-11-28 UTC
+
+#1052 manuscript CI 46091488308 succeeded; parked with campaign review. #470(ii) remains queued but deferred for prize priority (reported $10 concerns part i). #32 active only for eligibility/frontier audit, not an assertion of prize availability. Ruzsa 1998 Theorem 1 gives density-one, not eventual coverage; Radomskii arXiv:2610.14127 claims negative O(log N) result and leaves little-o(log^2 N) open. Imported large-shift lemma and independent reception need audit. Live target pages inaccessible; no lease or submission. Audit dossier commit ad36466a90d2de58f6aac81c8752ff324db476a3, queue commit 7055af6bffb770c6b86db118a060181af43d1efe.
+
+## #32 audit disposition — 2026-11-28 UTC
+
+Latest located Radomskii v3 dated Nov 1 includes self-contained large-shift argument. Selected CRT, correlation and application steps inspected; full proof not independently certified, no referee confirmation located. Deferred, not marked solved. See problems/erdos-32/RESEARCH.md (959129ae33df2590cb03735332381f86d07018ee). Queue has no active item pending #159 audit. Next candidate rank 9; #470(ii) and #32 retained for revisit.
+
+## #159 activation — 2026-11-28 UTC
+
+Pinned target and original reward polarity aligned. Live target inaccessible; original PDF screenshot timed out but extracted text confirms equation (5) and offer. No later resolution found in limited literature search. Elementary codegree, neighborhood matching and polynomial-slack core reductions recorded, not novel. Dossier commit d895dbcd156607cc9cfd5c2b347846e3d9ca58bd. No CI or code yet. Queue active #159.
+
+## #159 structural checkpoint — 2026-11-28 UTC
+
+Derived classical logarithmic upper bound using the published sparse-neighborhood coloring theorem (not a reconstruction of original unpublished proof). Recorded neighborhood union lemma and its square-root barrier. Added dependency-free Rust exhaustive controls through six vertices and two Lean candidate lemmas, with path-scoped CI. Verification pending. Next: inspect #159 CI, repair any failures, investigate coordinated choices across neighborhoods / incidence geometry. See problems/erdos-159/STRUCTURAL_CONTROLS.md. No original asymptotic bound.
+
+## #159 multiplicity exchange — 2026-11-28 UTC
+
+Rust initial CI 46091971008 verifier job 140814721043 passed 2 tests on 33867 graphs (8597 C4-free). Lean pending at start. Derived informal restricted exchange estimate m_r=O_r(k^(2-1/r)), especially m_2<=2k^(3/2), for vertices with exactly r neighbors in a maximum independent set. See EXCHANGE_MULTIPLICITY.md; new exact expectation controls committed, CI pending. No uniform bound on increasing multiplicity or novelty claim. Next verify both CI runs, investigate mixed-class exchange and high-multiplicity barrier.
+
+## #159 mixed exchange — 2026-11-28 UTC
+
+Initial CI 46091971008 both jobs passed; two supporting Lean lemmas have only standard axioms. Expanded Rust run 46092118171 job 140815192016 passed 3 tests; its Lean job pending when checked. MIXED_EXCHANGE.md derives mixed-class expectation and conditional Caro-Wei/Jensen inequality, then gives explicit scalar relaxation k=r*2^r, m=2^(2r-2), d=2^(r-2) satisfying whole-population inequalities for all p; not a realizable graph. Shows these aggregate bounds permit classical logarithmic scale. Added exact mixed expectation and family regression tests; new CI pending. Next check CI and investigate localized incidence structure/nonuniform exchange or geometric constructions. No full result or novelty claim.
+
+## #159 local incidence — 2026-11-28 UTC
+
+Mixed Rust job 140815576433 (46092241619) succeeded by job status; Lean reruns still pending when inspected. Derived local incidence matching/degree budgets and nonuniform exchange inequalities (informal). Added exact finite polarity graph controls q=2,3,5 with bounded certified maximum-independent-set search and weighted subset regressions. See problems/erdos-159/LOCAL_INCIDENCE.md. New CI pending. Next check results and evaluate local geometry or construction/disproof route. No new asymptotic bound.
+
+## #159 construction route — 2026-11-28 UTC
+
+Rust run 46092351413 verifier job 140815929649 passed 7 tests; ER_2, ER_3, ER_5 exact alpha 3,5,10 with 9,23,235 nodes. Run 46092118171 both jobs passed. Later Lean reruns pending when last inspected. CONSTRUCTION_BARRIERS.md audits Wigderson's corrected parabola graph proposal (known Tait grid obstruction), records exact planar-function matrix-square identity, spectral ceiling and a fixed integer polynomial grid obstruction. No universal improvement or novelty claim. Next investigate nonquadratic/variable-degree possibilities or structural upper-bound route, then consolidate manuscript and campaign review. No redundant finite sweeps.
+
+## #159 quadratic-map obstruction — 2026-11-28 UTC
+
+Derived informal uniform alpha>=b*N^(5/8) for full sum graphs of arbitrary affine quadratic maps over odd-characteristic finite fields, including DO planar functions. Uses scalar quadratic form totally isotropic subspace, special n=2 and prime-field cases. Does not cover induced subgraphs or nonquadratic maps; no full #159 solution or novelty claim. QUADRATIC_OBSTRUCTION.md records proof and limited prior-art check; added finite arithmetic controls, CI pending. Next verify controls, consolidate manuscript (including exchange and construction results), and assess nonquadratic routes. Latest previously observed verifier 7/7, original two Lean lemmas passed; later Lean rerun pending at start.
+
+## #159 manuscript and formalization checkpoint — 2026-11-28 UTC
+
+Quadratic controls passed Rust 8/8 (run 46092524943, job 140816488573); that run's Lean rerun was pending at inspection. Added three supporting Lean candidates: independent-grid certificate, cardinality, dimension arithmetic; adjusted axiom-audit workflow. Full isotropic decomposition and exchange proofs remain informal. Consolidated draft at problems/erdos-159/paper/ramsey-exchange-quadratic.tex, covering classical bound, multiplicity exchange, mixed relaxation, quadratic theorem and scope. Mathematical and manuscript CI pending. Next verify both runs, repair any failures, assess nonquadratic routes and novelty before campaign disposition. No full solution or external submission.
+
+## #159 hereditary obstruction and nonquadratic audit — 2026-11-28 UTC
+
+HEREDITARY_OBSTRUCTION.md derives informal alpha(G[U])>=|U|/(6*q^(3/4)) for induced subgraphs of quadratic planar sum graphs over F_p^n, n>=3, with sharper fixed-p bound; dense induced subsets inherit polynomial improvement, sparse subsets not covered. Audited 2025 planar-function classification; CM monomials are known nonquadratic class as of that survey. Recorded EA isomorphism and proper-subfield obstruction, not uniform for prime extension degrees. No full theorem or novelty claim. Next check five-lemma CI 46092623376 and manuscript CI 46092623357; update manuscript with hereditary result and assess CM prime-degree route. No human action or external submission.
+
+## #159 manuscript extension — 2026-11-28 UTC
+
+Run 46092524943 both jobs passed, Rust 8/8. Five-lemma run 46092623376 verifier passed, Lean pending at inspection; first manuscript run 46092623357 pending. Extended HEREDITARY_OBSTRUCTION.md with fixed-exponent monomial and bounded ordinary polynomial degree independent rectangles via a power basis. This covers fixed Coulter–Matthews index at prime extension degrees, not jointly growing index and degree. Added dense induced and nonquadratic restricted results to manuscript. No credible remaining general route identified at this checkpoint; next check five-lemma CI and latest manuscript CI, audit proofs/novelty boundaries and prepare campaign review for parking if no new credible route. No external submission or full solution.
+
+## #159 final review — 2026-11-28 UTC
+
+CAMPAIGN_REVIEW.md records proof/scope audit and verified five-lemma CI. Tait–Timmons 2016 Theorem 1.1 and section 2 directly overlap subfield rectangle construction; credit added to manuscript and notes. Full restricted proofs remain informal and novelty unconfirmed. Final manuscript revision updates verification evidence and prior art. New manuscript CI pending; do not park until verified. Next #86 activation audit after closure.
+
+## #159 closure and #86 activation — 2026-11-28 UTC
+
+Final manuscript CI 46092893378 and prior extension CI 46092805746 both succeeded. #159 parked, no full solution; queue and roadmap synchronized. #86 exact pinned statement inspected, live target inaccessible, original $100 offer wording unverified (secondary sources report). Baber 0.60318 upper bound; Minamoto v5 supersedes Q8=680 with 682 and credits classical fully frustrated results. Dossier and bounded next plan preserved. No code or CI yet for #86.
+
+## #86 odd-square checkpoint — 2026-11-28 UTC
+
+Updated frontier with Wang arXiv:2611.14906 (Nov 11), reported g(9)=1532 and asymptotically sharp odd-square construction; abstract inspected, full proof not audited. Added dependency-free exact cube/face verifier, gauge enumeration and signed-field controls, three Lean supporting candidates and scoped CI. Classical spectral bound documented in ODD_SQUARE_CONTROLS.md. Verification pending. Next check CI and derive even-square defect budget; no novel result or full solution.
+
+## #86 signed-field defect checkpoint — 2026-11-28 UTC
+
+Derived exact identity sum_x(2d(x)-n)^2=nv+8(F0+F4-F2opp), where F2opp counts opposite-two squares. For square-free graphs density <=1/2+(1/2)sqrt(1/n+(1-1/n)(p0-p2opp)); excess density epsilon forces positive empty-over-opposite defect gap. This is a restricted implication, not a proof the gap vanishes. Documented in SQUARE_DEFECTS.md; added exact Q3 mask regressions and scalar Lean candidate. Initial CI 46093144413 was still in progress when inspected; new CI pending. Next inspect both runs and test local constraints on the gap or relaxation barrier, then product constructions. No new asymptotic unrestricted result.
+
+## #86 local statistics checkpoint — 2026-11-28 UTC
+
+Expanded verifier run 46093212557 job 140818654501 passed. LOCAL_STATISTICS.md derives a pointwise rooted-star degree budget (classical-type 2/3 bound), explicit 60%-density Q3 local mixture satisfying face/parity and signed-field constraints, then rules out that mixture via asymptotic star-moment Cauchy-Schwarz. Not a global graph, a full relaxation, or improvement on Baber. Added exact witness and rooted-star controls; CI pending. Next inspect CI and evaluate product/lifting constructions. No new prize solution.
+
+## #86 two-palette block lift — 2026-11-28 UTC
+
+Rust verifier run 46093288617 job 140818904092 passed six tests. Derived informal obstruction for parity-dependent lifts with two nonempty palettes per block: at most one overlapping palette pair; weighted macro field gives rho<=1/2+(d_0+sqrt(sum_other d_i^2))/(2n). Thus max block size o(n) forces limsup<=1/2. Covers only specified lift architecture; empty/multiple palettes and detailed vertex dependence remain outside. BLOCK_LIFTS.md records proof; exact 4096 macro-mask lift controls added, CI pending. Next check CI and evaluate remaining variants. No novelty/full solution claim.
+
+## #86 arbitrary-palette checkpoint — 2026-11-28 UTC
+
+Prior two-palette verifier run 46093366163 job 140819159134 passed seven tests. ARBITRARY_PALETTES.md proves informal random internal-edge restriction to C4-free macro graph and weighted cube bound rho<=(2 sum d_i u_i+max d_i u_i)/(3n). Union density <=3/4 suffices asymptotically for small blocks; Baber bound yields stronger sufficient threshold. Extends two-palette theorem to empty palettes when all blocks have size >=2. Dense unions with more palettes and detailed dependencies remain open. Added 81 assignment exact sampling controls; CI pending. Next verify and investigate dense palette intersection regime, then review. No general solution or novelty claim.
+
+## #86 regular-union checkpoint — 2026-11-28 UTC
+
+REGULAR_UNIONS.md extends random internal-edge restrictions to arbitrary vertex-dependent square-free subgraphs whose block unions are regular (or regular supersets). Same weighted density bound; nonregular sampling bias and dense unions remain outside. Also derives robust high/low palette balance h^2<=eta*h+2*l for parity lifts. Added exhaustive 65536 arbitrary micro masks and high/low checks; CI pending. Next verify, consolidate manuscript and assess campaign disposition; no credible general proof or disproof currently. No novelty or full solution claim.
+
+## #86 manuscript checkpoint — 2026-11-28 UTC
+
+Latest regular-union verifier run 46093594533 passed nine tests. Consolidated signed-field defects, local-statistics barrier, two-palette theorem, arbitrary-palette and regular-union restrictions, high/low inequality into paper/hypercube-defects-and-lifts.tex. Explicitly corrected previous face_budget scalar lemma (old implication did not express the actual density bound) to use separate selected and total edge counts with positive face multiplicity. New Lean and manuscript CI pending. No full theorem formally verified; no novelty claim. Next inspect CI, fix any failures, audit prior art and prepare campaign review if no credible general route. No external submission.
+
+## #86 campaign review — 2026-11-28 UTC
+
+CAMPAIGN_REVIEW.md records informal proof audit, scope boundaries, and limited prior-art search. Classical odd-square results credited to earlier work via Minamoto v5. No universal theorem, fixed-gap construction, or novelty claim. Nine-test Rust regression passed. Final corrected-Lean CI 46093697628 and manuscript CI 46093697621 must be verified before parking. Then perform initial-queue reassessment under roadmap. No external submission or new scope.
+
+## #86 closure — 2026-11-28 UTC
+
+Final corrected mathematical CI 46093697628 and manuscript CI 46093697621 succeeded; job 140820166318 axiom logs show only propext, Classical.choice and Quot.sound. No complete graph theorem formally verified. #86 parked; no active campaign. Initial queue screening complete, reassessment remains required by roadmap. No prize or submission.
+
+## Initial queue reassessment — 2026-11-28 UTC
+
+All ten revisit conditions reviewed against campaign dossiers and limited literature search. New-to-campaign #128 public repository at b3f4fbaede8153b255845263975b750a5a3776a3 claims 0.0261 universal upper bound with exact order-seven SOS. Statement and imports inspected, proof not independently replayed. Reactivate #128 for bounded audit; other candidates unchanged. No new solution or prize.
+
+## #128 fixed-certificate slack — 2026-11-28 UTC
+
+Independent exact BigInt permutation replay of Anuta pinned order-seven certificate matches published margin. Fixed-coefficient affine slack supports strict local negativity at beta=52199/2000000 (0.0260995), conditional on original classification and generalized bridge/positivity proof. Not a full verified bound or novel prize solution. Added Rust regression and attribution in CERTIFICATE_SLACK.md; CI pending. Next verify and evaluate substantive optimization prospects.
+
+## #128 fixed-direction reweighting — 2026-11-28 UTC
+
+Exploratory LP on six pointwise and eighteen SOS multipliers, 107 rows, eleven targets. Independent BigInt replay gives exact strict certificate at beta=26099/1000000 (0.026099), worst scaled sum -17491145487745536. No positive margin at 0.026095 and below in numerical search; not a certified impossibility. Rust exact coefficients/check committed; CI pending. Generalized bridge/positivity proof not yet independently verified. Next audit and assess exact dual barrier or substantive new directions; no full conjecture solution.
+
+## #128 exact fixed-direction dual — 2026-11-28 UTC
+
+Exact BigInt nonnegative row witness at beta=0.026095 has all 24 column sums strictly positive; excludes every nonzero nonnegative reweighting of the fixed 24 directions at this target. Preserved weights, sums and Rust test; CI pending. This is not an unrestricted certificate barrier. Next justify 0.026099 witness via classification/positivity/collision and consolidate note; no credible substantial fixed-direction improvement.
+
+## #128 generalized certificate proof — 2026-11-28 UTC
+
+Draft paper/fixed-direction-certificate.tex derives generalized fractional-half positivity and asymptotic collision contradiction with exact reweighted certificate; adds exhaustive 2^21 labeled graph classification regression. Pending classification, manuscript and final mathematical CI. This is a computer-assisted restricted frontier improvement candidate, not a full prize solution. Next verify compilation/tests and correct any issues, then conclude bounded reassessment if no credible larger advance. No independent novelty or complete Lean proof.
+
+## Final authorized queue closure — 2026-11-28 UTC
+
+## Closure — 2026-11-28 UTC
+
+Final Rust verifier job 140822361208, run 46094409002, passed all 44 tests (40 existing and four certificate tests); the exhaustive test compared the union of 107 distinct orbits with all 2^21 labeled graphs. Manuscript workflow 46094408968 completed successfully; fixed-direction-certificate.pdf compiled to three pages, as did the seven other retained manuscript sources. latest unchanged Lean rerun success. Earlier run 46094295993 passed both jobs, but these Lean checks concern prior scalar exchange lemmas, not the new full theorem. The direct proof draft supplies fractional-half rounding, positivity and collision limit; no immediate error found in informal audit. No independent mathematical review, full Lean proof or verified novelty. The candidate coefficient 0.026099 is a tiny improvement on the attributed 0.0261 certificate, not a solution of 0.02. Exact dual witness excludes fixed-direction reweightings at 0.026095. No credible substantive route beyond this basis identified. Repark #128, close the bounded reassessment and stop the authorized queue; further research requires a new actionable trigger or user-directed scope. All artifacts remain in the repository.
+Research index: research/MILESTONE_INDEX.md. Eight parked, two eligibility-deferred, no active campaign; no full prize solution or award.
+
+## #708 verifier — 2026-11-28 UTC
+
+Dependency-free Rust crate in problems/erdos-708/search; Nix CI workflow added. Returns explicit Budget/Overflow/Infeasible rather than treating incomplete enumeration as exact. Regression tests include local exact realization, direct shift/subset comparisons and 127 input sets across 17 shifts. Not yet compiled or executed in this turn. Next observe CI and repair if necessary.
+
+## #708 verifier compile correction — 2026-11-28 UTC
+
+First CI 46096625727 failed with Rust E0689 (ambiguous integer type in saturated-state DP). Explicit usize state initializer added. No tests ran in failed build. Re-run pending.
+
+## #708 adaptive assembly — 2026-11-28 UTC
+
+Read Chen common construction, k-split and hinge duality. Derived sorted capacity criterion floor(M/f_i)>=r+i and gcd reduction. Explicit 11-element example M=60 with 25 atoms satisfies 22-bin adaptive certificate while uniform threshold counts 25. Independent integer calculation passed. Two Rust tests added; CI pending. Next verify and investigate partition/Hall conditions beyond this finite example. No novel theorem or complete prize solution claimed.
+
+## #708 conflict-graph assembly — 2026-11-28 UTC
+
+Seven prior Rust tests passed in run 46096784644. Derived coprime-overlap list-coloring criterion and exact reverse peeling characterization of the sufficient ordering condition; strict 12-input example M=60 with 24 bins passes conflict but fails global distinctness capacity. Three regressions added, CI pending. Next derive useful bin partitions/no-core conditions and test limitations; not a complete conjecture proof or novelty claim.
+
+## #708 fixed-type matching — 2026-11-28 UTC
+
+Prior conflict suite 10/10 passed. Derived uniform fixed-prime-power matching theorem, implies 2n for all inputs supported on <=4 fixed types; exact weighted matching implementation, all 32,767 subsets of four-type universe scheduled for regression. Proved fixed-pair barrier on all ten triples of five types (best 24 bins vs 20 target). Four tests pending. Next generalize flexible shared-type pairing, investigate cores and varying exponents; not full conjecture or novelty claim.
+
+## #708 two-prime hinge dominance — 2026-11-28 UTC
+
+Prior 14/14 Rust passed. Nonnegative two-coordinate mixed differences imply weighted hinge dominance across every shift for any two prime weights; Chen LP duality gives fractional cover <=r (#inputs involving pair), extreme vertex rounding <=r+1. Arbitrary exponents on <=4 primes imply 2n+2, restricted asymptotic conjecture; no exact 2n or unrestricted result. 55,111,535 independent weighted prefix diagnostics passed. Three Rust tests and three scalar Lean lemmas added, CI pending; full theorem and novelty unverified. Next verify, implement matching bound and investigate growing support.
+
+## #708 integer frontier — 2026-11-28 UTC
+
+Implemented variable-exponent weighted pair bound. Independent exact JS integer-frontier diagnostic on M<=24 checked 49,012 combinations and 10,418,866 cells with no failure. This is stronger than the proved fractional hinge dominance, remains conjectural generally. Rust regressions committed; next verify and investigate structural exchange proof or counterexample to integer dominance. No full prize solution or novelty claim.
+
+## #708 integer dominance proof draft — 2026-11-28 UTC
+
+Abstract bivariate upper-right count dominance implies integer selected-subset sum dominance via sentinel padding, canonical rank lift with ties, classical Bruhat rank criterion and inversion-removing swaps. Applied to valuation counts of p^a q^b, removes rounding loss and proves exact 2n for arbitrary exponents on <=4 primes, informally. Independent JS checks 50,267 comparable multiset pairs for rank lift. Full Lean and independent review pending, novelty unknown; unrestricted conjecture remains open. Next verify prior CI and constructive exchange replay, update pair bound and manuscript; examine larger support. See INTEGER_DOMINANCE.md.
+
+## #708 manuscript and constructive Bruhat audit — 2026-11-28 UTC
+
+Previous full CI passed (19 Rust, 3 scalar Lean). Added constructive replay for 50,267 comparable four-pair multisets with all 16 subsets, exact integer matching bound, four scalar Lean helpers, LaTeX manuscript integer-two-prime-dominance.tex. Prior art index suggests overlap for fractional two-prime hinge; integer theorem novelty unverified. New CI pending. Next verify and investigate larger support/higher-dimensional counterexamples. No complete prize solution.
+
+## #708 higher-dimensional barrier — 2026-11-28 UTC
+
+Three-prime integer dominance disproved abstractly and on actual interval A={6,9,10,12,15}, I=[2305,2319], exact cover 6>n=5 (not >2n). Elementary proof and exhaustive independent subset check; 52,762 profiles visited, 23,056,093 frontier comparisons including failure. Two Rust regressions added. Manuscript indexed; check CI. Next investigate weaker triple cost or support-weighted pair overlap rather than attempting the false direct extension. No complete prize solution or novelty claim.
+
+## #708 surrogate pair grouping — 2026-11-28 UTC
+
+Three-page manuscript compiled in 46097477187; previous Bruhat Rust suite 21/21 passed. Proved stronger singleton/pair matching bound via exact initial-interval surrogate costs. Five-type all-triples example now certifies <=9 versus previous 24 and target 20, with explicit surrogate sets and JS DP. Two new Rust tests pending; check pending barrier/Lean CI. Next derive global estimates or barriers for surrogate matching bound and investigate additional structural routes. No full solution or novelty claim.
+
+## #708 asymptotic surrogate barrier — 2026-11-28 UTC
+
+Proved additive grouping with any bounded group size cannot certify universal 2n: A_n={3i+1:1<=i<=n}, M=3n+1, sum_p c_p/n diverges via c_p>=floor(n/p)-M/[p(p-1)] and Euler prime reciprocal divergence. Optimized capped pair bound eventually equals M. This is a method obstruction, not a conjecture counterexample. No new code or tests in this pass. Next bounded structural pass on common selected union/complement valuation surplus, then reassess #708; retain prior restricted theorem and manuscript. See SURROGATE_BARRIER.md.
+
+## #708 shared-block repair — 2026-11-28 UTC
+
+Proved uniform bound min(M,k+E_A(k)) from per-power positive discrepancy and prime-by-prime repair of a common block. For bounded disjoint unions of primitive progressions at M=O(n), gives n+o(n), including the additive grouping barrier family. Two Rust regressions added, pending CI. No full general bound or credible extension to arbitrary high discrepancy; next verify and consolidate notes, park #708 with concrete revisit triggers, proceed to next ranked candidate. No novelty or award claim.
+
+## #708 closure and Shallit #4 screening — 2026-11-28 UTC
+
+Final shared-block CI 46097871981 not fully verified; follow up before considering verification closed. Last fully completed run 46097688551 passed (25 Rust tests and 7 supporting Lean lemmas). Closure note and revisit triggers persisted. Shallit official £50 slide and sponsor partial-progress update checked; Nicol's indexed lower bound Omega(log L/(log log L)^2) recorded, full text unavailable directly. #708 remains active for verification only; next confirm final CI, park and activate Shallit #4 (dossier ready). No complete prize solution or award.
+
+## Shallit #4 diagnostic verifier — 2026-11-28 UTC
+
+Dependency-free Rust exact_size/minimum, complete DFA and partial epsilon-free NFA with initial zero; accepting witness and explicit table budget, independent accepting-set oracle (1,240 cases), reversal and directional controls. New CI pending. No research bound claimed. Next verify and audit construction.
+
+## Shallit #4 replacement compression — 2026-11-28 UTC
+
+Initial 5 Rust tests passed 46098211757. New informal auxiliary theorem: O(N log³N) universal replacement word for Nicol Lemma 9 via at most one ineligible string per endpoint fiber and conditional averaging. N! factor can be lcm(1..N); common suffix bottleneck remains. Two regressions added (65,536 fiber maps, greedy N=2 all 1,024 triples). Next verify CI and recover Lemma 10, seek simultaneous rank suffix compression. No improved full prize bound or novelty claim.
+
+## Shallit #4 rank suffix audit — 2026-11-28 UTC
+
+Seven Rust tests passed in 46098318522. Recovered exact Lemmas 10–11 (indexed mirror). Cubic per-table rank compression via unordered pair graph, polynomial replacement alphabet (all single-block variants), new Rust minimum-rank routine and subset-BFS oracle over 729 generator pairs. CI pending. Universal suffix still exp(O(N log N)), no improvement to prize lower bound. Next seek simultaneous suffix mechanism or concrete limitation; no novelty/award claim.
+
+## Shallit #4 universal suffix barrier — 2026-11-28 UTC
+
+Prefix-pattern absorbing detector family forces every universal min-rank word to contain all length-(N-1) binary patterns. Full Nicol legal-block alphabet inherits exponential lower bound (not restricted R', not a barrier to exp(O(N))). Two regressions added: 15,330 substring cases and delimiter controls. Next verify CI, investigate avoiding universal minimum rank or short merge-pair description, consolidate manuscript/Lean and reassess. No full H improvement or novelty claim.
+
+## Shallit #4 refinement and manuscript — 2026-11-28 UTC
+
+Refined auxiliary replacement to O(N log² N) using constant >=1/8 fraction of good delimiter choices per table/pair and prefix. Indexed Nicol Lemma 11 reviewed: minimum rank required for permutation powers; no general bypass established. Consolidated manuscript, three scalar Lean lemmas and one deterministic Rust regression. CI pending. Next verify and reassess; park unless concrete simultaneous rank compression or alternate construction. No prize improvement/novelty claim.
+
+## Shallit closure and #552 screening — 2026-11-28 UTC
+
+Rust 11/11 passed in 46098671315; Lean and manuscript verification not yet fully confirmed (46098671315, 46098671280). No credible remaining direct asymptotic improvement; closure and revisit conditions preserved. #552 pinned theorem inspected; exact equivalence with unbounded sqrt(m)-f(m), where f=max min degree of C4-free graphs, derived; historical $100 prize applies to asymptotic question only. Shallit active for final verification only; next confirm remaining CI and activate #552. No full prize solution, novelty or award.
+
+## #552 general codegree constraints — 2026-11-28 UTC
+
+For C4-free simple A, A²=J+diag(d-1)-B (missing codegree graph). Constant min-degree deficit implies degree spread O(1), B max degree O(sqrt(m)), all nonleading eigenvalues O(m^1/4), and O(sqrt(m)/epsilon²) exceptions to squared eigenvalue concentration at delta-1 via rank-one interlacing. Known polarity stability hypotheses too narrow (indexed source audit). Two tests added: exhaustive 1,024 graphs on five vertices and polarity controls. Next verify CI and investigate B algebra or alternate construction. No global Ramsey result or novelty claim.
+
+## #552 cyclic sum graph route — 2026-11-28 UTC
+
+Four Rust tests passed 46099084393. Derived strict modular Sidon necessity for loopless sum graph when |2G|>2|S|; standard converse known. Uniform bounded modular Sidon deficit across cyclic orders would refute #552 within this construction family. Quotient residue autocorrelation bounds proved, 8190 small subset controls pending CI. No global degree obstruction or prize solution. Next investigate arbitrary-order modular Sidon constructions and arithmetic constraints, avoid unbounded finite search. Novelty unverified.
+
+## #552 modular parity — 2026-11-28 UTC
+
+Five Rust tests passed in 46099181556. Eberhard–Manners projective-plane characterization remains conjectural. For even m, order-two character and missing involution give parity square obstruction: at m=k(k-1)+2 with k=4j²+1, no strict modular Sidon set of size k. Infinite one-unit obstruction only; no unbounded deficit. Two new Rust regressions pending. Next investigate non-sum graph construction or regularization, then consolidate and reassess. No prize or novelty claim.
+
+## #552 polarity extension and consolidation — 2026-11-28 UTC
+
+Seven Rust tests passed 46099300926. Intact polarity core allows <=2 old neighbors per new vertex (missing codegree graph bipartite), forcing t>= (delta-2)(delta-3)+1. Allowing e original edge deletions, e>=t L(L-2)/(8q) for L=delta-sqrt(t)-1>=2, from same-part neighbor pair packing. New two Rust tests (including 65,536 Fano edit/addition controls), three supporting scalar Lean lemmas and consolidated LaTeX manuscript. Pending CI. Next verify and reassess; park absent credible new global route. No full prize result, novelty or award.
+
+## #552 closure and #241 screening — 2026-11-28 UTC
+
+Rust 9/9 passed in 46099446156; remaining Lean and manuscript CI (46099446156, 46099446347) not yet fully confirmed. Closure/revisit triggers saved. #241 dossier pinned exact repeated-multiset B3 target and screened Rechnitzer 2026 autoconvolution (upper approx 1.51546117), November ill-distribution theorem. #552 active for final verification only; next confirm remaining CI and activate #241. No prize solution or novelty claim.
+
+## #241 residue energy — 2026-11-28 UTC
+
+Initial CI 46099742338 failed at incorrect ordered triple count k²(k-1); fixed k(k-1)², unordered count and multiplicity bound unchanged. Derived exact product-group smoothing and conditional 2/c³ >= M + half sum of nontrivial residue-character fourth powers; true energy ceiling equality forces fixed-modulus equidistribution. New exhaustive residue diagnostics pending. Next verify and investigate pointwise potential/independent constraints. No unconditional improvement, novelty or prize claim.
+
+## #241 pointwise relaxation — 2026-11-28 UTC
+
+CI 46099840472 passed 3/3. Explicit 64-bin rational density (W=10858) has signed triple peak <0.581; independent BigInt checked 400 quadratic endpoints/vertices. Thus M<=P<0.581 and this route alone cannot give coefficient below ~1.50991. Compactness and strict convexity yield P=M iff unique measure-energy minimizer satisfies global cap. No claim of actual B3 realization, improved upper constant or novelty. Rust replication queued. Next seek independent discrete packing constraints or construction.
+
+## #241 local block packing — 2026-11-28 UTC
+
+CI 46099956938 passed 4/4. Local signed triples with positive x in block i and y,z in any same block give k_i+k_i T-k_i²(k_i-1)/2<=3H-2. Mean occupancy >=1+eta implies K³<=6(1+eta)b²H/eta; hierarchical B3 outer index sets b->infinity then K/(MH)^(1/3)->0. Not universal upper improvement. Two new Rust regressions pending. Next fixed outer count or alternative construction, then consolidate/reassess. Novelty and full formalization pending.
+
+## #241 translated lifts — 2026-11-28 UTC
+
+CI 46100075087 passed 6/6. Same modular template translated into disjoint width-H blocks: pairwise underlying label overlap <=2 by B2 integer difference pigeonhole; K<=q+b(b-1), K²<=q(K+2b(b-1)). H=q³-1 gives no fixed-b normalized gain at reserved width, and vanishing coefficient for b->infinity, b=o(q^3/4). Does not exclude different algebraic templates, encodings or shorter actual diameter. Two regressions pending. Next alternative algebraic screen and consolidation. No novelty or prize claim.
+
+## #241 affine directions and manuscript — 2026-11-28 UTC
+
+Eight Rust tests passed 46100207823. Different normalized affine directions in cubic finite extension have disjoint ratio sets, so tagged modular B2 works. However two full q fibers in inner group q³-1 violate local tagged modular B3 packing. Does not exclude partial fibers or integer carries. Added prime-order finite field controls, three supporting scalar Lean lemmas and consolidated manuscript. CI pending. Next verify, reassess and park absent credible global route. No unrestricted improvement, novelty or prize solution.
+
+## Low-bandwidth recovery — 2026-11-27
+
+Local Nix shell succeeded; OMA full checkout failed with HTTP/2 reset and early EOF. The pinned OMA tree contains ~312 MB of file contents. Replaced checkout with hash-verified individual files (~3.63 MB total) and catalogue-only browse. Old partial checkout retained. Direct catalogue proofs only for lightweight checking; full submission checks and reductions require the official full repo. Formal Conjectures, Lean and Mathlib still need downloads; retries added, completed files reused where supported. Runtime: local browse succeeded (owner transcript 2026-11-27 15:06 local, catalogue reached 100% with no reported error). CI run 46066902951 passed lock generation, shell/syntax checks, prepare and core Lean smoke. Mathlib cache and Mathlib smoke were not included in that CI run. Resume after an interruption has not been tested.
+
+## Mathlib network recovery — 2026-11-27
+
+Owner's local log confirms Formal Conjectures and Lean 4.33.1 (544 MiB) installed; Lake's normal Mathlib clone failed repeatedly before compiled-cache download. Setup now prefetches all pinned dependencies shallowly over HTTP/1.1, stops on failed dependency, preserves existing checkouts and cache locations, and exposes `lemora deps`. Lake cache fetch no longer has an outer four-attempt loop. Existing workspace must remain intact. Git cannot resume a failed pack byte-for-byte. Script update corrected in commit 1d63331ca1ca25dd66ddbee624ffa1ff1441251c; full local setup and interruption recovery remain unverified. Research queue unchanged at that setup checkpoint.
+
+## Local setup verified — 2026-11-27 18:31 CST
+
+Owner terminal transcript confirms all nine pinned Lake dependencies were reused, Lean/Lake 4.33.1 reused, and Mathlib decompressed 8,689 already-cached files with zero downloads. Cache command completed successfully; core Lean smoke reported no axioms and Mathlib smoke reported only `propext`. Local setup acceptance passed on the owner's EndeavourOS host. Keep `.workspace/` and the Mathlib cache intact; no further setup required for these pins. Full upstream submission verification, other platforms and byte-level Git transfer resumption remain outside this verification. Research queue unchanged.
+
+## Preserved local #1052 and #32 checkpoint — 2026-11-27
+
+This is the final checkpoint from the local research line integrated by the
+current merge. The active campaign on `origin/main` is recorded above.
+
+- Research continuation — 2026-11-27
 
 - Continued the active #1052 campaign from its basin-compression milestone. Review found and corrected an overstatement: the even basin's strict bound gives at most `a` factors of 2, hence the other basins collectively contribute at least one to the total target `a+1`.
 - Added `basin_two_adic_local_bound` and `basin_external_two_adic_supply` to `problems/erdos-1052/Reductions.lean`. `nix develop -c lemora lean problems/erdos-1052/Reductions.lean` completed successfully; all printed axioms are Mathlib/Lean standard axioms (`propext`, `Quot.sound`, `Classical.choice`). The basin decomposition/product is still not formalized.

@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A fixed-direction certificate refinement for sparse halves\\and its exact optimization barrier}
+\author{Lemora research notes}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We audit the order-seven sparse-halves certificate of Cristian
+George Anuta, retaining its flag directions and pointwise
+inequalities. Reweighting gives strict exact local negativity at
+$26099/10^6$, a marginal refinement of the reported $261/10000$
+bound. A nonnegative dual witness excludes the same fixed-direction
+cone at $5219/200000$. The argument below is an informal,
+computer-assisted proof draft; the complete graph theorem is not
+kernel-checked by Lemora, independent mathematical review and
+novelty assessment remain outstanding, and the $1/50$ conjecture
+is unresolved.
+\end{abstract}
+\section{Background and fractional halves}
+Anuta's public Lean development \cite{anuta} reports an improvement
+on Razborov's $27/1024$ bound \cite{razborov}. We use its numerical
+flag directions, not a new flag basis. Let $\beta=26099/10^6$.
+Suppose a triangle-free graph $G$ on $n>0$ vertices has no
+$\lfloor n/2\rfloor$-subset inducing at most $\beta n^2$ edges.
+Write $A_{ij}$ for its symmetric zero-diagonal adjacency.
+For $w\in[0,1]^n$ with $\sum w_i=n/2$, define
+$Q(w)=\sum_{ij}A_{ij}w_iw_j/n^2$.
+Then $Q(w)>2\beta$: if two coordinates are fractional, vary
+them in opposite directions until a boundary is reached. Along
+this segment the quadratic is concave since the coefficient of
+the square is $-2A_{ij}/n^2$. One endpoint does not increase
+$Q$. Repetition leaves at most one fractional coordinate;
+round it down, which cannot increase the nonnegative quadratic,
+and obtain an indicator of a floor-half. This contradicts
+the assumption unless the strict bound holds.
+
+For any balanced $m$-fold blow-up of $G$, every fractional half
+compresses by averaging weights within the parts to a fractional
+half of $G$ with the identical normalized quadratic.
+Thus every such blow-up has the same strict fractional property.
+
+\section{Pointwise positivity (Anuta's inequalities)}
+Put $R=n^{-2}\sum A_{ij}$. The constant half gives $R>8\beta$.
+All neighborhoods are independent, so each has size strictly
+less than $n/2$. For adjacent vertices $u,v$, their disjoint
+neighborhoods $P,T$ have fractions $a,b$, and the remainder
+has fraction $c=1-a-b>0$. Put $d=2c$, $r=1-2a$,
+$s=1-2b$, so $r+s=d$, $r,s>0$.
+The two fractional halves have weights $(1,0,r/d)$ and
+$(0,1,s/d)$ on $(P,T,\mathrm{remainder})$.
+Let $R_{\rm cross}$ count ordered edges between $P,T$, normalized
+by $n^2$. Weighting the two quadratic values by $s/d$ and $r/d$
+gives exactly $(rs/d^2)(R-R_{\rm cross})$, since $P,T$
+are independent. Hence $R-R_{\rm cross}> 2\beta d^2/(rs)
+\ge8\beta$ by $(r-s)^2\ge0$.
+This is the edge inequality used with three nonnegative factors.
+
+For any vertex subset $U$, put $x=|U|/n$, $r=1-2x$,
+and let $V$ be its internal ordered-edge density (normalized by
+$n^2$). If $x\le1/2$, set $d=2(1-x)=1+r$.
+The weights $(1,r/d)$ and $(0,1/d)$ on $U,U^c$ are fractional
+halves. Combining their quadratic values with coefficients
+$1/d,r/d$ gives $(V+rR)/d^2$ by expanding the two parts.
+Thus $V+rR\ge8\beta(1-x)^2$.
+If $x\ge1/2$, the weights $(1/(2x),0)$ give
+$V\ge8\beta x^2$.
+For every $t>0$, the polynomial
+\[
+H_t=4tV+(t+r)^2R-
+8\beta\{2t[x^2+(1-x)^2]+t^2+r^2\}
+\]
+is nonnegative. For $x\le1/2$ it equals
+$4t[V+rR-8\beta(1-x)^2]+(t-r)^2(R-8\beta)$;
+for $x\ge1/2$ it equals
+$4t[V-8\beta x^2]+(t+r)^2(R-8\beta)$.
+Apply to $U=N(u)\cup N(v)$ with $t=1/10,7/50$.
+These are the original pointwise mechanisms; no originality
+is asserted for them.
+
+\section{Integer certificate and collision limit}
+Use the 24 basis kernels encoded by the attributed Rust
+test \texttt{search/tests/certificate\_slack.rs}: the six
+pointwise terms in \cite{anuta} (with factor two) and the
+18 separate rank-one products, preserving the original flags.
+For an arbitrary ordered seven-tuple, let $B_j$ and $S_j$
+be the respective basis kernels at $\beta_0=261/10000$ and
+their slope as $\delta=261-10000\beta$ increases. The
+pointwise terms are affine in $\delta$ and SOS terms have
+zero slope. Multiplying by 100 at $\delta=1/100$
+gives the integer kernel
+\[
+K=\sum_{j=0}^{23}c_j(100B_j+S_j).
+\]
+All coefficients $c_j$ below are nonnegative; their order is
+the original six inequality terms followed by the four
+blocks of lengths 4, 5, 6, and 3:
+\[
+\begin{array}{rrrr}
+8869997&281186886&895654959869&720415008045\\
+42972901044&90376849&884953&3728613\\
+10904076&61675221&3586968&4409757\\
+3380091&16284435&24199115&2751352\\
+6305688&9501757&13957071&42243334\\
+69369541&5884982&11459541&44675586
+\end{array}
+\]
+For independent uniform draws of seven vertices (with replacement)
+each pointwise basis has nonnegative expectation, by the preceding
+inequalities and nonnegative root multipliers. In particular the
+nonedge-union coefficients are the expansions of $H_t$ multiplied
+by positive denominators at the stated $t$; their constant terms
+are affine in $\beta$. Each rank-one term has nonnegative expectation:
+condition on the one or three ordered root vertices, including
+the appropriate root adjacency type; the two disjoint groups of
+independent draws give the product of identical conditional means,
+a square. Consequently $\mathbb E K\ge0$ for a counterexample.
+
+For the 107 canonical triangle-free graphs on seven vertices,
+the exact permutation sums of $K$ are all negative, with
+maximum $-17491145487745536$. The independent integer replay
+and classification regression are supplied in the repository.
+Classification checks the union of permutation orbits against
+every one of the $2^{21}$ labeled graphs and verifies distinct
+orbits. This is a finite computational certificate, not a
+kernel proof. Conditional on the verified arithmetic and
+classification, every injective ordered seven-tuple of a
+triangle-free graph, after uniform permutation, has expected
+kernel at most $-\gamma$, where
+$\gamma=17491145487745536/5040>0$.
+
+Take the balanced blow-up of the supposed counterexample with
+$M=mn$ vertices. With replacement, collision probability is
+at most $21/M$, by the union bound on pairs of coordinates.
+The fixed integer kernel is bounded above by some finite $C$
+independent of $M$ (it depends only on 21 adjacency bits).
+Thus $\mathbb E K\le-\gamma+(C+\gamma)21/M$,
+which is negative for all sufficiently large $m$.
+This contradicts positivity on the blow-up.
+The proof uses an arbitrarily large blow-up, not an imported
+finite collision constant.
+
+\begin{theorem}[Computer-assisted draft]
+Subject to the exact finite certificate and classification
+checks, every finite triangle-free graph on $n$ vertices has
+a floor-half inducing at most $(26099/10^6)n^2$ edges.
+\end{theorem}
+The $n=0$ case is immediate. The derivation above is informal;
+full Lean graph-level formalization and independent review
+are outstanding. The improvement over the source is only
+$10^{-6}$, not a proof of the prize conjecture.
+
+\section{Exact fixed-direction barrier}
+For graph orbit $i$ and basis direction $j$, let $b_{ij},s_{ij}$
+be the permutation sums of $B_j,S_j$. At
+$\beta=5219/200000$ set $M_{ij}=20b_{ij}+s_{ij}$.
+The test preserves a nonnegative integer vector $y$ supported on
+23 rows, with all 24 entries of $y^\top M$ strictly positive.
+For every nonzero vector $c\ge0$, $y^\top Mc>0$,
+contradicting $Mc\le0$. This rules out the entire nonnegative
+cone of the stated directions at this coefficient, not
+arbitrary order-seven SOS certificates, new $H_t$ parameters,
+other flag types or larger orders. The numerical search and
+exact primal and dual arithmetic are documented in
+\texttt{CERTIFICATE\_SLACK.md}. The original certificate is
+credited to Anuta. No claim of publication-ready novelty,
+external submission or award is made.
+\begin{thebibliography}{9}
+\bibitem{anuta} C. G. Anuta, Erd\H{o}s Problem \#128:
+Improved Unconditional Sparse Halves Bound in Lean 4,
+26 November 2026, repository revision
+\texttt{b3f4fbaede8153b255845263975b750a5a3776a3}.
+\url{https://github.com/Eno654/erdos-128-sparse-halves-lean4}.
+Numerical data licensed Apache-2.0.
+\bibitem{razborov} A. A. Razborov, More about sparse halves in
+triangle-free graphs, Sbornik: Mathematics (2022),
+\url{https://arxiv.org/abs/2104.09406}.
+\end{thebibliography}
+\end{document}

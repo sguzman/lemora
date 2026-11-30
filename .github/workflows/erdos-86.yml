@@ -1,0 +1,47 @@
+name: Erdos 86
+on:
+  push:
+    paths:
+      - 'problems/erdos-86/search/**'
+      - 'problems/erdos-86/*.lean'
+      - '.github/workflows/erdos-86.yml'
+      - 'flake.nix'
+      - 'flake.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop .#search -c cargo test --locked --release --manifest-path problems/erdos-86/search/Cargo.toml -- --nocapture
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - name: Check supporting graph lemmas
+        run: |
+          set -euo pipefail
+          nix develop -c lemora lean problems/erdos-86/Reductions.lean | tee exchange.txt
+          grep -q 'Lemora.Erdos86.face_budget' exchange.txt
+          grep -q 'Lemora.Erdos86.square_sign' exchange.txt
+          grep -q 'Lemora.Erdos86.spectral_density' exchange.txt
+          grep -q 'Lemora.Erdos86.defect_budget' exchange.txt
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' exchange.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reduction-axioms
+          path: exchange.txt

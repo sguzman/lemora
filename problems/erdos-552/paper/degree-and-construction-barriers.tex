@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Degree deficits and restricted construction barriers for $C_4$--star Ramsey numbers}
+\author{Lemora research notes (AI-assisted draft)}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We collect elementary necessary conditions for constant-deficit
+$C_4$-free graphs and restrictions on polarity and modular sum
+constructions. In particular, an intact polarity core permits at
+most two old neighbors per added vertex, and a quantitative bound
+on required original-edge deletions follows. These restricted
+observations do not resolve Erd\H{o}s problem 552.
+\end{abstract}
+\section{Degree formulation}
+Let $f(m)$ denote the maximum minimum degree of a simple
+$C_4$-free graph on $m$ vertices. A Ramsey countercoloring for
+$C_4,S_n$ exists on $m$ vertices precisely when $f(m)\ge m-n$.
+Thus $R(C_4,S_n)\le m$ iff $f(m)\le m-n-1$. The unbounded
+Ramsey deficit question \cite{ep} is equivalent to unbounded
+$\sqrt m-f(m)$. Indeed pair counting gives $f(m)\le\sqrt m+1$.
+Taking $m=R(C_4,S_n)$ yields
+$\sqrt m-f(m)\ge n+\sqrt n-m+1$; taking
+$n=m-f(m)-1$ gives the converse up to an absolute constant,
+since $\sqrt m-\sqrt n=(f(m)+1)/(\sqrt m+\sqrt n)=O(1)$.
+Both substitutions tend to infinity with their arguments.
+\section{General codegrees}
+Let $A$ be the adjacency matrix, $d_v$ the degrees, $\delta$
+and $\Delta$ their extremes, and $B$ the adjacency matrix of
+pairs lacking a common neighbor. Exact codegree counting gives
+\[
+ A^2=J+\operatorname{diag}(d_v-1)-B,\qquad
+ b_v=m-1-\sum_{u\sim v}(d_u-1).
+\]
+For $\delta\ge\sqrt m-C$ with fixed $C$ and $m$ sufficiently
+large, $\Delta\le(m-1)/(\delta-1)=\sqrt m+O_C(1)$,
+and $b_v=O_C(\sqrt m)$. Consequently
+$E=A^2-J-(\delta-1)I$ has
+$\|E\|_F^2=O_C(m^{3/2})$ and $\|E\|_{\rm op}=O_C(\sqrt m)$.
+If $a_1\ge\cdots\ge a_m$ are eigenvalues of $A^2$,
+rank-one interlacing with $A^2-J$ gives $a_2=O_C(\sqrt m)$ and
+\[
+\sum_{i=2}^m(a_i-\delta+1)^2\le\|E\|_F^2.
+\]
+For the sum, compare terms above $\delta-1$ to eigenvalues
+of $A^2-J$ at index $i-1$, those below to index $i$;
+the comparison indices are disjoint. Thus nearly all
+nonleading adjacency eigenvalues have magnitude close to
+$m^{1/4}$ in relative empirical concentration. These necessary
+conditions do not prove a finite-geometry classification.
+\section{Polarity core}
+For a projective plane of order $q$ let $v=q^2+q+1$ and
+$M$ be its symmetric looped polarity incidence matrix. Then
+$M\mathbf1=(q+1)\mathbf1$ and $M^2=qI+J$ \cite{tt}.
+For an induced subset of size $m=\alpha v$,
+the centered indicator has squared norm $m(1-\alpha)$;
+Cauchy--Schwarz bounds its simple minimum degree by
+$(q+1)\alpha+\sqrt q(1-\alpha)$. For $\alpha\ge1/2$, $q\ge64$,
+\[
+ \sqrt m-\delta\ge q(v-m)/(4v)-1.
+\]
+Indeed $\sqrt v\ge q$, and
+$\sqrt\alpha-\alpha=(1-\alpha)\sqrt\alpha/(1+\sqrt\alpha)$,
+where the ratio is at least $2/5$. Thus constant deficit
+requires deleting only $O(q)$ vertices in this regime.
+\begin{proposition}
+Let a simple $C_4$-free graph $H$ contain an intact simple
+polarity core on $v$ vertices and $t\ge1$ additional vertices.
+If $\delta(H)\ge3$, then
+$t\ge(\delta(H)-2)(\delta(H)-3)+1$.
+\end{proposition}
+\begin{proof}
+Two absolute points cannot be adjacent, since they would have
+two looped common neighbors. The missing-codegree graph of the
+simple core consists exactly of edges between absolute and
+nonabsolute points: removing loops destroys the unique common
+neighbor precisely when that neighbor is an endpoint.
+Thus it is bipartite. Old neighbors of any new vertex form
+a clique in this graph, or a four-cycle results. There are
+at most two. Pair counting on the induced new vertices yields
+the bound.
+\end{proof}
+\begin{proposition}
+If instead $e$ original core edges are removed and arbitrary
+edges added, put $L=\delta(H)-\sqrt t-1$. For $L\ge2$,
+\[
+e\ge tL(L-2)/(8q).
+\]
+\end{proposition}
+\begin{proof}
+Partition old vertices into absolute and nonabsolute. Each
+same-part pair of old neighbors of a new vertex must lose
+its original unique common neighbor. These pairs cannot recur
+for distinct new vertices. Each deleted old edge destroys
+at most $2q$ two-paths. With old-neighbor counts $a_z,b_z$
+in the two parts and $c_z=a_z+b_z$,
+\[
+ 2qe\ge\sum_z\left[\binom{a_z}{2}+\binom{b_z}{2}\right]
+ \ge\frac14\sum_z c_z(c_z-2)
+ \ge\frac t4\bar c(\bar c-2).
+\]
+Pair counting and convexity bound average degree within the
+new set by $\sqrt t+1$, hence $\bar c\ge L$.
+\end{proof}
+In particular for $t=o(q^2)$ and constant deficit, $e\ge
+(1-o(1))tq/8$. This does not preclude such edits or other
+construction families.
+\section{Modular sum graphs}
+For a subset $S$ of an abelian group $G$, the sum graph has
+edges $x\ne y$ with $x+y\in S$. Strict distinct nonzero
+ordered differences imply no four-cycle (standard Sidon
+construction). Conversely if a difference $h\ne0$ has at
+least two representations, each pair $x,x+h$ has at least
+two looped common neighbors. Avoiding a four-cycle requires
+$2x\in S$ or $2x+2h\in S$ for every $x$, hence
+$|2G|\le2|S|$. Thus in cyclic groups of large order and
+near-optimal size the strict Sidon condition is necessary.
+Uniform bounded modular Sidon deficit would refute the Ramsey
+deficit conjecture, but is not established.
+For even order $m$, size $k$, and missing difference set $D$,
+the order-two character gives
+\[
+(k_0-k_1)^2=k-1-\sum_{h\in D}(-1)^h.
+\]
+The involution $m/2$ must be missing. For $m=k(k-1)+2$ and
+$k=4j^2+1$, $j\ge1$, this requires a square equal to $k$,
+impossible. This only forces a one-unit loss, not unbounded
+deficit. A general structural explanation of dense Sidon sets
+remains conjectural \cite{em}.
+\section{Limitations}
+No global Ramsey improvement, novelty, or prize solution is
+claimed. Finite diagnostics and supporting scalar Lean lemmas
+do not formalize the full arguments. The next credible route
+would require arbitrary-order near-optimal constructions or
+stronger necessary conditions beyond these restricted models.
+\begin{thebibliography}{9}
+\bibitem{ep} Erd\H{o}s Problems, Problem 552.
+\url{https://www.erdosproblems.com/552}.
+\bibitem{tt} Tait and Timmons, Small dense subgraphs of polarity
+graphs and the extremal number for the 4-cycle, Lemma 2.1.
+\url{https://mathweb.ucsd.edu/~mtait/polaritysubgraphs.pdf}.
+\bibitem{em} Eberhard and Manners, The Apparent Structure of Dense
+Sidon Sets. \url{https://arxiv.org/abs/2107.05744}.
+\end{thebibliography}
+\end{document}

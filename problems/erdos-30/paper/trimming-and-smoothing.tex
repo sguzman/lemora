@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Trimming and scalar smoothing barriers for finite Sidon sets}
+\author{Lemora research notes (AI-assisted draft)}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record exact cyclic arc variance and integer convolution
+identities, and derive restricted barriers to constructing or
+bounding finite Sidon sets. A macroscopic collision average
+quantifies the difficulty of arbitrary cyclic embeddings.
+None of these results improves the unrestricted error exponent
+in Erd\H{o}s problem 30. Novelty and full literature comparison
+remain unverified.
+\end{abstract}
+\section{Target and scope}
+Let $h(N)$ be the maximal size of a Sidon subset of
+$\{1,\ldots,N\}$, where unordered pair sums including
+repetitions are distinct, equivalently positive differences
+are unique. The target \cite{erdos} is
+$h(N)=\sqrt N+O_\varepsilon(N^\varepsilon)$ for every
+$\varepsilon>0$, requiring both signs of the error.
+Recent upper-bound work \cite{cot,hz} improves the coefficient
+of $N^{1/4}$, not the exponent. The primary proofs and newer
+certificate claims have not been fully audited here.
+
+\section{Cyclic trimming}
+Let $S\subset\mathbb Z/M$ have $k\ge2$ elements with distinct
+nonzero ordered differences. Let $t=M-1-k(k-1)\ge0$ be
+the number of missing nonzero residues and $B$ their set.
+For $0\le R\le M$ let $X_R(j)=|S\cap(j+[0,R))|$ and
+$c_R(d)=|[0,R)\cap([0,R)+d)|$ in the cyclic group.
+Counting point and distinct-pair incidences gives
+\[
+ \sum_j X_R(j)=kR,\quad
+ \sum_j X_R(j)(X_R(j)-1)=R(R-1)-\sum_{d\in B}c_R(d).
+\]
+Consequently
+\begin{equation}
+ \sum_j(X_R(j)-kR/M)^2
+ =(k-1)R(1-R/M)+tR^2/M-\sum_{d\in B}c_R(d).
+ \label{eq:cyclic}
+\end{equation}
+For a perfect difference set ($t=0$) this is the exact
+arc variance identity, and the same counting proof applies
+to any $R$-element test subset in place of an arc.
+
+\begin{proposition}
+If an arc of length $R$ has deficit $\delta=kR/M-X_R(j)>0$,
+then
+\[
+ \delta^3\le \frac{27k}{4M}
+ \left((k-1)R+\frac{tR^2}{M}\right).
+\]
+For a perfect difference set this is at most $27R/4$.
+\end{proposition}
+\begin{proof}
+Put $s=\lfloor \delta M/(3k)\rfloor\le R/3<M$.
+There are $s+1$ distinct contained arcs of length $R-s$.
+Each has at most $X_R(j)$ points, thus deficit at least
+$\delta-ks/M\ge2\delta/3$.
+The squared-deficit sum is at least
+$(s+1)4\delta^2/9\ge4\delta^3 M/(27k)$.
+Apply \eqref{eq:cyclic} at width $R-s$ and discard
+the missing term to get the result.
+\end{proof}
+Suppose $g=k-\sqrt N\to\infty$, $g=o(k)$ and
+$t=o(\min(kg,k^2/g))$. Then $R=M-N\sim2kg$.
+If trimming to length $N$ retains at least $\sqrt N-o(g)$
+points, the omitted arc has at most $g+o(g)$ points but mean
+$(2+o(1))g$. Hence $\delta\ge(1-o(1))g$, and the slack term
+$tR^2/M=o(kR)$. The proposition forces
+$g^2\le(27/2+o(1))k$.
+In particular such trimming cannot recover negligible loss
+when $g/\sqrt k\to\infty$. This includes Singer perfect
+difference sets, with $k=q+1$ and $M=q^2+q+1$, and is
+unchanged by unit multipliers. No assertion is made about
+the existence of prime-power gaps of that magnitude, or
+about constructions outside this slack regime.
+
+\section{Scalar smoothing defects}
+Let $A\subset[0,N-1]$ be Sidon of size $k$.
+For nonzero nonnegative weights $w$ on $[0,H-1]$ define
+$W=\sum w$, $Q=\sum w^2$, $c(d)=\sum_j w(j)w(j+d)$,
+and $f=1_A*w$ supported on an interval of length $L=N+H-1$.
+If $B$ consists of missing positive differences below $H$,
+expanding $\sum f^2$ and using uniqueness gives
+\[
+ \sum f^2=W^2+(k-1)Q-2\sum_{d\in B}c(d).
+\]
+Since $\sum f=kW$, the exact identity is
+\[
+ \frac{k^2 W^2}{L}+
+ \sum_{j=0}^{L-1}(f(j)-kW/L)^2+
+ 2\sum_{d\in B}c(d)=W^2+(k-1)Q .
+\]
+Discard both nonnegative defects. The resulting necessary
+inequality is $k^2\le L(1+(k-1)Q/W^2)$.
+At each $H$, uniform weights minimize $Q/W^2=1/H$ by
+Cauchy--Schwarz. For $N,k>1$ the uniform right-hand side is
+\[
+ N+k-2+H+\frac{(N-1)(k-1)}{H}
+ \ge(\sqrt{N-1}+\sqrt{k-1})^2.
+\]
+The real optimum occurs at $H=\sqrt{(N-1)(k-1)}$; rounding
+to an integer recovers the classical $\sqrt N+N^{1/4}+O(1)$
+bound. For any fixed $0<c<1$,
+$k=\lfloor\sqrt N+cN^{1/4}\rfloor$ satisfies
+$k\le\sqrt{N-1}+\sqrt{k-1}$ eventually, hence passes every
+such relaxed scalar inequality.
+This is an explicit limitation of discarding both defects,
+not of methods using boundary information, missing
+differences, vector kernels, or sharper variance bounds.
+
+\section{Macroscopic collision averaging}
+Let $D$ be the positive difference set of $A$.
+For $M\ge N$, the multiplicity of residue $d\ne0$ is
+$1_D(d)+1_D(M-d)$.
+Thus the number of collided residues is
+$C_M=|D\cap(M-D)|$, including a possible self-complementary
+residue, and the number of missing nonzero residues is
+$M-1-k(k-1)+C_M$. A deletion making the embedding cyclic
+Sidon must remove at least $C_M/(2(k-1))$ points, by
+counting incident ordered pairs.
+
+\begin{proposition}
+For a sequence $A_N$ with $k/\sqrt N\to1$, and fixed
+$1\le a<b\le2$,
+\[
+ \frac{1}{N^2}\sum_{aN\le M\le bN}C_M
+ \longrightarrow\int_a^b\frac{(2-s)^3}{6}\,ds.
+\]
+\end{proposition}
+\begin{proof}
+Take uniform weights on $H=\lfloor N^{3/4}\rfloor$.
+The density $F_N(x)=N f(\lfloor Nx\rfloor)/(kH)$ on
+$[0,L/N)$ has mass one and squared norm at most
+$(N/k^2)(1+(k-1)/H)=1+o(1)$.
+Its squared distance to the constant $N/L$ on that interval
+equals $\|F_N\|_2^2-N/L=o(1)$.
+It converges in $L^1$ to the unit interval density.
+Since smoothing perturbs each scaled point $a/N$ by at
+most $H/N=o(1)$, the empirical probability measures of
+$A_N/N$ converge weakly to the uniform distribution.
+The empirical ordered-pair differences thus tend weakly to
+the difference of two independent uniforms.
+The limit has no atom at zero, and uniqueness of positive
+differences with $k^2/N\to1$ gives
+$\nu_N=N^{-1}\sum_{d\in D}\delta_{d/N}
+\rightharpoonup(1-x)1_{[0,1]}(x)\,dx$.
+The sum in the proposition is the mass of $[a,b]$ under
+$\nu_N*\nu_N$. Weak convergence of these convolutions and
+the continuous limiting density give the result, because
+for $1\le s\le2$ the limit density is
+$\int_{s-1}^1(1-x)(1-s+x)\,dx=(2-s)^3/6$.
+\end{proof}
+For fixed $0<\eta\le1$, the mean of $C_M/N$ on
+$N\le M\le(1+\eta)N$ tends to
+$[1-(1-\eta)^4]/(24\eta)>0$.
+Since $C_M\le N$, a positive fraction of such moduli require
+deletion of $\Omega_\eta(k)$ points for a cyclic embedding.
+This gives no uniform estimate on exceptional moduli and
+no conclusion for shrinking windows of moduli.
+
+\section{Limitations and reproducibility}
+Exact finite Rust tests cover cyclic differences from
+small-prime cubic fields, arc moments and containment,
+weighted convolution and cyclic collision accounting.
+Run \texttt{nix develop .\#search -c cargo test --locked}
+with the manifest path \texttt{problems/erdos-30/search/Cargo.toml}.
+\texttt{Arcs.lean} checks supporting scalar arithmetic only,
+not the full combinatorial or analytical arguments.
+The construction barriers are restricted, and the
+macroscopic averaging argument cannot settle fine-scale
+exceptional moduli. No unconditional exponent improvement,
+prize solution, or verified novelty is claimed.
+\begin{thebibliography}{9}
+\bibitem{erdos} Erd\H{o}s problem 30,
+\url{https://www.erdosproblems.com/30}.
+\bibitem{cot} D. Carter, K. O'Bryant and T. Tao,
+2026 preprint, \url{https://arxiv.org/abs/2610.36207}.
+\bibitem{hz} Hou and Zhao, 2026 preprint,
+\url{https://arxiv.org/abs/2607.01169}.
+\end{thebibliography}
+\end{document}

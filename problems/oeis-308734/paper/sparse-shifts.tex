@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sparse smooth-square shifts in a restricted four-square conjecture}
+\author{Lemora research notes (AI-assisted draft)}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record a positive-proportion result for the progression $7\bmod 8$ in Sun's restricted four-square conjecture and a weighted variance framework. These are partial deductions from existing sieve and correlation results, not a claimed novel or complete solution.
+\end{abstract}
+\section{A separated shift box}
+Let $B_N=\{9^b+25^d\}$, where
+\[
+ \left\lceil\frac{\log N}{3\log 9}\right\rceil\le b
+ \le\left\lfloor\frac{\log N}{2\log 9}\right\rfloor,\qquad
+ 0\le d\le\left\lfloor\frac{\log N}{6\log 25}\right\rfloor.
+\]
+Its $K\asymp\log^2 N$ shifts are distinct, since the gaps between the powers of nine exceed the entire range of the powers of twenty-five. They are $2\bmod8$, $1\bmod3$, and $O(\sqrt N)$.
+\begin{theorem}
+For sufficiently large $N$, at least $cN$ integers $n\le N$ in the progression $7\bmod8$ have at least $c'(\log N)^{3/2}$ distinct pairs $(b,d)$ giving $n=9^b+25^d+x^2+y^2$, with $x,y$ coprime and nonnegative. Here $c,c'>0$ are absolute.
+\end{theorem}
+\begin{proof}
+Let $A$ consist of positive integers with all prime factors $1\bmod4$, and let $A_5$ be its members $5\bmod8$. The classical counting estimate for $A$ is $\asymp X/\sqrt{\log X}$; multiplying members $1\bmod8$ by five gives the same order for $A_5$ (use the larger of the two residue subclasses below $X/5$). Members of $A$ admit primitive two-square representations.
+Set $R(n)=\sum_{s\in B_N}1_{A_5}(n-s)$. Then $\sum_{n\le N}R(n)\gg KN/\sqrt{\log N}$. For distinct shifts the sieve bound in Radomskii's Example 2 \cite{rad} gives a pair count $\ll (h/\varphi(h))N/\log N$, $h=|s-t|$.
+For $p\ne3$, fixing $s,d$ shows the fraction of ordered shift pairs with $p\mid s-t$ is at most $1/\operatorname{ord}_p(9)+1/L_b$, with $L_b$ the length of the $b$ interval. The series $\sum_{p\ne3}\log p/(p\operatorname{ord}_p(9))$ converges: primes of order at most $Y$ divide $\prod_{j\le Y}(9^j-1)$, whose logarithm is $O(Y^2)$, and partial summation with the classical bound on $\sum_{p\mid m}\log p/p$ proves convergence. Radomskii's Lemma 2.1 with cutoff $\sqrt{\log N}$ now bounds the sum of difference weights $h/\varphi(h)$ by $O(K^2)$. The diagonal contributes $O(KN/\sqrt{\log N})$. Thus $\sum R(n)^2\ll K^2N/\log N$. Cauchy--Schwarz on the terms above half the first-moment lower bound per integer gives the stated result.
+\end{proof}
+\section{Weighted variance and local conditioning}
+Write $r(m)$ for the signed ordered two-square count (zero for nonpositive $m$), and $W_N(n)=K^{-1}\sum_{s\in B_N}r(n-s)$. Counting lattice points in residue cosets gives the mean of $r$ in class $t\bmod q$ as $\pi\rho_q(t)/q+o(1)$, where $\rho_q(t)$ counts the pairs modulo $q$. Since $\rho_3=(1,4,4)$ and $\rho_8(5)=16$, on $n=7\bmod8$ the three conditional means modulo three tend to $2\pi/3,8\pi/3,8\pi/3$ in some order. The variance about $2\pi$ thus has lower limit at least $8\pi^2/9$.
+Chamizo's shifted correlation formula \cite{cham} and the classical diagonal bound $O(N\log N)$ yield
+\[
+ \frac1N\sum_{n\le N}W_N(n)^2=
+ \frac{8}{K^2}\sum_{s\ne t}
+ \left|2-\frac{3}{2^{v_2(s-t)}}\right|
+ \sum_{\substack{q\mid s-t\\q\text{ odd}}}\frac1q+o(1).
+\]
+The average has a convergent limit. To see this, remove powers of three from $q$, writing $q'$, and set $H(q)=\operatorname{ord}_{q'}(9)$ (one if $q'=1$). The fraction of pairs with $q\mid s-t$ is at most $1/H(q)+1/L_b$. The sum $\sum_{q\text{ odd}}1/(qH(q))$ converges by partial summation: moduli coprime to three of order at most $Y$ divide $\prod_{j\le Y}(9^j-1)$, with reciprocal divisor sum $O(\log(Y+2))$ by Mertens' bound. Powers of three give a geometric factor. For $q>D$ up to $N^\delta$ the averaged tail is bounded by the convergent series tail plus $O(\delta+1/\log N)$; larger divisors of a nonzero difference contribute $o(1)$ by the subpolynomial divisor bound. Taking limits in this order controls the tail. Truncating the two-adic valuation at $J$ costs $O(2^{-J})$ in the bounded average. Each fixed truncation depends only on a finite residue histogram, whose limit exists by eventual periodicity of powers. Thus the limit is explicitly characterized by converging finite computations.
+
+\section{Periodic approximation}
+Let $\mu_Q$ be the limiting shift distribution modulo $Q$ and define
+$F_Q(t)=\pi\sum_s\mu_Q(s)\rho_Q(t-s)/Q$. On any cofinal divisibility chain these nonnegative functions form a martingale by residue lifting.
+The squared modulus of the Fourier coefficient of $\rho_Q/Q$ at a reduced character $a/q$ is $w(q)$, equal to $q^{-2}$ for odd $q$, zero for $q=2\bmod4$, and $4q^{-2}$ for $4\mid q$. Indeed squaring the quadratic Gauss sum and changing variables leaves only the terms $2u=0\bmod q$. Parseval therefore gives
+\[
+ {\mathbb E}_Q F_Q^2=\pi^2{\mathbb E}_{s,t\sim\mu_Q}
+ \sum_{q\mid Q}w(q)c_q(s-t),
+\]
+with $c_q$ the Ramanujan sum and independent draws of the complete shift residues.
+For $Q=2^JR$, $R$ odd, the two-adic factor converges uniformly on nonzero differences to $|2-3/2^{v_2(h)}|$. The odd factor equals
+\[
+ \sum_{\substack{d\mid R\\d\mid h}}\frac1d
+ \sum_{k\mid R/d}\frac{\mu(k)}{k^2}.
+\]
+For each fixed odd $d$ the inner coefficient tends to $8/\pi^2$. The averaged divisor-tail estimate in the previous section justifies truncation at fixed $d\le D$ and then $D\to\infty$. At fixed $Q$ the diagonal is $O_Q(1/K)$ and can be omitted before taking the cofinal limit. Hence $\lim_Q{\mathbb E}_Q F_Q^2=\lim_N{\mathbb E}_N W_N^2=L<\infty$. The lattice-point residue mean also implies $\lim_N{\mathbb E}_N W_N F_Q={\mathbb E}_Q F_Q^2$, so
+\[
+ \lim_N{\mathbb E}_N|W_N-F_Q|^2=L-{\mathbb E}_Q F_Q^2\to0.
+\]
+The martingale converges in $L^2$ to a nonnegative profinite function $F$. Chebyshev's inequality, periodicity, and then $L^2$ convergence show that the upper absolute density of zero weighted counts on $7\bmod8$ is at most the Haar probability of $F=0$ on that progression. The same upper bound holds for actual counterexamples to Sun. Almost-everywhere positivity of $F$ remains unproved: positivity at each finite modulus does not suffice. See \texttt{PERIODIC\_APPROXIMATION.md} for details and limits.
+
+
+\section{Quantitative tail and compatible cylinders}
+Put $q'=q/3^{v_3(q)}$ and $H(q)=\operatorname{ord}_{q'}(9)$, with $H=1$ when $q'=1$. The eventual residue law of $9^b$ modulo $q$ is uniform on $H(q)$ values. Its convolution with the independent $25^d$ residue law has maximum atom at most $1/H(q)$. Parseval and $w(q)\le4/q^2$ give
+\[
+ \|F-F_{D!}\|_2^2\le4\pi^2\sum_{q>D}\frac{1}{qH(q)}
+ \ll\frac{\log\log(D+3)}{\log D}.
+\]
+For the last bound, moduli coprime to three of order at most $Y$ have reciprocal sum $O(\log(Y+2))$, as before. Dyadic decomposition bounds the reciprocal-order weighted tail beyond order $Y$ by $O(\log(Y+2)/Y)$. Split $q=3^jm>D$ according as $m>\sqrt D$ (then $H(q)\ge\log(m+1)/\log9$) or $3^j>\sqrt D$ (geometric tail).
+For $8\mid M$, if $M$ has no repeated inert prime $p>3$ simultaneously Wieferich in bases three and five, every class $t=7\bmod8$ has $F_M(t)>0$. The increasing-prime principal-unit argument in the dossier applies with $a=c=0$, and exponents beyond the finite transients. The two-adic remainder $t-2$ is $5\bmod8$, and later exponent changes preserve its solvability. The resulting shift has positive limiting orbit mass. Hence the weighted first moment in the cylinder is $F_M(t)/M$, and Cauchy--Schwarz with global second moment $L$ gives a lower absolute density of represented integers at least $F_M(t)^2/(M^2L)$. This is conditional on the stated modulus restriction, and does not imply almost-everywhere positivity. The remaining sufficient condition is control of the lower tail of $F_{D!}$ at a threshold tending slowly to zero. See \texttt{CYLINDER\_COVERAGE.md} for details.
+
+
+\section{Prime-by-prime relative martingale}
+On $n=7\bmod8$ the two-adic local density is constantly two. Reveal the full odd prime coordinates in increasing order. The conditional mean $Z_{<p}$ is $2\pi$ times the integral, over the common profinite exponents, of the product of the earlier local densities. For split primes the local density at valuation $v$ is $(1-1/p)(v+1)$; for inert primes it is $1+1/p$ at even valuation and zero at odd valuation.
+Normalize the earlier likelihood to a posterior shift law when $Z_{<p}>0$. Write $\alpha_p(t)$ for its residue probabilities modulo $p$ and $C_p=\sum_t\alpha_p(t)^2$. If one unit base among nine and twenty-five has nonzero Fermat quotient, its fresh $p$-primary exponent component is Haar and independent of earlier likelihoods: earlier prime orders have prime factors smaller than $p$. It generates the principal units, making the shift uniform within its residue coset modulo $p$. Averaging the local density over that coset gives the exact update
+\[
+ R_p=\frac{Z_{\le p}}{Z_{<p}}=1-\frac{\chi(p)}p+
+ \chi(p)\alpha_p(n\bmod p),\qquad
+ {\mathbb E}[(R_p-1)^2\mid\mathcal G_{<p}]
+ =\frac{C_p}{p}-\frac1{p^2},
+\]
+where $\chi(p)$ is the real character modulo four. The update is positive at every good prime. If the conditional relative variances are summable almost surely, and all exceptional-prime updates are also positive, localization of the martingale differences $R_p-1$ gives convergence of their sum and sum of squares. Expanding the logarithm eventually gives a strictly positive limiting product. Thus summability of $\sum C_p/p$ at good primes, with suitable exceptional-prime control, suffices for positivity. It is not yet proved. Ordinary $L^2$ energy controls the same variance weighted by $Z_{<p}^2$, not the unweighted quantity. Unconditional orbit collision estimates do not automatically control the posterior. See \texttt{POSTERIOR\_COLLISIONS.md}.
+
+
+\section{All-prime variance and polynomial collapse}
+For the posterior shift law let $C_{p,k}$ be its collision probability modulo $p^k$, with $C_{p,0}=1$. Local Parseval, grouping characters by their reduced denominators, gives at every odd prime
+\[
+ \operatorname{Var}(R_p\mid\mathcal G_{<p})
+ =(1-p^{-2})\sum_{k\ge1}\frac{C_{p,k}}{p^k}-p^{-2}
+ \le 2C_{p,1}/p.
+\]
+Finite positive updates are still required. At a split prime positivity is automatic, and at an inert prime it follows if $C_{p,1}<1$ or the principal-unit condition holds.
+Normalize $z_{<p}=Z_{<p}/(2\pi)$ and write $L_{<p}$ for the earlier likelihood product, $A_{<p}=\int L_{<p}^2$. Since the squared local density has Haar mean $1+1/p$, $A_{<p}/\prod_{q<p}(1+1/q)$ (odd primes only) is a nonnegative mean-one martingale. Hence $A_{<p}=O_n(\log p)$ almost surely. Cauchy--Schwarz on each residue atom of the prior shift law yields $C_{p,1}\le A_{<p}/(\operatorname{ord}_p(9)z_{<p}^2)$ for $p\ne3$. For $\delta<1/2$ the primes of order below $p^\delta$ have finite reciprocal sum, by bounding the logarithm of $\prod_{j\le (2X)^\delta}(9^j-1)$ on each dyadic interval. Thus if all updates are positive and $z_{<p}\ge p^{-\epsilon}$ eventually for some $0<\epsilon<1/4$, choosing $2\epsilon<\delta<1/2$ proves summability of the posterior collision variance and positivity of $F$. Equivalently, almost surely a zero limiting density either has a finite zero update at an exceptional inert prime or satisfies $\limsup_p(-\log z_{<p})/\log p\ge1/4$. Neither alternative is excluded. Details in \texttt{POLYNOMIAL\_COLLAPSE.md}.
+
+
+\section{Conditional density one via quiet prime-size intervals}
+A sharper bound uses the conditional absolute variance. On $X\le q<2X$, primes with $H_q=\operatorname{ord}_q(9)\le Y$ number $O(Y^2/\log X)$, by the product of $9^j-1$ for $j\le Y$. Dyadic order bins up to $\sqrt X$ and the ordinary prime counting bound above that order give $\sum_{q\ge p}\log(q+1)/(qH_q)\ll p^{-1/2}$. Using conditional expected growth of the second likelihood and the all-prime variance bound, orthogonality of increments yields
+\[
+ {\mathbb E}[(z_\infty-z_{<p})^2\mid\mathcal G_{<p}]
+ \ll A_{<p}/(\sqrt p\log(p+1)).
+\]
+On extinction paths without finite zeros, the conditional probability of extinction tends to one, so conditional Chebyshev and $A_{<p}=O_n(\log p)$ imply $z_{<p}=O_n(p^{-1/4})$ eventually.
+At every odd prime, even without principal-unit surjectivity, the probability given the past of $R_q<1/2$ is at most $1/q$: at inert primes $R_q\ge(1+1/q)(1-\alpha_q(n\bmod q))$, and at split primes $R_q\ge1-1/q$. The expected negative logarithmic loss restricted to $R_q\ge1/2$ is at most $2/q$. Thus for fixed $A>1$, the conditional probability on the block $p\le q\le p^A$ of no large drop and total logarithmic loss at most a fixed $B_A$ is at least $c_A>0$ by Mertens and Markov. If on an extinction path $z_{<p}\ge p^{-C}$ infinitely often, choose $A>8C$: such a block contradicts eventual $z_{<q}<q^{-1/8}$ with a conditional probability bounded away from zero. Conditional probabilities of that eventual-bound event tend to one on it. Therefore surviving extinction requires eventual $z_{<p}<p^{-C}$ for every fixed $C>0$.
+On the other hand, the truncated negative logarithmic loss $T_q=\min((-\log R_q)_+,\log q)$ has expectation at most $(2+\log q)/q$. Fatou gives $\liminf_p\sum_{q<p} T_q/\log p<\infty$ almost surely. On a surviving path with finitely many $R_q<1/q$, actual losses differ by only a finite constant, contradicting super-polynomial collapse. Severe drops are possible only at inert primes simultaneously Wieferich to bases three and five. Their conditional probability is at most $1/q$. Hence if these exceptional primes have a convergent reciprocal sum, Borel--Cantelli rules out surviving extinction almost surely. If they are absent, finite extinction is impossible as well and the periodic transfer gives relative-density-one existence on $7\bmod8$. These hypotheses are not proved here. No unconditional density-one or pointwise conclusion is claimed. Full details and conditioning conventions are in \texttt{CONDITIONAL\_DENSITY\_ONE.md}.
+
+
+\section{Three-exponent extension and the full domain}
+For primitive residues $r\in\{1,2,3,5,6\}$ modulo eight use shifts $4^a9^b+C_r25^d$, where $C_r=4$ for $r=1,5$ and one otherwise. Choose
+\[
+ \frac{\log N}{3\log4}\le a\le\frac{5\log N}{12\log4},
+ \quad 0\le b\le\frac{\log N}{12\log9},
+ \quad 0\le d\le\frac{\log N}{6\log25},
+\]
+with integer endpoints rounded inward. Distinct first terms are separated by at least $4^{a_{\min}}$, exceeding the range of the second terms, and unique factorization distinguishes the first exponent pairs. The $K\asymp\log^3 N$ shifts are thus distinct and $O(\sqrt N)$. The residual is $1$, $2$ or $5\bmod8$, with constant two-adic density two. Conditioning on the two other exponents gives the same odd-modulus order bound using nine; the diagonal term is now $O(\log N/K)=o(1)$. Hence the previous periodic and prime-filtration arguments apply, with the additional independent exponent of four. At odd inert primes outside the simultaneous Wieferich set for bases $2,3,5$, a fresh primary exponent component supplies principal-unit lifting.
+Let $E_2$ be the exceptional inert primes for bases three and five, and $E_3\subset E_2$ those also exceptional for base two. If $E_3$ is empty, density one holds on each of the five indicated primitive classes. Scaling by powers of four yields lower density at least $\sum_{j\ge0}5/(8\cdot4^j)=5/6$ globally. If $E_2$ is empty, all six primitive classes have relative density one, giving density one globally. More generally, if $S_i=\sum_{p\in E_i}1/p$ converges for $i=2,3$, the preceding result eliminates surviving extinction; first finite zeros have conditional probability at most $1/p$ at exceptional primes. Summing and scaling bounds global upper exception density by $(5\min(1,S_3)+\min(1,S_2))/6$. Neither absence nor summability is established. Dorais and Klyve \cite{dorais} report finite searches for bases three and five to approximately $9.7\times10^{14}$; this is not an infinite-prime theorem. See \texttt{THREE\_EXPONENT\_DENSITY.md}.
+
+
+\section{Isolated order factors}
+For an inert prime $p>5$, suppose an odd prime $r<p$ occurs to valuation one in both $\operatorname{ord}_p(9)$ and $\operatorname{ord}_p(25)$, and divides no earlier unit-base order at an odd prime $q<p$ other than $r$. This includes safe primes $p=2r+1$. Condition the profinite exponents on all components except their $r$-primary parts. Earlier likelihoods at $q\ne r$ do not depend on those parts. At $r$, let $k$ be the smaller principal-unit depth of the unit bases. The local shift modulo $r^{k+1}$ depends on a nonzero linear form in the first digits; higher digits of a minimal-depth base give uniform lifting on its coset. After integrating higher digits, the posterior first digits are uniform on an affine line conditional on that linear form.
+Modulo $p$ the shift along such a line has form $AG^j+BH^j$ with $A,B$ nonzero squares and $G,H$ of order dividing $r$, not both one. If exactly one is one, or $G=H\ne1$, it is injective (in the latter case $A+B\ne0$ since $p$ is inert). Otherwise for a fixed target each nonzero difference between two preimages determines at most one ordered pair, by a nonsingular two-by-two linear system. Thus any fiber has size at most $M_r=\lfloor(1+\sqrt{4r-3})/2\rfloor$. Averaging the posterior lines gives $\max_t\alpha_p(t)\le M_r/r\le2/3$. The inert local density on unmatched residues then gives $R_p\ge1/3$, independent of the Fermat quotients at $p$. The conditional extinction theorem therefore requires control only of simultaneous Wieferich inert primes without an isolated order factor. No proof of their absence or reciprocal summability is supplied. See \texttt{ISOLATED\_ORDER\_FACTORS.md}.
+
+
+\section{Non-isolated order factors}
+The isolated-factor argument extends if $r$ has valuation at most one in all earlier unit-base orders, occurs to valuation one in both orders at $p$, and all earlier split primes whose orders involve $r$ are greater than $p/2$. Let $t$ count earlier inert primes other than $r$ whose orders involve $r$. On each posterior affine line, each such inert likelihood deletes at most $M_r$ indices, or is a common constant factor. Each intervening split prime $q>p/2$ has a primary exponent component invisible to all other earlier prime likelihoods and the target residue modulo $p$. Integrating those components separately makes its averaged likelihood lie between $1-1/q$ and $(1-1/q)(k_q+1+1/(q-1))$, where $k_q$ is the minimum principal-unit depth of the two bases at $q$. Write $B$ for the product of the latter distortion factors $k_q+1+1/(q-1)$, not including $1-1/q$. At least $r-(t+1)M_r$ line indices survive all inert deletions and miss the target residue at $p$. Their conditional mass is at least this number divided by $rB$. Thus
+\[
+ R_p\ge (1+1/p)\frac{\max(0,r-(t+1)M_r)}{rB}.
+\]
+If $(p+1)(r-(t+1)M_r)\ge rB$ there is no severe drop even at a simultaneous Wieferich prime. This criterion strictly includes non-isolated examples such as $(p,r)=(67,11),(139,23),(43,7)$. It does not control arbitrary primes or prove the necessary exceptional-set summability. See \texttt{NONISOLATED\_ORDER\_FACTORS.md}.
+
+
+\section{Uniform pointwise small-prime sieve}
+For the separated boxes with $h=2$ or $3$ independent exponents, trim the exponent of nine to be at least two. At every inert prime $p\le y$, require that one unit base (among nine and twenty-five, or additionally four in the three-exponent boxes) generate the principal units modulo $p^3$. Put $Q_y=\operatorname{lcm}_{p\le y,\,p\equiv3(4)}p^2(p-1)$. Uniform exponent residues modulo $Q_y$ may be revealed in increasing primary-component order. All previous prime conditions depend only on earlier components; if the residual is divisible by $p$, a fresh $p$-primary component makes it uniform among the multiples of $p$ modulo $p^3$, of which $p-1$ have valuation exactly two. Otherwise the valuation is zero automatically. Successive conditioning, followed by counting complete periods in the exponent intervals of length at least $2Q_y$, gives at least
+\[
+ 2^{-h}K\prod_{\substack{p\le y\\p\equiv3(4)}}(p-1)/p^2
+\]
+distinct surviving shifts for every target in the appropriate primitive class. The prime number theorem gives $\log Q_y\le(2+o(1))y$ and the product is $\exp(-(1/2+o(1))y)$. Thus for $y=c\log\log n$, $0<c<1/2$, the explicit lower bound is $(\log n)^{h-c/2+o(1)}$, conditional on the finite principal-unit hypotheses. Every failing survivor must still have two distinct inert primes greater than $y$ occurring to odd valuation in its odd residual, which is one modulo four. The method gives no control of this remaining large-prime covering problem and does not prove universal existence. See \texttt{POINTWISE\_PARITY\_SIEVE.md}.
+
+
+\section{Large-prime separation and private obstructions}
+For any subset $T$ of the separated shifts, join two vertices if their positive residuals share a prime exceeding $Y>5$. For each prime $p>Y$ dividing a residual, $\operatorname{ord}_p(9)\ge\log(p+1)/\log9$; fixing all other exponents bounds its fiber in the box by $K(1/\operatorname{ord}_p(9)+1/L_b)\ll K/\log p$. Each residual has at most $\log n/\log Y$ distinct prime factors exceeding $Y$. The graph therefore has maximum degree $O(K\log n/(\log Y)^2)$ and a greedy independent subset of size at least
+\[
+ \frac{|T|}{1+C K\log n/(\log Y)^2}.
+\]
+For $Y=n^\delta$, $\delta>0$ fixed, applying the preceding conditional sieve yields at least $(\log n)^{1-c/2+o(1)}$ survivors with pairwise disjoint large-prime supports. But private large primes remain uncontrolled: if every selected residual fails and none has a medium-prime obstruction, each may have its own two inert primes exceeding $Y$. The resulting product bound does not contradict the size of the residual product for $\delta<1/2$. An exact illustrative row at $n=10086935$ has shifts $9^4+25^d$, $d=0,1,2$, whose residuals are $1487\cdot6779$, $1667\cdot6047$, and $1091\cdot9239$ respectively. These six distinct inert primes exceed 625. This is not a counterexample to the full conjecture. It illustrates the private-prime gap in the actual shift family. Details in \texttt{LARGE\_PRIME\_SEPARATION.md}.
+
+
+\section{Near-square and polynomial descent barriers}
+On $n=7\bmod8$ there are $O(\log^2 N)$ permitted smooth-root pairs for $n\le N$ by the parity restriction. Therefore the number of distinct integers with some representation having $\min(x,y)\le Y$ is $O(\sqrt N(Y+1)\log^2(N+2))$. In particular the greedy strategy $x=\lfloor\sqrt{n-s}\rfloor$ forces $y=O(n^{1/4})$ and covers only $O(N^{3/4}\log^2 N)$ integers, even with adaptive choice of every admissible shift. The integer 607 has the representation $9^2+2^2+9^2+21^2$ but none of its 18 parity-compatible smooth-exponent choices permits that greedy strategy. More generally a gap of at most $\sqrt n/(\log n)^{4+2\epsilon}$ from the maximal free root covers a relative-density-zero set, by the same count and dyadic decomposition.
+A global polynomial map on four variables satisfying $\sum_i F_i(z)^2=m\sum_i z_i^2+k$ on the smooth-root Cartesian domain, with fixed $m>0$, must be affine: the identity extends to all real inputs by polynomial vanishing on four infinite sets, and leading homogeneous squares cannot cancel. Coefficient comparison then gives $T^tT=mI$, $T^tw=0$ for the affine part $Tz+w$, so $w=0$ and $k=0$. Thus this fixed norm-change identity cannot extend the earlier linear similarities by polynomial maps. Input-dependent rational transformations or variable multipliers remain outside this result. See \texttt{NEAR\_SQUARE\_BARRIERS.md}.
+
+
+\section{Universally integral rational descent}
+A rational function over $\mathbb Q$ that takes integer values on an entire Cartesian product of infinite integer sets, wherever its denominator is nonzero, is polynomial. In one variable, divide into a rational-coefficient polynomial and a proper rational remainder. The polynomial values lie in $D^{-1}\mathbb Z$ for a fixed positive integer $D$; a nonzero proper remainder eventually has absolute value strictly between zero and $1/D$, preventing integrality. In several variables, divide over the rational function field of the other variables. If the proper remainder is nonzero, specialize those variables on the grid while avoiding finitely many nonzero coefficient polynomials, possible by the univariate root bound and induction on dimension. The resulting univariate contradiction proves polynomiality in each variable over the other-variable field. A reduced denominator therefore has no factor depending on any variable, by coprimality under localization. The same proof allows a common denominator to specify the domain.
+Consequently a universally integral rational map with a fixed positive norm multiplier and fixed additive change is polynomial, hence a linear similarity with zero additive change by the preceding section. This does not address adaptive integrality on selected subsets or variable multipliers. Also, for fixed integer smooth roots, a nonnegative integer residual that is a sum of two rational squares is a sum of two integer squares: clearing denominators adds only even prime valuations, so the two-square criterion is unchanged. Finally, scalar division of an already smooth integral witness requires a common divisor of both restricted roots, necessarily a power of two. Rational norm identities alone supply neither target integrality nor the required restricted coordinates. Details and scope in \texttt{RATIONAL\_DESCENT\_BARRIERS.md}.
+
+\section{Remaining obligations}
+Positive proportion is not density one; positive conditional means are not pointwise lower bounds. The weighted variance cannot vanish about a constant mean. Matching finite local conditional means to the limiting second moment is established in the preceding section; positivity of the limiting function follows under the explicit absence hypothesis in the preceding section; unconditional positivity remains open. The cited analytic estimates have not been independently re-proved, no full Lean formalization is claimed, and literature overlap and novelty require further review. Reproducibility: see \texttt{SPARSE\_SHIFT\_DENSITY.md}, \texttt{WEIGHTED\_VARIANCE.md}, and the Rust tests in the problem dossier.
+\begin{thebibliography}{9}
+\bibitem{rad} A. Radomskii, arXiv:2504.09954v1 (2025), Example 2 and Lemma 2.1.
+\bibitem{cham} F. Chamizo, The additive problem for the number of representations as a sum of two squares, Mediterr. J. Math. 19 (2022), 44, doi:10.1007/s00009-021-01959-3.
+\bibitem{dorais} F. G. Dorais and D. Klyve, A Wieferich prime search up to $6.7\times10^{15}$, J. Integer Sequences 14 (2011), Article 11.9.2, Section 4.1.
+\end{thebibliography}
+\end{document}

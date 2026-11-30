@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Integer two-prime dominance in interval product covers}
+\author{Lemora research notes (AI-assisted draft)}
+\date{28 November 2026 (UTC)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the classical rank criterion for strong Bruhat order, we
+derive an integer selection lemma for bivariate multisets with
+upper-right count dominance. The divisor counts in intervals
+satisfy its hypotheses for two prime valuations. This yields
+a cover of at most $2n$ elements for Erd\H{o}s--Sur\'anyi
+interval-product instances supported on at most four primes,
+without restrictions on their exponents. More generally a
+weighted matching on the prime support yields an upper bound.
+The unrestricted Erd\H{o}s problem remains open; novelty and
+independent review of this draft are outstanding.
+\end{abstract}
+\section{The selection lemma}
+\begin{lemma}
+Let $X,Y$ be multisets of $N$ pairs of nonnegative integers.
+Suppose for every $a,b\ge0$ that
+\[
+\#\{(x,y)\in X:x\ge a,\ y\ge b\}\le
+\#\{(x,y)\in Y:x\ge a,\ y\ge b\}.
+\]
+For any selection of $r$ indexed members of $X$, there is a
+selection of $r$ indexed members of $Y$ whose coordinate sums
+are at least the respective original sums.
+\end{lemma}
+\begin{proof}
+Pad $X$ by $(x,-1),(-1,y)$ for each $(x,y)\in Y$,
+and pad $Y$ analogously using $X$. The resulting multisets
+$X',Y'$ have equal coordinate marginals, each of size $3N$.
+Their upper-right inequalities persist for nonnegative cuts;
+cuts with a sentinel threshold have equal counts by the
+marginals. Inclusion-exclusion gives northwest inequalities,
+that is, counts of $x\le a,y\le b$ are no greater for $X'$.
+
+For each padded multiset, order rows lexicographically by
+$(x,y)$; replace each second coordinate with its unique rank
+in the order $(y,\text{row index})$. This gives permutations
+with identical row and column coordinate blocks. At block
+boundaries the northwest rank inequalities hold by construction.
+For a fixed row boundary $R$ and an internal column cut $c$
+between boundaries $L,U$, its count is
+$\min(C(R,L)+c-L,C(R,U))$, since tied column labels are assigned
+in row order. Then at an internal row cut $r$ between
+boundaries $T,B$ the count is
+$\min(C(T,c)+r-T,C(B,c))$, since column ranks increase within
+a row block. Both formulas preserve the inequalities. Thus the
+rank comparison holds at every cut.
+
+The classical Bruhat rank criterion \cite{BB,BBbook} implies
+a chain of inversion-removing transpositions from the
+permutation of $X'$ to that of $Y'$. Decoding each swap replaces
+$(a,d),(b,c)$ by $(a,c),(b,d)$ with $a\le b$, $c\le d$.
+The number of pairs with both coordinates nonnegative cannot
+decrease: two such pairs stay real, and one such pair implies
+$(b,d)$ is real. Since both endpoints have exactly $N$ real
+pairs, the count stays $N$. Track the selected real pairs
+through each swap. If both are selected, keep both new pairs;
+the sums are unchanged. If exactly one is selected, select
+$(b,d)$, which dominates either original. If neither is
+selected, leave the selection alone. The selected count is
+unchanged, and both sums are nondecreasing. At the endpoint
+the real pairs are precisely $Y$.
+\end{proof}
+
+\section{Application to prime valuations}
+For distinct primes $p,q$ and a positive interval $I$ of
+$M$ consecutive integers, set $X=\{(v_p(k),v_q(k)):1\le k\le M\}$
+and $Y=\{(v_p(b),v_q(b)):b\in I\}$, with multiplicity.
+Upper-right counts are counts of multiples of $p^a q^b$.
+Every such divisor has at least $\lfloor M/(p^a q^b)\rfloor$
+multiples in $I$, exactly its count in $[1,M]$. The lemma
+therefore applies. In particular, for any $A\subseteq[2,M]$,
+both valuation demands of $A$ can be covered by at most
+$r$ distinct interval elements, where $r$ is the number
+of inputs divisible by $p$ or $q$. The same assertion for
+a single prime follows by nested divisor counts.
+
+\begin{theorem}
+Let $A$ be a nonempty set of $n$ distinct integers at least
+$2$, $M=\max A$, and $I$ any interval of $M$ positive consecutive
+integers. If $A$ uses at most four distinct primes, then there
+is a subset $B\subseteq I$ with $|B|\le2n$ and
+$\prod_{a\in A}a\mid\prod_{b\in B}b$.
+\end{theorem}
+\begin{proof}
+Partition the prime support into at most two groups of at most
+two primes. For each group use the selection lemma or its
+single-prime case to choose at most $n$ positions covering
+the group's demands. The union covers all primes, because
+valuations are nonnegative, and has at most $2n$ elements.
+\end{proof}
+The same argument works with any partition into singleton or
+pair groups. If $w_{pq}$ counts inputs divisible by both
+$p$ and $q$, and $F$ is a matching of prime types, the upper
+bound is
+\[
+|B|\le \min\left(M,\sum_{a\in A}\omega(a)-
+\sum_{\{p,q\}\in F}w_{pq}\right).
+\]
+Maximizing the matching weight optimizes this particular
+bound. The ten triples on five distinct primes give a
+barrier to proving $2n$ by this bound alone: each edge has
+weight three, a matching has at most two edges, and the
+bound before capping at $M$ is $30-6=24>20$. This is not
+a counterexample to the conjecture.
+
+\section{Verification and prior art}
+The underlying interval-product problem is listed as
+Erd\H{o}s problem 708 \cite{erdos}. Chen's work gives
+general bounds and LP/hinge approaches \cite{chen};
+other recent work treats two-prime-supported fractional
+hinge inequalities \cite{aixiv}. The integer argument here
+does not require LP rounding. A separate literature review
+is needed before claiming novelty. The repository contains
+a finite exact valuation-frontier regression and a constructive
+Bruhat transposition replay on all comparable four-pair
+multisets over $\{0,1,2\}^2$. Supporting scalar Lean lemmas
+are not a formalization of the full rank theorem or the
+covering theorem. The mathematical argument above is
+informal and requires independent review. No full prize
+solution or award is claimed.
+\begin{thebibliography}{9}
+\bibitem{BB} A. Bj\"orner and F. Brenti,
+An improved tableau criterion for Bruhat order,
+Electronic Journal of Combinatorics 3 (1996), R22.
+\url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v3i1r22}.
+\bibitem{BBbook} A. Bj\"orner and F. Brenti,
+Combinatorics of Coxeter Groups, Springer, 2005, Theorem 2.1.5.
+\bibitem{erdos} T. Bloom, Erd\H{o}s Problems, problem 708,
+\url{https://www.erdosproblems.com/708}.
+\bibitem{chen} H. Chen, Explicit upper bounds for the
+Erd\H{o}s--Sur\'anyi function $g(n)$, repository revision
+\texttt{dc150fd723184cc4e6f367aac6e7a8c9c7890f34},
+\url{https://github.com/chy4pro/erdos-708-explicit-upper-bounds}.
+\bibitem{aixiv} aiXiv, problem 708 research index,
+\url{https://aixiv.online/problems/erdos-708}, accessed
+28 November 2026 UTC; indexed two-prime fractional hinge
+claim, full source review pending.
+\end{thebibliography}
+\end{document}

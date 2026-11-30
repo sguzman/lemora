@@ -1,0 +1,29 @@
+# M3-B — Finite adaptive similarity menus
+
+2026-11-28 UTC. Extends PRIMITIVE_AND_LINEAR.md from a fixed assigned integer similarity to a finite menu of rational similarities with adaptive coordinate assignment. This is a restricted obstruction, not a global nonexistence theorem. No novelty claim.
+
+## Theorem
+
+Let U={2^a3^b:a,b>=0}, V={2^c5^d:c,d>=0}. Let F be any finite collection of rational 4x4 matrices T with T^tT=m_T I, where m_T is a positive integer NOT a power of four. Then there exists a valid input (u,v,x,y) in U x V x Nat x Nat for which no T in F has two distinct output coordinates whose absolute values lie in U and V respectively. This conclusion holds even if rational outputs in the other two coordinates are permitted. Thus it holds for the stricter requirement that all outputs be integers.
+
+The input may be chosen with u=2^k,v=1 for arbitrarily large k, and for each suitably chosen k, almost every (x,y) in a growing square box fails every T in the menu. The claim is not that m_T times the input norm has no representation: only the stated finite transformation family fails to supply one.
+
+## Proof
+
+Call a row free-dependent if one of its last two coefficients is nonzero. Fix u,v. For any such row, its absolute value on (x,y) in {0,...,X}² is O(X+1), with constant depending on the row and fixed u,v. There are O(log²(X+2)) allowed values in each of U,V up to that magnitude. For each signed target value, the nonconstant linear equation in x,y has at most X+1 solutions, by fixing the variable whose companion coefficient is nonzero. Hence O(X log² X) pairs make a given free-dependent row belong to U or V in absolute value. A finite union of these sets has density zero in the X by X box. It remains to select u,v so the rows depending only on u,v cannot supply the two required coordinates.
+
+Take u=2^k,v=1. A mixed row has value A 2^k+B with both rational coefficients nonzero. Clear denominators by a fixed positive integer D to obtain integer A',B'. For sufficiently large k the 2-adic valuation of A'2^k+B' is exactly v2(B'). If the row absolute value belongs to W_p={2^a p^b} for p=3 or 5, then D times its value has this fixed valuation, so the exponent a is fixed. For two such k and k+h, their absolute value ratio is a power of p. For any fixed positive h the ratio tends to 2^h as k tends to infinity. Because 2^h is not an integer power of p and the set of powers of p is discrete near 2^h, there can be only finitely many such pairs at separation h. For any H>=1, after a finite initial segment no two eligible k lie within H of each other. The upper asymptotic density is at most 1/(H+1); taking H arbitrarily large proves zero density. The same argument applies for both p=3,5 and every mixed row of the finite menu. Choose arbitrarily large k outside their finite union of zero-density sets.
+
+For this k, any row not free-dependent whose absolute value belongs to U or V must be a pure row with exactly one nonzero entry in the first two columns. A zero row cannot occur because m_T>0. Its coefficient has magnitude r=sqrt(m_T) by row orthogonality. If r is rational, then r is an integer because m_T is an integer. If r is irrational there can be no pure rational row. If a matrix supplies two pure rows, orthogonality requires different columns. Their outputs are r 2^k and r. For these to belong to U and V in either assignment, r must have no odd prime divisors: a factor 3 excludes V, a factor 5 excludes U, and any other odd prime excludes both. Hence r=2^j and m_T=4^j, contradicting the hypothesis. Now exclude all free-dependent eligible rows by choosing (x,y) outside the finite zero-density exceptional set. No matrix works. QED.
+
+## A stronger uniform obstruction for multipliers containing inert primes
+
+If a fixed positive integer m has any prime p=3 mod4 to an odd exponent in its factorization, a rational similarity with norm multiplier m cannot have two distinct rows supported on the two restricted input columns. Such rows would form an orthogonal basis of that plane, and the square norm of either would give a rational representation m=A²+B². Clearing denominators gives an integer representation mD²=A'²+B'², contradicting the odd p-adic valuation criterion. In particular norm multiplier 3 cannot have two such rows. For fixed u,v, every successful transformed input in an X by X free-coordinate box must therefore use a free-dependent eligible row, giving O(X log² X) successes for any fixed finite menu of these transformations. This is an input-density restriction, not a count of distinct represented integers.
+
+## Concrete escape: special subclasses
+
+For multiplier 5, the integer two-dimensional rotation (u,x)->(2u+x,u-2x) and (v,y)->(2v+y,v-2y) preserves total norm up to factor 5. On the special subclass x=u,y=v the selected outputs 3u and v (absolute values), with remaining outputs u and 3v, give allowed restricted roots. For multiplier 2 the transform (u,x)->(u+x,u-x), (v,y)->(v+y,v-y) works when x=y=0; it also works for x=u,y=v. These are explicit subclass identities, not a descent on arbitrary n. The theorem leaves input-dependent infinite transformation menus, norm multipliers chosen from powers of four, adaptive selection of a different initial representation, and nonlinear transformations outside its scope.
+
+Next: analyze whether a special subclass is large enough in represented-integer space to support a descent, using precise constraints on free roots; then investigate analytic sparse shifts. A finite menu covering every represented INTEGER (rather than each representation) is not excluded by the theorem. Previous CI status recorded in STATE.md; two exact finite matrix controls added, new CI pending. No publication or prize claim.
+
+Follow-up: [REPRESENTED_DENSITY.md](REPRESENTED_DENSITY.md) supplies a density-zero bound in represented-integer space on n=7 mod8 for finite menus, using S-unit finiteness.

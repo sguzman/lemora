@@ -1,0 +1,47 @@
+name: Sun 308734
+on:
+  push:
+    paths:
+      - 'problems/oeis-308734/search/**'
+      - 'problems/oeis-308734/*.lean'
+      - 'config/**'
+      - 'scripts/lemora.sh'
+      - '.github/workflows/oeis-308734.yml'
+      - 'flake.nix'
+      - 'flake.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop .#search -c cargo test --locked --release --manifest-path problems/oeis-308734/search/Cargo.toml
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - name: Check Sun arithmetic and primitive reductions
+        run: |
+          set -euo pipefail
+          nix develop -c lemora lean problems/oeis-308734/Foundation.lean | tee packing.txt
+          for theorem in scale_four base_four scale_four_pow primitive_complete square_residues_eight seven_square_pattern high_two_exponent_zero positive_two_exponent_four_dvd restricted_seven_exponents; do grep -q "Lemora.Sun308734.$theorem" packing.txt; done
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' packing.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packing-axioms
+          path: packing.txt

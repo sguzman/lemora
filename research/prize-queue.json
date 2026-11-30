@@ -1,289 +1,134 @@
 {
-  "schema_version": 1,
-  "as_of": "2026-11-27",
-  "active": "Erdos1052.erdos_1052",
-  "parallel_campaigns": ["Erdos32.erdos_32"],
-  "policy": "Initial screening is not a research cap. Pursue credible sustained campaigns, park stalled approaches with revisit triggers, reassess parked candidates at screening checkpoint, formalize promising milestones in Lean and draft LaTeX notes. No paid compute, public submission or prize contact without approval.",
-  "award_terms": "https://www.combinatoricsfoundation.org/erd%C5%91s-problems",
+  "schema_version": 2,
+  "campaign": 4,
+  "as_of": "2026-11-28",
+  "active": "wolfram-s-combinator",
+  "execution_paused": false,
+  "execution_disposition": "sustained-wolfram-independent-rewrite",
+  "policy": "Single sustained target; rotate approaches within it, not candidates. Reserve is not an execution queue. Rank by viable proof mechanisms and available evidence, not prize alone. No external submissions, contact or paid compute. Stop for credible full proof or genuine exhaustion of concrete approaches, not number of turns.",
   "items": [
     {
       "rank": 1,
-      "number": 647,
-      "id": "Erdos647.erdos_647",
-      "title": "Divisor counts",
-      "reward": {
-        "currency": "GBP",
-        "amount": 25,
-        "group": "erdos-647",
-        "status": "advertised_not_guaranteed"
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 60,
-        "max": 100
-      },
+      "id": "OeisA308734.conjecture",
+      "title": "Sun restricted four squares",
       "status": "parked",
-      "approach": "Modular obstructions, divisor lower bounds, certified intervals",
-      "caveat": "A reported search through 10^22 makes naive enumeration inappropriate; verify literature and offer polarity.",
-      "source": "https://lefttosolve.com/p/Erdos647.erdos_647",
-      "original": "https://www.erdosproblems.com/647",
-      "checked": "2026-11-27",
-      "parked": "2026-11-27",
-      "reason": "Two research passes: published sieve reproduced; constructive prime-cofactor finite-window method lacks a full-tail guarantee and effective simultaneous prime search. Prize explicitly rewards an example; no credible new witness route.",
-      "revisit": "New effective construction or rigorous full-window certification beyond existing frontier.",
-      "evidence": "problems/erdos-647/CONSTRUCTIVE_AUDIT.md",
-      "phase": "preliminary-screening"
+      "phase": "closed-credible-leads-exhausted",
+      "reward": {
+        "currency": "USD",
+        "amount": 2500,
+        "status": "author_offer_2019_payout_unverified"
+      },
+      "source": "https://oeis.org/A308734",
+      "formal_target": "FormalConjectures/OEIS/308734.lean@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "frontier": "Pinned and current main exact statement identical, research open at inspection; author records verification through 1.6e11 (reported 2022). Banerjee 2024 partial results on restricted prime factors do not establish exact conjecture from abstract; full proof audit required. Preprint theorem/cutoff audit confirms almost-prime relaxation, not exact smoothness. Elementary four-adic reduction; CRT obstruction to every finite menu of fixed shifts even on n=1 mod4. Exact Rust oracle and three Lean lemmas pending. Quantitative CRT yields infinite primitive sequence forcing max exponent Omega((log n/loglog n)^1/4), if represented; all prime powers locally solvable. Composite modulus closure BFS diagnostic (19 selected moduli full in JS), Rust tests pending. Next simultaneous-local exponent coupling. Simultaneous local lifting theorem for all moduli with no repeated inert prime simultaneously Wieferich to bases 3 and 5. Increasing-prime induction preserves previous congruences and uses principal units; no exponent size control. Two diagnostics pending. Next exceptional primes and quantitative cost. Refined local lifting with base 2 when primitive 2-primary residue is not 7 mod8: only repeated triple-Wieferich primes (bases 2,3,5) remain exceptional then. Canonical local exponent bound O(M), inadequate for integer size. Next short-exponent avoidance and multiplicative identities. On n=7 mod8 only three base-2 exponent pairs permitted; CRT forces max(b,d)=Omega(sqrt(log n/loglog n)) along a sequence. Short-window order union bound weak. Universal fixed integer linear similarity preserving assigned restricted root types for every input necessarily has norm multiplier 4^j. Adaptive or special-subclass transformations remain open. Two controls pending. Finite rational similarity menu obstruction with adaptive coordinate assignment for non-power-of-four integer norm multipliers; mixed restricted rows have zero-density eligible exponents. Inert-prime odd valuation implies O(X log² X) successful inputs for fixed restricted roots in a free-coordinate box. Special subclass norm 2/5 rotations remain possible; no universal descent. Two finite controls pending. Finite rational similarity menu with non-power-four integer multipliers covers only O_F(N/sqrt(log N)+sqrt(N)log^6 N) distinct source integers n=7 mod8 even with arbitrary initial representation, via S-unit finiteness and two-square density. Special-subclass universal descent blocked on that progression. Next analytic sparse shifts, retain nonlinear/infinite-family algebraic openings. Positive-proportion partial Sun theorem on n=7 mod8: at least cN integers <=N with Omega(log^(3/2) N) distinct shifts 9^b+25^d and odd primitive two-square residuals. Adapts Radomskii 2025 Example 2/Lemma 2.1, collision-free exponent box and order-based difference weights. No density-one or pointwise bound, full novelty audit pending. Weighted r2 correlation audit of Chamizo 2022 Thm 1.1; exact convergent full-average second-moment characterization by divisor/order tail; conditional variance on 7 mod8 has liminf >=8pi²/9 from mod3. Constant-centering inadequate. Next match periodic conditional means and prove positivity, not assumed. Manuscript draft. L² periodic approximation via exact Gauss/Ramanujan kernel matching and previously established averaged divisor tail; nonnegative profinite martingale limit F, exceptional upper density <= Haar measure of F=0 on target class. Positivity unresolved, no density-one claim. Quantitative periodic projection tail O(loglog D/log D) at Q=D!, via atom/order bound and character Parseval; positive density in every compatible 7 mod8 cylinder with no repeated double-Wieferich prime, using eventual orbit lifting. Explicit finite-local lower-tail criterion for density one, not yet satisfied. Exact relative martingale update at good primes (one base with nonzero Fermat quotient), R_p=1-chi(p)/p+chi(p) alpha_p(n mod p), relative variance C_p/p-1/p² for posterior residue collision C_p. Summable posterior collisions plus positive/summable bad-prime updates suffice for positivity; criterion not established, unconditional orbit bounds cannot substitute. All-prime relative variance exact Fourier formula bounded by 2C_p/p even at Wieferich exceptions. Second-likelihood martingale gives pathwise A_p=O(log p) and C_p<=A_p/(ord_p(9) z_p²). Small-order primes ord<p^delta, delta<1/2, have finite reciprocal sum. If limiting F=0 without finite zero, limsup -log z_p/log p>=1/4. Remaining polynomial collapse and finite exceptional-prime zeros not excluded. Sharpened extinction to eventual super-polynomial collapse via conditional absolute variance tail O(A_p/(sqrt(p)log p)) and quiet multiplicative prime-size intervals. Surviving extinction requires infinitely many R_p<1/p at simultaneous Wieferich inert primes; convergent reciprocal sum of these primes implies positivity on finite-survival paths, absence implies relative density one on 7 mod8. Hypothesis and finite zeros unresolved; no unconditional density-one claim. Literature audit Dorais–Klyve 2011 reports no simultaneous 3/5 Wieferich exceptions through common finite range ~9.7e14; infinite absence/summability unproved. Three-dimensional collision-free shift boxes on five primitive residues extend analytic results with triple-Wieferich exceptions. Absence of E3 yields lower density >=5/6 globally; absence E2 yields density one globally; convergent sums give explicit weighted upper density bound for exceptions. Hard 7 mod8 class unchanged. Isolated order-factor posterior lemma: for inert p with odd r occurring exactly once in both orders and absent from all earlier unit orders except at r, posterior max atom <=floor((1+sqrt(4r-3))/2)/r via affine-line fiber bound. Hence R_p>=1/3 even at simultaneous Wieferich p; safe primes included. Conditional density-one theorem only needs exceptional inert primes without isolated factors. Distribution and pointwise gap remain. Non-isolated order-factor bound: intervening inert primes delete at most M_r indices per affine line; split interveners >p/2 integrate independently with bounded distortion B. R_p >= (1+1/p) max(0,r-(t+1)M_r)/(rB). Explicit examples p=43,67,139. Narrows exceptional set further, still no general distribution control or pointwise theorem. Pointwise common-cutoff formula: sum r2(n-s)=8 sum_{d<=sqrt(n/kappa)} chi(d) count(s=n mod d)+O(1), using distinct O(sqrt n) shifts; boundary pairs O(1). Small denominators d<=D have total orbit error O(KD²/log n), but signed large-denominator tail uncontrolled. Exact sieve needs only inert odd valuations up to sqrt(n/kappa). Lean draft primitive reduction/parity exponent pattern pending CI. Greedy CRT sieve over inert primes <=E, followed by individual survivor constraints, gives log n=O(E² sqrt(log E)) and stronger necessary max(b,d)>=c sqrt(log n)/(loglog n)^(1/4) along an unbounded sequence in 7 mod8. Bounded-menu barrier only. Overnight Lean syntax error fixed, CI pending; official contribution ledger initialized with unknown credit. Uniform small-prime parity sieve: Q_y=lcm p²(p-1) for inert p<=y; fresh p-primary exponent component supplies v_p residual 0 or 2 with conditional probability >=(p-1)/p² at good primes. For y=c loglog n, c<1/2, explicit survivor lower bound (log n)^(h-c/2+o(1)), h=2 or3, conditional on finite good-prime hypothesis. Remaining large inert primes can spoil every survivor; no universal proof. Large-prime collision graph: uniform independent subset |U|>=|T|/(1+C K log n/(log Y)^2), gives (log n)^(1-c/2+o(1)) small-prime survivors with disjoint prime supports above n^delta under finite good-prime hypothesis. Exact genuine shift row n=10086935 has three pairwise-coprime residuals, each product of two distinct inert primes >625, showing private-prime obstruction remains. Corrected Lean 9/9 verified; latest Rust 34/34 passed. Near-square obstruction: #n<=N,7 mod8 with some representation min(x,y)<=Y is O(sqrt N(Y+1)log² N), so greedy largest residual square fails on relative density one even with all shifts; exact n=607 witness. Any global polynomial map with fixed norm identity ||F(z)||²=m||z||²+k (m>0) on smooth-root Cartesian domain is linear similarity and k=0. Variable rational/auxiliary-multiplier identities not excluded. Rational-grid lemma: Q-rational functions integer-valued on an entire infinite Cartesian integer grid are polynomials, by univariate division and specialization. Universally integral rational fixed norm-change maps thus reduce to linear similarities with k=0. Rational free coordinates for fixed integer smooth roots are equivalent to integer free coordinates by two-square valuation criterion; scalar division of smooth witnesses only allows power-of-two denominators. Adaptive/variable-multiplier maps not excluded but no concrete well-founded construction found. Next substantive campaign exhaustion review. Sustained campaign review parked; all concrete routes require substantially new estimates/identities. See problems/oeis-308734/CLOSURE.md for explicit reopen triggers; no full proof, disproof or novelty verification.",
+      "first_pass": "Audit Banerjee and original prize; formalize four-adic descent, exact two-square predicate, smooth-power representation oracle; map local obstructions and decide viable global route; no duplicate massive finite scan.",
+      "evidence": "problems/oeis-308734/CLOSURE.md"
     },
     {
       "rank": 2,
-      "number": 7,
-      "id": "Erdos7.erdos_7",
-      "title": "Odd covering systems",
+      "id": "wolfram-s-combinator",
+      "title": "S-combinator operational universality",
+      "status": "active",
       "reward": {
         "currency": "USD",
-        "amount": 25,
-        "group": "erdos-7",
-        "status": "advertised_not_guaranteed",
-        "condition": "Erdos $25 for nonexistence proof; historical Selfridge $300 for first explicit example, current payment availability unconfirmed."
+        "amount": 20000,
+        "status": "live_sponsor_rules_checked"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 61,
-        "max": 100
-      },
-      "status": "parked",
-      "approach": "Exact-cover/SAT constructions, CRT and prime-factor constraints",
-      "caveat": "Explicit construction and nonexistence have different historical awards; verify current terms. Recent preprint claims 45 divides LCM and minimum modulus <=9; audit before relying on it.",
-      "source": "https://lefttosolve.com/p/Erdos7.erdos_7",
-      "original": "https://www.erdosproblems.com/7",
-      "checked": "2026-11-27",
-      "parked": "2026-11-27",
-      "reason": "Three passes: exact verifier, prime-fiber and composite-fiber screens. Improved benchmark but no credible path beyond existing stronger claimed certificates.",
-      "revisit": "A demonstrably stronger obstruction, constructive architecture, or new literature reducing the frontier.",
-      "evidence": "problems/erdos-7/COMPOSITE_FIBERS.md",
-      "phase": "preliminary-screening"
+      "source": "https://www.combinatorprize.org/",
+      "frontier": "Official challenge still displayed. Vatan arXiv:2210.12893 revision March 2026 argues K is not expressible by S alone; distinguish combinatory completeness from operational simulation intended by sponsor. Not an independently adjudicated prize solution. 2026-11-28 sponsor scope reconfirmed. Recent public Forage409 repository pinned fd31dfb0f018e41fef08f6d5ddef6344a10d29b1 claims extensive controlled universality and intrinsic barriers; exact headline statements inspected, independent verification and committee adjudication unknown. Audit control-vs-intrinsic separation before original construction. W0 pinned source audit confirms selected PFTrace vs unrestricted contextual reachability, data-aware pfReadState/pfDecideAction, regular root halt and readback; trivial-rule controlled universality is source claim. Independently derived decidability of unrestricted leaf-split regular-event reachability and bounded-size S event reachability. Unbounded regular-event S and standard fixed-order frontier unresolved. Next independent Rust/Lean model and reference controls. W1 independent dependency-free Rust bounded rewriting/BFS and leaf-split automaton closure; Lean drafts 10 invariants; CI pending. Corrected stale top-level active/campaign metadata from transition. Next verify and study S regular-event automata, duplicated-argument correlation. Exact existential one-step automaton pair saturation with shared z-state, exact regular inductiveness test, and equivalence of finite-algebra negative certificates with regular inductive separators via product refinement. Completeness for arbitrary negative instances unresolved. Waldmann 2000 full extracted text directly anticipates diagonal backward-closure criterion; general completion prior art Genet 2018. 12 initial Rust tests passed, new 4 tests and 3 Lean drafts pending. Complete regular-event subclass: regular inductive invariant I containing input with either I∩H or I\\H finite. Effective grammar cycle/maximum leaf bound and exact bounded search, explicit regular separator in negative case. Includes infinite detector/complement; no general completeness. Four new Rust tests, two Lean spine-preservation drafts. Next broad invariant construction or rigorous infinite-orbit counterexample. Exact regular-event decision on unique infinite Zachos orbit AA, A=S(SS)(SS), via finite macro tuple of tower state, context map, per-state powers and offset subsets. Orbit recurrence prior art Forage409 pinned source, independently derived finite-state event algorithm, novelty unverified. Applies all unrestricted descendants for this seed, not general separator completeness. Next investigate actual inductive separators or nonexistence. Tower configuration grammar K=T_k T_l or S T_r K, arbitrary indices, is regular and forward closed with unique redex. Exact future detector-state set bottom-up finite summary using finite macro table for active pairs and context image. Every negative regular-event instance on K has effective regular inductive separator; relative backward-event language regular. Rust on-demand evaluator, 4 tests and 3 Lean drafts. Fixed previous E0282 type inference. Next independent products/frozen contexts and interacting redex boundary. W2-E compositional domain D includes K, S, underapplied S u/S u v, and guarded duplicators S S y z (y=S or S a). Exact future sets via independent products and union before/after root contraction; duplicated terms evolve independently after contraction, no diagonal violation. D regular forward closed, all relative backward-event and safety languages effectively regular. Next genuine head activation with spine-one first argument. 27 previous Rust tests passed; four new tests, five Lean drafts and manuscript pending. W2-F general protected-hole symbolic skeleton theorem: exact descendant state set union over symbolic descendants, independent hole fillings after symbolic contractions, provided every descendant protects holes (never left child). Finite closure yields effective regular domain/safety construction. Specialized two-phase head activation S(SS)yz with y,z arity<=1 implemented; three tests/Lean identities pending. Next bounded symbolic closure explorer then unbounded protected systems and function-position interactions. W2-G: erasure of holes to S preserves symbolic steps and reflects erased redexes on protected templates. Waldmann strong normalization decider + no cycles + finite branching yields total decision of combined finite protected closure; no protection-alone decision. New general bounded symbolic explorer, exact conditional future-state evaluation, five tests and two supporting Lean drafts. Next integrate published normalization grammar and examine infinite active protected skeletons.",
+      "first_pass": "Define encoding/decoding and simulation criterion, audit termination decidability and Vatan; exact rewrite engine and invariants only after scope confirmed. Owner explicitly authorized transition only after credible Sun leads exhausted.",
+      "phase": "W2-normalizer-and-infinite-protected-frontier",
+      "evidence": "problems/wolfram-s-combinator/RESEARCH.md"
     },
     {
       "rank": 3,
-      "number": 128,
-      "id": "Erdos128.erdos_128",
-      "title": "Triangle-free graphs and sparse half-sets",
+      "id": "shallit-2014-7",
+      "title": "Primitive binary words context-free?",
+      "status": "reserve",
       "reward": {
-        "currency": "USD",
-        "amount": 250,
-        "group": "erdos-128",
-        "status": "advertised_not_guaranteed"
+        "currency": "GBP",
+        "amount": 200,
+        "status": "listed_reconfirm"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
-      },
-      "status": "parked",
-      "approach": "Graph blow-ups, optimization of sparse half-sets, SAT/ILP, structural bounds",
-      "caveat": "A finite counterexample could suffice; audit rounding and exact constants in the original versus Lean statement.",
-      "source": "https://lefttosolve.com/p/Erdos128.erdos_128",
-      "original": "https://www.erdosproblems.com/128",
-      "checked": "2026-11-27",
-      "phase": "sustained-research",
-      "parked": "2026-11-27",
-      "reason": "Petersen family subsumed by Razborov 2022. Clebsch restricted matching construction disproved; degree-two optimizer and near-uniform continuous bound retained. Arbitrary 15-dimensional weight simplex has no tractable complete proof strategy yet; novelty unconfirmed.",
-      "revisit": "An analytic degree-two universal inequality, substantially reduced exact cone certificate, or prior-art-confirmed uncovered family with credible proof plan.",
-      "evidence": "problems/erdos-128/CAMPAIGN_REVIEW.md"
+      "source": "https://prizeproblems.org/problems/165/",
+      "frontier": "Sponsor talk updates do not announce solution; November 2026 circuit result explicitly does not decide context-freeness (https://papex.org/problems/amarilli-monet-raphael-salvati-circuit-question).",
+      "first_pass": "Audit primitive-word literature and pumping/interchange obstructions, exploit powers and divisor-dependent counting; no proof from finite examples."
     },
     {
       "rank": 4,
-      "number": 64,
-      "id": "Erdos64.erdos_64",
-      "title": "Power-of-two cycle lengths",
+      "id": "shallit-2014-14",
+      "title": "Divisibility in automatic relations",
+      "status": "reserve",
       "reward": {
-        "currency": "USD",
-        "amount": 1000,
-        "group": "erdos-64",
-        "status": "advertised_not_guaranteed"
+        "currency": "GBP",
+        "amount": 50,
+        "status": "listed_reconfirm"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 68,
-        "max": 100
-      },
-      "status": "parked",
-      "approach": "Cubic graphs, cycle enumeration, symmetry breaking, structural reductions",
-      "caveat": "Published preprint reports general order <=40, cubic <=48, bipartite <=66; avoid duplicating searches. Original reward offer and direction not verified. Mathematical screening only.",
-      "source": "https://lefttosolve.com/p/Erdos64.erdos_64",
-      "original": "https://www.erdosproblems.com/64",
-      "checked": "2026-11-27",
-      "phase": "sustained-research",
-      "activated": "2026-11-27",
-      "evidence": "problems/erdos-64/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-27",
-      "reason": "Interval-score obstruction, exact ring spectrum criteria and component-quotient pruning derived; 1,041 edge deletions and 96 vertex deletions failed; no admissible two-port block, stronger global bound or general proof route found.",
-      "revisit": "Admissible dyadic-free block with narrow or modular spectrum; verified stronger degree-critical structural theorem; tractable new construction beyond existing census; or verified new literature."
+      "source": "https://prizeproblems.org/problems/068/",
+      "frontier": "Sponsor 2013 slide source https://cs.uwaterloo.ca/~shallit/Fields/shallit.pdf identified; exact conventions need audit. Related Endrullis–Shallit–Smith undecidability results on automatic rationals; no resolution established from indexed searches.",
+      "first_pass": "Fix base, padding, zero and quotient conventions; explore reduction from rewriting or decidable arithmetic restrictions."
     },
     {
       "rank": 5,
-      "number": 470,
-      "id": "Erdos470.erdos_470.parts.i",
-      "title": "Odd weird numbers",
+      "id": "sun-24",
+      "title": "Sun 24-conjecture",
+      "status": "reserve",
       "reward": {
         "currency": "USD",
-        "amount": 10,
-        "group": "erdos-470",
-        "status": "advertised_not_guaranteed",
-        "condition": "Guy B2 reports $10 for resolving existence of odd weird numbers; original offer and payment not independently verified."
+        "amount": 2400,
+        "status": "listed_reconfirm"
       },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
-      },
-      "status": "parked",
-      "approach": "Prime-power factorizations, abundance bounds, subset-sum certificates",
-      "caveat": "Audit published exclusion bounds; no blind brute force.",
-      "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.i",
-      "original": "https://www.erdosproblems.com/470",
-      "checked": "2026-11-27",
-      "phase": "sustained-research",
-      "activated": "2026-11-27",
-      "evidence": "problems/erdos-470/CAMPAIGN_REVIEW.md",
-      "parked": "2026-11-27",
-      "reason": "Inverse extensions and finite fixed-base search; bounded runs inconclusive at 5–7 bases; central interval reduction leads to established hard excess-two equation. No credible tractable new construction.",
-      "revisit": "New compatible gap in an odd deficient core, tractable fixed-excess method beyond known frontier, or new theorem on odd near-perfect numbers."
-    },
-    {
-      "rank": 6,
-      "number": 1052,
-      "id": "Erdos1052.erdos_1052",
-      "title": "Unitary perfect numbers",
-      "reward": {
-        "currency": "USD",
-        "amount": 10,
-        "group": "erdos-1052",
-        "status": "advertised_not_guaranteed",
-        "condition": "Historical offer reported by Guy: $10 for resolution, separate 10-cent per-example offer; original payment terms unverified."
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
-      },
-      "status": "active",
-      "approach": "Multiplicative divisor sums, prime-power constraints, valuation bounds",
-      "caveat": "Finiteness question: enumeration alone cannot settle it.",
-      "source": "https://lefttosolve.com/p/Erdos1052.erdos_1052",
-      "original": "https://www.erdosproblems.com/1052",
-      "checked": "2026-11-27",
-      "phase": "preliminary-screening",
-      "activated": "2026-11-27",
-      "evidence": "problems/erdos-1052/RESEARCH.md"
-    },
-    {
-      "rank": 7,
-      "number": 470,
-      "id": "Erdos470.erdos_470.parts.ii",
-      "title": "Infinitely many primitive weird numbers",
-      "reward": {
-        "currency": "USD",
-        "amount": null,
-        "group": "erdos-470-ii",
-        "status": "unverified_no_documented_offer",
-        "condition": "Maintained problem index reports no prize mentioned in Er87b for part ii; retain as queued research, not confirmed prize candidate."
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 65,
-        "max": 100
-      },
-      "status": "queued",
-      "approach": "Parametric constructions, factor constraints, subset-sum obstructions",
-      "caveat": "No separate documented reward confirmed; reassess eligibility before activation.",
-      "source": "https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii",
-      "original": "https://www.erdosproblems.com/470",
-      "checked": "2026-11-27"
-    },
-    {
-      "rank": 8,
-      "number": 32,
-      "id": "Erdos32.erdos_32",
-      "title": "Sparse additive complements to primes",
-      "reward": {
-        "currency": "USD",
-        "amount": 50,
-        "group": "erdos-32",
-        "status": "advertised_not_guaranteed"
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 69,
-        "max": 100
-      },
-      "status": "parallel",
-      "approach": "Covering constructions, sieves, asymptotic estimates",
-      "caveat": "Finite experiments cannot prove the asymptotic target. The historical $50 offer covers the O(log N) variant, not the main o((log N)^2) target; a 2026 preprint rules out that variant, and no reward direction is verified for the main target.",
-      "source": "https://lefttosolve.com/p/Erdos32.erdos_32",
-      "original": "https://www.erdosproblems.com/32",
-      "checked": "2026-11-27",
-      "evidence": "problems/erdos-32/RESEARCH.md"
-    },
-    {
-      "rank": 9,
-      "number": 159,
-      "id": "Erdos159.erdos_159",
-      "title": "Ramsey numbers R(C4,Kn)",
-      "reward": {
-        "currency": "USD",
-        "amount": 100,
-        "group": "erdos-159",
-        "status": "advertised_not_guaranteed"
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 71,
-        "max": 100
-      },
-      "status": "queued",
-      "approach": "Extremal graph constructions and independence bounds",
-      "caveat": "Asymptotic result; require a rigorous exponent improvement.",
-      "source": "https://lefttosolve.com/p/Erdos159.erdos_159",
-      "original": "https://www.erdosproblems.com/159",
-      "checked": "2026-11-27"
-    },
-    {
-      "rank": 10,
-      "number": 86,
-      "id": "Erdos86.erdos_86",
-      "title": "C4-free hypercube subgraphs",
-      "reward": {
-        "currency": "USD",
-        "amount": 100,
-        "group": "erdos-86",
-        "status": "advertised_not_guaranteed"
-      },
-      "difficulty": {
-        "source": "lefttosolve",
-        "score": 72,
-        "max": 100
-      },
-      "status": "queued",
-      "approach": "Symmetry-reduced cube search, product constructions, extremal inequalities",
-      "caveat": "Finite density records are not an asymptotic resolution.",
-      "source": "https://lefttosolve.com/p/Erdos86.erdos_86",
-      "original": "https://www.erdosproblems.com/86",
-      "checked": "2026-11-27"
+      "source": "https://prizeproblems.org/problems/021/",
+      "frontier": "Bo He arXiv:2609.13338 claims eventual result; section 10 tower cutoff T_200000000, not a practical computational completion. Full proof and effective constants unaudited.",
+      "first_pass": "Look for descent or a wholly new uniform representation argument; do not attempt brute-force completion of claimed bound."
     }
   ],
-  "hold": [
+  "reserve": [
     {
-      "id": "erdos-634",
-      "number": 634,
-      "reward": {
-        "currency": "USD",
-        "amount": 25
-      },
-      "difficulty": 68,
-      "reason": "Site reports accepted proof pending human review; check original statement and eligibility before activation.",
-      "source": "https://lefttosolve.com/p/erdos-634"
+      "id": "wolfram-s-combinator",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
+    },
+    {
+      "id": "shallit-2014-7",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
+    },
+    {
+      "id": "shallit-2014-14",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
+    },
+    {
+      "id": "sun-24",
+      "reason": "Inactive alternative; require explicit reassessment before activation."
     }
   ],
-  "execution_paused": false
+  "excluded": [
+    {
+      "id": "sun-1-3-5",
+      "reason": "Published computational completion arXiv:2005.13526 / JNT 2021."
+    },
+    {
+      "id": "sun-2468",
+      "reason": "Current formal-conjectures lists formal disproof link; do not treat prize as unclaimed without exact replay and sponsor audit."
+    },
+    {
+      "id": "shallit-2014-8",
+      "reason": "Sponsor reports solved July 31 2026; integer variant not automatically same prize."
+    },
+    {
+      "id": "shallit-2014-18",
+      "reason": "Sponsor reports solved with #16 and #17 in JACM 2021."
+    },
+    {
+      "id": "erdos-143",
+      "reason": "October 2026 Apicella counterexample to convergence assertion; scope and status not fully audited, avoid duplicate."
+    },
+    {
+      "id": "krenn-gu",
+      "reason": "September 2026 two-replica full proof claim and November sponsor-author acknowledgment; independent replay pending, prize status uncertain."
+    },
+    {
+      "id": "althoefer-collatz-game",
+      "reason": "Sponsor diary reports Pochuev proof claim; not clean new target."
+    }
+  ]
 }
