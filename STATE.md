@@ -262,6 +262,36 @@ W2-CM source committed on research/frontier14 at 4ba67e959ec5e8ce6e87739efe0c400
 
 ---
 
+# State — 2026-11-30 UTC — W2-DU — resumed large-certificate kernel replay
+
+Owner explicitly resumed Wolfram S-combinator research after the recorded
+Common Lisp migration pause. Work is on `research/frontier14-proof-resume`,
+branched from the exact paused checkpoint `c1f3122f2f891b9a5fb8aaf6d85cf9ebb2ff642e`;
+the main checkout and migration branch remain untouched. Continue the next
+recorded mathematical task only: complete kernel replay of the two outstanding
+large compressed witnesses, case74 and case75. At pause: 115/183 individual
+residuals kernel verified, 68 pending (66 explicit and these two compressed),
+183/183 computational witnesses present.
+
+The pinned compact-certificate artifact run 46283958333 remains available and
+unexpired. Its verified case74 graph/row source blobs exactly match the paused
+frontier source (`e607c9e677189e06e999b66e2a8a311730c998d1`,
+`5f205950128812fe247aa3e30852b42c09c034da`). Added a six-shard workflow which
+imports those certified machine modules, compiles the case74/case75 graph and
+proof-row data, checks every 128-entry row and observation block (284 for case74,
+228 for case75), then compiles the original reflected-protection drafts using
+the checked blocks. Source blob IDs are recorded in
+`problems/wolfram-s-combinator/compact-witnesses/LARGE_KERNEL_BATCH_MANIFEST.json`.
+
+No new proof or CI result is claimed yet. Next: inspect shell/workflow changes,
+push this isolated branch, then inspect all data, shard and final aggregation
+jobs. Only count a witness after its final `case74_protected` or
+`case75_protected` theorem and axiom audit succeed. Preserve the explicit
+remaining 66-case backlog; do not expand to fifteen leaves. No prize,
+universality, novelty, or external-submission claim.
+
+---
+
 # State — 2026-11-29 UTC
 
 Campaign 4 Wolfram active. User explicitly prohibited auto-continue scripts and browser UI automation; continue only on explicit user turns, using repo-backed work and GitHub CI.
