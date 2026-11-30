@@ -310,15 +310,19 @@ final-only workflow reuses the successful data/check artifacts from run
 Lean and axiom logs; only on success update the 115/183 verified residual count
 and resume the explicit backlog. Do not expand to fifteen leaves.
 
-Final-only run 46491929431 imported all required artifacts, then Lean elaborated
-the assembled case74 module and reported maximum recursion depth in the large
-`interval_cases` proof of the aggregate block lemma, before reaching the
-protection theorem. Applying a higher limit to the full 124/160-way split did
-not resolve it (run 46492590336). This is a proof-term size issue, not a
-mathematical result. The assembler now splits block aggregation into chunks of
-at most 16 and combines only the chunk lemmas. Individual blocks remain
-verified; neither combined witness is counted. Next rerun final-only CI and
-inspect both exact protection theorem axiom logs.
+Final-only run 46491929431 imported all required artifacts, then Lean reported
+maximum recursion depth in the assembled case74 module. The first interpretation
+as failure in the aggregate split was incorrect: line mapping shows these are
+the generated `case74Node` graph-denotation lemmas, which precede aggregation.
+Run 46492590336 repeated those node errors; its log also showed aggregate chunk
+declarations were emitted after the protection theorem and hence unavailable
+to it. Run 46493627382 confirmed both issues: node lemmas still hit recursion
+depth and the late aggregate declarations caused unknown identifiers. The
+assembler now adds high-depth options around each generated node lemma, emits
+the chunked (at most 16 blocks) aggregate lemmas before the protection theorem,
+and prints their axiom lists. No aggregate protection theorem has passed yet;
+the 115/183 verified count is unchanged. Next rerun final-only CI and inspect
+the exact output and axiom logs for both cases.
 
 ---
 
