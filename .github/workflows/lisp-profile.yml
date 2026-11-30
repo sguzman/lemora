@@ -2,7 +2,7 @@ name: Common Lisp performance profile
 on:
   push:
     branches: ['engineering/common-lisp-migration']
-    paths: ['research/migration-bench/profile.sh', 'research/lisp-migration/differential-profile.lisp', '.github/workflows/lisp-profile.yml']
+    paths: ['research/migration-bench/profile.sh', 'research/lisp-migration/*.lisp', 'research/lisp-migration/*.asd', '.github/workflows/lisp-profile.yml']
   workflow_dispatch:
 permissions:
   contents: read
