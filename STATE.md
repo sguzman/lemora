@@ -13,10 +13,11 @@ explicit residual proofs outstanding.
 To reduce matrix contention, job 142133504059 (batch 1) was rerun alone with
 `gh run rerun 46272274270 --job 142133504059`. New job 142192474444 is queued
 on the same pinned source commit. Do not count it until its exact theorem axiom
-outputs pass the batch inventory and forbidden-axiom audit. At the latest
-poll, the isolated job had started and was still in dependency-cache setup.
-Next inspect this single-job attempt; if it completes, archive the batch and
-proceed one job at a time through the remaining nine batches. The wider mathematical gap remains:
+outputs pass the batch inventory and forbidden-axiom audit. The isolated job
+has completed dependency setup and its exact-batch Lean verifier is in
+progress. Next inspect this single-job attempt; if it completes, archive the
+batch and proceed one job at a time through the remaining nine batches. The
+wider mathematical gap remains:
 these finite residual proofs do not establish the S-combinator conjecture.
 
 The owner has resumed Wolfram S-combinator research. On isolated branch
