@@ -20,6 +20,13 @@ batch and proceed one job at a time through the remaining nine batches. The
 wider mathematical gap remains:
 these finite residual proofs do not establish the S-combinator conjecture.
 
+Checkpoint poll at 2026-11-30 21:44 UTC: GitHub job 142192474444 remains
+`in_progress` on the exact verifier step, after setup completed at 21:25 UTC.
+The live log endpoint still reports logs unavailable until completion. This is
+not a Lean result and adds no verified theorem. The current count remains
+117/183. Next action remains to inspect this same job; do not rerun or count it
+while it is live.
+
 The owner has resumed Wolfram S-combinator research. On isolated branch
 `research/frontier14-proof-resume`, exact final-only CI run 46497874151 at
 source commit `3044b3d3adea0a7976e86544c49bc14bcbe79980` passed both generated
