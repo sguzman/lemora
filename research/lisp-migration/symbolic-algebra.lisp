@@ -49,7 +49,7 @@
   (check-type cap (integer 0 *))
   (let ((ids (make-hash-table :test 'equal))
         (states (make-array 0 :adjustable t :fill-pointer 0))
-        (edges (make-hash-table :test 'equal)))
+        (edges (make-hash-table :test 'eql)))
     (labels ((intern-state (state)
                (multiple-value-bind (q found) (gethash state ids)
                  (if found q
@@ -58,16 +58,16 @@
                        (let ((i (vector-push-extend state states)))
                          (setf (gethash state ids) i) i)))))
              (edge (i j)
-               (setf (gethash (cons i j) edges)
+               (setf (gethash (+ (* i cap) j) edges)
                      (intern-state (funcall combine (aref states i) (aref states j))))))
       (let ((cs (mapcar #'intern-state constants)))
         (loop for i from 0 while (< i (length states)) do
-          (loop for j from 0 to i do (edge i j) (edge j i)))
+          (loop for j from 0 to i do (edge i j) (unless (= i j) (edge j i))))
         (let ((n (length states)))
           (make-symbolic-algebra
             (make-automaton (car cs)
               (loop for i below n collect
-                (loop for j below n collect (gethash (cons i j) edges)))
+                (loop for j below n collect (gethash (+ (* i cap) j) edges)))
               (map 'list accept states))
             (cdr cs)))))))
 (defun compositional-algebra (hole-labels cap)
