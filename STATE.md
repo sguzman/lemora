@@ -317,12 +317,14 @@ the generated `case74Node` graph-denotation lemmas, which precede aggregation.
 Run 46492590336 repeated those node errors; its log also showed aggregate chunk
 declarations were emitted after the protection theorem and hence unavailable
 to it. Run 46493627382 confirmed both issues: node lemmas still hit recursion
-depth and the late aggregate declarations caused unknown identifiers. The
-assembler now adds high-depth options around each generated node lemma, emits
-the chunked (at most 16 blocks) aggregate lemmas before the protection theorem,
-and prints their axiom lists. No aggregate protection theorem has passed yet;
-the 115/183 verified count is unchanged. Next rerun final-only CI and inspect
-the exact output and axiom logs for both cases.
+depth and the late aggregate declarations caused unknown identifiers. Run
+46494522246 now passed the generated node and aggregate lemmas (their axiom
+output appeared), but failed while elaborating the case74
+`reflected_protection` application; case75 was skipped. The assembler now
+binds row and label soundness arguments to explicitly typed local proofs before
+that application, to reduce elaboration depth. Neither protection theorem is
+verified; the 115/183 count is unchanged. Next rerun final-only CI and inspect
+both theorem axiom logs.
 
 ---
 

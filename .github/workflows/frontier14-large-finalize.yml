@@ -52,7 +52,9 @@ jobs:
         with:
           name: compact-large-protection-proofs
           path: |
+            .workspace/compact-modules/CompactCase74Proof.lean
             .workspace/compact-modules/CompactCase74Proof.olean
             .workspace/compact-modules/CompactCase74Proof.log
+            .workspace/compact-modules/CompactCase75Proof.lean
             .workspace/compact-modules/CompactCase75Proof.olean
             .workspace/compact-modules/CompactCase75Proof.log
