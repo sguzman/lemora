@@ -1,3 +1,42 @@
+# State — 2026-12-01 UTC — A02 adapter evidence, campaign active
+
+Fetched and fast-forwarded the research branch to owner checkpoint
+`c335576a0f22c5cebbcb1d4740cbebbe4fcea4d6`. Preserved the two pre-existing
+uncommitted A02 files and integrated the checkpoint's superseding instructions;
+the Frontier14 pause is fulfilled and does not pause universality research.
+No Frontier15 enumeration was run.
+
+A02-1 partially equalizes the exact `D = S` selector calls by choosing zero
+continuation `S` and positive continuation `S S`. Lean proves both full
+substituted head paths to a shared outer `S` with spine arity 2, with 61 leaves
+in the zero output and `24 + 4k` in every positive output. Leaf count modulo 4
+distinguishes these exact macro outputs. The Lean axiom audit reports no
+axioms for the zero trace; `propext` for the positive trace; and only
+`propext, Quot.sound` for leaf/modulo results. No `sorryAx` remains.
+
+Rust `tower_dispatch` locally reproduced outputs for n=0,1,2. Two register
+placements failed the target interface in those bounded traces: putting `r`
+inside continuations made `r` the head (17 / 14 / 14 copies, spine arity 3);
+appending `r` gave 128-step budget outcomes with spines 46 / 49 / 48. An
+explicit continuation-pair search over terms with one `r` and at most four
+leaves checked 841 pairs, n=0,1,2, up to 64 head steps and 1024 leaves; no
+candidate ended at head `S`, spine arity 2, retaining `r`. This is a bounded
+grammar result, not an impossibility proof. Details and next decoder question
+are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`.
+
+Validation used the pinned local Lean and Rust Nix shells. The Lean file
+compiled successfully; the A02 zero trace is axiom-free, the positive trace
+uses `propext`, and the leaf/modulo results use only `propext, Quot.sound`.
+Rust `tower_dispatch` compiled and ran successfully with the exact stated
+caps. `cargo fmt --check` could not start because the Lix daemon socket was
+unavailable. Source and A02 note are committed in `3888ca9`; this state and
+ledger checkpoint records that evidence. Next: define the decoded
+configuration/data-field interface, then synthesize a continuation that
+carries the unused register without making it the active head or an
+ever-growing trailing spine.
+
+---
+
 # State — 2026-12-01 UTC — ACTIVE: A02; historical stop superseded
 
 **Current execution status: ACTIVE — A02.** The former Frontier14 stop is fulfilled and superseded. Historical pause/stop instructions in repository history, older documents, earlier goal text or summaries do not authorize stopping the replacement universality goal. Read the latest STATE.md heading and campaign ledger for current progress. Stop only under the current portfolio's conditions or a new explicit owner instruction; never infer a fresh pause from historical records. Inspect and preserve any uncommitted local A02 work, validate it locally, and continue from it. Do not discard or overwrite local changes. No Frontier15 enumeration.
