@@ -20,19 +20,21 @@ inside continuations made `r` the head (17 / 14 / 14 copies, spine arity 3);
 appending `r` gave 128-step budget outcomes with spines 46 / 49 / 48. An
 explicit continuation-pair search over terms with one `r` and at most four
 leaves checked 841 pairs, n=0,1,2, up to 64 head steps and 1024 leaves; no
-candidate ended at head `S`, spine arity 2, retaining `r`. This is a bounded
-grammar result, not an impossibility proof. Details and next decoder question
+candidate ended at head `S`, retained `r`, and had a common spine arity across
+all three inputs. This is a bounded grammar result, not an impossibility proof. Details and next decoder question
 are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`.
 
 Validation used the pinned local Lean and Rust Nix shells. The Lean file
 compiled successfully; the A02 zero trace is axiom-free, the positive trace
 uses `propext`, and the leaf/modulo results use only `propext, Quot.sound`.
 Rust `tower_dispatch` compiled and ran successfully with the exact stated
-caps. `cargo fmt --check` could not start because the Lix daemon socket was
-unavailable. Source and A02 note are committed in `3888ca9`; this state and
-ledger checkpoint records that evidence. Next: define the decoded
-configuration/data-field interface, then synthesize a continuation that
-carries the unused register without making it the active head or an
+caps after the common-arity predicate change. `rustfmt` ran on that example.
+The repository-wide `cargo fmt --check` runs but reports formatting differences
+across unrelated Rust sources, so the whole-workspace check is not clean. The
+local Lean verification succeeded with the axiom profile recorded above. The
+latest Rust and documentation changes are pending checkpoint. Next: define
+the decoded configuration/data-field interface, then synthesize a continuation
+that carries the unused register without making it the active head or an
 ever-growing trailing spine.
 
 ---
