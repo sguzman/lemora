@@ -1,3 +1,23 @@
+# State — 2026-12-01 UTC — Minsky tower branch signal
+
+After closing Frontier14, resumed the authorized Minsky architecture in
+`problems/wolfram-s-combinator/UNIVERSALITY_PIVOT.md`. The current tower
+recurrence yields a candidate zero/nonzero *signal*: with right counter `T_l`,
+the zero case produces `T_(l+1) T_(l+1)`, while the positive case from
+`T_(k+1) T_l` produces `S T_l (T_k T_l)`. The universal inequality theorem
+`ztower_zero_succ_outputs_ne` is present in `Foundation.lean`. Its isolated
+core compiled locally under the pinned Lean 4.33.1 environment, and the axiom
+audit reports `[propext, Quot.sound]`.
+
+The existing Rust example now probes `T_0 T_2` against `T_1 T_2`; its bounded
+left-outermost trace found exactly one redex per probe and distinct outputs of
+22 and 24 leaves. This is only an observable residual-shape signal, not a
+dispatcher or Minsky instruction. Frontier14 is complete at 183/183 in
+commit `412a25f`, pushed to `origin/research/frontier14-proof-resume`; remote
+SHA was verified. Next: synthesize and falsify small pure-S contexts that
+route these two outputs to different continuations while preserving the other
+counter. No Frontier15 enumeration or CI was run.
+
 # State — 2026-12-01 UTC — Frontier14 complete at 183/183 locally verified
 
 Completed the final 13 exact historical direct protections locally under the
