@@ -1,3 +1,21 @@
+# State — 2026-11-30 UTC — W2-EG — Machine12 pair locally verified
+
+Locally verified exact `f14BacklogCase90_protected` and
+`f14BacklogCase92_protected` using the 36-state Machine12 certificate. Its
+monolithic compile was interrupted at 34.5 GiB RSS before producing an
+`.olean`; it was excluded. The root field was split into 36 cached
+fixed-first-state rows, assembled as a generic root theorem, and reused in
+the final successful certificate module. The certificate and protections
+report only `[propext, Classical.choice, Quot.sound]`; entry lemmas are
+axiom-free. No forbidden axiom or Lean error appears. Frontier 14 is now
+**142/183**, with 41 remaining: 8 mapped targets and 33 without an exact Lean
+mapping. See the Machine12 local audit and scripts under
+`problems/wolfram-s-combinator/kernel-batches/local-shards/`.
+
+No CI or remote push was run. Continue locally on Frontier 14; do not start
+Frontier 15 or the Minsky dispatcher before all 183 exact protections are
+verified and recorded.
+
 # State — 2026-11-30 UTC — W2-EF — Machine9 pair locally verified
 
 Locally verified exact `f14BacklogCase87_protected` and
