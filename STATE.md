@@ -34,12 +34,11 @@ caps after both the common-arity and branchwise-arity predicate changes.
 The repository-wide `cargo fmt --check` runs but reports formatting differences
 across unrelated Rust sources, so the whole-workspace check is not clean. The
 local Lean verification succeeded with the axiom profile recorded above.
-Commit `acb0dd8` records the first broadened search and was pushed to
-`origin/research/frontier14-proof-resume` at the same full SHA. The branchwise
-search result and updated evidence are pending checkpoint. Next: define the
-decoded configuration/data-field interface, then synthesize a continuation
-that carries the unused register without making it the active head or an
-ever-growing trailing spine.
+Commits `acb0dd8` and `8046dde` record the common-arity and branchwise-arity
+searches. The latest full SHA, `8046ddef8bf906f18a1b0664a13a9620ba522981`, is
+present on `origin/research/frontier14-proof-resume`. Next: specify a concrete
+two-rail/frame decoder, then search adapters against its exact field
+preservation condition rather than spine arity alone.
 
 ---
 
