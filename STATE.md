@@ -1,3 +1,31 @@
+# State — 2026-12-01 UTC — W2-EN — Frontier14 at 170/183 locally verified
+
+Resumed the Frontier14 local proof campaign. Fixed the Suffix47 shard
+assembler's Lean `fin_cases` labels and included the exact predecessor theorem
+in its final module. Its 38 fixed-first-state rows, all generic certificate
+fields, certificate, entry theorem, and protection theorem compiled under the
+pinned Lean 4.33.1 environment. The certificate/protection report only
+`[propext, Classical.choice, Quot.sound]`; the exact entry theorem is
+axiom-free. The 10 mapped residuals are now complete.
+
+Recovered the remaining exact direct-batch sources from historical commit
+`6489f3b80af33eba988dd21340622d78145f78c6` and added the reusable,
+content-keyed local verifier `compile-frontier14-direct.sh`. Locally compiled
+and audited exact protections `f14Direct6`, `8`, `9`, `10`, `21`, `22`, `23`,
+`25`, `31`, and `34`; each certificate and protection reports only
+`[propext]`. These are distinct exact 14-leaf target trees per the crosswalk.
+Current count: **170/183 unique target protections**, with 13 historical
+direct targets open (`7`, `24`, `32`–`33`, `35`–`43`). Generated source,
+olean, logs, and content keys are cached in the shared
+`.workspace/formal-conjectures` checkout; reruns skip matching outputs.
+
+No Frontier15 enumeration, Minsky dispatcher work, CI, or CI polling was
+started. Next: verify the 13 remaining exact direct cases locally, ordered by
+certificate state count and one Lean process at a time; stop any build before
+host memory headroom becomes unsafe. Then reconcile the 183-row ledger and
+resume the universality track. `compile-frontier14-suffix47-sharded.sh` and
+`compile-frontier14-direct.sh` are the local reproduction entrypoints.
+
 # State — 2026-11-30 UTC — W2-EM — Frontier14 local checkpoint
 
 Closed tonight's target crosswalk discrepancy. The deterministic matcher now
