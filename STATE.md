@@ -1,3 +1,20 @@
+# State — 2026-11-30 UTC — W2-EH — Machine15 four-case local verification
+
+Locally verified exact protections `f14BacklogCase96_protected` through
+`f14BacklogCase99_protected` using the 38-state Machine15 certificate. Its 38
+root rows were independently compiled, axiom-audited, and assembled into the
+generic root theorem. The certificate and protections report only
+`[propext, Classical.choice, Quot.sound]`; all four entry lemmas are
+axiom-free. No forbidden axiom or Lean error appears. Frontier 14 is now
+**146/183**, with 37 remaining: four mapped targets and 33 still lacking an
+exact Lean mapping. Exact source, audit, and cached compiler workflow are in
+`problems/wolfram-s-combinator/kernel-batches/local-shards/` and
+`.workspace/formal-conjectures`.
+
+No CI or remote push was run. Continue locally on Frontier 14; do not start
+Frontier 15 or the Minsky dispatcher before all 183 exact protections are
+verified and recorded.
+
 # State — 2026-11-30 UTC — W2-EG — Machine12 pair locally verified
 
 Locally verified exact `f14BacklogCase90_protected` and
