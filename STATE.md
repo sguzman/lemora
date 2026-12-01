@@ -1,3 +1,17 @@
+# State — 2026-12-01 UTC — Owner resumed Wolfram-S strategic campaign
+
+Owner requests sustained S-combinator research, standalone Frontier14 paper and autonomous Codex execution of competing approaches, with concise dead-end notes and automatic in-scope transitions. Rust/Lean/LaTeX/Nix retained; Lisp cutover canceled. Codex's earlier owner-requested stop is superseded by this resumption, but no active Codex process is assumed. No Frontier15/general larger census authorized. Work from research/frontier14-proof-resume; coordinate with Codex, avoid concurrent edits.
+
+Authoritative program: problems/wolfram-s-combinator/RESEARCH_PORTFOLIO.md (8178cc4), with 21 mathematical campaigns (5 primary including prior-art gate, 11 alternative, 5 deeper) and four publication stages. Execution ledger and starting instructions: RESEARCH_CAMPAIGN_LEDGER.md (aa16969). Start A00 targeted literature reconciliation and A01 exact selector theorem, then A02 continuation/register preservation; independent P14 publication lane. Switch among packages autonomously only on evidence-based exhaustion, preserving concise dead-ends notes, precise limits and revisit triggers. Do not confuse a bounded failure with a proof. Stop for credible full solution, required owner decision, genuine exhaustion or explicit stop. Medium suitable for execution; High for conceptual reassessment. No new external submissions without applicable authorization.
+
+Planning milestone: explicit schematic reduction derivation for D=S on all Zachos tower indices, with six head contractions in the zero case and three for every positive index. Symbolic controls n=0..8 checked heads and zero endpoint, but Lean proof not yet run. Exact derivation and limitations in portfolio A01; variables are inert continuation placeholders, not actual K combinators. Different residual arities and live data preservation remain calling-convention obligations. Corrected old pivot's false strict leaf growth assertion (30167ae): delta is |z|-1, nonnegative; equal-size depth strictly decreases. Foundation.lean already had correct statements.
+
+Frontier14 manuscript: paper/frontier14-protection.tex (a8381e4). Independent repository-data check parsed all 183 original Rust trees and replaced indicated preorder origin by H; all 183 unique trees exactly match the committed classification ledger and input crosswalk. Histogram 2/26/155 at origins 11/12/13. Final computational counts 6317434 exposed, 372956 protected, zero unknown of 6690390 divergent-origin markings; 183/183 individual residual protections locally kernel-verified according to checkpoint 412a25f and crosswalk audit, not newly independently compiled. Do not claim a full Lean formalization of exhaustive enumeration. Standalone manuscript CI build, exact clean replay, durable final axiom audit, PDF inspection and attribution/novelty review pending. Keep the preexisting broader paper; reconcile its dated 114/183 count with new checkpoint.
+
+Prior art: Waldmann 2000, Dance of the Starlings 2017, Vatan revised 2026, public competing controlled-universality projects and November 26/28 2026 updates. Separate ordinary strategy, unrestricted regular-event, selected-path controller, and restricted obstruction models; test controller on leaf splitting, ensure fixed observation and halting reflection. Full claim-level audit remains A00. No prize solution or independent novelty claim.
+
+---
+
 # State — 2026-12-01 UTC — User-requested stop and universality work program
 
 The owner explicitly requested that active Wolfram-S research stop after
