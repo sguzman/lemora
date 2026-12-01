@@ -20,20 +20,24 @@ inside continuations made `r` the head (17 / 14 / 14 copies, spine arity 3);
 appending `r` gave 128-step budget outcomes with spines 46 / 49 / 48. An
 explicit continuation-pair search over terms with one `r` and at most four
 leaves checked 841 pairs, n=0,1,2, up to 64 head steps and 1024 leaves; no
-candidate ended at head `S`, retained `r`, and had a common spine arity across
-all three inputs. This is a bounded grammar result, not an impossibility proof. Details and next decoder question
+candidate ended at head `S`, retained `r`, and had a fixed spine arity within
+each branch (zero separately, positive counters 1 and 2 together). This is a
+bounded grammar result, not an impossibility proof. Details and next decoder question
 are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`.
 
 Validation used the pinned local Lean and Rust Nix shells. The Lean file
 compiled successfully; the A02 zero trace is axiom-free, the positive trace
 uses `propext`, and the leaf/modulo results use only `propext, Quot.sound`.
 Rust `tower_dispatch` compiled and ran successfully with the exact stated
-caps after the common-arity predicate change. `rustfmt` ran on that example.
+caps after both the common-arity and branchwise-arity predicate changes.
+`rustfmt` ran on that example.
 The repository-wide `cargo fmt --check` runs but reports formatting differences
 across unrelated Rust sources, so the whole-workspace check is not clean. The
-local Lean verification succeeded with the axiom profile recorded above. The
-latest Rust and documentation changes are pending checkpoint. Next: define
-the decoded configuration/data-field interface, then synthesize a continuation
+local Lean verification succeeded with the axiom profile recorded above.
+Commit `acb0dd8` records the first broadened search and was pushed to
+`origin/research/frontier14-proof-resume` at the same full SHA. The branchwise
+search result and updated evidence are pending checkpoint. Next: define the
+decoded configuration/data-field interface, then synthesize a continuation
 that carries the unused register without making it the active head or an
 ever-growing trailing spine.
 
