@@ -31,21 +31,42 @@ The same 841 continuation pairs produced no such frame for counters 0, 1, 2
 under the same step and term caps. This closes one exact decoder within the
 bounded grammar and motivates the portfolio's two-rail/frame representation.
 
+The more useful frame is an outer context, `S r body`, with the live selector
+inside `body`. Lean now proves that every contextual S step in the body lifts
+to a step in this frame, the zero/all-positive adapter paths lift for all
+positive towers, the frame contains exactly one register marker, and its
+outer head cannot head-reduce. Rust's full leftmost-outermost evaluator matched
+the head-path control in all nine closed cases `r=T_m`, `n=T_n`, `m,n=0,1,2`;
+the register term remained exactly in the outer field. The adapter payloads
+remain distinguishable by the existing leaf formula. This is a concrete
+passive-register convention; uniform instruction simulation and a general Lean
+proof of leftmost-outermost correspondence remain open. Lean now defines the
+branch decoder `zero | positive k`, proves the payload encoding injective by
+the leaf formulas, and proves the full framed map from `(register, branch)`
+into syntax is injective.
+
+The targeted multi-marker continuation search also tested 527 terms (at least
+one `r`, up to five leaves), or 277,729 pairs, with zero hits for its exact
+frame predicates. This is recorded in `dead-ends/B01-small-marker-adapters.md`;
+it does not constrain the outer-context representation.
+
 Validation used the pinned local Lean and Rust Nix shells. The Lean file
 compiled successfully; the A02 zero trace is axiom-free, the positive trace
 uses `propext`, and the leaf/modulo results use only `propext, Quot.sound`.
 Rust `tower_dispatch` compiled and ran successfully with the exact stated
 caps after both the common-arity and branchwise-arity predicate changes.
 `rustfmt` ran on that example.
+The latest Lean run also verified injective branch and frame decoders with no
+`sorryAx`.
 The repository-wide `cargo fmt --check` runs but reports formatting differences
 across unrelated Rust sources, so the whole-workspace check is not clean. The
 local Lean verification succeeded with the axiom profile recorded above.
-Commits `acb0dd8` and `8046dde` record the common-arity and branchwise-arity
-searches; `84527f0` records their checkpoint. Commit `a01e71c` adds the
-passive-frame search and is pushed at full SHA
-`a01e71c265a36a685fc1180b41a2bdb4284b72df`. Next: specify a two-rail/frame
-decoder and search adapters against its exact field preservation condition
-rather than spine arity alone.
+Commits `acb0dd8`, `8046dde`, `84527f0`, and `a01e71c` record the earlier
+bounded searches. Commit `25727d0` records the outer-frame Lean/Rust evidence,
+injective decoder, B01 multi-marker result and LaTeX note source. The pinned
+paper-shell compilation is still running. Next: formalize the leftmost-outermost
+macro correspondence for normal tower registers, then use the frame in
+instruction synthesis.
 
 ---
 
