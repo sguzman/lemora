@@ -25,6 +25,12 @@ each branch (zero separately, positive counters 1 and 2 together). This is a
 bounded grammar result, not an impossibility proof. Details and next decoder question
 are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`.
 
+The explicit passive-field decoder `S payload r` was also tested: the output
+must have exactly that two-argument spine and the payload must contain no `r`.
+The same 841 continuation pairs produced no such frame for counters 0, 1, 2
+under the same step and term caps. This closes one exact decoder within the
+bounded grammar and motivates the portfolio's two-rail/frame representation.
+
 Validation used the pinned local Lean and Rust Nix shells. The Lean file
 compiled successfully; the A02 zero trace is axiom-free, the positive trace
 uses `propext`, and the leaf/modulo results use only `propext, Quot.sound`.
@@ -35,10 +41,10 @@ The repository-wide `cargo fmt --check` runs but reports formatting differences
 across unrelated Rust sources, so the whole-workspace check is not clean. The
 local Lean verification succeeded with the axiom profile recorded above.
 Commits `acb0dd8` and `8046dde` record the common-arity and branchwise-arity
-searches. The latest full SHA, `8046ddef8bf906f18a1b0664a13a9620ba522981`, is
-present on `origin/research/frontier14-proof-resume`. Next: specify a concrete
-two-rail/frame decoder, then search adapters against its exact field
-preservation condition rather than spine arity alone.
+searches; `84527f0` records their pushed checkpoint. The passive-frame test is
+now recorded with its exact decoder and caps. Next: specify a two-rail/frame
+decoder and search adapters against its exact field preservation condition
+rather than spine arity alone.
 
 ---
 
