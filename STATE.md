@@ -1,25 +1,32 @@
-# State — 2026-11-30 UTC — W2-EL — Frontier14 target crosswalk audit
+# State — 2026-11-30 UTC — W2-EM — Frontier14 local checkpoint
 
-A deterministic tree-to-Lean-source audit parses all 183 exact inputs in
-`FRONTIER14_UNKNOWN.txt` and all `Template` input declarations in the Wolfram
-dossier plus the shared Formal Conjectures cache. It finds 140 distinct exact
-input matches and 43 residuals without an exact input declaration. Those 43
-unmapped trees are exactly the 43 entries in `FRONTIER14_KERNEL43.json` (set
-equality checked). This conflicts with the older ledger note that 33 targets
-remain unmapped and means the reported 150/183 theorem count is not yet a
-verified unique-residual count. Do not use 150/183 as unique target coverage
-until every audited protection theorem is reconciled to the 183 exact trees.
-The reproducible matcher and full output are
-`problems/wolfram-s-combinator/kernel-batches/local-shards/frontier14-crosswalk.rs`
-and `FRONTIER14_INPUT_CROSSWALK.tsv.txt`; summary is in
-`FRONTIER14_INPUT_CROSSWALK_AUDIT.json`.
+Closed tonight's target crosswalk discrepancy. The deterministic matcher now
+scans the current dossier/cache and replays the historical exact-input source
+at commit `6489f3b80af33eba988dd21340622d78145f78c6`. All 183 entries in
+`FRONTIER14_UNKNOWN.txt` are distinct and match an exact Lean `Template`
+declaration; the 43 inputs previously called unmapped were declarations in
+that historical direct batch. Reconciled the 150 audited protection theorem
+names to 150 distinct target trees, leaving exactly 33 targets open: 10 have
+current exact input declarations but no verified protection, and 23 are
+unverified cases from the historical 43-case direct batch. The exact open
+tree sets are saved in `FRONTIER14_OPEN_MAPPED_TARGETS.txt` and
+`FRONTIER14_OPEN_DIRECT_TARGETS.txt`. Durable summary and full 183-row crosswalk are
+`problems/wolfram-s-combinator/kernel-batches/local-shards/FRONTIER14_INPUT_CROSSWALK_AUDIT.json`
+and `FRONTIER14_INPUT_CROSSWALK.tsv.txt`.
 
-Next, reconcile the 150 theorem-level claims against exact target trees and
-their axiom-audited declarations, identify which of the 43 Kernel43 trees are
-already protected under a different declaration, and compile exact local
-protections for each genuinely uncovered tree. No additional leaf-count
-enumeration or Minsky work before the unique 183-target Frontier14 audit is
-complete. No CI or remote push was run.
+Locally compiled and axiom-audited the Machine10 Case88 and Machine13 Case91
+protections this session, in addition to Machine14 Cases94/95. Their scoped
+commits are `3839749`, `3d7194c`, and `4e5d990`; exact details and logs remain
+in the adjacent local-shard audit artifacts. The current reconciled frontier
+count is **150/183 unique target protections**, with **33 remaining**. No
+Frontier15 enumeration, Minsky dispatcher work, CI run, or CI polling was
+started. Next session: take the 10 mapped outstanding targets first, reusing
+the existing Lean certificates/caches; then address the 23 direct-batch
+residuals. Keep worker concurrency memory-bounded and update this ledger after
+each verified batch.
+
+Checkpoint push requested by the owner is pending. Do not treat local evidence
+as remote CI evidence; no CI run was used for this checkpoint.
 
 # State — 2026-11-30 UTC — W2-EK — Machine13 Case91 locally verified
 
