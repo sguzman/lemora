@@ -19,15 +19,22 @@ term substitution, the output head markers, and occurrence counts: zero
 outputs contain `(a,b)=(4,9)` occurrences; positive outputs `(2,4)`. Their
 spine call arities are 3 and 2. If a third marker `r` is placed once inside
 each continuation as `a r` and `b r`, output counts are 13 for zero and 6
-for positive. This proves syntactic retention with duplication, not semantic
-preservation or frame isolation. The axiom audit reports no dependencies for
-either trace/substitution theorem; the positive occurrence-count theorem
-reports only `propext`. Rust
+for positive. New Lean theorems plug an arbitrary term for `r` and preserve
+the exact paths; the chosen head reductions do not enter those register
+subtrees. This proves structural retention with duplication across the
+selector macro, not later semantic preservation or frame isolation. The axiom
+audit reports no dependencies for trace, substitution, and register-plugged
+theorems, including a proof that each HeadSteps trace is a legal sequence in
+the full contextual S-step relation; positive occurrence-count lemmas report
+only `propext`. Rust
 `tower_dispatch` reproduced head choices for n=0..8 (zero: K0 in 6 steps;
 positive: K1 in 3). Command: `nix develop .#search -c cargo run --release
 --locked --manifest-path problems/wolfram-s-combinator/search/Cargo.toml
 --example tower_dispatch`; Lean ran through the existing pinned Formal
-Conjectures/Mathlib cache in the Nix dev shell.
+Conjectures/Mathlib cache in the Nix dev shell. A concise LaTeX draft is in
+`problems/wolfram-s-combinator/paper/a01-tower-selector.tex`; its Nix paper
+build could not start because the Lix daemon socket was unavailable on two
+attempts, so no PDF or visual QA is claimed.
 
 This establishes an exact native head-path branch signal for inert markers,
 not a machine instruction: the branch residuals have different argument
