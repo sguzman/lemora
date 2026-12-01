@@ -1,3 +1,30 @@
+# State — 2026-11-30 UTC — W2-EA — Operand64 Frontier14 proof increment
+
+Locally verified and recorded the exact `f14Operand64_protected` theorem.
+Individual protection count is now **119/183**, with 64 remaining. The 44-state
+Operand64 root field was split into 44 fixed-first-state Lean modules, each
+checking 44² pairs. All rows passed their content-key and exact axiom-log
+checks; the ordered aggregate root theorem passed with only
+`propext`, `Classical.choice`, and `Quot.sound`. The remaining certificate
+fields and exact protection theorem then compiled in the pinned Lean 4.33.1
+Nix shell. Certificate and protection use only those three standard axioms;
+the entry theorem has no axioms. No forbidden axiom or Lean error was found.
+
+The row cache is under `.workspace/formal-conjectures`; it contains each row's
+source, `.olean`, log, and content key, plus the assembled root and final
+certificate artifacts. Every row was freshly compiled during this run. Peak
+sampled RSS was at most 10.5 GiB per row process; the final certificate peaked
+at about 11.3 GiB. Two disjoint serial batches ran concurrently, within the
+memory plan. Durable exact source and audit record are in
+`problems/wolfram-s-combinator/kernel-batches/local-shards/`.
+
+No CI or remote push was run. Next continue with the mapped Frontier14
+residuals, preserving these caches and avoiding Frontier15. The remaining
+64 include 32 with Shared117 source and 32 still needing exact tree-to-Lean
+mapping; reconcile these counts against the classification ledger before the
+next batch. Do not resume the Minsky dispatcher until all 183 exact individual
+protection theorems are kernel-verified and recorded.
+
 # State — 2026-11-30 UTC — W2-DZ — first local Frontier14 proof increment
 
 Locally verified and durably recorded the exact `f14BacklogCase89_protected`
