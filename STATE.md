@@ -1,3 +1,11 @@
+# State — 2026-12-01 UTC — Frontier14 draft delivered; universality handoff
+
+The owner confirmed the Frontier14 PDF publication is sufficient for this milestone and wants to return to the Wolfram S-combinator universality program with Codex Medium. The nine-page research draft is committed at 433b9076a63f0c0e171d82b888f9e4426a8b6c32, path problems/wolfram-s-combinator/paper/frontier14-protection.pdf. Manuscript build 46695999818 and checksum-pinned PDF publication 46700779342 passed; publication was verified in the remote tree. Separate Bootstrap run 46700779155 failed; do not interpret successful publication as a clean global CI result. Independent clean proof replay, novelty review and external acceptance remain outstanding but are not prerequisites for resuming universality investigation.
+
+Resume the existing 21-package portfolio at A00 (targeted prior-art/model reconciliation), then A01 (Lean certification of the exact six/three-step tower selector), followed by A02 (continuation and register preservation). No larger frontier census. Follow RESEARCH_PORTFOLIO.md and RESEARCH_CAMPAIGN_LEDGER.md, including evidence-based autonomous switching and dead-end notes. The paper's initial draft/build/delivery are complete; remaining P14 verification and review are auxiliary, nonblocking. Do not overwrite concurrent work. Codex must be resumed by the owner locally; no active process is assumed. Stop for credible complete solution, genuine portfolio exhaustion, necessary owner decision or explicit stop. High reasoning reserved for strategic reassessment and difficult conceptual obstacles.
+
+---
+
 # State — 2026-12-01 UTC — Owner resumed Wolfram-S strategic campaign
 
 Owner requests sustained S-combinator research, standalone Frontier14 paper and autonomous Codex execution of competing approaches, with concise dead-end notes and automatic in-scope transitions. Rust/Lean/LaTeX/Nix retained; Lisp cutover canceled. Codex's earlier owner-requested stop is superseded by this resumption, but no active Codex process is assumed. No Frontier15/general larger census authorized. Work from research/frontier14-proof-resume; coordinate with Codex, avoid concurrent edits.
