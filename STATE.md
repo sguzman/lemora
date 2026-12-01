@@ -1,3 +1,26 @@
+# State — 2026-11-30 UTC — W2-EL — Frontier14 target crosswalk audit
+
+A deterministic tree-to-Lean-source audit parses all 183 exact inputs in
+`FRONTIER14_UNKNOWN.txt` and all `Template` input declarations in the Wolfram
+dossier plus the shared Formal Conjectures cache. It finds 140 distinct exact
+input matches and 43 residuals without an exact input declaration. Those 43
+unmapped trees are exactly the 43 entries in `FRONTIER14_KERNEL43.json` (set
+equality checked). This conflicts with the older ledger note that 33 targets
+remain unmapped and means the reported 150/183 theorem count is not yet a
+verified unique-residual count. Do not use 150/183 as unique target coverage
+until every audited protection theorem is reconciled to the 183 exact trees.
+The reproducible matcher and full output are
+`problems/wolfram-s-combinator/kernel-batches/local-shards/frontier14-crosswalk.rs`
+and `FRONTIER14_INPUT_CROSSWALK.tsv.txt`; summary is in
+`FRONTIER14_INPUT_CROSSWALK_AUDIT.json`.
+
+Next, reconcile the 150 theorem-level claims against exact target trees and
+their axiom-audited declarations, identify which of the 43 Kernel43 trees are
+already protected under a different declaration, and compile exact local
+protections for each genuinely uncovered tree. No additional leaf-count
+enumeration or Minsky work before the unique 183-target Frontier14 audit is
+complete. No CI or remote push was run.
+
 # State — 2026-11-30 UTC — W2-EK — Machine13 Case91 locally verified
 
 Locally verified exact protection `f14BacklogCase91_protected` using the
