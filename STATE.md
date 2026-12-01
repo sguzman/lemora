@@ -1,3 +1,41 @@
+# State — 2026-12-01 UTC — A00 reconciled; A01 selector traces kernel-checked
+
+Synchronized `research/frontier14-proof-resume` to owner-updated remote commit
+`19cf03f0267fb9154093b42f62bbd906ceddbf6f`. A00 is closed at the
+source-comparison level: `A00_PRIOR_ART_RECONCILIATION.md` maps the current
+Forage409 and cstrawberry claims to the exact selected-controller model and
+existing `CONTROLLER_AUDIT.md`. `git ls-remote ... HEAD` confirmed pins
+`fd31dfb0f018e41fef08f6d5ddef6344a10d29b1` and
+`47edfaa400209dee85837e032dec0620915004e5`, respectively. Neither competing
+formalization was independently replayed; no claim about committee
+adjudication or novelty.
+
+A01 is locally kernel-verified in `problems/wolfram-s-combinator/A01Selector.lean`.
+The exact inert-hole selector `S T_n a b` has a six-step head trace to
+`a b Z ((b U) Z)` when `n=0`, and a three-step trace to
+`b U ((T_k b) U)` for every `n=k+1`, with `U=a b` and `Z=b (B b) U`.
+Lean proves both general traces, that the traces remain valid under arbitrary
+term substitution, the output head markers, and occurrence counts: zero
+outputs contain `(a,b)=(4,9)` occurrences; positive outputs `(2,4)`. Their
+spine call arities are 3 and 2. If a third marker `r` is placed once inside
+each continuation as `a r` and `b r`, output counts are 13 for zero and 6
+for positive. This proves syntactic retention with duplication, not semantic
+preservation or frame isolation. The axiom audit reports no dependencies for
+either trace/substitution theorem; the positive occurrence-count theorem
+reports only `propext`. Rust
+`tower_dispatch` reproduced head choices for n=0..8 (zero: K0 in 6 steps;
+positive: K1 in 3). Command: `nix develop .#search -c cargo run --release
+--locked --manifest-path problems/wolfram-s-combinator/search/Cargo.toml
+--example tower_dispatch`; Lean ran through the existing pinned Formal
+Conjectures/Mathlib cache in the Nix dev shell.
+
+This establishes an exact native head-path branch signal for inert markers,
+not a machine instruction: the branch residuals have different argument
+structures, and arbitrary active substitutions may reduce inside returned
+arguments. A02 is now active to find a calling convention that preserves a
+second register and isolates frames. No larger leaf enumeration or CI was
+run. Research remains active under the 21-package portfolio.
+
 # State — 2026-12-01 UTC — Replacement universality goal; local verification first
 
 Owner clarified that the previous paused Codex goal is to be replaced, not resumed verbatim. The broader Wolfram-S challenge remains unresolved; Frontier14 and initial PDF delivery are complete. New execution goal: pursue the 21-package RESEARCH_PORTFOLIO.md autonomously, starting A00/A01, with evidence-based transitions and dead-end notes. Keep using local Codex Medium. The owner must replace/resume the goal in the local Codex session; no running process is assumed.
