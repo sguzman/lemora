@@ -1,3 +1,24 @@
+# State — 2026-11-30 UTC — W2-ED — Machine4 fourteen-case local verification
+
+Locally verified and recorded all fourteen exact Machine4 protection
+theorems: `f14BacklogCase4_protected`, `Case6`, `Case21`, `Case23`, `Case30`,
+`Case32`, `Case39`, `Case41`, `Case48`, `Case50`, `Case57`, `Case59`,
+`Case81`, and `Case83`. The individual protection count is now **136/183**,
+with 47 remaining. One isolated cached module compiled the exact 22-state
+`f14BacklogMachine4` certificate, all entry paths, and all protections.
+The certificate reports `[propext]`; the shared predecessor lemma and each
+protection report `[propext, Classical.choice, Quot.sound]`; all entry
+theorems are axiom-free. No forbidden axiom or Lean error appears. Sampled
+Lean RSS was 11,459,916 KiB. Exact source, machine-readable audit, and
+idempotent compiler are in `problems/wolfram-s-combinator/kernel-batches/
+local-shards/`; the `.olean`, log, and content key are cached under
+`.workspace/formal-conjectures`.
+
+The exact target crosswalk is still being reconciled against individual proof
+evidence. No CI or remote push was run. Continue locally on Frontier 14, reuse
+the caches, and do not start Frontier 15 or the Minsky dispatcher before
+183/183 exact protections are verified and recorded.
+
 # State — 2026-11-30 UTC — W2-EC — Machine8 cases 76 and 101 locally verified
 
 Locally verified and recorded exact `f14BacklogCase76_protected` and
