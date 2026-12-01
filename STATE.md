@@ -1,3 +1,20 @@
+# State — 2026-11-30 UTC — W2-EE — Machine7 pair locally verified
+
+Locally verified exact `f14BacklogCase15_protected` and
+`f14BacklogCase77_protected` using the 23-state Machine7 certificate. One
+cached module compiled both exact entry paths and protection theorems. The
+certificate reports `[propext]`; the predecessor lemma and protections
+report `[propext, Classical.choice, Quot.sound]`; entries are axiom-free.
+No forbidden axiom or Lean error appears. The individual protection count is
+now **138/183**, with 45 remaining. The exact crosswalk has 12 mapped targets
+remaining and 33 residuals still lacking an exact Lean mapping. Source, audit,
+compiler, and cache details are recorded in
+`problems/wolfram-s-combinator/kernel-batches/local-shards/`.
+
+No CI or remote push was run. Continue locally on Frontier 14; do not start
+Frontier 15 or the Minsky dispatcher before all 183 exact protections are
+verified and recorded.
+
 # State — 2026-11-30 UTC — W2-ED — Machine4 fourteen-case local verification
 
 Locally verified and recorded all fourteen exact Machine4 protection
