@@ -50,23 +50,40 @@ one `r`, up to five leaves), or 277,729 pairs, with zero hits for its exact
 frame predicates. This is recorded in `dead-ends/B01-small-marker-adapters.md`;
 it does not constrain the outer-context representation.
 
+Lean now defines a strict `LOStep`: root redexes block descent, and the right
+child is entered only after its left child is normal. It proves that body steps
+lift through a normal passive-register frame, for finite traces, with these
+generic lifting lemmas axiom-free. However, the old `HeadStep` relation does
+not encode root priority, so its existing selector traces are not yet formally
+connected to this strict relation. The nine Rust executions remain empirical
+leftmost-outermost evidence. The zero selector head path is axiom-free; the
+positive path uses `propext`; tower normality reports `propext, Quot.sound`.
+No `sorryAx` is present.
+
+The first pinned paper-shell attempt stopped at an unescaped Lean identifier
+underscore. After fixing the TeX source and updating the strategy statement,
+`nix develop .#paper -c pdflatex ...` succeeded: a two-page PDF was produced in
+`/tmp/lemora-a02-frame-paper/a02-framed-selector.pdf`. The source note is
+`problems/wolfram-s-combinator/paper/a02-framed-selector.tex`.
+
 Validation used the pinned local Lean and Rust Nix shells. The Lean file
-compiled successfully; the A02 zero trace is axiom-free, the positive trace
-uses `propext`, and the leaf/modulo results use only `propext, Quot.sound`.
+compiled successfully; generic strict leftmost-outermost frame lifting is
+axiom-free, the positive selector path uses `propext`, and leaf/modulo results
+use only `propext, Quot.sound`.
 Rust `tower_dispatch` compiled and ran successfully with the exact stated
 caps after both the common-arity and branchwise-arity predicate changes.
 `rustfmt` ran on that example.
 The latest Lean run also verified injective branch and frame decoders with no
 `sorryAx`.
 The repository-wide `cargo fmt --check` runs but reports formatting differences
-across unrelated Rust sources, so the whole-workspace check is not clean. The
-local Lean verification succeeded with the axiom profile recorded above.
+across unrelated Rust sources, so the whole-workspace check is not clean.
 Commits `acb0dd8`, `8046dde`, `84527f0`, and `a01e71c` record the earlier
 bounded searches. Commit `25727d0` records the outer-frame Lean/Rust evidence,
-injective decoder, B01 multi-marker result and LaTeX note source. The pinned
-paper-shell compilation is still running. Next: formalize the leftmost-outermost
-macro correspondence for normal tower registers, then use the frame in
-instruction synthesis.
+injective decoder, B01 multi-marker result and LaTeX note source. Next:
+establish strict leftmost-outermost correctness for the selector traces, then
+test whether the frame composes into an increment/conditional-decrement
+instruction. No uniform register-machine simulation or universality result is
+established.
 
 ---
 
