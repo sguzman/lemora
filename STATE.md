@@ -1,3 +1,20 @@
+# State — 2026-12-01 UTC — Frontier14 complete at 183/183 locally verified
+
+Completed the final 13 exact historical direct protections locally under the
+pinned Lean 4.33.1 environment: `f14Direct7`, `24`, `32`, `33`, and `35`–`43` (with
+`33`, `38`, `41`, `42`, and `43` among the last five). Together with the
+previously audited 170 protections, this closes the complete crosswalk at
+**183/183 unique target protections**. Every direct certificate and
+protection theorem reports only `[propext]`; the verifier rejects forbidden
+axioms and Lean errors and caches source, `.olean`, log, and content key.
+The mapped residuals, including Suffix47, were already verified. No Frontier15
+enumeration, CI, or CI polling was run. Local proof evidence is in the shared
+`.workspace/formal-conjectures` cache; the direct verifier is
+`compile-frontier14-direct.sh`.
+
+Next: commit and push this completed ledger checkpoint, verify the remote SHA,
+then resume the authorized universality work from `UNIVERSALITY_PIVOT.md`.
+
 # State — 2026-12-01 UTC — W2-EN — Frontier14 at 170/183 locally verified
 
 Resumed the Frontier14 local proof campaign. Fixed the Suffix47 shard
