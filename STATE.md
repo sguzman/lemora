@@ -1,3 +1,46 @@
+# State — 2026-11-30 UTC — W2-EC — Machine8 cases 76 and 101 locally verified
+
+Locally verified and recorded exact `f14BacklogCase76_protected` and
+`f14BacklogCase101_protected` theorems. The individual protection count is
+now **122/183**, with 61 remaining. Both use the 12-state `f14BacklogMachine8`
+certificate, reducing the state space to 144 ordered pairs for its root
+condition. The exact certificate, entry paths, predecessor lemma, and both
+protection theorems compiled in one cached module under pinned Lean 4.33.1.
+The certificate uses `[propext]`; the predecessor lemma and protections use
+`[propext, Classical.choice, Quot.sound]`; the entry lemmas are axiom-free.
+No forbidden axiom or Lean error appears. Exact source and audit are under
+`problems/wolfram-s-combinator/kernel-batches/local-shards/`.
+
+The first isolated compile omitted the predecessor theorem and failed with
+`unknownIdentifier`; it produced no `.olean` and was excluded from the count.
+The successful module includes the exact confluence/predecessor proof from
+`Foundation.lean`; its input fingerprint includes that source. The cache lives
+in `.workspace/formal-conjectures` and will be reused. The exact target
+crosswalk is being reconciled against individual theorem evidence; do not infer
+verification from manifest membership. No CI or remote push was run. Continue
+locally on Frontier 14; do not start Frontier 15 or the Minsky dispatcher
+before 183/183 exact individual protections are verified and recorded.
+
+# State — 2026-11-30 UTC — W2-EB — Operand65 Frontier14 proof increment
+
+Locally verified and recorded the exact `f14Operand65_protected` theorem.
+Individual protection count is now **120/183**, with 63 remaining. Operand65's
+35-state root field was split into 35 fixed-first-state Lean modules. All row
+sources, `.olean` files, logs, and content keys are present in
+`.workspace/formal-conjectures`, and the exact row-axiom audit passed for all
+35. The ordered aggregate root theorem compiled with only `propext`,
+`Classical.choice`, and `Quot.sound`. The final certificate and protection
+theorem use only those same standard axioms; the entry theorem has no axioms.
+No forbidden axiom or Lean error appeared.
+
+The exact generated protection source and audit are in
+`problems/wolfram-s-combinator/kernel-batches/local-shards/`. At this point
+the mapped/unmapped backlog partition was recorded as 31/32; that subtotal is
+being reconciled against individual theorem evidence. No CI or remote push
+was run. Continue Frontier 14 locally, reuse the caches, and do not start
+Frontier 15 or the Minsky dispatcher before 183/183 exact protection theorems
+are verified and recorded.
+
 # State — 2026-11-30 UTC — W2-EA — Operand64 Frontier14 proof increment
 
 Locally verified and recorded the exact `f14Operand64_protected` theorem.
