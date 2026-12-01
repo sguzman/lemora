@@ -1,3 +1,23 @@
+# State — 2026-12-01 UTC — User-requested stop and universality work program
+
+The owner explicitly requested that active Wolfram-S research stop after
+Frontier14 and that future work be catalogued. Frontier14 is complete at
+183/183 locally kernel verified (see the entry below). No Frontier15 search,
+Minsky synthesis, or further formalization is in progress.
+
+A bounded head-reduction synthesis found the one-leaf candidate `D = S`:
+`S T_0 K0 K1` reaches a head form headed by `K0`, while `S T_1 K0 K1`
+reaches one headed by `K1`. The search used a 128-head-step and 16,384-leaf
+cap and stopped at its first hit. This is preliminary evidence for just the
+two tested inputs, not a general zero test or machine instruction. The
+reproducer is `problems/wolfram-s-combinator/search/examples/tower_dispatch.rs`.
+
+The future-work inventory is in
+`problems/wolfram-s-combinator/UNIVERSALITY_WORK_PROGRAM.md`; the previous
+architecture and evidence summary is in `UNIVERSALITY_PIVOT.md`. Next action
+is owner-directed resumption, beginning with a Lean proof/generalization of
+the `D = S` discriminator and a complete trace audit. Research is paused.
+
 # State — 2026-12-01 UTC — Minsky tower branch signal
 
 After closing Frontier14, resumed the authorized Minsky architecture in
