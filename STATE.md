@@ -1,3 +1,26 @@
+# State — 2026-12-01 UTC — Common Lisp campaign closed; Rust retained
+
+Owner explicitly chose to return to Rust. L0–L5 correctness gates passed; L6 optimization experiment ended; L7 production cutover canceled (never executed). Do not resume Lisp migration or performance work unless explicitly authorized. Original Rust sources remain intact. Research continuation is `research/frontier14-proof-resume`, observed at `2073599c61131c8f48745997536abefaa8cfa708` with 170/183 unique protections reported locally verified and 13 direct cases remaining. Follow that branch's latest STATE.md; coordinate with local Codex, do not duplicate its proof work. Do not reset to main or the older 115/183 checkpoint.
+
+## Preservation and reversal audit
+
+- Last tested Lisp snapshot: `66bfa37311552b1e082d885adc106e7590dab69d`. Preserve full source, ASDF/Nix packaging, regression suite, Rust oracle, profiling and tuning harnesses, and migration notes. Archive ref: `archive/common-lisp-migration` (to be created at this closure commit).
+- Compared complete Git trees of that snapshot and the Rust research head above: every existing problems/ Rust source, Cargo.toml and Cargo.lock blob is identical, and no non-Lisp-only file paths are missing from the research head. Research head contains newer proof work. No Rust code restoration or port required to resume. No force push or merge of experimental Lisp into main. Lisp-specific allocation and closure optimizations are retained as reference ideas only; no speculative Rust port without measured need.
+- Latest paired benchmark [46334307771](https://github.com/sguzman/lemora/actions/runs/46334307771), job 141570980331: BENCHMARK_PASS; all five workflows passed (regression 46334307750, profile 46334307714, package 46334307725, Bootstrap 46334307660). Raw CI artifacts may expire; the key metrics below are durably recorded here.
+
+| Workload | Rust seconds | SBCL seconds | Rust peak KiB | SBCL peak KiB |
+|---|---:|---:|---:|---:|
+| Differential (5-trial median) | 0.80 | 4.45 | 25596 | 424640 |
+| Census13 | 3.82 | 3.74 | 63264 | 249384 |
+| Census14 | 15.84 | 15.30 | 226032 | 285308 |
+| Compact replay | 0.04 | 0.30 | 19620 | 187604 |
+
+Differential time range Rust 0.79–0.83s, Lisp 4.34–4.48s; RSS range Rust 25432–25788 KiB, Lisp 424384–424788 KiB. Lisp slightly faster in single census trials but differential 5.56x and compact 7.50x slower; memory larger in every workload. Historical runner differences prevent direct absolute speedup attribution. Existing Rust tests executed successfully as part of the matched benchmark. Latest research branch Bootstrap 46680643041 passed; prior full proof workflow 46523563331 failed and latest local proof reports are not independent fresh CI proof verification. No new full proof run is claimed.
+
+Decision: Rust for computational research, Lean for formal proof, LaTeX for papers, Nix for reproducibility. Medium effort for ordinary research iteration/verification; escalate difficult mathematical or architectural problems as needed. No additional language-migration campaign required.
+
+---
+
 # State — L6 profile verified, compiler sweep launched
 
 Profile run 46315750368 passed exact parity in three trials. Median sections 8/9/10: 12.957/2.753/6.249 seconds; allocations approximately 1.020/0.386/0.553 GB. GC ~0.44s combined. Focus head-shield preimage, compressed reflexive preimage and frontier observation. Regression 46315750296 all five jobs passed. Compiler sweep default/speed/space separate caches, three trials each, exact output gate; no production policy change yet. CLI still fails because script defines main without invoking it; add separate entry script. All new changes pending CI.
