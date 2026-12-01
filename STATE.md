@@ -1,3 +1,11 @@
+# State — 2026-12-01 UTC — Replacement universality goal; local verification first
+
+Owner clarified that the previous paused Codex goal is to be replaced, not resumed verbatim. The broader Wolfram-S challenge remains unresolved; Frontier14 and initial PDF delivery are complete. New execution goal: pursue the 21-package RESEARCH_PORTFOLIO.md autonomously, starting A00/A01, with evidence-based transitions and dead-end notes. Keep using local Codex Medium. The owner must replace/resume the goal in the local Codex session; no running process is assumed.
+
+Local verification is authoritative for routine iteration: pinned Nix, Rust tests, Lean kernel and axiom checks, content-keyed reuse, bounded memory, local manuscript builds. GitHub Actions is supplementary; no routine waits/polls or repeated remote runs. Commit source and durable verification evidence, push and verify remote SHA. Existing automated workflows remain unchanged; use remote checks only when warranted, including upstream-required CI. This supersedes historical GitHub-CI-only instructions for this campaign. No Frontier15 enumeration. Independent Frontier14 paper review remains nonblocking. See AGENTS.md and RESEARCH_CAMPAIGN_LEDGER.md.
+
+---
+
 # State — 2026-12-01 UTC — Frontier14 draft delivered; universality handoff
 
 The owner confirmed the Frontier14 PDF publication is sufficient for this milestone and wants to return to the Wolfram S-combinator universality program with Codex Medium. The nine-page research draft is committed at 433b9076a63f0c0e171d82b888f9e4426a8b6c32, path problems/wolfram-s-combinator/paper/frontier14-protection.pdf. Manuscript build 46695999818 and checksum-pinned PDF publication 46700779342 passed; publication was verified in the remote tree. Separate Bootstrap run 46700779155 failed; do not interpret successful publication as a clean global CI result. Independent clean proof replay, novelty review and external acceptance remain outstanding but are not prerequisites for resuming universality investigation.

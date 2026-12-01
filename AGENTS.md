@@ -24,6 +24,13 @@
 
 - Breakthrough stop: follow the owner review checkpoint in RESEARCH_POLICY.md. Stop for a credible complete prize-problem solution or required human decision, per the latest clarification in RESEARCH_POLICY.md; persist evidence, report scope and uncertainty, and require explicit continuation.
 
+## Wolfram-S execution — owner clarification, 2026-12-01 UTC
+
+- Local Codex verification is the primary iteration gate for the active Wolfram-S portfolio, superseding historical GitHub-CI-only instructions. Use the existing pinned Nix/Rust/Lean local workflow and reuse content-keyed proof caches. Run targeted Rust tests, Lean kernel compilation and explicit axiom audits locally; keep builds memory-bounded. Use local LaTeX builds as appropriate.
+- Preserve exact source, pinned dependencies, reproduction commands, test outcomes and axiom evidence in Git; do not commit compiler caches or secrets. Push verified checkpoints and confirm the remote SHA. Distinguish local verification from remote CI and independent replay.
+- GitHub is durable storage and optional supplementary verification, not a routine blocking gate. Do not trigger repeated remote runs, poll or wait for GitHub Actions during normal iteration, or require green unrelated workflows before continuing locally. Existing automatic workflows may run; leave their configuration intact unless a separately justified change is needed. Use remote CI when required for an upstream submission, independent release check, or when local verification is inadequate; record the reason.
+- The previous paused goal is retired as an execution goal, not as a claim that Wolfram-S is solved. The replacement goal is the approved 21-package universality portfolio (A00/A01 first), with evidence-based transitions, dead-end notes and the existing credible-solution review checkpoint. Frontier14 is closed; no larger exhaustive census. The published draft's further review is auxiliary and nonblocking.
+
 ## Left to Solve contribution delivery — owner authorization, 2026-11-28 UTC
 
 The owner explicitly directs Lemora to deliver and track eligible contributions
