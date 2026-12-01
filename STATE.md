@@ -1,3 +1,34 @@
+# State — 2026-11-30 UTC — W2-DZ — first local Frontier14 proof increment
+
+Locally verified and durably recorded the exact `f14BacklogCase89_protected`
+theorem. The individual-protection count is now **118/183**, with 65 still
+open. The machine-11 certificate, its generic root-field theorem, and the
+case-89 entry/protection theorem compiled in the pinned Lean 4.33.1 Nix shell.
+Their exact audits are in
+`problems/wolfram-s-combinator/kernel-batches/local-shards/FRONTIER14_LOCAL_CASE89_AUDIT.json`:
+certificate and protection use only `propext`, `Classical.choice`, and
+`Quot.sound`; the entry theorem has no axioms. No forbidden axiom appears.
+
+The root-field proof was split into 49 fixed-first-state modules, each checking
+2,401 cases. Rows 0–48 all compiled, were cache-key checked, and passed their
+individual axiom audits. The generic root theorem assembled those rows with
+the same allowed axiom list. The case-89 certificate module compiled with the
+remaining fields decided locally; sampled peak RSS was 13,877,076 KiB. The
+two disjoint serial row batches used at most two Lean processes concurrently;
+sampled individual row RSS stayed below 12 GiB. `.olean`, logs, and cache keys
+remain in `.workspace/formal-conjectures`; tracked scripts, exact source, and
+the audit record are in `kernel-batches/local-shards/`.
+
+The count increased by exactly one because this is a complete individual
+protection theorem, not just a certificate field. Of the 65 remaining
+residuals, 32 map to the existing Shared117 source and 33 still lack an exact
+tree-to-Lean target mapping. No CI was run, and no remote push was made. Next,
+try the smaller, already mapped `f14Operand64_protected` certificate in an
+isolated local module, then continue through mapped targets while preserving
+all caches. Keep constructing the 33-target crosswalk from existing artifacts;
+do not start Frontier 15. Do not resume the Minsky dispatcher until 183/183
+has been kernel-verified and recorded.
+
 # State — 2026-11-30 UTC — W2-DV — cases 74 and 75 kernel verified
 
 ## W2-DY — local shared-117 proof-shard pilot
