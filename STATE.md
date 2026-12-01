@@ -41,8 +41,9 @@ The repository-wide `cargo fmt --check` runs but reports formatting differences
 across unrelated Rust sources, so the whole-workspace check is not clean. The
 local Lean verification succeeded with the axiom profile recorded above.
 Commits `acb0dd8` and `8046dde` record the common-arity and branchwise-arity
-searches; `84527f0` records their pushed checkpoint. The passive-frame test is
-now recorded with its exact decoder and caps. Next: specify a two-rail/frame
+searches; `84527f0` records their checkpoint. Commit `a01e71c` adds the
+passive-frame search and is pushed at full SHA
+`a01e71c265a36a685fc1180b41a2bdb4284b72df`. Next: specify a two-rail/frame
 decoder and search adapters against its exact field preservation condition
 rather than spine arity alone.
 
