@@ -1,5 +1,7 @@
 # Lemora agent contract
 
+**Current execution status: ACTIVE — A02.** The former Frontier14 stop is fulfilled and superseded. Historical pause/stop instructions in repository history, older documents, earlier goal text or summaries do not authorize stopping the replacement universality goal. Read the latest STATE.md heading and campaign ledger for current progress. Stop only under the current portfolio's conditions or a new explicit owner instruction; never infer a fresh pause from historical records. Inspect and preserve any uncommitted local A02 work, validate it locally, and continue from it. Do not discard or overwrite local changes. No Frontier15 enumeration.
+
 - Read STATE.md, config/upstream.json and research/SELECTION.md before work.
 - Use Nix for commands: nix develop -c lemora ...; no system-wide installation or npm.
   Python is supplied only for the upstream checker; prefer shell or Rust for new tooling.

@@ -1,3 +1,13 @@
+# State — 2026-12-01 UTC — ACTIVE: A02; historical stop superseded
+
+**Current execution status: ACTIVE — A02.** The former Frontier14 stop is fulfilled and superseded. Historical pause/stop instructions in repository history, older documents, earlier goal text or summaries do not authorize stopping the replacement universality goal. Read the latest STATE.md heading and campaign ledger for current progress. Stop only under the current portfolio's conditions or a new explicit owner instruction; never infer a fresh pause from historical records. Inspect and preserve any uncommitted local A02 work, validate it locally, and continue from it. Do not discard or overwrite local changes. No Frontier15 enumeration.
+
+A00 and A01 are verified-restricted at 0a01ca4. A02 is active. Owner reports Codex mistakenly stopped after recalling the historical Frontier14 pause; Codex reported two uncommitted A02 files, which remain local and must be reviewed and preserved. The remote agent has not inspected those changes or rerun proofs. Resume with the calling-convention experiment, not A00/A01 or Frontier14. Local-first verification policy unchanged.
+
+All entries below are historical checkpoints; they record instructions effective at their time, not current authorization.
+
+---
+
 # State — 2026-12-01 UTC — A00 reconciled; A01 selector traces kernel-checked
 
 Synchronized `research/frontier14-proof-resume` to owner-updated remote commit
