@@ -1,54 +1,40 @@
-# State — 2026-12-01 UTC — A03 transition search bounded; active reconstruction next
+# State — 2026-12-01 UTC — A02 iterator calling convention active
 
-Current worktree is `research/frontier14-proof-resume`, at
-`5bfd59b823d202dbaf4de5af32571fbb44ebe73d` before these edits. The latest
-owner instructions and portfolio remain active; no Frontier15 enumeration.
+Current worktree is `research/frontier14-proof-resume`, based on commit
+`5927de2b803780b4808f93f9fca3ff431246f81d` with the research edits listed
+below still uncommitted. The latest owner instruction explicitly resumes A02
+under the current portfolio. Frontier14 remains closed; no Frontier15 work.
 
-A02 is complete at its restricted criterion: `A01Selector.lean` proves both
-zero and every positive adapter trace after substitution as strict
-leftmost-outermost `LOSteps`, and lifts each through `F_r(t)=S r t` for any
-normal register. `HeadStepSafe` records root-priority guards; the S-head and
-spine-arity invariant proves these survive arbitrary substitution. Generic
-frame lifting is axiom-free; framed traces use `propext, Quot.sound`, with no
-`sorryAx`. The two-page note compiled locally in the pinned paper shell.
-This is not a Minsky instruction or a universality result.
+The existing A02 selector adapter remains verified-restricted: its zero and
+positive branches have strict leftmost-outermost traces, an injective payload
+decoder, and a passive outer-register frame. A new iterator interface is now
+proved in `A01Selector.lean`: for all `k`, `step`, and `seed`,
+`T_(k+1) step seed` reaches `step seed (T_k step seed)` in two strict-LO
+steps; `T_0 step seed` has a distinct five-step trace through
+`seed tail (step seed tail)`, where `tail = step (B step) seed`. Both traces
+also lift through the passive register frame for every `NoRedex` register.
+All four iterator theorem axiom reports show only `propext`, with no
+`sorryAx`.
 
-A03 is now active. The initial common-continuation self-dispatch decrement
-probe is in `problems/wolfram-s-combinator/A03_INSTRUCTION_SYNTHESIS.md` and
-`search/examples/a03_decrement_continuation.rs`. It checked 65 closed S-tree
-continuations through six leaves on inputs 0..4 for a next dispatch state
-`S T_0 a0 b0` / `S T_(n-1) a+ b+`. The corrected first-dispatch observer found
-0 exact branch-pair hits, 65 resolved nonhits, and no cap hits at 4,096 LO
-steps / 65,536 leaves. This rejects only that finite continuation grammar and
-state decoder, not other architectures.
+Local verification: the pinned Lean command succeeded. The pinned Rust
+example passed its targeted test and reported 16 zero cases and 80 positive
+cases (levels 1–5); this command required outside-sandbox approval because the
+sandbox could not reach the Lix socket. The pinned paper shell compiled
+`paper/b02-tower-iterator.tex` to a one-page PDF in
+`/tmp/lemora-b02-tower-iterator/`. No system service was changed. Two
+pre-existing warnings remain in `src/symbolic.rs` (unused local and dead
+helper).
 
-The nested-frame Lean scaffold is now in `A01Selector.lean`: an arbitrary
-strict leftmost-outermost trace lifts through `S register (S label body)` when
-both fields are normal, and the nested syntax encoding is injective. The
-generic trace-lifting theorem uses no axioms; injectivity reports only
-`propext`. A direct local Lean run in the pinned Nix environment succeeded
-with no `sorryAx` in these new results. This certifies passive storage and
-trace preservation only; neither field is updated by such a step. A further
-Lean theorem decomposes every single strict-LO step from this frame into a
-step of its body, with the output retaining both original fields. Both
-decomposition lemmas are axiom-free. This is an exact limitation of the
-passive-frame architecture, not an obstruction to other S encodings. Next,
-test a transition that actively reconstructs its control fields and prove its
-branch-specific frame conditions. The hash-consed strict-LO search in
-`search/examples/a03_branch_continuations_dag.rs` checked 64 triples of closed
-control terms through three leaves, for inputs 0..3, requiring the first next
-dispatch to carry `T_0` / `T_(n-1)` and stable, distinct branch continuations.
-Its reducer passed a differential test against a tree evaluator over all 64
-controls and inputs 0..3 for up to eight steps. At limits of 8,192 steps,
-4,194,304 unfolded leaves, and 2,000,000 DAG nodes per candidate, there were
-0 hits, 12 resolved nonhits, 4 leaf-cap cases, and 48 node-cap cases. This is
-bounded-inconclusive, not evidence against other continuation grammars.
-
-Local Lean verification and the updated paper compilation succeeded. The
-first sandboxed Nix search could not reach the Lix socket; per owner direction,
-the same pinned Rust command was then run with outside-sandbox approval. It
-completed, and no system service was modified. The example reports two
-pre-existing unrelated warnings from `src/symbolic.rs`.
+This is a decrement-shaped iterator primitive, not yet a decoded machine
+transition: no `step`/`seed` pair has been shown to make the predecessor a
+valid next state while preserving control and archived data, and the base
+case is structurally distinct. A02 is the active package. A03's finite
+common- and branch-specific continuation grammars are parked with their exact
+bounds in `A03_INSTRUCTION_SYNTHESIS.md`; they are not impossibility results.
+Next: targeted `step`/`seed` synthesis with an explicit successor-state
+decoder and register/archive occurrence invariant. Details are in
+`problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md` and the campaign
+ledger.
 
 ---
 
