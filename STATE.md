@@ -1,8 +1,9 @@
-# State — 2026-12-02 UTC — A03 zero-boundary transition verified locally
+# State — 2026-12-02 UTC — A03 zero-boundary re-arm verified locally
 
-Current worktree: `research/frontier14-proof-resume`. At resume, fetched the
-remote branch and confirmed it matched `423f72506616a8fc3cff4de99e2c99d69003ce14`.
-The present A03 work is local and uncommitted. A00/A01 remain reconciled and
+Current worktree: `research/frontier14-proof-resume`. The zero-boundary
+checkpoint `81ce1fc14ef187538c3f42a1710981d435f1b8d4` was pushed and verified
+on origin; the present follow-on re-arming result is local and uncommitted.
+A00/A01 remain reconciled and
 verified-restricted; A02 is closed at its restricted calling-convention
 criterion. A03 is active. Frontier14 remains closed; no Frontier15 enumeration.
 
@@ -37,12 +38,24 @@ theorem each audit to `propext` and `Quot.sound`; the positive countdown
 theorems additionally report `Classical.choice`. No `sorryAx` or
 `trustCompiler` occurs.
 
+Follow-on: when the zero control is also `SSS`, the zero residual's outer
+`SSS` expansion exposes `q=step (B step) zero`; two more LO contractions reduce
+`q` to `SSS zero (b zero) ((B step) zero)`. Thus the complete path from `A_0`
+re-enters the same syntactic `SSS` control skeleton with payload `zero` and
+control `B step`, while prepending another three terms before the prior
+archive. `sss_zero_payload_unfold_suffix_lo` and the composed
+`sss_zero_rearm_lo` compile and both audit to `propext` and `Quot.sound`.
+This does not yet identify `zero` as a counter value or prove a useful
+increment/reset cycle.
+
 Pinned Rust regression `a03_garbage_activation` passes 1,280 one-decrement
 comparisons and 1,280 full-descent comparisons (levels 0–4, all 64 tested
 `(b,c,d)` triples, suffix lengths 0–3), plus 256 zero-boundary comparisons
 (all 64 control triples, suffix lengths 0–3). It matches exact residual
 syntax after each six-step decrement and eight-step boundary trace. The
-zero-reentry probe followed all 16 activation survivors for 32 LO steps each
+same run also matches 64 twelve-step zero-rearm cases (all 16 `(b,d)` pairs,
+suffix lengths 0–3). The zero-reentry probe followed all 16 activation
+survivors for 32 LO steps each
 (512 transitions total). There were no normal forms, leaf caps, or exact
 matches against the same-archive active-state family at counter levels 0–8
 and all 64 control triples. This only excludes direct return to that bounded
@@ -51,11 +64,13 @@ warnings; all pages were visually inspected.
 
 This is a positive countdown and exact zero-boundary transition with
 monotonically accumulated arguments, not a Minsky instruction or universality
-result. Whether the zero residual re-enters a reusable control state remains
-open; so are an increment, a backward program edge, a second-register
-invariant, and a fixed halting observation. Next: test a distinct decoder or
-increment/back-edge convention; if this A03 architecture stalls, pursue
-B02's alternative counter encodings while retaining the verified results.
+result. The `SSS` skeleton re-arms, but its new payload/control pair has no
+proven counter semantics. An increment, backward program edge, second-register
+invariant, and fixed halting observation also remain open. Next: compose the
+re-armed state with the positive countdown and test whether its changed
+payload/control pair supports a reusable counter interpretation; if not,
+pursue B02's alternative counter encodings while retaining the verified
+results.
 Evidence and bounded limitations are in
 `problems/wolfram-s-combinator/A03_INSTRUCTION_SYNTHESIS.md` and the campaign
 ledger.
