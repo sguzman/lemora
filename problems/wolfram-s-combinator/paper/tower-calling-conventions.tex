@@ -2,6 +2,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,booktabs}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\setlength{\emergencystretch}{2em}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{proposition}{Proposition}
 \title{Exact tower selectors, passive frames and iterator traces in pure $S$}
@@ -144,8 +146,12 @@ nix develop -c bash -c \
    lake env lean "$1/problems/wolfram-s-combinator/A01Selector.lean"' \
   bash "$root"
 \end{verbatim}
-Run the existing Rust examples \texttt{tower\_dispatch}, \texttt{b02\_tower\_iterator} and \texttt{a03\_garbage\_frontier}
-using the pinned search shell and locked manifest.
+Use the pinned search shell and locked manifest to run these Rust examples:
+\begin{itemize}
+\item \texttt{tower\_dispatch}
+\item \texttt{b02\_tower\_iterator}
+\item \texttt{a03\_garbage\_frontier}
+\end{itemize}
 These portable reproduction instructions remain to be executed and checked.
 
 \section{Limitations, disclosure and rights}
