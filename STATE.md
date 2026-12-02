@@ -1,4 +1,4 @@
-# State — 2026-12-02 UTC — A03 double payload peel verified locally
+# State — 2026-12-02 UTC — A03 third payload peel verified locally
 
 ## Latest follow-on checkpoint (local verification complete; documentation updated)
 
@@ -14,13 +14,23 @@ For the larger control `lift = S SSS` in both zero-control positions,
 `sss_zero_double_cycle_lo` composes a second peel: six steps from the re-armed
 state reach another SSS-shaped state with payload `lift (lift zero)`, right
 control `zero`, and zero control `S (lift zero) (lift (lift zero))`. Its Lean
-audit is also `propext, Quot.sound`. This candidate preserves the SSS state
-shape for two cycles; the next payload begins as the two-argument term `zero`
-applied to the current payload, so the same peel lemma no longer applies
-syntactically. Tracking its LO residual is the next concrete action.
+audit is also `propext, Quot.sound`. The third peel remains enabled because
+that payload is again `S SSS p1`. `sss_zero_triple_cycle_lo` proves this exact
+three-step transition; the resulting payload `zero p2` has three spine
+arguments. Lean proves it cannot equal any exact `S c d` payload, so the same
+two-argument peel lemma does not directly yield a fourth step. This does not
+show the full LO orbit stalls; its extra payload argument may reduce. A
+bounded local trace followed the post-third-peel state for 64 further LO
+steps with a 2,000,000-leaf cap. It reached the horizon at 2,524 leaves and
+71 redexes. Selected redex-path depth began
+`11,10,12,13,12,13,14,13,14,15,14,16` and ended
+`34,36,37,36,37,38,37,39,40,39,40,41`. This suggests growth of the active
+left frontier in this instance, not an unboundedness theorem. Next derive a
+path/residual recurrence and seek a Lean invariant.
 
 The completed pinned Rust executable reports 64 exact zero-cycle cases, four
-exact double-cycle cases (suffix lengths 0--3), and 1,024 generic peel cases,
+double-cycle cases, four third-peel cases (suffix lengths 0--3), one bounded
+64-step post-third-peel trace, and 1,024 generic peel cases,
 alongside all earlier A03
 counts: 1,280 decrement, 1,280 full descent, 256 zero-boundary, 64 re-arm,
 and 512 bounded re-entry steps with zero exact-state hits, normal forms, or
@@ -29,14 +39,16 @@ Two existing unrelated warnings in `search/src/symbolic.rs` remain: unused
 `n` and dead `frontier_side`.
 
 The result is a reusable transition identity, not a decoded counter update or
-machine instruction. A03 remains active; next inspect the post-third-peel LO
-residual for a stable decoder, then use B02's alternate counter encodings if
-this representation fails. Frontier15 remains out of scope. See the updated
-A03 dossier, ledger, and tower-iterator paper below.
+machine instruction. A03 remains active; next derive the post-third-peel
+path/residual recurrence and test for a stable decoder, then use B02's
+alternate counter encodings if this representation fails.
+Frontier15 remains out of scope. See the updated A03 dossier, ledger, and
+tower-iterator paper below.
 
-The one-cycle checkpoint is pushed as `6c5b9501fb72c251f84b651e59f3c63e6e796af3`;
-the double-cycle formalization and evidence updates are local and pending a
-new commit and push.
+The second-cycle checkpoint is pushed as
+`9ef59b421c05399d6de21b69759dcdf17f1b55cf`; the third-peel formalization,
+post-peel trace, and evidence updates are local and pending a new commit and
+push.
 
 # State — 2026-12-02 UTC — A03 zero-boundary re-arm verified locally
 
