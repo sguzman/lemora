@@ -1,70 +1,64 @@
-# State — 2026-12-01 UTC — A02 dispatcher verified-restricted; A03 active-frontier theorem verified locally
+# State — 2026-12-02 UTC — A03 zero-boundary transition verified locally
 
-Current worktree is `research/frontier14-proof-resume`, based on pushed
-checkpoint `1111c39ef90d3d90af0887d334f52fedcad94ad1`; today's research edits
-are local and uncommitted. An attempted GitHub fetch failed because the host
-was unreachable, so this records the known local tracking checkpoint, not a
-fresh remote-head verification. The attachment's sustained universality
-objective remains active. Frontier14 stays closed; no Frontier15 enumeration.
+Current worktree: `research/frontier14-proof-resume`. At resume, fetched the
+remote branch and confirmed it matched `423f72506616a8fc3cff4de99e2c99d69003ce14`.
+The present A03 work is local and uncommitted. A00/A01 remain reconciled and
+verified-restricted; A02 is closed at its restricted calling-convention
+criterion. A03 is active. Frontier14 remains closed; no Frontier15 enumeration.
 
-A02 now has a new exact two-continuation tower dispatcher. With inert markers
-`x=hole 0`, `y=hole 1`, `s_x=S x`, `p_k=T_k s_x y`, and `q=s_x(Bs_x)y`,
-Lean proves the strict-LO traces
-`T_(k+1)s_x y ->^3 x p_k (y p_k)` and
-`T_0s_x y ->^5 y q (s_x y q)`. The outputs have distinct heads `x`/`y`, each
-with two spine arguments; marker multiplicities are positive `(3,3)` and zero
-`(5,4)`. The positive trace lifts through an arbitrary normal passive outer
-register. A separate induction proves `T_n S S` reduces to the zero residual
-inside exactly `n` B frames, with `2n+5` strict-LO contractions. The new Lean
-declarations report only `propext` or `propext, Quot.sound`; none uses
-`sorryAx`. Lean also proves these wrapped outputs have no redex anywhere for
-all `n`.
+A hypothesis-directed activation search covered 256 ordered tuples of closed
+S controls with at most three leaves per slot, testing positive levels 1–3
+and the zero branch (1,024 traces total). Each trace stopped at 128 strict-LO
+steps, a root contraction consuming the trailing argument, a redex within the
+trailing branch, or a 2,000,000-leaf cap. Results: 256 traces reached the step
+horizon with the tail untouched, 768 selected a root/tail redex earlier, and
+none hit the leaf cap. Exactly 16 tuples passed all four tests; every survivor
+has `a=c=SSS`, with `b,d` arbitrary among the four controls. This is bounded
+evidence inside that grammar, not a uniqueness or infinite-time result.
 
-The pinned Rust example has three passing tests: 16 zero and 80 positive
-iterator cases; the exact wrapped residual/step count for levels 0–8; and 80
-positive two-continuation cases across levels 1–5. The pinned LaTeX shell
-compiles the revised two-page note without overfull/underfull warnings.
-Rust verification was approved outside the sandbox after its Lix socket
-access failed; Lean and LaTeX ran locally. No system service was changed. Two
-pre-existing warnings remain in the search library.
+For `C=SSS`, `step=S(S C b)`, `zero=S c d`, `p_k=T_k step zero`, and
+`A_k=C p_k (b p_k) (zero p_k)`, Lean proves
+`sss_positive_active_decrement_lo`: `A_(k+1)` reaches `A_k` while prepending
+three generated arguments to any existing suffix. Induction proves
+`sss_positive_active_descent_lo`: every positive tower reaches `A_0` and
+retains its ordered history suffix. The proof constructs six strict-LO
+contractions per decrement.
 
-A03's first boundary test compares zero payload `q=(Sx)(B(Sx))y` with
-positive predecessor `p_0=T_0(Sx)y`. Across all 16 pairs of closed S controls
-through three leaves, there are no literal or normal-form equalities; only
-one pair fully normalizes on both sides (to different forms), while 15 reach
-the 256-step cap. No leaf cap occurs. The test and diagnostic pass, but the
-normalization search is bounded-inconclusive. Its exact scope and revisit
-rule are recorded in `dead-ends/A03-zero-boundary-small-controls.md`.
+New: `tower_zero_iterator_suffix_lo` lifts the five-step zero iterator trace
+through an arbitrary argument suffix. `tower_zero_s_control_push_suffix_lo`
+then proves the selected zero continuation remains LO beneath its trailing
+arguments. Composing this with the two-step `SSS` expansion proves
+`sss_zero_boundary_transition_lo`: from `A_0`, the zero branch reaches
+`(c q)(d q)(step zero q)` while prepending the exact three-term suffix
+`[b p_0, (S p_0)(b p_0), zero p_0]` and preserving all prior archive terms,
+where `q=step (B step) zero`. The trace is eight contractions. Lean compiles
+the module. The zero iterator, zero-control push, and composed boundary
+theorem each audit to `propext` and `Quot.sound`; the positive countdown
+theorems additionally report `Classical.choice`. No `sorryAx` or
+`trustCompiler` occurs.
 
-A02 is complete at the restricted calling-convention criterion and A03 is
-active from this new architecture. The macro is only a branch-head signal:
-the positive predecessor is duplicated into both continuations, and strict LO
-may eventually enter the second one. It is not yet a machine transition.
-The new A03 Lean theorem proves that one additional strict-LO contraction
-pushes the selected continuation to the active left edge:
-`T_(k+1) step zero ->^4 a p_k (b p_k) (zero p_k)` and
-`T_0 step zero ->^6 c q (d q) (step zero q)`, for arbitrary S-tree
-continuations, with `step=S(S a b)`, `zero=S c d`, `p_k=T_k step zero`, and
-`q=step(B step)zero`. Both traces also lift through the normal passive
-register frame. The pinned Nix/Lean command compiled the complete file and
-printed the axiom audit: new declarations depend only on `propext`, with no
-`sorryAx` or `trustCompiler`.
+Pinned Rust regression `a03_garbage_activation` passes 1,280 one-decrement
+comparisons and 1,280 full-descent comparisons (levels 0–4, all 64 tested
+`(b,c,d)` triples, suffix lengths 0–3), plus 256 zero-boundary comparisons
+(all 64 control triples, suffix lengths 0–3). It matches exact residual
+syntax after each six-step decrement and eight-step boundary trace. The
+zero-reentry probe followed all 16 activation survivors for 32 LO steps each
+(512 transitions total). There were no normal forms, leaf caps, or exact
+matches against the same-archive active-state family at counter levels 0–8
+and all 64 control triples. This only excludes direct return to that bounded
+family and horizon. The updated LaTeX note compiled to three pages with no
+warnings; all pages were visually inspected.
 
-The new pinned Rust example `a03_garbage_frontier` passed its test and run:
-1,024 positive cases across all 256 four-control tuples and levels 0–3, plus
-256 zero cases; all residuals matched the Lean formulas after exactly four
-and six strict-LO steps. These checks corroborate the formulas, not a machine
-simulation. The trailing `zero p_k` and `step zero q` are retained but not
-proved inert. The same exact residual formulas and limitations are now in
-`A03_INSTRUCTION_SYNTHESIS.md` and `paper/b02-tower-iterator.tex`.
-
-Next: search for continuation controls whose pushed positive and zero
-residuals both re-enter a decoded configuration `(PC, active counter, other
-counter, garbage)`, with the trailing branch kept in an explicit garbage
-field. Prove or refute that one-transition interface before claiming any
-instruction or extending to a second counter. Detailed prior bounds and
-revisit limits are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`
-and `A03_INSTRUCTION_SYNTHESIS.md`.
+This is a positive countdown and exact zero-boundary transition with
+monotonically accumulated arguments, not a Minsky instruction or universality
+result. Whether the zero residual re-enters a reusable control state remains
+open; so are an increment, a backward program edge, a second-register
+invariant, and a fixed halting observation. Next: test a distinct decoder or
+increment/back-edge convention; if this A03 architecture stalls, pursue
+B02's alternative counter encodings while retaining the verified results.
+Evidence and bounded limitations are in
+`problems/wolfram-s-combinator/A03_INSTRUCTION_SYNTHESIS.md` and the campaign
+ledger.
 
 ---
 
