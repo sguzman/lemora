@@ -2139,3 +2139,28 @@ CI 46100075087 passed 6/6. Same modular template translated into disjoint width-
 ## #241 affine directions and manuscript — 2026-11-28 UTC
 
 Eight Rust tests passed 46100207823. Different normalized affine directions in cubic finite extension have disjoint ratio sets, so tagged modular B2 works. However two full q fibers in inner group q³-1 violate local tagged modular B3 packing. Does not exclude partial fibers or integer carries. Added prime-order finite field controls, three supporting scalar Lean lemmas and consolidated manuscript. CI pending. Next verify, reassess and park absent credible global route. No unrestricted improvement, novelty or prize solution.
+# State — 2026-12-01 UTC — A03 suffix-stable continuation push verified locally
+
+Saved checkpoint on `research/frontier14-proof-resume`, based on pushed
+checkpoint `6622e67ec0076d737b34a424d037faaf5cfafec4`. Remote branch was
+fetched before this checkpoint and matched that base. The suffix-preservation
+extension is now documented in the A03 note and campaign ledger.
+
+Lean proves `loSteps_lift_over_argument_suffix`: a guarded strict-LO step
+under a source with at least three spine arguments lifts through every finite
+left-associated suffix. The specialized theorem
+`s_continuation_push_suffix_lo` proves the active-frontier continuation push
+remains the selected LO step with arbitrary appended terms, including
+reducible terms. Its printed axiom dependencies are `propext` and
+`Quot.sound`; no `sorryAx` or `trustCompiler` was reported. The pinned Lean
+file check succeeded locally.
+
+The Rust `a03_garbage_frontier` regression passed; output recorded 1,024
+positive, 256 zero, and 576 suffix cases (suffix lengths 0–8). These tests
+match exact residuals and do not establish that the trailing branch remains
+inert or that a complete machine transition exists. Earlier active-frontier
+evidence remains below. Next: synthesize a decoder that re-enters one explicit
+configuration on both branches and stores the trailing branch as garbage.
+
+Commit and push are being completed for this requested evening checkpoint;
+after remote SHA verification, stop work for the night.
