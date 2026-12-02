@@ -29,9 +29,11 @@ encoding is injective, identifies the exact Zachos countdown endpoint with
 that encoding, and shows that applying a frozen frame makes both its saved
 tower and its body reducible. The raw tower pair alone still fails
 right-register preservation at zero. The pinned Rust frame-reactivation
-example passed: in 18 cases, LO chose the saved-tower side for all 32 steps;
-in the canonical case it did so for 512 steps, reaching 7,603 leaves without
-a cap. This suggests starvation but is not an infinite result. The new Lean
+example passed: across 18 cases, no selected address began with `R` during
+the next 32 steps; the canonical case had no selected address beginning
+with `R` for 512 steps, reaching 7,603 leaves without a cap. Some contractions
+were at the root, so the body was not necessarily unchanged. This is bounded
+postponement evidence, not an infinite result. The new Lean
 declarations compiled and audited in a focused source-prefix run; the full
 `Foundation.lean` audit was stopped after 10 minutes amid later unrelated
 audits. Next derive an exact LO recurrence for the canonical frame path and
