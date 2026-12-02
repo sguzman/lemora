@@ -1,40 +1,49 @@
-# State — 2026-12-01 UTC — A02 iterator calling convention active
+# State — 2026-12-01 UTC — A02 dispatcher verified-restricted; A03 active
 
-Current worktree is `research/frontier14-proof-resume`, based on commit
-`5927de2b803780b4808f93f9fca3ff431246f81d` with the research edits listed
-below still uncommitted. The latest owner instruction explicitly resumes A02
-under the current portfolio. Frontier14 remains closed; no Frontier15 work.
+Current worktree is `research/frontier14-proof-resume`, based on pushed
+checkpoint `e4e1d7909f1b5681ef6af37265e9e58317c9c967` with the research edits
+described here still uncommitted. The attachment's sustained universality
+objective remains active. Frontier14 stays closed; no Frontier15 enumeration.
 
-The existing A02 selector adapter remains verified-restricted: its zero and
-positive branches have strict leftmost-outermost traces, an injective payload
-decoder, and a passive outer-register frame. A new iterator interface is now
-proved in `A01Selector.lean`: for all `k`, `step`, and `seed`,
-`T_(k+1) step seed` reaches `step seed (T_k step seed)` in two strict-LO
-steps; `T_0 step seed` has a distinct five-step trace through
-`seed tail (step seed tail)`, where `tail = step (B step) seed`. Both traces
-also lift through the passive register frame for every `NoRedex` register.
-All four iterator theorem axiom reports show only `propext`, with no
-`sorryAx`.
+A02 now has a new exact two-continuation tower dispatcher. With inert markers
+`x=hole 0`, `y=hole 1`, `s_x=S x`, `p_k=T_k s_x y`, and `q=s_x(Bs_x)y`,
+Lean proves the strict-LO traces
+`T_(k+1)s_x y ->^3 x p_k (y p_k)` and
+`T_0s_x y ->^5 y q (s_x y q)`. The outputs have distinct heads `x`/`y`, each
+with two spine arguments; marker multiplicities are positive `(3,3)` and zero
+`(5,4)`. The positive trace lifts through an arbitrary normal passive outer
+register. A separate induction proves `T_n S S` reduces to the zero residual
+inside exactly `n` B frames, with `2n+5` strict-LO contractions. The new Lean
+declarations report only `propext` or `propext, Quot.sound`; none uses
+`sorryAx`. Lean also proves these wrapped outputs have no redex anywhere for
+all `n`.
 
-Local verification: the pinned Lean command succeeded. The pinned Rust
-example passed its targeted test and reported 16 zero cases and 80 positive
-cases (levels 1–5); this command required outside-sandbox approval because the
-sandbox could not reach the Lix socket. The pinned paper shell compiled
-`paper/b02-tower-iterator.tex` to a one-page PDF in
-`/tmp/lemora-b02-tower-iterator/`. No system service was changed. Two
-pre-existing warnings remain in `src/symbolic.rs` (unused local and dead
-helper).
+The pinned Rust example has three passing tests: 16 zero and 80 positive
+iterator cases; the exact wrapped residual/step count for levels 0–8; and 80
+positive two-continuation cases across levels 1–5. The pinned LaTeX shell
+compiles the revised two-page note without overfull/underfull warnings.
+Rust verification was approved outside the sandbox after its Lix socket
+access failed; Lean and LaTeX ran locally. No system service was changed. Two
+pre-existing warnings remain in the search library.
 
-This is a decrement-shaped iterator primitive, not yet a decoded machine
-transition: no `step`/`seed` pair has been shown to make the predecessor a
-valid next state while preserving control and archived data, and the base
-case is structurally distinct. A02 is the active package. A03's finite
-common- and branch-specific continuation grammars are parked with their exact
-bounds in `A03_INSTRUCTION_SYNTHESIS.md`; they are not impossibility results.
-Next: targeted `step`/`seed` synthesis with an explicit successor-state
-decoder and register/archive occurrence invariant. Details are in
-`problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md` and the campaign
-ledger.
+A03's first boundary test compares zero payload `q=(Sx)(B(Sx))y` with
+positive predecessor `p_0=T_0(Sx)y`. Across all 16 pairs of closed S controls
+through three leaves, there are no literal or normal-form equalities; only
+one pair fully normalizes on both sides (to different forms), while 15 reach
+the 256-step cap. No leaf cap occurs. The test and diagnostic pass, but the
+normalization search is bounded-inconclusive. Its exact scope and revisit
+rule are recorded in `dead-ends/A03-zero-boundary-small-controls.md`.
+
+A02 is complete at the restricted calling-convention criterion and A03 is
+active from this new architecture. The macro is only a branch-head signal:
+the positive predecessor is duplicated into both continuations, and strict LO
+may eventually enter the second one. It is not yet a machine transition.
+Next: define a decoded configuration `(PC, active counter, other counter,
+garbage)` and test whether the positive continuation can produce exactly one
+next state while retaining the second branch in a proved inert garbage field;
+verify the zero branch against the same passive-register frame. Detailed
+bounds and limits are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`
+and `A03_INSTRUCTION_SYNTHESIS.md`.
 
 ---
 
