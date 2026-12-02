@@ -1,3 +1,33 @@
+# State — 2026-12-02 UTC — A03 payload peel and second cycle verified locally
+
+## Latest follow-on checkpoint (local verification complete; documentation updated)
+
+The general theorem `sss_control_peel_s_payload_suffix_lo` proves
+`SSS (S c d) y z ->LO^3 c y (d y) (S (S c d) y) z` beneath any argument
+suffix. `sss_zero_cycle_lo` specializes it to the previously re-armed state:
+the next SSS configuration has payload `b zero`, right control `d`, zero
+control `S zero`, and appends `(B step) zero` to the archive. Both new Lean
+theorems audit to `propext, Quot.sound`; the current Lean run compiles the
+module and prints those dependencies without `sorryAx` or `trustCompiler`.
+
+The completed pinned Rust executable reports 64 exact zero-cycle cases and
+1,024 generic peel cases (suffix lengths 0--3), alongside all earlier A03
+counts: 1,280 decrement, 1,280 full descent, 256 zero-boundary, 64 re-arm,
+and 512 bounded re-entry steps with zero exact-state hits, normal forms, or
+leaf caps. The targeted Rust test also passed after these checks were added.
+Two existing unrelated warnings in `search/src/symbolic.rs` remain: unused
+`n` and dead `frontier_side`.
+
+The result is a reusable transition identity, not a decoded counter update or
+machine instruction. A03 remains active; next compose successive payload peels
+and test for a stable counter/program-state decoder, then use B02's alternate
+counter encodings if this representation fails. Frontier15 remains out of
+scope. See the updated A03 dossier, ledger, and tower-iterator paper below.
+
+The current branch base is pushed commit `d8c907922e00850ea3e9736b697c77728f8abefc`;
+the peel/cycle source and documentation updates are local and pending a new
+commit and push.
+
 # State — 2026-12-02 UTC — A03 zero-boundary re-arm verified locally
 
 Current worktree: `research/frontier14-proof-resume`. The zero-boundary
