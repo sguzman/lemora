@@ -24,11 +24,21 @@ zero-cycle, four double-cycle, four third-peel, 1,024 generic peel, and 512
 bounded re-entry transitions. Existing warnings in `search/src/symbolic.rs`
 remain: unused `n` and dead `frontier_side`.
 
-A03 remains active, but this trace does not provide a decoder. Next compare
-B02 alternative counter encodings against the verified SSS countdown and
-re-arming transitions. Revisit the post-peel orbit only when a specific
-recurrence or decoder hypothesis gives a discriminating test. Frontier15
-remains out of scope. See the A03 dossier and campaign ledger.
+B02 is now active. Lean proves the full archive-list plus active-tower-pair
+encoding is injective, identifies the exact Zachos countdown endpoint with
+that encoding, and shows that applying a frozen frame makes both its saved
+tower and its body reducible. The raw tower pair alone still fails
+right-register preservation at zero. The pinned Rust frame-reactivation
+example passed: in 18 cases, LO chose the saved-tower side for all 32 steps;
+in the canonical case it did so for 512 steps, reaching 7,603 leaves without
+a cap. This suggests starvation but is not an infinite result. The new Lean
+declarations compiled and audited in a focused source-prefix run; the full
+`Foundation.lean` audit was stopped after 10 minutes amid later unrelated
+audits. Next derive an exact LO recurrence for the canonical frame path and
+prove or refute infinite starvation. A03's SSS decoder route is parked, not
+disproved; reopen it for a concrete decoder or recurrence-predicted test.
+Frontier15 remains out of scope. See the A03 and B02 dossiers and campaign
+ledger.
 
 ## Prior checkpoints
 
