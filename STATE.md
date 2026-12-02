@@ -1,4 +1,37 @@
-# State — 2026-12-01 UTC — A02 adapter evidence, campaign active
+# State — 2026-12-01 UTC — A02 restricted interface closed; A03 active
+
+Current worktree is `research/frontier14-proof-resume`, synchronized at
+`1ee08fe6b54d8d74626f8ecec6e887fd72a5dd27` before these edits. The latest
+owner instructions and portfolio remain active; no Frontier15 enumeration.
+
+A02 is complete at its restricted criterion: `A01Selector.lean` proves both
+zero and every positive adapter trace after substitution as strict
+leftmost-outermost `LOSteps`, and lifts each through `F_r(t)=S r t` for any
+normal register. `HeadStepSafe` records root-priority guards; the S-head and
+spine-arity invariant proves these survive arbitrary substitution. Generic
+frame lifting is axiom-free; framed traces use `propext, Quot.sound`, with no
+`sorryAx`. The two-page note compiled locally in the pinned paper shell.
+This is not a Minsky instruction or a universality result.
+
+A03 is now active. The initial common-continuation self-dispatch decrement
+probe is in `problems/wolfram-s-combinator/A03_INSTRUCTION_SYNTHESIS.md` and
+`search/examples/a03_decrement_continuation.rs`. It checked 65 closed S-tree
+continuations through six leaves on inputs 0..4 for a next dispatch state
+`S T_0 a0 b0` / `S T_(n-1) a+ b+`. The corrected first-dispatch observer found
+0 exact branch-pair hits, 65 resolved nonhits, and no cap hits at 4,096 LO
+steps / 65,536 leaves. This rejects only that finite continuation grammar and
+state decoder, not other architectures. Next: use the hash-consed symbolic
+engine to test label/counter separation in a nested frame.
+
+Local Lean verification and the updated paper compilation succeeded. The
+first sandboxed Nix search could not reach the Lix socket; per owner direction,
+the same pinned Rust command was then run with outside-sandbox approval. It
+completed, and no system service was modified. The example reports two
+pre-existing unrelated warnings from `src/symbolic.rs`.
+
+---
+
+# Historical A02 checkpoint — before strict strategy certification
 
 Fetched and fast-forwarded the research branch to owner checkpoint
 `c335576a0f22c5cebbcb1d4740cbebbe4fcea4d6`. Preserved the two pre-existing
@@ -39,9 +72,11 @@ outer head cannot head-reduce. Rust's full leftmost-outermost evaluator matched
 the head-path control in all nine closed cases `r=T_m`, `n=T_n`, `m,n=0,1,2`;
 the register term remained exactly in the outer field. The adapter payloads
 remain distinguishable by the existing leaf formula. This is a concrete
-passive-register convention; uniform instruction simulation and a general Lean
-proof of leftmost-outermost correspondence remain open. Lean now defines the
-branch decoder `zero | positive k`, proves the payload encoding injective by
+passive-register convention. Lean now proves strict leftmost-outermost
+correspondence for both adapter branches, after adapter substitution, under
+every normal register; uniform instruction simulation and composition remain
+open. Lean also defines the branch decoder `zero | positive k`, proving the
+payload encoding injective by
 the leaf formulas, and proves the full framed map from `(register, branch)`
 into syntax is injective.
 
@@ -50,15 +85,15 @@ one `r`, up to five leaves), or 277,729 pairs, with zero hits for its exact
 frame predicates. This is recorded in `dead-ends/B01-small-marker-adapters.md`;
 it does not constrain the outer-context representation.
 
-Lean now defines a strict `LOStep`: root redexes block descent, and the right
-child is entered only after its left child is normal. It proves that body steps
-lift through a normal passive-register frame, for finite traces, with these
-generic lifting lemmas axiom-free. However, the old `HeadStep` relation does
-not encode root priority, so its existing selector traces are not yet formally
-connected to this strict relation. The nine Rust executions remain empirical
-leftmost-outermost evidence. The zero selector head path is axiom-free; the
-positive path uses `propext`; tower normality reports `propext, Quot.sound`.
-No `sorryAx` is present.
+Lean defines strict `LOStep`: root redexes block descent, and the right child
+is entered only after its left child is normal. `HeadStepSafe` annotates each
+left-spine step with its root-priority condition. The source-spine invariant
+(head `S`, at least three arguments) proves those conditions survive arbitrary
+substitution. Lean now certifies zero and every positive adapter path as
+strict `LOSteps`, then lifts them through a normal passive-register frame.
+Generic frame lifting is axiom-free; framed selector traces report
+`propext, Quot.sound` through current proof dependencies, with no `sorryAx`.
+The nine Rust executions remain independent finite checks.
 
 The first pinned paper-shell attempt stopped at an unescaped Lean identifier
 underscore. After fixing the TeX source and updating the strategy statement,
@@ -68,8 +103,8 @@ underscore. After fixing the TeX source and updating the strategy statement,
 
 Validation used the pinned local Lean and Rust Nix shells. The Lean file
 compiled successfully; generic strict leftmost-outermost frame lifting is
-axiom-free, the positive selector path uses `propext`, and leaf/modulo results
-use only `propext, Quot.sound`.
+axiom-free, framed selector traces use `propext, Quot.sound`, and leaf/modulo
+results use the same standard axioms.
 Rust `tower_dispatch` compiled and ran successfully with the exact stated
 caps after both the common-arity and branchwise-arity predicate changes.
 `rustfmt` ran on that example.
@@ -79,17 +114,21 @@ The repository-wide `cargo fmt --check` runs but reports formatting differences
 across unrelated Rust sources, so the whole-workspace check is not clean.
 Commits `acb0dd8`, `8046dde`, `84527f0`, and `a01e71c` record the earlier
 bounded searches. Commit `25727d0` records the outer-frame Lean/Rust evidence,
-injective decoder, B01 multi-marker result and LaTeX note source. Next:
-establish strict leftmost-outermost correctness for the selector traces, then
-test whether the frame composes into an increment/conditional-decrement
-instruction. No uniform register-machine simulation or universality result is
-established.
+injective decoder, B01 multi-marker result and LaTeX note source. Next: use
+the injective frame decoder to synthesize successor and zero/decrement
+transitions from the two adapter payloads. Program labels, instruction
+composition, halting reflection and any universality result remain open.
 
 ---
 
-# State — 2026-12-01 UTC — ACTIVE: A02; historical stop superseded
+# Historical checkpoint — A02 active after the c335576 resume
 
-**Current execution status: ACTIVE — A02.** The former Frontier14 stop is fulfilled and superseded. Historical pause/stop instructions in repository history, older documents, earlier goal text or summaries do not authorize stopping the replacement universality goal. Read the latest STATE.md heading and campaign ledger for current progress. Stop only under the current portfolio's conditions or a new explicit owner instruction; never infer a fresh pause from historical records. Inspect and preserve any uncommitted local A02 work, validate it locally, and continue from it. Do not discard or overwrite local changes. No Frontier15 enumeration.
+At that checkpoint the execution status was ACTIVE — A02. The former Frontier14
+stop was fulfilled and superseded. Historical pause/stop instructions in
+repository history, older documents, earlier goal text or summaries do not
+authorize stopping the replacement universality goal. The newer state at the
+top of this file and current campaign ledger supersede this snapshot. No
+Frontier15 enumeration.
 
 A00 and A01 are verified-restricted at 0a01ca4. A02 is active. Owner reports Codex mistakenly stopped after recalling the historical Frontier14 pause; Codex reported two uncommitted A02 files, which remain local and must be reviewed and preserved. The remote agent has not inspected those changes or rerun proofs. Resume with the calling-convention experiment, not A00/A01 or Frontier14. Local-first verification policy unchanged.
 
