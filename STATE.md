@@ -1,4 +1,4 @@
-# State — 2026-12-01 UTC — A03 nested passive frame verified
+# State — 2026-12-01 UTC — A03 passive-frame update obstruction verified
 
 Current worktree is `research/frontier14-proof-resume`, at
 `800a46b46b3d9782544ec48507545f2f6a10e7f5` before these edits. The latest
@@ -28,10 +28,13 @@ both fields are normal, and the nested syntax encoding is injective. The
 generic trace-lifting theorem uses no axioms; injectivity reports only
 `propext`. A direct local Lean run in the pinned Nix environment succeeded
 with no `sorryAx` in these new results. This certifies passive storage and
-trace preservation only; neither field is yet updated by a transition.
-Next: use this representation to test a concrete label/counter transition
-with exact decoder conditions and record bounded failures separately from
-structural claims.
+trace preservation only; neither field is updated by such a step. A further
+Lean theorem decomposes every single strict-LO step from this frame into a
+step of its body, with the output retaining both original fields. Both
+decomposition lemmas are axiom-free. This is an exact limitation of the
+passive-frame architecture, not an obstruction to other S encodings. Next:
+test a transition that actively reconstructs its control fields and prove its
+branch-specific frame conditions.
 
 Local Lean verification and the updated paper compilation succeeded. The
 first sandboxed Nix search could not reach the Lix socket; per owner direction,
