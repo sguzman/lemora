@@ -1,8 +1,10 @@
-# State — 2026-12-01 UTC — A02 dispatcher verified-restricted; A03 active
+# State — 2026-12-01 UTC — A02 dispatcher verified-restricted; A03 active-frontier theorem verified locally
 
 Current worktree is `research/frontier14-proof-resume`, based on pushed
-checkpoint `e4e1d7909f1b5681ef6af37265e9e58317c9c967` with the research edits
-described here still uncommitted. The attachment's sustained universality
+checkpoint `1111c39ef90d3d90af0887d334f52fedcad94ad1`; today's research edits
+are local and uncommitted. An attempted GitHub fetch failed because the host
+was unreachable, so this records the known local tracking checkpoint, not a
+fresh remote-head verification. The attachment's sustained universality
 objective remains active. Frontier14 stays closed; no Frontier15 enumeration.
 
 A02 now has a new exact two-continuation tower dispatcher. With inert markers
@@ -38,11 +40,30 @@ A02 is complete at the restricted calling-convention criterion and A03 is
 active from this new architecture. The macro is only a branch-head signal:
 the positive predecessor is duplicated into both continuations, and strict LO
 may eventually enter the second one. It is not yet a machine transition.
-Next: define a decoded configuration `(PC, active counter, other counter,
-garbage)` and test whether the positive continuation can produce exactly one
-next state while retaining the second branch in a proved inert garbage field;
-verify the zero branch against the same passive-register frame. Detailed
-bounds and limits are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`
+The new A03 Lean theorem proves that one additional strict-LO contraction
+pushes the selected continuation to the active left edge:
+`T_(k+1) step zero ->^4 a p_k (b p_k) (zero p_k)` and
+`T_0 step zero ->^6 c q (d q) (step zero q)`, for arbitrary S-tree
+continuations, with `step=S(S a b)`, `zero=S c d`, `p_k=T_k step zero`, and
+`q=step(B step)zero`. Both traces also lift through the normal passive
+register frame. The pinned Nix/Lean command compiled the complete file and
+printed the axiom audit: new declarations depend only on `propext`, with no
+`sorryAx` or `trustCompiler`.
+
+The new pinned Rust example `a03_garbage_frontier` passed its test and run:
+1,024 positive cases across all 256 four-control tuples and levels 0–3, plus
+256 zero cases; all residuals matched the Lean formulas after exactly four
+and six strict-LO steps. These checks corroborate the formulas, not a machine
+simulation. The trailing `zero p_k` and `step zero q` are retained but not
+proved inert. The same exact residual formulas and limitations are now in
+`A03_INSTRUCTION_SYNTHESIS.md` and `paper/b02-tower-iterator.tex`.
+
+Next: search for continuation controls whose pushed positive and zero
+residuals both re-enter a decoded configuration `(PC, active counter, other
+counter, garbage)`, with the trailing branch kept in an explicit garbage
+field. Prove or refute that one-transition interface before claiming any
+instruction or extending to a second counter. Detailed prior bounds and
+revisit limits are in `problems/wolfram-s-combinator/A02_CALLING_CONVENTION.md`
 and `A03_INSTRUCTION_SYNTHESIS.md`.
 
 ---
