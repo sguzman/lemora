@@ -1,54 +1,36 @@
-# State — 2026-12-02 UTC — A03 third payload peel verified locally
+# State — 2026-12-02 UTC — A03 post-third-peel horizon extended
 
-## Latest follow-on checkpoint (local verification complete; documentation updated)
+Current branch: `research/frontier14-proof-resume`, based on pushed checkpoint
+`77099ebe66e0b11490bf2dfdebe8b9a8b7fb6f36`. The generic third-peel Lean
+theorem and its axiom audit are already committed there. The current local
+follow-up is a bounded Rust trace and corresponding documentation; it is not
+yet committed.
 
-The general theorem `sss_control_peel_s_payload_suffix_lo` proves
-`SSS (S c d) y z ->LO^3 c y (d y) (S (S c d) y) z` beneath any argument
-suffix. `sss_zero_cycle_lo` specializes it to the previously re-armed state:
-the next SSS configuration has payload `b zero`, right control `d`, zero
-control `S zero`, and appends `(B step) zero` to the archive. Both new Lean
-theorems audit to `propext, Quot.sound`; the current Lean run compiles the
-module and prints those dependencies without `sorryAx` or `trustCompiler`.
-
-For the larger control `lift = S SSS` in both zero-control positions,
-`sss_zero_double_cycle_lo` composes a second peel: six steps from the re-armed
-state reach another SSS-shaped state with payload `lift (lift zero)`, right
-control `zero`, and zero control `S (lift zero) (lift (lift zero))`. Its Lean
-audit is also `propext, Quot.sound`. The third peel remains enabled because
-that payload is again `S SSS p1`. `sss_zero_triple_cycle_lo` proves this exact
-three-step transition; the resulting payload `zero p2` has three spine
-arguments. Lean proves it cannot equal any exact `S c d` payload, so the same
-two-argument peel lemma does not directly yield a fourth step. This does not
-show the full LO orbit stalls; its extra payload argument may reduce. A
-bounded local trace followed the post-third-peel state for 64 further LO
-steps with a 2,000,000-leaf cap. It reached the horizon at 2,524 leaves and
-71 redexes. Selected redex-path depth began
+The exact post-third-peel strict-LO residual was followed for 256 further
+steps with a 2,000,000-leaf cap. The run reached the horizon without a normal
+form or cap, at 13,444 leaves and 247 redexes. All selected redex addresses
+were left-only. Their path depths began
 `11,10,12,13,12,13,14,13,14,15,14,16` and ended
-`34,36,37,36,37,38,37,39,40,39,40,41`. This suggests growth of the active
-left frontier in this instance, not an unboundedness theorem. Next derive a
-path/residual recurrence and seek a Lean invariant.
+`128,129,130,129,131,132,131,132,133,132,134,135`. No period from 1 through
+64 matched the sampled triple of root-redex argument spine arities throughout
+the trace. These are bounded observations for one term; they prove no general
+recurrence, unboundedness, or universality.
 
-The completed pinned Rust executable reports 64 exact zero-cycle cases, four
-double-cycle cases, four third-peel cases (suffix lengths 0--3), one bounded
-64-step post-third-peel trace, and 1,024 generic peel cases,
-alongside all earlier A03
-counts: 1,280 decrement, 1,280 full descent, 256 zero-boundary, 64 re-arm,
-and 512 bounded re-entry steps with zero exact-state hits, normal forms, or
-leaf caps. The targeted Rust test also passed after these checks were added.
-Two existing unrelated warnings in `search/src/symbolic.rs` remain: unused
-`n` and dead `frontier_side`.
+The pinned Nix Rust example compile/run passed, as did its targeted test before
+the phase-signature instrumentation was added; the example was recompiled and
+run after that instrumentation. The latest run retains earlier A03 results:
+1,280 decrement, 1,280 full descent, 256 zero-boundary, 64 re-arm, 64
+zero-cycle, four double-cycle, four third-peel, 1,024 generic peel, and 512
+bounded re-entry transitions. Existing warnings in `search/src/symbolic.rs`
+remain: unused `n` and dead `frontier_side`.
 
-The result is a reusable transition identity, not a decoded counter update or
-machine instruction. A03 remains active; next derive the post-third-peel
-path/residual recurrence and test for a stable decoder, then use B02's
-alternate counter encodings if this representation fails.
-Frontier15 remains out of scope. See the updated A03 dossier, ledger, and
-tower-iterator paper below.
+A03 remains active, but this trace does not provide a decoder. Next compare
+B02 alternative counter encodings against the verified SSS countdown and
+re-arming transitions. Revisit the post-peel orbit only when a specific
+recurrence or decoder hypothesis gives a discriminating test. Frontier15
+remains out of scope. See the A03 dossier and campaign ledger.
 
-The second-cycle checkpoint is pushed as
-`9ef59b421c05399d6de21b69759dcdf17f1b55cf`; the third-peel formalization,
-post-peel trace, and evidence updates are local and pending a new commit and
-push.
+## Prior checkpoints
 
 # State — 2026-12-02 UTC — A03 zero-boundary re-arm verified locally
 
