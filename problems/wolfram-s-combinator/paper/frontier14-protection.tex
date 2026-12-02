@@ -1,6 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{url}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newcommand{\PP}{\operatorname{PP}}
@@ -92,7 +96,7 @@ If \(t\red^*u\) for an unsafe \(u\), confluence supplies a common descendant
 \(\PP(v)\).
 \end{proof}
 The corresponding Lean declaration is
-\texttt{permanently\_protected\_predecessor} in
+\path{permanently_protected_predecessor} in
 \texttt{Foundation.lean}. It is essential that the rule is confluent
 and unsafety persists: an existential safe path alone does not imply
 universal safety in a general rewrite system.
@@ -101,7 +105,7 @@ For a root step the leaf-count change is exactly \(|z|-1\), where
 \(|z|\) denotes the number of leaves in the duplicated third argument.
 It is nonnegative, not strictly positive. At equal leaf count the sum
 of leaf depths strictly decreases (as formalized by
-\texttt{equal\_size\_depth\_decreases}). We use resource bounds only as
+\path{equal_size_depth_decreases}). We use resource bounds only as
 bounds on finite computations, not as evidence of termination of an
 arbitrary search.
 
@@ -148,7 +152,7 @@ maps every bad head into \(B\). Hence the inverse image of \(F\) is
 observation closed and avoids bad heads. Apply the exact observation
 characterization, then backward transport for the second assertion.
 \end{proof}
-The generic theorem \texttt{observation\_certificate\_sound} uses this
+The generic theorem \path{observation_certificate_sound} uses this
 characterization in Lean. The finite instance obligations are reflected
 from explicit tables and independently audited. A grammar that does not
 pass closure is discarded; failure of that grammar is not evidence that
@@ -190,10 +194,10 @@ Total & 6,690,390
 
 The original exhaustive run is GitHub Actions 46204186856, job
 141162969708, at source
-\texttt{6aba122db277f4ee236314de8b48e1f2146ee6d8}.
+\path{6aba122db277f4ee236314de8b48e1f2146ee6d8}.
 Its 22.56-second measurement is historical CI evidence, not a portable
 performance guarantee. The exact unresolved inputs are stored in
-\texttt{FRONTIER14\_UNKNOWN.txt} with original origin indices, search
+\path{FRONTIER14_UNKNOWN.txt} with original origin indices, search
 counters and Rust tree syntax.
 
 The unresolved cases were concentrated at the end of the traversal:
@@ -303,27 +307,27 @@ publication-ready verification claim.
 
 \section{Reproducibility and artifact inventory}
 The repository \url{https://github.com/sguzman/lemora} records the
-research inputs on branch \texttt{research/frontier14-proof-resume}.
+research inputs on branch \path{research/frontier14-proof-resume}.
 The following paths are relative to
-\texttt{problems/wolfram-s-combinator/}:
+\path{problems/wolfram-s-combinator/}:
 \begin{itemize}
 \item \texttt{FRONTIER14.md}: chronological experimental record;
-  \texttt{FRONTIER14\_UNKNOWN.txt}: original 183 inputs.
-\item \texttt{FRONTIER14\_CLASSIFICATION\_LEDGER.json}: exact
+  \path{FRONTIER14_UNKNOWN.txt}: original 183 inputs.
+\item \path{FRONTIER14_CLASSIFICATION_LEDGER.json}: exact
   first-hit and witness records.
 \item \texttt{Foundation.lean}: symbolic semantics, observation
   certificate theorem and predecessor theorem.
-\item \texttt{compact-witnesses/} and
-  \texttt{kernel-batches/compact-modules/}: compressed proof data,
+\item \path{compact-witnesses/} and
+  \path{kernel-batches/compact-modules/}: compressed proof data,
   assembly and verification scripts.
-\item \texttt{kernel-batches/local-shards/}: crosswalk, local audit
+\item \path{kernel-batches/local-shards/}: crosswalk, local audit
   records and the direct, mapped and suffix47 compilation scripts.
-\item \texttt{search/}: Rust classifiers, witness checkers and
+\item \path{search/}: Rust classifiers, witness checkers and
   historical finite sweep tests.
 \end{itemize}
 Use the exact pinned Nix environment and Lean 4.33.1 rather than an
 unversioned compiler. The historical direct inputs are preserved at
-commit \texttt{6489f3b80af33eba988dd21340622d78145f78c6}.
+commit \path{6489f3b80af33eba988dd21340622d78145f78c6}.
 The local direct verifier is \texttt{compile-frontier14-direct.sh},
 with corresponding mapped and suffix47-sharded entry points. The
 final reproducibility appendix must record the full clean-checkout
