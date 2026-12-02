@@ -20,7 +20,7 @@ These are finite macro paths, not a machine simulation or a universality theorem
 
 \section{Syntax and evidence}
 Application associates to the left; the only contraction is $Sxyz\to xz(yz)$.
-Use the tower family discussed in the pure-$S$ literature \cite{waldmann,starlings,wolfram}, with
+Use the tower family as background; see the pure-$S$ literature \cite{waldmann,starlings,wolfram}, with
 \[
  B=SS,\quad A=SBB,\quad T_0=A,\quad T_{k+1}=BT_k.
 \]
@@ -28,7 +28,7 @@ Inert markers are symbolic leaves distinct from $S$. A head step contracts at th
 Strict leftmost-outermost (LO) reduction prioritizes a root redex, then the left child, and enters the right child only when the left child is normal.
 The pinned Lean development uses unindexed reflexive-transitive relations \texttt{HeadSteps} and \texttt{LOSteps}.
 Superscript counts below describe explicit derivations, not a separate length-indexed Lean theorem.
-Historical local kernel checks and finite Rust controls are distinguished from a fresh replay, which remains outstanding for this preparation draft.
+Historical local kernel checks and finite Rust controls are distinguished from a fresh kernel replay, which remains outstanding for this preparation draft.
 
 \section{Unequal-arity selector}
 For distinct inert markers $a,b$, put $U=ab$ and $Z=b(Bb)U$.
@@ -65,7 +65,7 @@ The adapter outputs are
 \]
 Both have two spine arguments; their leaf counts are $61$ and $24+4k$.
 The two residue classes modulo four differ, and distinct positive indices have distinct counts.
-The explicit paths use eight and four contractions respectively, including the extra adapter contractions.
+The fixed substitution gives the original six- and three-step paths, followed by two and one additional contractions, respectively. Thus the complete adapter paths use eight and four contractions.
 This is an injective syntactic code, not a claim of stability under later reduction.
 
 Define the passive frame $F_R(t)=(SR)t$.
