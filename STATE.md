@@ -1,7 +1,7 @@
-# State — 2026-12-01 UTC — A03 passive-frame update obstruction verified
+# State — 2026-12-01 UTC — A03 transition search bounded; active reconstruction next
 
 Current worktree is `research/frontier14-proof-resume`, at
-`800a46b46b3d9782544ec48507545f2f6a10e7f5` before these edits. The latest
+`5bfd59b823d202dbaf4de5af32571fbb44ebe73d` before these edits. The latest
 owner instructions and portfolio remain active; no Frontier15 enumeration.
 
 A02 is complete at its restricted criterion: `A01Selector.lean` proves both
@@ -32,9 +32,17 @@ trace preservation only; neither field is updated by such a step. A further
 Lean theorem decomposes every single strict-LO step from this frame into a
 step of its body, with the output retaining both original fields. Both
 decomposition lemmas are axiom-free. This is an exact limitation of the
-passive-frame architecture, not an obstruction to other S encodings. Next:
+passive-frame architecture, not an obstruction to other S encodings. Next,
 test a transition that actively reconstructs its control fields and prove its
-branch-specific frame conditions.
+branch-specific frame conditions. The hash-consed strict-LO search in
+`search/examples/a03_branch_continuations_dag.rs` checked 64 triples of closed
+control terms through three leaves, for inputs 0..3, requiring the first next
+dispatch to carry `T_0` / `T_(n-1)` and stable, distinct branch continuations.
+Its reducer passed a differential test against a tree evaluator over all 64
+controls and inputs 0..3 for up to eight steps. At limits of 8,192 steps,
+4,194,304 unfolded leaves, and 2,000,000 DAG nodes per candidate, there were
+0 hits, 12 resolved nonhits, 4 leaf-cap cases, and 48 node-cap cases. This is
+bounded-inconclusive, not evidence against other continuation grammars.
 
 Local Lean verification and the updated paper compilation succeeded. The
 first sandboxed Nix search could not reach the Lix socket; per owner direction,
