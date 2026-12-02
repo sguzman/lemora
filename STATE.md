@@ -1,7 +1,7 @@
-# State — 2026-12-01 UTC — A02 restricted interface closed; A03 active
+# State — 2026-12-01 UTC — A03 nested passive frame verified
 
-Current worktree is `research/frontier14-proof-resume`, synchronized at
-`1ee08fe6b54d8d74626f8ecec6e887fd72a5dd27` before these edits. The latest
+Current worktree is `research/frontier14-proof-resume`, at
+`800a46b46b3d9782544ec48507545f2f6a10e7f5` before these edits. The latest
 owner instructions and portfolio remain active; no Frontier15 enumeration.
 
 A02 is complete at its restricted criterion: `A01Selector.lean` proves both
@@ -20,8 +20,18 @@ continuations through six leaves on inputs 0..4 for a next dispatch state
 `S T_0 a0 b0` / `S T_(n-1) a+ b+`. The corrected first-dispatch observer found
 0 exact branch-pair hits, 65 resolved nonhits, and no cap hits at 4,096 LO
 steps / 65,536 leaves. This rejects only that finite continuation grammar and
-state decoder, not other architectures. Next: use the hash-consed symbolic
-engine to test label/counter separation in a nested frame.
+state decoder, not other architectures.
+
+The nested-frame Lean scaffold is now in `A01Selector.lean`: an arbitrary
+strict leftmost-outermost trace lifts through `S register (S label body)` when
+both fields are normal, and the nested syntax encoding is injective. The
+generic trace-lifting theorem uses no axioms; injectivity reports only
+`propext`. A direct local Lean run in the pinned Nix environment succeeded
+with no `sorryAx` in these new results. This certifies passive storage and
+trace preservation only; neither field is yet updated by a transition.
+Next: use this representation to test a concrete label/counter transition
+with exact decoder conditions and record bounded failures separately from
+structural claims.
 
 Local Lean verification and the updated paper compilation succeeded. The
 first sandboxed Nix search could not reach the Lix socket; per owner direction,
