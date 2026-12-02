@@ -1,10 +1,9 @@
-# State — 2026-12-02 UTC — A03 post-third-peel horizon extended
+# State — 2026-12-02 UTC — B02 zero-frame body activation formalized
 
-Current branch: `research/frontier14-proof-resume`, based on pushed checkpoint
-`77099ebe66e0b11490bf2dfdebe8b9a8b7fb6f36`. The generic third-peel Lean
-theorem and its axiom audit are already committed there. The current local
-follow-up is a bounded Rust trace and corresponding documentation; it is not
-yet committed.
+Current branch: `research/frontier14-proof-resume`, at pushed checkpoint
+`fbb8f1d015bbc514d7ed5e9c0879a151e2150180` before the current uncommitted
+milestone. A03's 256-step post-third-peel trace and B02's archive-aware
+encoding are already committed.
 
 The exact post-third-peel strict-LO residual was followed for 256 further
 steps with a 2,000,000-leaf cap. The run reached the horizon without a normal
@@ -24,23 +23,25 @@ zero-cycle, four double-cycle, four third-peel, 1,024 generic peel, and 512
 bounded re-entry transitions. Existing warnings in `search/src/symbolic.rs`
 remain: unused `n` and dead `frontier_side`.
 
-B02 is now active. Lean proves the full archive-list plus active-tower-pair
-encoding is injective, identifies the exact Zachos countdown endpoint with
-that encoding, and shows that applying a frozen frame makes both its saved
-tower and its body reducible. The raw tower pair alone still fails
-right-register preservation at zero. The pinned Rust frame-reactivation
-example passed: across 18 cases, no selected address began with `R` during
-the next 32 steps; the canonical case had no selected address beginning
-with `R` for 512 steps, reaching 7,603 leaves without a cap. Some contractions
-were at the root, so the body was not necessarily unchanged. This is bounded
-postponement evidence, not an infinite result. The new Lean
-declarations compiled and audited in a focused source-prefix run; the full
-`Foundation.lean` audit was stopped after 10 minutes amid later unrelated
-audits. Next derive an exact LO recurrence for the canonical frame path and
-prove or refute infinite starvation. A03's SSS decoder route is parked, not
-disproved; reopen it for a concrete decoder or recurrence-predicted test.
-Frontier15 remains out of scope. See the A03 and B02 dossiers and campaign
-ledger.
+B02 is active. Lean proves the archive-list plus active-tower-pair encoding
+is injective and identifies the exact Zachos countdown endpoint with it. A
+new axiom-free theorem, `zA_frame_reactivation_steps`, proves that for any
+body `code` and argument `a`, the five-step pure-S reduction
+`(zA a)(code a) -> (code a) d ((a (code a)) d)` holds, where
+`d=(a (zB a))(code a)`. Thus a zero-labelled frame can move the applied body
+to function position through concrete S reductions. A pinned Rust regression
+matched the residual and strict-LO paths `[L,L,root,L,root]` for eight cases
+(four normal arguments and two encoded bodies). Additional 512-step probes
+with arguments `S`, `SS`, `T0`, and `T1` found no selected address beginning
+with `R`; this does not establish starvation, because root steps copy the
+body into the active left function spine. The raw tower pair alone still
+fails right-register preservation at zero. The new theorem compiled and
+axiom-audited in a focused local Nix Lean source-prefix run; full
+`Foundation.lean` compilation remains unverified. Next derive the positive-
+label LO macro and compose it with the zero-labelled rule to test finite
+archive traversal and prove a decoded-state/data-preservation invariant.
+A03's SSS decoder route remains parked, not disproved. Frontier15 remains out
+of scope. See the A03 and B02 dossiers, paper, and campaign ledger.
 
 ## Prior checkpoints
 
