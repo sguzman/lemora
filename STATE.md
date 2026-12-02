@@ -1,4 +1,4 @@
-# State — 2026-12-02 UTC — A03 payload peel and second cycle verified locally
+# State — 2026-12-02 UTC — A03 double payload peel verified locally
 
 ## Latest follow-on checkpoint (local verification complete; documentation updated)
 
@@ -10,8 +10,18 @@ control `S zero`, and appends `(B step) zero` to the archive. Both new Lean
 theorems audit to `propext, Quot.sound`; the current Lean run compiles the
 module and prints those dependencies without `sorryAx` or `trustCompiler`.
 
-The completed pinned Rust executable reports 64 exact zero-cycle cases and
-1,024 generic peel cases (suffix lengths 0--3), alongside all earlier A03
+For the larger control `lift = S SSS` in both zero-control positions,
+`sss_zero_double_cycle_lo` composes a second peel: six steps from the re-armed
+state reach another SSS-shaped state with payload `lift (lift zero)`, right
+control `zero`, and zero control `S (lift zero) (lift (lift zero))`. Its Lean
+audit is also `propext, Quot.sound`. This candidate preserves the SSS state
+shape for two cycles; the next payload begins as the two-argument term `zero`
+applied to the current payload, so the same peel lemma no longer applies
+syntactically. Tracking its LO residual is the next concrete action.
+
+The completed pinned Rust executable reports 64 exact zero-cycle cases, four
+exact double-cycle cases (suffix lengths 0--3), and 1,024 generic peel cases,
+alongside all earlier A03
 counts: 1,280 decrement, 1,280 full descent, 256 zero-boundary, 64 re-arm,
 and 512 bounded re-entry steps with zero exact-state hits, normal forms, or
 leaf caps. The targeted Rust test also passed after these checks were added.
@@ -19,14 +29,14 @@ Two existing unrelated warnings in `search/src/symbolic.rs` remain: unused
 `n` and dead `frontier_side`.
 
 The result is a reusable transition identity, not a decoded counter update or
-machine instruction. A03 remains active; next compose successive payload peels
-and test for a stable counter/program-state decoder, then use B02's alternate
-counter encodings if this representation fails. Frontier15 remains out of
-scope. See the updated A03 dossier, ledger, and tower-iterator paper below.
+machine instruction. A03 remains active; next inspect the post-third-peel LO
+residual for a stable decoder, then use B02's alternate counter encodings if
+this representation fails. Frontier15 remains out of scope. See the updated
+A03 dossier, ledger, and tower-iterator paper below.
 
-The current branch base is pushed commit `d8c907922e00850ea3e9736b697c77728f8abefc`;
-the peel/cycle source and documentation updates are local and pending a new
-commit and push.
+The one-cycle checkpoint is pushed as `6c5b9501fb72c251f84b651e59f3c63e6e796af3`;
+the double-cycle formalization and evidence updates are local and pending a
+new commit and push.
 
 # State — 2026-12-02 UTC — A03 zero-boundary re-arm verified locally
 
