@@ -1,4 +1,26 @@
-# State — 2026-12-03 UTC — B06 native tail-copy interface kernel-checked
+# State — 2026-12-03 UTC — B06 archived increment and shared-continuation macro checked
+
+`B06NativeCopy.lean` and `B06ArchiveDispatch.lean` now kernel-check the
+archived tower increment and its composition with the A02 zero/nonzero
+selector. Both cases reach the same continuation marker with distinct
+payloads; the zero residual carries an explicit suffix. Exact LO paths are
+Lean-checked and independently matched by bounded Rust traces. The macro is
+still selected-path evidence: no closed machine grammar, frozen second
+register, or exclusion of later spurious reductions has been established.
+The new one-page LaTeX note was built and visually inspected. See
+`problems/wolfram-s-combinator/B06_ARCHIVE_DISPATCH.md` and the B06 ledger row.
+
+Focused online monitoring found a detailed public comparison of recent
+fixed-controller pure-S constructions. It sharpens the native data-copying
+and controller-boundary audit, but adds no result for unrestricted intrinsic
+S reduction. Claims and implications are logged in
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
+
+Next: define a structural decoder for the two residual families, then test
+whether a second register survives another dispatch and whether the zero
+suffix creates spurious observations. Do not expand the leaf frontier.
+
+# Historical State — 2026-12-03 UTC — B06 native tail-copy interface kernel-checked
 
 The direct `W` search remains bounded inconclusive (details below), but the
 next compiler-relevant primitive is now formalized. In
