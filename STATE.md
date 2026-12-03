@@ -1,5 +1,34 @@
 # State — 2026-12-03 UTC — B03 active after owner continuation; bounded tag screen recorded
 
+## B03 tower-tag queue advance — 2026-12-03
+
+The A02 tower tags now have a uniform queue-cell adapter theorem. With
+`Cell(tag,tail) = S tag tail`, `T0=A`, `T1=(S S)A`, and
+`step = S(S T0)`, the zero tag reaches active `tail step` after 6 strict-LO
+steps; the positive tag reaches the same active tail form after 15 steps and
+retains three additional terms in the ordered argument suffix. A generic
+theorem proves the next cell contraction under any such suffix.
+
+Lean declarations `b03_queue_cell_step_suffix_lo`,
+`b03_zero_tower_queue_advance_suffix_lo`, and
+`b03_positive_tower_queue_advance_suffix_lo` in `A01Selector.lean` passed the
+pinned Lean 4.33.1 check through the existing Mathlib Lake environment. Their
+`#print axioms` outputs are `[propext, Quot.sound]`,
+`[propext, Quot.sound]`, and `[propext, Classical.choice, Quot.sound]`.
+The standalone Rust trace `search/examples/b03_tower_queue_step.rs` passed
+exact syntax assertions for both tag paths and the following tail-cell
+contraction. It was formatted with pinned rustfmt. The crate emitted two
+pre-existing warnings in `search/src/symbolic.rs`.
+
+This is a queue-advance macro, not a cyclic-tag production rule: both tags
+activate the same old tail, and no decoder or phase invariant gives the extra
+positive-branch suffix the meaning of an appendant. Next test whether those
+three terms can be installed as queue data and preserve a second-cycle
+invariant; if not, reject this adapter while retaining the theorem. No
+Frontier15 enumeration or remote CI was run. The online literature check found
+no accepted challenge resolution; the recent selected-path claims remain
+author-reported and unaudited locally (see `A00_PRIOR_ART_RECONCILIATION.md`).
+
 A00's periodic literature search found two credible, potentially complete
 pure-S universality submissions. Forage409's November 26/28 public reports
 claim a fixed root-restarted finite selector, Turing-machine compilation,
