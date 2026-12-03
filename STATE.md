@@ -1,4 +1,42 @@
-# State — 2026-12-02 UTC — B02 positive-frame LO macro formalized
+# State — 2026-12-03 UTC — B02 zero-boundary LO macro formalized
+
+Current branch: `research/frontier14-proof-resume`, extending pushed parent
+`c5a227d89545f1e46dd5719b30471ba480dc0dd9`. Frontier14 stays closed; no
+Frontier15 enumeration.
+
+A00 remains reconciled against the pinned prior-art source commits in
+`A00_PRIOR_ART_RECONCILIATION.md`; today's check also records the public
+November 28 author clarification distinguishing fixed root-reset, two-pass
+transducer, and unrestricted-reduction models. A01's complete Lean module was
+recompiled locally today; its existing axiom profile was reproduced,
+including the three new exact SSS/tower-family obstruction audits (`propext`,
+`propext, Quot.sound`, and `propext, Classical.choice, Quot.sound`). No
+`sorryAx` or `trustCompiler` appeared.
+
+B02 adds `zA_frame_reactivation_lo`: the general zero-labelled frame macro
+is an exact five-step strict-LO path. `zZero_wait_boundary_lo` lifts it to
+the terminal SS wait state and proves
+`W_0 ->LO^5 S (q d ((SS q) d)) (q h)`, where `q=code SS`,
+`h=(A SS)q`, `p=SS SS`, and `d=(SS p)q`. The focused pinned-Nix Lean
+source-prefix compiled both theorems. Their audits are respectively
+`propext` and `propext, Classical.choice, Quot.sound`; neither has
+`sorryAx`.
+
+Rust example `search/examples/b02_zero_wait_base.rs` independently matched
+the exact residual and selected paths `[LRL, LRL, LR, LRL, LR]` for codes
+`T_0 T_0` and `S T_0 T_0`. Each then ran 512 strict-LO steps under a
+2,000,000-leaf cap, reaching the horizon without normalizing or hitting the
+cap. All selected addresses began `LR` and contained only `L` thereafter
+(zero violations); maximum depths were 134 and 135. Final term sizes were
+10,180 and 10,116 leaves, with 580 and 583 redexes. This is bounded path
+evidence, not an infinite-descent or non-normalization proof. The updated
+five-page LaTeX note built twice in the pinned paper shell without warnings;
+the revised final page was rendered and visually checked. Next derive a
+code-dependent decoder for the post-zero residual and track the duplicated
+body copies. A03's exact tower-counter re-entry route remains parked, not
+disproved.
+
+# Prior checkpoint — 2026-12-02 UTC — B02 positive-frame LO macro formalized
 
 Current branch: `research/frontier14-proof-resume`, at pushed checkpoint
 `0055cfc848cc14036dadf2680e7a7662677a841f` before the current local
