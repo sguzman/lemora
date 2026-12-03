@@ -22,16 +22,24 @@ The Rust replay matched 64 frame handoffs (outer level 1--4, both frame
 levels 0--3) and all 64 follow-ups: 16 zero-level nine-step relays and 48
 positive-level four-step relays. A passive register marker remained exactly
 once throughout. This is a two-frame selected-path transition, not a closed
-machine. The outer-zero payload boundary, repeated-state invariant, decoder
-soundness/reflection, and arbitrary-reduction behavior remain open.
+machine. A further eight-step selected dispatch from `archiveActive q F_0`
+for positive `q` reaches a zero-iterator residual with payload
+`T_(q+1) F_0` and retains the predecessor. The core endpoint has five
+left-spine arguments while every `archiveFrame n` has two, so Lean proves it
+cannot immediately re-enter the same frame family (`[propext]`). Rust matches
+levels 1--9 with the marker retained once. This blocks only the present frame
+decoder, not all possible configuration grammars. The outer-zero payload
+boundary, broader repeated-state invariant, decoder soundness/reflection, and
+arbitrary-reduction behavior remain open.
 
-Next: test whether the changing history suffix admits a uniform
-repeated-transition invariant; audit alternate reductions of retained
-history. A focused literature search surfaced a third public S-universality
-repository claiming a compact 38-phase fixed-controller construction and
-fresh Lean replay. It credits reuse of the cstrawberry protocol; treat its
-README claims as unverified until a source-pinned audit. No new unrestricted-S
-result or challenge adjudication was found. See
+Next: test a wider candidate grammar for the zero-iterator endpoint and
+whether its retained history supports another exact transition; continue
+checking alternate reductions of the history. A source-pinned literature
+audit of Aky-lab's public repository at `0debee81a7604a98968bd104beec38fafab16a5d`
+confirmed that its stated theorem is fixed-root-reset-controller event
+universality, not unrestricted S reduction. Its 38-phase CTS result reuses
+cstrawberry's generic S protocol; Lemora has not independently replayed it.
+No new unrestricted-S result or challenge adjudication was found. See
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`. Do not expand
 the leaf frontier.
 
