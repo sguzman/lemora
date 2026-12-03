@@ -32,6 +32,25 @@ decoder, not all possible configuration grammars. The outer-zero payload
 boundary, broader repeated-state invariant, decoder soundness/reflection, and
 arbitrary-reduction behavior remain open.
 
+Two additional Lean lemmas characterize one more ten-step zero-endpoint
+shift. `archiveActive_positive_frame_endpoint_shift_lo` changes the payload
+from `P` to its zero-iterator tail and retains three generated history terms;
+`archiveActive_positive_frame_nested_endpoint_shift_lo` handles payload
+`P a b` and shifts to `a`, retaining the predecessor, `b`, and three history
+terms. Both admit arbitrary suffixes and audit to `[propext, Quot.sound]`,
+without `sorryAx`. Rust matched the first shift for levels 1–9 (10 steps,
+three history terms, marker once). This extends the endpoint grammar by one
+transition, but the next payload is `B P`, outside the current positive
+archived-frame family; no closed dispatcher follows.
+
+A fresh literature search found no independent new construction beyond the
+already tracked Forage409 v2 announcement. Its additional reported four-state
+finite S-algebra interprets an 11-leaf polynomial as Rule 110 with zero native
+reduction steps. This is useful for the finite-algebra comparison, but it is
+not a reduction-level gate. The selected CTS simulation still relies on a
+fixed selector. Logged in
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
+
 Next: test a wider candidate grammar for the zero-iterator endpoint and
 whether its retained history supports another exact transition; continue
 checking alternate reductions of the history. A source-pinned literature
