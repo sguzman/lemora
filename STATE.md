@@ -49,10 +49,20 @@ with no `sorryAx`. Rust matched the exact eight-step residual and paths
 exposing a separate applied body copy and decremented iterator; it is not an
 archive pop or a decoded machine operation. See the B02 dossier and paper.
 
-Next derive a decoder or recurrence for the new nested active term and track
-both the applied body copy and retained code. The zero-labelled outer-frame
-case and a reusable counter invariant remain open. A03's exact tower-counter
-re-entry route remains parked, not disproved.
+Further, `zPositive_wait_active_push_lo` proves the next two strict-LO steps
+for arbitrary terms and suffixes, and `zZero_wait_positive_archive_push_lo`
+composes them into a ten-step path from `W_0`:
+`S (((v d) ((qBody v) d)) r) (q h)`, where `v=(T_n SS)qBody`. The focused
+Lean check through the existing positive-wait recurrence completed; the new
+generic and composed audits are `propext, Classical.choice, Quot.sound`, with
+no `sorryAx`. Rust matched this ten-step residual for outer labels 1 and 2
+with archive bodies `zConfigCode [] 0 0` and `zConfigCode [0] 0 0`; paths
+were `[LRL,LRL,LR,LRL,LR,LRLL,LRLLL,LRLL,LRLL,LRL]`.
+
+Next characterize `v d` uniformly down to `n=0` while tracking `qBody`, `d`,
+`r`, and the right branch `q h`. The zero-labelled outer-frame case and a
+reusable counter invariant remain open. A03's exact tower-counter re-entry
+route remains parked, not disproved.
 
 # Prior checkpoint — 2026-12-02 UTC — B02 positive-frame LO macro formalized
 
