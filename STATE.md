@@ -43,10 +43,16 @@ has a further generic four-step path:
 and `E=(BP)(T_1(BP))R`. Lean proves
 `archiveActive_zero_endpoint_BP_four_lo` for every payload and suffix, with
 the same axiom set. Rust matched the exact 24-step composite for four levels.
-A bounded 12-step continuation at level zero increased leaves 1,876 to 2,412
-and left-spine arity 16 to 21, keeping the passive marker once; it revealed
-no closed recurrence. This is progress beyond one endpoint shift, not a
-machine closure or universality result.
+A bounded 128-step continuation at level zero increased leaves from 1,876 to
+9,518 and left-spine arity from 16 to 66, keeping the passive marker once.
+Every selected redex was on the left spine (maximum address depth 61); a
+structural equality check found no repeated whole term among the 129 sampled
+states, and the 250,000-leaf cap was not reached. Redex-argument leaf-count
+triples at offsets 8--11 are `(1,7,13), (13,20,26), (5,7,26), (2,2,26)`;
+at offsets 36--39 they are `(1,7,13), (13,20,28), (5,7,28), (2,2,28)`.
+This numerical resemblance does not establish the same tree-level macro or a
+recurrence. The result remains one bounded selected path, not a machine
+closure or universality result.
 
 A fresh literature search found no independent new construction beyond the
 already tracked Forage409 v2 announcement. Its additional reported four-state
@@ -56,9 +62,11 @@ not a reduction-level gate. The selected CTS simulation still relies on a
 fixed selector. Logged in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 
-Next: derive the next exact state from the 24-step residual and test whether
-its two active copies admit a stable decoder; check alternate reductions of
-the retained history. A source-pinned literature
+Next: derive a symbolic macro for the recurring four-contraction shape and
+test whether its operands admit a stable decoder; check alternate reductions
+of the retained history. The Rust probe compiles directly in the pinned
+`.#search` Nix shell and reports exact residual spines at selected
+checkpoints. A source-pinned literature
 audit of Aky-lab's public repository at `0debee81a7604a98968bd104beec38fafab16a5d`
 confirmed that its stated theorem is fixed-root-reset-controller event
 universality, not unrestricted S reduction. Its 38-phase CTS result reuses
