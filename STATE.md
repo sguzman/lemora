@@ -28,9 +28,12 @@ and none is literally `T0` or `T1`. Lean theorem
 `b03_positive_suffix_terms_contain_end` proves all three contain the sentinel
 for the same concrete queue, with axiom audit `[propext, Classical.choice,
 Quot.sound]`. This rules out only the direct decoder that treats suffix entries
-as literal tower tags. A relative decoder could still use their shape; next
-test whether it can interpret them as actions while making the next queue
-state independent of the consumed tail. Details are in
+as literal tower tags. A second Rust structural check factors all three terms
+through `Y := tail step`; their context trees agree for four distinct tails.
+Writing `P=T0 step Y`, `U=Y P`, `V=P U`, and `W=U(B U)V`, the suffix is
+`[U,W,U V W]`. This gives a candidate relative context word, not yet a queue
+production. Next run each context through the queue-cell interface and test
+whether its action is independent of the consumed tail. Details are in
 `B03_TAG_SYSTEMS.md` and `search/examples/b03_tower_queue_step.rs`.
 
 This is a queue-advance macro, not a cyclic-tag production rule: both tags
