@@ -1,3 +1,37 @@
+# State — 2026-12-03 UTC — Owner review checkpoint: new pure-S universality claims
+
+A00's periodic literature search found two credible, potentially complete
+pure-S universality submissions. Forage409's November 26/28 public reports
+claim a fixed root-restarted finite selector, Turing-machine compilation,
+program-free cyclic-tag simulation, an 82-page monograph and 202 Lean modules.
+A cstrawberry page describes a related fixed-controller proof submitted to
+the Wolfram challenge on September 14, 2026, and claims 1,239 formal modules.
+The official challenge page still shows submissions open and no accepted
+solution announcement. Neither external proof has been independently rebuilt
+or fully audited here; record them as credible candidates, not settled results.
+
+Per `research/RESEARCH_POLICY.md` and the breakthrough stop rule in `AGENTS.md`,
+pause mathematical research at this owner-review checkpoint before any public
+solution submission. Resume only after the owner reviews the scope and directs
+the next action. Do not resume Frontier14 enumeration.
+
+Before finding these claims, this turn's local B02 work preserved a formal
+QQQ-membership certificate for the exact 14-step `A A` active core and a Rust
+trace extension comparing active cores across levels 0–8 for observations
+12–64. An isolated Lean file containing the exact new declaration and its term
+definitions passed the pinned Lean 4.33.1 kernel check; `#print axioms`
+reported no dependencies. The local Rust example
+passed with QQQ membership true for all 53 sampled observations at each level,
+and exact active-core syntax equal across levels. A broader Lean prefix check
+was stopped after about ten minutes in unrelated earlier audits; it did not
+reach the new declaration. The local QQQ result only obstructs this fixed-body
+B02 route; it is not a general non-universality result.
+
+The sandbox could not access the existing Nix daemon socket. The exact local
+checks succeeded outside the sandbox after approval; no system services were
+modified. No remote CI was triggered. External claims and scope are recorded
+in `problems/wolfram-s-combinator/A00_PRIOR_ART_RECONCILIATION.md`.
+
 # State — 2026-12-03 UTC — B02 fourteenth strict-LO step verified locally
 
 Current branch: `research/frontier14-proof-resume`, pushed through
@@ -2456,5 +2490,3 @@ access failed inside the sandbox, then the same local verification succeeded
 outside it; no service changes were made. Pending commit/push and remote SHA
 verification. Next investigate an injective decoder for the retained history
 under later strict-LO evolution, especially at the zero-labelled outer frame.
-
-# Prior state — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
