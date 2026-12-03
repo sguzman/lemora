@@ -1,7 +1,7 @@
-# State — 2026-12-03 UTC — B02 zero-boundary LO macro formalized
+# State — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
 
 Current branch: `research/frontier14-proof-resume`, extending pushed parent
-`c5a227d89545f1e46dd5719b30471ba480dc0dd9`. Frontier14 stays closed; no
+`9271b341594822d223a2ecbf4ef15c0f2311f065`. Frontier14 stays closed; no
 Frontier15 enumeration.
 
 A00 remains reconciled against the pinned prior-art source commits in
@@ -24,7 +24,7 @@ source-prefix compiled both theorems. Their audits are respectively
 
 Rust example `search/examples/b02_zero_wait_base.rs` independently matched
 the exact residual and selected paths `[LRL, LRL, LR, LRL, LR]` for codes
-`T_0 T_0` and `S T_0 T_0`. Starting from each `W_0`, Rust ran 512 strict-LO
+`zConfigCode [] 0 0` and `zConfigCode [0] 0 0`. Starting from each `W_0`, Rust ran 512 strict-LO
 steps including the five-step prefix, under a 2,000,000-leaf cap; both
 reached the horizon without normalizing or hitting the cap. All selected
 addresses began `LR` and contained only `L` thereafter
@@ -32,10 +32,27 @@ addresses began `LR` and contained only `L` thereafter
 10,180 and 10,116 leaves, with 580 and 583 redexes. This is bounded path
 evidence, not an infinite-descent or non-normalization proof. The updated
 five-page LaTeX note built twice in the pinned paper shell without warnings;
-the revised final page was rendered and visually checked. Next derive a
-code-dependent decoder for the post-zero residual and track the duplicated
-body copies. A03's exact tower-counter re-entry route remains parked, not
-disproved.
+the revised final page was rendered and visually checked.
+
+Follow-on B02 result: Lean proves `zPositive_frame_application_with_suffix_lo`
+for all positive frame levels, arbitrary bodies, and both trailing arguments.
+Composing it with the zero boundary gives
+`zZero_wait_positive_archive_unfold_lo`: for `code=S T_(n+1) body`, the full
+eight-step path from `W_0(code)` is
+`S ((((SS (body SS)) (T_n SS (body SS))) d) r) (q h)`, where
+`q=code SS`, `h=(A SS)q`, `p=SS SS`, `d=(SS p)q`, and `r=(SS q)d`. The focused
+pinned-Nix Lean check completed; audits are `propext` for the three-step
+lemma and `propext, Classical.choice, Quot.sound` for the composed theorem,
+with no `sorryAx`. Rust matched the exact eight-step residual and paths
+`[LRL,LRL,LR,LRL,LR,LRLL,LRLLL,LRLL]` for outer labels 1 and 2 with bodies
+`zConfigCode [] 0 0` and `zConfigCode [0] 0 0`. This preserves the full code in the right branch while
+exposing a separate applied body copy and decremented iterator; it is not an
+archive pop or a decoded machine operation. See the B02 dossier and paper.
+
+Next derive a decoder or recurrence for the new nested active term and track
+both the applied body copy and retained code. The zero-labelled outer-frame
+case and a reusable counter invariant remain open. A03's exact tower-counter
+re-entry route remains parked, not disproved.
 
 # Prior checkpoint — 2026-12-02 UTC — B02 positive-frame LO macro formalized
 
