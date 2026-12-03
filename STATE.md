@@ -17,9 +17,12 @@ with no `sorryAx` or `trustCompiler` in the new theorem audits.
 Pinned Rust exact-syntax checks cover all two-cell words: 00/01/10/11 reach
 the terminal marker in 12/21/21/30 LO steps, retaining 4/7/7/10 suffix terms;
 final sizes are 152/474/594/958 leaves. This is a formal active-cursor
-consumption primitive, not an append operation or a CTS simulation. Next:
-construct one native append action at the active tail and test for an
-append/advance recurrence. The source and limits are in
+consumption primitive, not an append operation or a CTS simulation. A bounded
+search of 2,056 no-data terminal handlers through nine leaves found no append
+target in both branches; 3,184 branch traces stopped at head-normal forms and
+928 hit the 64-step cap, with no leaf caps. This parks only that handler
+grammar. Next test a terminal handler with one carried program/tag argument,
+then check whether the appended cell closes the cursor recurrence. Evidence is in
 `problems/wolfram-s-combinator/B04_ACTIVE_CURSOR.md` and
 `paper/b04-active-cursor.tex`; the latter builds to two pages without TeX
 warnings in the pinned paper shell.
