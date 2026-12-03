@@ -1,4 +1,30 @@
-# State — 2026-12-03 UTC — B06 residual decoder and passive suffix checked
+# State — 2026-12-03 UTC — B06 positive payload countdown checked
+
+Extended B06 with `archiveActive_positive_payload_decrement_lo` and
+`archiveActive_zero_payload_decrement_lo`. For payloads
+`P_(k,q)=T_k(S F_q) seed` with `k>0`, the selected LO dispatch rebuilds the
+active pair with `P_(k-1,q)` and appends three history terms for positive outer
+level, or four at outer level zero. The respective traces take six and eleven
+contractions. Both theorems permit arbitrary finite suffixes and audit to
+`[propext, Classical.choice, Quot.sound]`; no `sorryAx` or `trustCompiler` was
+reported. Rust exactly matched 12 positive cases (`q=1..4`, `k=1..3`) and four
+zero cases (`k=1..4`), preserving a passive register marker exactly once.
+
+This is a selected-path countdown for positive payload indices. The `k=0`
+boundary, a dispatch changing the fixed frame level, closure/readout across
+repeated machine steps, and arbitrary-reduction safety remain open. No
+universality claim follows. The updated B06 note and LaTeX source describe
+this boundary. A fresh literature search reconfirmed the two existing public
+fixed-controller claims and found no adjudication; the surfaced cstrawberry
+overview adds no independent construction. Record is in
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
+
+Next: analyze the zero payload boundary and test a state transition that
+changes the frame level, while tracking the structural decoder, appended
+history, and passive register. Probe arbitrary-reduction divergences. Do not
+expand the leaf frontier.
+
+## Previous B06 checkpoint — residual decoder and passive suffix
 
 `B06NativeCopy.lean` and `B06ArchiveDispatch.lean` now kernel-check the
 archived tower increment and its composition with the A02 zero/nonzero
