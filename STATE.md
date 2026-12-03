@@ -1,7 +1,9 @@
 # State — 2026-12-03 UTC — B02 twelve-step fixed-body phase verified
 
 Current branch: `research/frontier14-proof-resume`, latest research commit
-`9438261c749449cc234be309be24c8cf7fbad250` (push verification pending).
+`9438261c749449cc234be309be24c8cf7fbad250`, pushed with state commit
+`e284a6848d17e478aa500654b42d1f7a50144a1a`; `git ls-remote` confirmed the
+branch ref at the state commit.
 Frontier14 remains closed; no Frontier15. For fixed body `A A`,
 Lean now proves a 12-step strict-LO path under arbitrary arguments and suffix,
 with endpoint spine index `n+3` for every iterator level. The path theorem
