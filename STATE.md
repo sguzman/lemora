@@ -1,5 +1,26 @@
 # State — 2026-12-03 UTC — B04 active-cursor theorem verified locally
 
+## B04 carried-handler experiment and literature check — 2026-12-03
+
+In the pinned `.#search` Nix shell, compiled and ran
+`search/examples/b04_tagged_end_append_synthesis.rs`. Enumerated 394
+`E r d` handlers (`d=T0/T1`, E through seven leaves) and 788 strict-LO
+branch traces, capped at 64 steps/50,000 leaves. Zero reached the append
+target; 748 stopped at head-normal forms, 40 reached the step cap, and none
+hit the leaf cap. Exact cached result:
+`B04_TAGGED_END_HANDLER_SCREEN.json`. This parks only that bounded handler
+grammar and is not an impossibility result.
+
+The 2026-11-28 public v2 update by Wen reports a fixed root-restarted
+tree-walking selector / two-pass tree transducer for a program-free CTS
+simulator, with S contractions performing queue and appendant operations.
+This is a significant competing architecture and is not tested by our
+`E r d` grammar. Claims remain author-reported pending source-pinned
+independent replay; public challenge page showed no adjudication in this
+check. See `LITERATURE_WATCH_2026-12-03.md` for sources and scope limits.
+Next: compare its reported active-cell/append interface against our exact
+suffix macros, then choose a minimal native-step analogue to test.
+
 ## B04 finite active-cursor consumption — 2026-12-03
 
 Current worktree `research/frontier14-proof-resume` is based on pushed checkpoint
@@ -20,9 +41,8 @@ final sizes are 152/474/594/958 leaves. This is a formal active-cursor
 consumption primitive, not an append operation or a CTS simulation. A bounded
 search of 2,056 no-data terminal handlers through nine leaves found no append
 target in both branches; 3,184 branch traces stopped at head-normal forms and
-928 hit the 64-step cap, with no leaf caps. This parks only that handler
-grammar. Next test a terminal handler with one carried program/tag argument,
-then check whether the appended cell closes the cursor recurrence. Evidence is in
+928 hit the 64-step cap, with no leaf caps. The one-argument follow-up and
+literature-driven next step are recorded above. Evidence is in
 `problems/wolfram-s-combinator/B04_ACTIVE_CURSOR.md` and
 `paper/b04-active-cursor.tex`; the latter builds to two pages without TeX
 warnings in the pinned paper shell.
