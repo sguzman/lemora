@@ -39,9 +39,17 @@ right-body field. This path test does not follow duplicated copies and proves
 neither starvation nor archive traversal. Raw `(T_k,T_l)` still fails
 right-register preservation at zero. A00's upstream source pins were
 rechecked; the full A01 Lean module also compiled locally with its documented
-axiom profile. Next track and decode body copies under the positive
-continuation, then seek a finite archive traversal invariant. A03's SSS
-decoder route remains parked, not disproved. Frontier15 remains out of scope.
+axiom profile. New theorem `zPositive_SS_body_postponement` proves that for
+every positive label the `SS` continuation leaves a reducible saved iterator
+in the left child after four steps, preventing LO descent into its right
+body continuation at that point; Rust confirms the following `LRL` address
+for labels 1–3. The updated four-page LaTeX draft built twice in the pinned
+paper shell and its final page was rendered and inspected. This is not an
+infinite starvation result. Next derive the recurrence of the
+iterator/continuation pair and test whether it later exposes the body or
+repeats postponement, then seek a decoded archive traversal invariant. A03's
+SSS decoder route remains parked, not disproved. Frontier15 remains out of
+scope.
 See the A03 and B02 dossiers, paper, and campaign ledger.
 
 ## Prior checkpoints
