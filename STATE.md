@@ -1,4 +1,22 @@
-# State — 2026-12-03 UTC — B06 duplicator search bounded; literature watch refreshed
+# State — 2026-12-03 UTC — B06 native tail-copy interface kernel-checked
+
+The direct `W` search remains bounded inconclusive (details below), but the
+next compiler-relevant primitive is now formalized. In
+`B06NativeCopy.lean`, the exact live-cell-shaped instance
+`S X (V X) tail -> X tail ((V X) tail)` is a one-step S contraction. Lean
+proves the two tail-bearing outputs can then evolve independently, and proves
+the exact leaf balance `leaves(output)+1 = leaves(input)+leaves(tail)`.
+The generic `SSS tail -> (S tail) (S tail)` copy also admits arbitrary
+independent futures. The path theorems audit to no axioms; the leaf arithmetic
+uses `[propext, Quot.sound]`. Local pinned Lean 4.33.1 compilation exited 0.
+
+This formalizes only the native contraction interface appearing in the
+cstrawberry report. It does not verify their compiler, supply a decoder, or
+prove a machine simulation. The next test is to find small `X,V` encodings
+whose two copied-tail continuations implement one valid instruction while a
+retained-history invariant excludes spurious reductions.
+
+# Historical State — 2026-12-03 UTC — B06 duplicator search bounded; literature watch refreshed
 
 The focused online check reconfirmed two active public pure-S universality
 claims and found no public adjudication on the [official challenge page](https://www.combinatorprize.org/).
