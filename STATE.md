@@ -1,7 +1,7 @@
 # State — 2026-12-03 UTC — B02 post-endpoint spine phase verified
 
 Current branch: `research/frontier14-proof-resume`, pushed checkpoint
-`0977f915eae3540d580c2d057305a7f8160e301b` before this local checkpoint.
+`30eeb66d807cf74ff7dc64f0f1c6409afed68725`, confirmed with `git ls-remote`.
 Frontier14 remains closed; no Frontier15. Lean proves an exact seven-step
 strict-LO phase for the fixed `A A` body: the spine decoder drops by one after
 two steps for positive indices, returns after a third, and reaches `n+1` after
@@ -11,7 +11,7 @@ the output is not shown to re-enter the original residual family, and no
 machine transition or universality result is established. Focused pinned-Nix
 Lean verification completed with no `sorryAx`/`trustCompiler`. The six-page
 paper compiled twice without warnings, and the final page was visually
-inspected. The checkpoint commit and push remain pending.
+inspected. The checkpoint is committed and pushed.
 
 ## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
 
@@ -56,6 +56,9 @@ fixed-body phase is not generalized to it. Pinned local Rust compilation/run
 passed; only pre-existing library warnings remain (`unused n`, dead
 `frontier_side`). Next derive whether the seven-step output closes under a
 new active-state grammar or requires an explicit phase tag in the encoding.
+
+This B02 checkpoint is committed as
+`30eeb66d807cf74ff7dc64f0f1c6409afed68725`; the origin branch ref matches it.
 
 # Prior state — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
 
