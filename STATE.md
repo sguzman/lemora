@@ -24,9 +24,10 @@ source-prefix compiled both theorems. Their audits are respectively
 
 Rust example `search/examples/b02_zero_wait_base.rs` independently matched
 the exact residual and selected paths `[LRL, LRL, LR, LRL, LR]` for codes
-`T_0 T_0` and `S T_0 T_0`. Each then ran 512 strict-LO steps under a
-2,000,000-leaf cap, reaching the horizon without normalizing or hitting the
-cap. All selected addresses began `LR` and contained only `L` thereafter
+`T_0 T_0` and `S T_0 T_0`. Starting from each `W_0`, Rust ran 512 strict-LO
+steps including the five-step prefix, under a 2,000,000-leaf cap; both
+reached the horizon without normalizing or hitting the cap. All selected
+addresses began `LR` and contained only `L` thereafter
 (zero violations); maximum depths were 134 and 135. Final term sizes were
 10,180 and 10,116 leaves, with 580 and 583 redexes. This is bounded path
 evidence, not an infinite-descent or non-normalization proof. The updated
