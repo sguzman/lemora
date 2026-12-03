@@ -1,4 +1,4 @@
-# State — 2026-12-03 UTC — Owner review checkpoint: new pure-S universality claims
+# State — 2026-12-03 UTC — B03 active after owner continuation; bounded tag screen recorded
 
 A00's periodic literature search found two credible, potentially complete
 pure-S universality submissions. Forage409's November 26/28 public reports
@@ -10,17 +10,17 @@ The official challenge page still shows submissions open and no accepted
 solution announcement. Neither external proof has been independently rebuilt
 or fully audited here; record them as credible candidates, not settled results.
 
-Per `research/RESEARCH_POLICY.md` and the breakthrough stop rule in `AGENTS.md`,
-pause mathematical research at this owner-review checkpoint before any public
-solution submission. Resume only after the owner reviews the scope and directs
-the next action. Do not resume Frontier14 enumeration.
+The user has continued the sustained universality objective. Continue local
+portfolio research; no prize submission or public solution claim is authorized.
+The external universality claims remain author-reported and unaudited by Lemora.
+Do not resume Frontier14 enumeration.
 
 Before finding these claims, this turn's local B02 work preserved a formal
 QQQ-membership certificate for the exact 14-step `A A` active core and a Rust
 trace extension comparing active cores across levels 0–8 for observations
-12–64. An isolated Lean file containing the exact new declaration and its term
-definitions passed the pinned Lean 4.33.1 kernel check; `#print axioms`
-reported no dependencies. The local Rust example
+12–64. An isolated Lean file containing an exact copy of the new declaration
+and its term definitions passed the pinned Lean 4.33.1 kernel check;
+`#print axioms` reported no dependencies. The local Rust example
 passed with QQQ membership true for all 53 sampled observations at each level,
 and exact active-core syntax equal across levels. A broader Lean prefix check
 was stopped after about ten minutes in unrelated earlier audits; it did not
@@ -31,6 +31,15 @@ The sandbox could not access the existing Nix daemon socket. The exact local
 checks succeeded outside the sandbox after approval; no system services were
 modified. No remote CI was triggered. External claims and scope are recorded
 in `problems/wolfram-s-combinator/A00_PRIOR_ART_RECONCILIATION.md`.
+
+After the user continued the objective, the exact fixed-body B02 `A A` route
+was parked on the QQQ obstruction and B03 activated. A bounded local Rust
+search tested 6,918 closed selectors through 10 leaves on tags S/SS, with
+64 head steps and 20,000 leaves. It found no two-marker discriminator that
+retained the queue tail; 3,837 candidates were budgeted, so the absence is
+inconclusive. Next instantiate the A02 tower selector with tags `A` and `BA`
+and test one exact cyclic queue step. Evidence and limits are in
+`B03_TAG_SYSTEMS.md` and the campaign ledger.
 
 # State — 2026-12-03 UTC — B02 fourteenth strict-LO step verified locally
 
