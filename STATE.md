@@ -20,11 +20,22 @@ exact syntax assertions for both tag paths and the following tail-cell
 contraction. It was formatted with pinned rustfmt. The crate emitted two
 pre-existing warnings in `search/src/symbolic.rs`.
 
+The follow-on two-cell trace processes `Cell(T1, Cell(T0, End))`: after the
+positive macro it contracts the old `T0` cell, follows the zero macro, and
+reaches the inert sentinel head. All three positive-route suffix terms remain
+attached; in the concrete Rust term they contain 2, 7 and 12 sentinel copies
+and none is literally `T0` or `T1`. Lean theorem
+`b03_positive_suffix_terms_contain_end` proves all three contain the sentinel
+for the same concrete queue, with axiom audit `[propext, Classical.choice,
+Quot.sound]`. This rules out only the direct decoder that treats suffix entries
+as literal tower tags. A relative decoder could still use their shape; next
+test whether it can interpret them as actions while making the next queue
+state independent of the consumed tail. Details are in
+`B03_TAG_SYSTEMS.md` and `search/examples/b03_tower_queue_step.rs`.
+
 This is a queue-advance macro, not a cyclic-tag production rule: both tags
-activate the same old tail, and no decoder or phase invariant gives the extra
-positive-branch suffix the meaning of an appendant. Next test whether those
-three terms can be installed as queue data and preserve a second-cycle
-invariant; if not, reject this adapter while retaining the theorem. No
+activate the same old tail, and no phase invariant gives the extra
+positive-branch suffix the meaning of an appendant. No
 Frontier15 enumeration or remote CI was run. The online literature check found
 no accepted challenge resolution; the recent selected-path claims remain
 author-reported and unaudited locally (see `A00_PRIOR_ART_RECONCILIATION.md`).
