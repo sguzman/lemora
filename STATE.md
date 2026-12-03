@@ -1,4 +1,31 @@
-# State — 2026-12-03 UTC — B06 positive payload countdown checked
+# State — 2026-12-03 UTC — B06 zero-branch two-frame relay checked
+
+Proved the payload-zero handoff for a positive outer level when its seed is an
+archive frame. `archiveActive_positive_zero_payload_unfold_lo` exposes the
+seed applied to the zero tail, pending callback and outer history in seven LO
+steps; `archiveActive_positive_zero_frame_handoff_lo` contracts that seed
+frame and opens an active pair at the seed's level in eight total steps. The
+handoff tail contains both the previous frame `F_q` and seed frame `F_r`.
+`archiveActive_handoff_tail_relay_lo` proves that, for positive new level `r`,
+two iterator steps and two native S contractions route the active pair back
+to level `q` with payload `F_r`, retaining the duplicated tail and both
+layers of iterator history. `archiveActive_positive_zero_two_frame_cycle_lo`
+composes the handoff and return as one twelve-step theorem for all levels and
+arbitrary suffixes. These path theorems audit to `[propext, Quot.sound]`, with
+no `sorryAx` or `trustCompiler` reported.
+
+The Rust replay matched 64 frame handoffs (outer level 1--4, both frame
+levels 0--3) and all 64 follow-ups: 16 zero-level five-step iterators and 48
+positive-level four-step relays. A passive register marker remained exactly
+once throughout. This is a two-frame selected-path transition, not a closed
+machine. The outer-zero payload boundary, repeated-state invariant, decoder
+soundness/reflection, and arbitrary-reduction behavior remain open.
+
+Next: characterize the zero-level follow-up residual and seek a repeated
+transition invariant for the two-frame family; audit alternate reductions of
+the retained history. Do not expand the leaf frontier.
+
+## Previous B06 checkpoint — positive payload countdown checked
 
 Extended B06 with `archiveActive_positive_payload_decrement_lo` and
 `archiveActive_zero_payload_decrement_lo`. For payloads
