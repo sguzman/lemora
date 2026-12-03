@@ -1,16 +1,17 @@
-# State — 2026-12-03 UTC — B02 finite endpoint decoder verified
+# State — 2026-12-03 UTC — B02 post-endpoint spine phase verified
 
 Current branch: `research/frontier14-proof-resume`, pushed checkpoint
-`d5a0c8b3239eeb36821e9263de5503a836c7096b`, pushed and confirmed with
-`git ls-remote`. Frontier14 remains closed; no Frontier15. Lean now gives an
-exact spine-size decoder for the finite zero-endpoint residual and proves
-distinct iterator levels yield distinct residuals. A 16-step Rust continuation
-sample remains left-only for four initial cases; this is bounded path evidence,
-not a stable decoder or universality result. The focused Lean prefix check
-completed without `sorryAx`/`trustCompiler`. The six-page paper compiled twice
-in the pinned `.#paper` shell without warnings. The current checkpoint is
-committed and pushed; next test the endpoint decoder against later strict-LO
-states.
+`0977f915eae3540d580c2d057305a7f8160e301b` before this local checkpoint.
+Frontier14 remains closed; no Frontier15. Lean proves an exact seven-step
+strict-LO phase for the fixed `A A` body: the spine decoder drops by one after
+two steps for positive indices, returns after a third, and reaches `n+1` after
+seven, retaining the full suffix. Rust matches the exact endpoints and
+asserts these readings for indices 0--3. This is a local candidate primitive;
+the output is not shown to re-enter the original residual family, and no
+machine transition or universality result is established. Focused pinned-Nix
+Lean verification completed with no `sorryAx`/`trustCompiler`. The six-page
+paper compiled twice without warnings, and the final page was visually
+inspected. The checkpoint commit and push remain pending.
 
 ## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
 
@@ -31,6 +32,30 @@ show that the endpoint decoder persists after the macro, that the history is
 traversed, or that the orbit computes. Next test the decoder against later
 strict-LO states; if it fails, record the exact obstruction and move to a
 distinct B02 encoding.
+
+## Checkpoint detail — B02 post-endpoint head phase — 2026-12-03 UTC
+
+For body code `A A`, where `A=S(SS)(SS)`, Lean now proves the exact first
+three post-endpoint strict-LO contractions for every level and retained
+suffix. The first two lower the fixed endpoint spine index by one for positive
+levels; the third restores it. Four further contractions produce an explicit
+seven-step endpoint with index `n+1`, while retaining the argument list in
+order. Declarations `zZeroActiveResidual_two_lo_steps[_index]`,
+`zZeroActiveResidual_three_lo_steps[_index]`, and
+`zZeroActiveResidual_seven_lo_steps[_index]` audit to `propext`,
+`Quot.sound`, and for the final index theorem `Classical.choice`; no
+`sorryAx`/`trustCompiler` occurs.
+
+Rust `b02_zero_wait_base` now checks exact residual equality at the ten-step
+archive prefix and every iterator/zero macro layer, then follows 16 additional
+strict-LO steps for levels 0--3. With empty outer frame list (fixed `A A`
+body), it asserts the endpoint index, the two-step `n-1` value (checked
+underflow at `n=0`), the three-step return to `n`, and the seven-step `n+1`
+value. With a single zero frame it records a contrasting bounded trace; the
+fixed-body phase is not generalized to it. Pinned local Rust compilation/run
+passed; only pre-existing library warnings remain (`unused n`, dead
+`frontier_side`). Next derive whether the seven-step output closes under a
+new active-state grammar or requires an explicit phase tag in the encoding.
 
 # Prior state — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
 
