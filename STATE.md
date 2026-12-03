@@ -1,17 +1,31 @@
-# State — 2026-12-03 UTC — B02 post-endpoint spine phase verified
+# State — 2026-12-03 UTC — B02 twelve-step fixed-body phase verified
 
-Current branch: `research/frontier14-proof-resume`, pushed checkpoint
-`30eeb66d807cf74ff7dc64f0f1c6409afed68725`, confirmed with `git ls-remote`.
-Frontier14 remains closed; no Frontier15. Lean proves an exact seven-step
-strict-LO phase for the fixed `A A` body: the spine decoder drops by one after
-two steps for positive indices, returns after a third, and reaches `n+1` after
-seven, retaining the full suffix. Rust matches the exact endpoints and
-asserts these readings for indices 0--3. This is a local candidate primitive;
-the output is not shown to re-enter the original residual family, and no
-machine transition or universality result is established. Focused pinned-Nix
-Lean verification completed with no `sorryAx`/`trustCompiler`. The six-page
-paper compiled twice without warnings, and the final page was visually
-inspected. The checkpoint is committed and pushed.
+Current branch: `research/frontier14-proof-resume`, latest research commit
+`9438261c749449cc234be309be24c8cf7fbad250` (push verification pending).
+Frontier14 remains closed; no Frontier15. For fixed body `A A`,
+Lean now proves a 12-step strict-LO path under arbitrary arguments and suffix,
+with endpoint spine index `n+3` for every iterator level. The path theorem
+audits to `propext, Quot.sound`; the index theorem additionally uses
+`Classical.choice`. The final focused pinned-Nix source-prefix check passed
+without warnings, `sorryAx`, or `trustCompiler`. The Rust example asserted the
+new index for levels 0--3 and passed at horizon 64; `rustfmt --check` passed.
+The updated six-page paper compiled twice without warnings. A full-file Lean
+run was started but stopped after several minutes without a returned status;
+only the focused prefix is claimed as verified. The 12-step endpoint remains
+a finite local phase: no family closure, dispatcher, machine step, or
+universality result is established. Next derive a uniform recurrence for
+later phases with the full carried suffix explicit.
+
+## Checkpoint detail — B02 twelve-step fixed-body phase — 2026-12-03 UTC
+
+The seven-step endpoint for `A A` admits five more strict-LO contractions.
+`zZeroActiveResidual_twelve_lo_steps` retains the full history suffix, and
+`zZeroActiveResidual_twelve_lo_steps_index` proves the fixed-base spine decoder
+is `n+3` for all `n`, arguments, and initial suffixes. Rust checks this
+reading after 12 steps for levels 0--3; the sampled redex-argument spine
+profiles at offsets 0 and 12 agree. This repeated local shape is a hypothesis
+for the next recurrence proof, not evidence of orbit periodicity or a
+counter-machine instruction.
 
 ## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
 
