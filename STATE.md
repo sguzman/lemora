@@ -1,4 +1,43 @@
-# State — 2026-12-03 UTC — B03 active after owner continuation; bounded tag screen recorded
+# State — 2026-12-03 UTC — B04 active-cursor theorem verified locally
+
+## B04 finite active-cursor consumption — 2026-12-03
+
+Current worktree `research/frontier14-proof-resume` is based on pushed checkpoint
+`1fb7ea4`; the remote ref matched at resume.
+The active package is now B04. Lean theorem
+`b03_queue_word_advance_suffix_lo` proves that every finite word of A02 tags
+T0/T1, represented by nested `Cell(tag,tail)=S tag tail` cells, advances under
+strict LO to its terminal tail with the fixed step applied. The theorem holds
+for arbitrary terminal tail and carried argument suffix. Each T0 cell adds two
+retained terms; each T1 adds five, and later cell outputs precede earlier
+archive terms. The one-cell and word theorem audits are
+`[propext, Classical.choice, Quot.sound]`; the complete A01 module compiles
+with no `sorryAx` or `trustCompiler` in the new theorem audits.
+
+Pinned Rust exact-syntax checks cover all two-cell words: 00/01/10/11 reach
+the terminal marker in 12/21/21/30 LO steps, retaining 4/7/7/10 suffix terms;
+final sizes are 152/474/594/958 leaves. This is a formal active-cursor
+consumption primitive, not an append operation or a CTS simulation. Next:
+construct one native append action at the active tail and test for an
+append/advance recurrence. The source and limits are in
+`problems/wolfram-s-combinator/B04_ACTIVE_CURSOR.md` and
+`paper/b04-active-cursor.tex`; the latter builds to two pages without TeX
+warnings in the pinned paper shell.
+
+## B03 bounded queue-step screen parked — 2026-12-03
+
+Enumerated all 2,056 closed pure-S step trees of 1--9 leaves with the fixed
+T0/T1 tags and queue-cell interface. At 64 LO steps/20,000 leaves, 1,842
+reached the active tail for both tags with distinct nonempty suffixes. Of
+11,221 emitted suffix contexts tested as new tags with 16 further steps/50,000
+leaves, 101 reached the new tail, 9,370 exposed the old tag, and 1,750 were
+inconclusive. No step candidate had every emitted context in both branches
+reach the new tail. The minimal hit `((S S) S)` still replayed the old tag
+after 2--6 steps despite no syntactic direct-replay shape. This only parks the
+bounded direct appender adapter; alternate tags, decoders, step grammars, and
+queue representations remain open. Exact result counts are cached in
+`B03_STEP_SYNTHESIS.json`; do not rerun the same scan. B03 is parked while B04
+tests active-cursor production.
 
 ## B03 relative-context queue replay — 2026-12-03
 
