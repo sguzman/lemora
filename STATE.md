@@ -32,16 +32,21 @@ decoder, not all possible configuration grammars. The outer-zero payload
 boundary, broader repeated-state invariant, decoder soundness/reflection, and
 arbitrary-reduction behavior remain open.
 
-Two additional Lean lemmas characterize one more ten-step zero-endpoint
-shift. `archiveActive_positive_frame_endpoint_shift_lo` changes the payload
-from `P` to its zero-iterator tail and retains three generated history terms;
-`archiveActive_positive_frame_nested_endpoint_shift_lo` handles payload
-`P a b` and shifts to `a`, retaining the predecessor, `b`, and three history
-terms. Both admit arbitrary suffixes and audit to `[propext, Quot.sound]`,
-without `sorryAx`. Rust matched the first shift for levels 1–9 (10 steps,
-three history terms, marker once). This extends the endpoint grammar by one
-transition, but the next payload is `B P`, outside the current positive
-archived-frame family; no closed dispatcher follows.
+The generic ten-step endpoint shift sends `P` to `U=P (B P) (T_1 P)` and
+retains three history terms. The nested shift theorem then sends `U` to `B P`,
+retaining five more history terms. Lean composes them in
+`archiveActive_positive_frame_two_endpoint_shifts_lo`: 20 selected LO steps,
+arbitrary suffix, audit `[propext, Quot.sound]`. Rust matched this exact
+composition for four frame levels, with the marker once. The payload `B P`
+has a further generic four-step path:
+`Z(BP) -> (R M) ((P R) M) E`, where `R` is its zero tail, `M=T_0(BP)R`,
+and `E=(BP)(T_1(BP))R`. Lean proves
+`archiveActive_zero_endpoint_BP_four_lo` for every payload and suffix, with
+the same axiom set. Rust matched the exact 24-step composite for four levels.
+A bounded 12-step continuation at level zero increased leaves 1,876 to 2,412
+and left-spine arity 16 to 21, keeping the passive marker once; it revealed
+no closed recurrence. This is progress beyond one endpoint shift, not a
+machine closure or universality result.
 
 A fresh literature search found no independent new construction beyond the
 already tracked Forage409 v2 announcement. Its additional reported four-state
@@ -51,9 +56,9 @@ not a reduction-level gate. The selected CTS simulation still relies on a
 fixed selector. Logged in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 
-Next: test a wider candidate grammar for the zero-iterator endpoint and
-whether its retained history supports another exact transition; continue
-checking alternate reductions of the history. A source-pinned literature
+Next: derive the next exact state from the 24-step residual and test whether
+its two active copies admit a stable decoder; check alternate reductions of
+the retained history. A source-pinned literature
 audit of Aky-lab's public repository at `0debee81a7604a98968bd104beec38fafab16a5d`
 confirmed that its stated theorem is fixed-root-reset-controller event
 universality, not unrestricted S reduction. Its 38-phase CTS result reuses
