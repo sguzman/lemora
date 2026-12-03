@@ -1,14 +1,16 @@
 # State — 2026-12-03 UTC — B02 finite endpoint decoder verified
 
 Current branch: `research/frontier14-proof-resume`, pushed checkpoint
-`8d35b4bbbbc18ae66376c148da12655a4adf49a4` before this local checkpoint.
-Frontier14 remains closed; no Frontier15. Lean now gives an exact spine-size
-decoder for the finite zero-endpoint residual and proves distinct iterator
-levels yield distinct residuals. A 16-step Rust continuation sample remains
-left-only for four initial cases; this is bounded path evidence, not a stable
-decoder or universality result. Focused Lean audit completed with no
-`sorryAx`/`trustCompiler`. Current edits still need paper rebuild, commit, push,
-and remote SHA verification.
+`d5a0c8b3239eeb36821e9263de5503a836c7096b`, pushed and confirmed with
+`git ls-remote`. Frontier14 remains closed; no Frontier15. Lean now gives an
+exact spine-size decoder for the finite zero-endpoint residual and proves
+distinct iterator levels yield distinct residuals. A 16-step Rust continuation
+sample remains left-only for four initial cases; this is bounded path evidence,
+not a stable decoder or universality result. The focused Lean prefix check
+completed without `sorryAx`/`trustCompiler`. The six-page paper compiled twice
+in the pinned `.#paper` shell without warnings. The current checkpoint is
+committed and pushed; next test the endpoint decoder against later strict-LO
+states.
 
 ## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
 
