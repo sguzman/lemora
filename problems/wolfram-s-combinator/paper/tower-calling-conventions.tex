@@ -22,10 +22,11 @@ These are finite macro paths, not a machine simulation or a universality theorem
 
 \section{Syntax and evidence}
 Application associates to the left; the only contraction is $Sxyz\to xz(yz)$.
-Use the tower family as background; see the pure-$S$ literature \cite{waldmann,starlings,wolfram}, with
+We use the tower family credited to Zachos \cite{zachos} in Waldmann's Example 1 \cite{waldmann}. In Waldmann's notation, $T=SS$, $X_0=STT$, and $X_{n+1}=TX_n$. Our notation is
 \[
  B=SS,\quad A=SBB,\quad T_0=A,\quad T_{k+1}=BT_k.
 \]
+Thus $B=T$ and $T_n=X_n$ in that example. The family and its basic upward and downward transitions are inherited, not new constructions. We investigate particular calling-convention traces and frames built from them. See also \cite{starlings,wolfram} for background.
 Inert markers are symbolic leaves distinct from $S$. A head step contracts at the root or along the left spine.
 Strict leftmost-outermost (LO) reduction prioritizes a root redex, then the left child, and enters the right child only when the left child is normal.
 The pinned Lean development uses unindexed reflexive-transitive relations \texttt{HeadSteps} and \texttt{LOSteps}.
@@ -156,7 +157,7 @@ These portable reproduction instructions remain to be executed and checked.
 
 \section{Limitations, disclosure and rights}
 No machine instruction, general state decoder, garbage-isolation theorem, instruction composition, halting reflection, or universality result follows.
-The work uses the Zachos tower family as background; precise primary-source attribution and literature overlap review remain outstanding.
+The attribution to Zachos is through Waldmann's Example 1; the original dissertation was not directly inspected. A comprehensive literature-overlap review remains outstanding. No novelty or priority claim is made.
 The three original notes are retained for provenance.
 This work was developed with substantial AI assistance in mathematical exploration, drafting, implementation and verification support under human direction.
 The author is responsible for the content. Automated checks and AI-assisted review do not constitute independent mathematical review or peer review.
@@ -166,6 +167,9 @@ Original manuscript content is intended for release under
 subject to final artifact approval and third-party rights. Existing software and formal source retain their applicable licenses.
 
 \begin{thebibliography}{9}
+\bibitem{zachos} E. Zachos, \emph{Kombinatorische Logik und S-Terme},
+ETH Z\"urich, 1978, Berichte des Instituts f\"ur Informatik 26.
+\url{https://doi.org/10.3929/ethz-a-000136021}. Attribution via Waldmann, Example 1.
 \bibitem{waldmann} J. Waldmann, The Combinator S,
 \emph{Information and Computation} 159 (2000), 2--21.
 DOI: 10.1006/inco.2000.2874.
