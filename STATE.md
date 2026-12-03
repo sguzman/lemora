@@ -1,8 +1,10 @@
 # State — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
 
-Current branch: `research/frontier14-proof-resume`, extending pushed parent
-`9271b341594822d223a2ecbf4ef15c0f2311f065`. Frontier14 stays closed; no
-Frontier15 enumeration.
+Current branch: `research/frontier14-proof-resume`. The positive-archive
+zero-boundary milestone was pushed as `b1bac8efc25586721ebd85e4a4a9af387c6abaed`
+and the active-push extension as `eb3f6765456640e2135b71388214e4b684ad7262`;
+both remote SHAs were verified. Frontier14 stays closed; no Frontier15
+enumeration.
 
 A00 remains reconciled against the pinned prior-art source commits in
 `A00_PRIOR_ART_RECONCILIATION.md`; today's check also records the public
