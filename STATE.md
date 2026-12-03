@@ -1,4 +1,18 @@
-# State — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
+# State — 2026-12-03 UTC — B02 active iterator through zero verified
+
+Current branch: `research/frontier14-proof-resume`, based on pushed checkpoint
+`d183eb8dc5416adaa539ba493fff1d9eef05b118`. Frontier14 remains closed; no
+Frontier15. The positive active iterator and its zero endpoint now have an
+all-index Lean strict-LO theorem for arbitrary retained-argument lists, with
+exact Rust residual matches for starting indices 0–3. The six-page B02 note
+built twice in the pinned paper shell without warnings; pages 5–6 were visually
+checked. Detailed evidence is recorded in the checkpoint section below.
+
+Pending: commit and push the current research changes, verify the remote SHA,
+then continue with a decoder for the retained history and the zero-labelled
+outer archive case.
+
+# Prior state — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
 
 Current branch: `research/frontier14-proof-resume`. The positive-archive
 zero-boundary milestone was pushed as `b1bac8efc25586721ebd85e4a4a9af387c6abaed`
@@ -2304,3 +2318,40 @@ configuration on both branches and stores the trailing branch as garbage.
 
 Commit and push are being completed for this requested evening checkpoint;
 after remote SHA verification, stop work for the night.
+## Checkpoint detail — B02 uniform active iterator descent
+
+Current branch: `research/frontier14-proof-resume`, based on pushed checkpoint
+`d183eb8dc5416adaa539ba493fff1d9eef05b118`. Frontier14 remains closed; do not
+start Frontier15.
+
+The active iterator's exact LO behavior is now formalized for every tower
+index and every finite list of retained arguments. `zPositive_active_iterator_drain_args_lo`
+lowers one positive layer in four steps and prepends the generated continuation;
+`zPositive_active_iterator_descends_to_zero_lo` composes the recurrence to
+index zero, with history `[g_0, ..., g_(n-1)] ++ G`; the five-step
+`zZero_active_iterator_drain_args_lo` activates the zero body without changing
+that history. `zPositive_active_iterator_to_zero_activation_lo` combines both
+macros. Focused local pinned-Nix Lean compilation through these declarations
+succeeded. The list-context helper audits to `propext, Quot.sound`; the four
+iterator declarations audit to `propext, Classical.choice, Quot.sound`, with
+no `sorryAx` or `trustCompiler`.
+
+The Rust `b02_zero_wait_base` run exactly matched the ten-step archive prefix,
+each four-step positive layer, and the final five-step zero activation for
+starting indices 0, 1, 2, and 3; generated suffixes and the right continuation
+were included in every residual comparison. The edited example passed
+file-scoped `rustfmt --check`. A crate-wide `cargo fmt --check` reports many
+pre-existing formatting differences in unrelated files; no broad formatting
+was applied. Nix daemon access failed inside the sandbox; the same local
+verification succeeded outside it, with no service changes. `paper/b02-tower-iterator.tex`,
+`B02_COUNTER_ENCODINGS.md`, and the campaign ledger now record the result and
+the remaining boundaries. The six-page paper built twice in the pinned paper
+shell without warnings; pages 5–6 were visually inspected. The global
+`cargo fmt --check` emitted unrelated pre-existing formatting differences,
+while file-scoped `rustfmt --check` passed for the edited example. Nix daemon
+access failed inside the sandbox, then the same local verification succeeded
+outside it; no service changes were made. Pending commit/push and remote SHA
+verification. Next investigate an injective decoder for the retained history
+under later strict-LO evolution, especially at the zero-labelled outer frame.
+
+# Prior state — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
