@@ -1,5 +1,26 @@
 # State — 2026-12-03 UTC — B03 active after owner continuation; bounded tag screen recorded
 
+## B03 relative-context queue replay — 2026-12-03
+
+Current worktree is `research/frontier14-proof-resume`, based on remote
+checkpoint `b2909b1`; it had the in-progress Lean and Rust replay edits before
+this result was recorded. Tested all three positive-suffix relative
+contexts as fresh queue-cell tags. Rust exact traces for old tags T0 and T1
+show the first internal contraction exposes `oldTag step (oldTail step)` ahead
+of the new-tail data. Lean theorem `b03_relative_queue_context_replays_old_head`
+proves this for arbitrary old/new cell data, argument prefixes, and suffixes;
+the full A01 module compiles, and the theorem audits to `[propext, Quot.sound]`
+with no `sorryAx`. Therefore park the direct relative-context-as-next-tag
+adapter: it replays the old head and is not a tail-independent CTS production.
+This says nothing against alternate decoders, queue representations, or
+universality. The matching Rust trace and focused pinned `rustfmt --check`
+passed. The two-page LaTeX note built in the pinned paper shell without
+layout warnings; generated files are in `/tmp/lemora-b03-paper`. Crate-wide
+formatting still reports unrelated existing diffs. Next: synthesize a
+distinct selector/tag representation under the actual queue-cell contract,
+then resume a CTS cycle only if one passes. No Frontier15 enumeration or
+remote CI.
+
 ## B03 tower-tag queue advance — 2026-12-03
 
 The A02 tower tags now have a uniform queue-cell adapter theorem. With
