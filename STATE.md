@@ -1,33 +1,38 @@
-# State — 2026-12-03 UTC — B02 bounded translation scan recorded
+# State — 2026-12-03 UTC — B02 fourteenth strict-LO step verified locally
 
-Current branch: `research/frontier14-proof-resume`, based on pushed commit
-`ce407b1a127f579482b9d4eac567d90a73540fe8`. Frontier14 remains closed; no
-Frontier15. The sandbox cannot connect to `/nix/var/nix/daemon-socket/socket`;
+Current branch: `research/frontier14-proof-resume`, pushed through
+`08219f4f7c441df0a93aafcd21e846148d63d303` (remote ref verified). Frontier14
+remains closed; no Frontier15. The sandbox cannot connect to
+`/nix/var/nix/daemon-socket/socket`;
 the pinned Nix checks below ran successfully through the live host daemon after
 escalating the actual verification commands.
 
-Lean proves the fixed-body `A A` 12-step strict-LO path and the next LO step
-under arbitrary arguments and suffix. Both endpoints have spine index
-`n+3`. The focused pinned-Nix source-prefix check through both new declarations
-passed without errors or warnings. Neither introduces `sorryAx` or
-`trustCompiler`; path theorems audit to
-`propext, Quot.sound`, and index theorems add `Classical.choice`. The full
-Foundation file was not verified in that run.
+Lean proves the fixed-body `A A` strict-LO paths through steps 12, 13, and 14
+under arbitrary arguments and suffix. The decoder is `n+3` at steps 12–13
+and `n+2` at step 14. The focused pinned-Nix source-prefix check through the
+new declarations passed without errors or warnings. The 14-step path audit
+reports `propext, Classical.choice, Quot.sound`; its index corollary reports
+`propext, Quot.sound`. Neither introduces `sorryAx` or `trustCompiler`. The
+full Foundation file was not verified in that run.
 
 The direct Rust checker constructs `zZeroActiveResidual (A A) B n []` for
-levels 0--8, matches the transcribed step-12 and step-13 endpoints, then
-traces 64 strict-LO steps. It asserts all 65 normalized active-subterm spine
+levels 0--8, matches the transcribed step-12, step-13, and step-14 endpoints,
+then traces 64 strict-LO steps. It asserts all 65 normalized active-subterm spine
 readings are identical for levels 2--8. For levels 0--1, checked subtraction is
 undefined at early states, then the decoder remains defined from step 7
 onward. The common offset is nonmonotone, reaching 16 at step 63 and 15 at
 step 64. The separate archive example uses code `(A A)B`. The pinned Nix Rust
-run and `rustfmt --check` passed. The seven-page paper rebuilt twice without
-warnings; the final page was rendered and checked after fixing its paragraph
-break.
+run and `rustfmt --check` passed. The updated eight-page paper rebuilt twice without warnings; its final page
+was rendered and visually checked. Earlier seven-page layout notes above this
+checkpoint refer to the prior draft version.
 These are bounded results, not an all-level recurrence or unbounded-growth
 proof. Next prove or refute translation invariance for later strict-LO phase
 states, then check if term structure beyond the spine scalar distinguishes
 zero from positive levels.
+A fresh literature monitor rechecked the official challenge, Forage409 v2 report,
+and cstrawberry project page; no accepted solution was announced, and the new
+page still scopes its claim to a selected fixed root-restarted controller. The
+comparison is recorded in `A00_PRIOR_ART_RECONCILIATION.md`.
 
 ## Checkpoint detail — B02 twelve-step fixed-body phase — 2026-12-03 UTC
 
