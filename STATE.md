@@ -1,5 +1,13 @@
 # State — 2026-12-03 UTC — B04 active-cursor theorem verified locally
 
+Literature watch refreshed 2026-12-03: a focused search found no third
+independent pure-S universality construction and no public challenge
+adjudication beyond the Forage409 and cstrawberry candidates already logged.
+The cstrawberry overview reiterates its fixed-controller scope and reports a
+very large unmaterialized seed encoding; these are author claims, not Lemora
+verification. Details and links: `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
+The B04 breakthrough scope checkpoint below remains awaiting owner review.
+
 ## Breakthrough scope checkpoint — 2026-12-03
 
 Compared B04 with the competing Forage409 v2 cyclic-tag construction and
