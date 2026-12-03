@@ -1,4 +1,34 @@
-# State — 2026-12-03 UTC — B05 Rule 110 route restricted; intrinsic campaign active
+# State — 2026-12-03 UTC — B06 duplicator search bounded; literature watch refreshed
+
+The focused online check reconfirmed two active public pure-S universality
+claims and found no public adjudication on the [official challenge page](https://www.combinatorprize.org/).
+The November 26/28 Forage409 post claims fixed-controller and separate
+two-pass CTS constructions. The November 28 cstrawberry response explicitly
+distinguishes its fixed root-restarted selected-path theorem from its separate
+unrestricted-reduction set-valued result, and notes that Forage409's two-pass
+transducer is a stronger controller model than a single-head tree walker.
+The response also gives a concrete comparison of data-bearing duplication in
+native S contractions versus selected leaf openings. These are author
+statements, not fresh Lemora verification. They sharpen the B06 audit target:
+compare the exact native-S copy interface with controller-computed navigation
+and read/write work. Source and recheck trigger are recorded in
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
+
+B06's corrected local search enumerated all 6,918 closed pure-S terms through
+10 leaves against `G f x ->LO* f x x`, with a 96-step and 100,000-leaf cap.
+It found no witness: 4,566 normalized, 2,352 reached the step cap, and none
+hit the leaf cap. This is bounded inconclusive for that exact direct-W route,
+not a non-definability or universality result. Root contraction growth is
+implemented using the exact leaf delta `|z|-1`. Full output and limits:
+`problems/wolfram-s-combinator/dead-ends/B06-direct-W-search.md`.
+
+Next: analyze the data-copying redex interface in the pinned cstrawberry
+source/theorem audit, looking for a compiler-relevant intrinsic S primitive
+that does not delegate computation to controller inspection. Do not merely
+raise B06's enumeration/step caps. Local run used the pinned `.#search` Nix
+shell after the sandbox could not reach the Nix daemon; no remote CI was used.
+
+# Historical State — 2026-12-03 UTC — B05 Rule 110 route restricted; intrinsic campaign active
 
 The active goal explicitly resumes the replacement universality portfolio.
 B04 remains an unresolved scope candidate; no public acceptance, prize result,
