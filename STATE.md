@@ -1,16 +1,34 @@
-# State — 2026-12-03 UTC — B02 active iterator through zero verified
+# State — 2026-12-03 UTC — B02 finite endpoint decoder verified
 
 Current branch: `research/frontier14-proof-resume`, pushed checkpoint
-`51fd4fd0360300a0aa824d841b4f3ca5c397f2cd`. Frontier14 remains closed; no
-Frontier15. The positive active iterator and its zero endpoint now have an
-all-index Lean strict-LO theorem for arbitrary retained-argument lists, with
-exact Rust residual matches for starting indices 0–3. The six-page B02 note
-built twice in the pinned paper shell without warnings; pages 5–6 were visually
-checked. Detailed evidence is recorded in the checkpoint section below.
+`8d35b4bbbbc18ae66376c148da12655a4adf49a4` before this local checkpoint.
+Frontier14 remains closed; no Frontier15. Lean now gives an exact spine-size
+decoder for the finite zero-endpoint residual and proves distinct iterator
+levels yield distinct residuals. A 16-step Rust continuation sample remains
+left-only for four initial cases; this is bounded path evidence, not a stable
+decoder or universality result. Focused Lean audit completed with no
+`sorryAx`/`trustCompiler`. Current edits still need paper rebuild, commit, push,
+and remote SHA verification.
 
-The source/docs checkpoint is committed and pushed; `git ls-remote` confirmed
-the branch ref equals `51fd4fd0360300a0aa824d841b4f3ca5c397f2cd`. Continue with
-a decoder for the retained history and the zero-labelled outer archive case.
+## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
+
+`zApplyArgs_spine` and `zPositiveActiveHistory_length` establish the list
+spine accounting. For fixed `code`, `argument`, and initial argument list,
+`zZeroActiveResidual_spine` gives an exact spine formula; subtraction recovers
+the positive iterator index (`zZeroActiveResidualIndex_correct`), and
+`zZeroActiveResidual_injective` proves distinct levels are distinct finite
+endpoint residuals. The strict-LO path through zero is connected to this named
+residual family. The focused pinned-Nix Lean source-prefix check completed;
+new declarations audit to standard Lean axioms (`propext`, `Quot.sound`, and
+for reduction-path composition `Classical.choice`) with no `sorryAx` or
+`trustCompiler`.
+
+Rust continued four zero-activation residuals for 16 strict-LO steps. All 64
+selected paths began `LR` and remained left-only thereafter. This does not
+show that the endpoint decoder persists after the macro, that the history is
+traversed, or that the orbit computes. Next test the decoder against later
+strict-LO states; if it fails, record the exact obstruction and move to a
+distinct B02 encoding.
 
 # Prior state — 2026-12-03 UTC — B02 positive archive at zero boundary formalized
 
