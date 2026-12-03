@@ -11,19 +11,29 @@ two iterator steps and two native S contractions route the active pair back
 to level `q` with payload `F_r`, retaining the duplicated tail and both
 layers of iterator history. `archiveActive_positive_zero_two_frame_cycle_lo`
 composes the handoff and return as one twelve-step theorem for all levels and
-arbitrary suffixes. These path theorems audit to `[propext, Quot.sound]`, with
-no `sorryAx` or `trustCompiler` reported.
+arbitrary suffixes. The new `archiveActive_zero_handoff_tail_relay_lo` handles
+`r=0`: nine selected contractions return to `archiveActive q F_0` and retain
+the copied tail, iterator tail, predecessor and event. Its composition,
+`archiveActive_positive_zero_two_frame_zero_cycle_lo`, takes seventeen steps
+for arbitrary levels and suffixes. These path theorems audit to
+`[propext, Quot.sound]`, with no `sorryAx` or `trustCompiler` reported.
 
 The Rust replay matched 64 frame handoffs (outer level 1--4, both frame
-levels 0--3) and all 64 follow-ups: 16 zero-level five-step iterators and 48
+levels 0--3) and all 64 follow-ups: 16 zero-level nine-step relays and 48
 positive-level four-step relays. A passive register marker remained exactly
 once throughout. This is a two-frame selected-path transition, not a closed
 machine. The outer-zero payload boundary, repeated-state invariant, decoder
 soundness/reflection, and arbitrary-reduction behavior remain open.
 
-Next: characterize the zero-level follow-up residual and seek a repeated
-transition invariant for the two-frame family; audit alternate reductions of
-the retained history. Do not expand the leaf frontier.
+Next: test whether the changing history suffix admits a uniform
+repeated-transition invariant; audit alternate reductions of retained
+history. A focused literature search surfaced a third public S-universality
+repository claiming a compact 38-phase fixed-controller construction and
+fresh Lean replay. It credits reuse of the cstrawberry protocol; treat its
+README claims as unverified until a source-pinned audit. No new unrestricted-S
+result or challenge adjudication was found. See
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`. Do not expand
+the leaf frontier.
 
 ## Previous B06 checkpoint — positive payload countdown checked
 
