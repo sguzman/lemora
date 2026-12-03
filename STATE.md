@@ -45,11 +45,18 @@ in the left child after four steps, preventing LO descent into its right
 body continuation at that point; Rust confirms the following `LRL` address
 for labels 1–3. The updated four-page LaTeX draft built twice in the pinned
 paper shell and its final page was rendered and inspected. This is not an
-infinite starvation result. Next derive the recurrence of the
-iterator/continuation pair and test whether it later exposes the body or
-repeats postponement, then seek a decoded archive traversal invariant. A03's
-SSS decoder route remains parked, not disproved. Frontier15 remains out of
-scope.
+infinite starvation result. New exact recurrence `zPositive_wait_recurrence`
+shows `W_(n+1) ->LO^3 S W_n (q h_(n+1))` for the `SS` continuation; Lean
+induction unfolds every positive wait into an exact nested S-history. Its
+leaf count is `n^2 +(2 leaves(code)+13)n +3 leaves(code)+21`, strictly
+increasing in the iterator index for fixed body `code`, giving an injective
+syntactic decoder. Rust checked the three-step recurrence for `n=0..3`. The
+recurrence and unwind use
+`propext`, `Classical.choice`, and `Quot.sound`; the size formula and decoder
+use `propext` and `Quot.sound`, with no `sorryAx`. Next characterize the zero
+endpoint and follow accumulated body copies there, then test if that history
+supports a decoded machine-state/data-preservation invariant. A03's SSS
+decoder route remains parked, not disproved. Frontier15 remains out of scope.
 See the A03 and B02 dossiers, paper, and campaign ledger.
 
 ## Prior checkpoints
