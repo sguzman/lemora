@@ -1,50 +1,66 @@
 # State — 2026-12-03 UTC — B02 bounded translation scan recorded
 
-Current branch: `research/frontier14-proof-resume`, last known pushed commit
-`dbb215da8d9ca9786e9ba6f1bc16f66d7299552b`. Local GitHub DNS resolution
-failed on this resume, so remote verification could not be refreshed. The
-local branch was clean and tracking that commit before this scan. Frontier14
-remains closed; no Frontier15.
+Current branch: `research/frontier14-proof-resume`, based on pushed commit
+`ce407b1a127f579482b9d4eac567d90a73540fe8`. Frontier14 remains closed; no
+Frontier15. The sandbox cannot connect to `/nix/var/nix/daemon-socket/socket`;
+the pinned Nix checks below ran successfully through the live host daemon after
+escalating the actual verification commands.
 
-Lean proves the fixed-body `A A` 12-step strict-LO path under arbitrary
-arguments and suffix, with endpoint spine index `n+3`. The focused pinned-Nix
-source-prefix check passed without warnings, `sorryAx`, or `trustCompiler`;
-the path theorem audits to `propext, Quot.sound`, and the index theorem adds
-`Classical.choice`. The full Foundation file was not verified in that run.
+Lean proves the fixed-body `A A` 12-step strict-LO path and the next LO step
+under arbitrary arguments and suffix. Both endpoints have spine index
+`n+3`. The focused pinned-Nix source-prefix check through both new declarations
+passed without errors or warnings. Neither introduces `sorryAx` or
+`trustCompiler`; path theorems audit to
+`propext, Quot.sound`, and index theorems add `Classical.choice`. The full
+Foundation file was not verified in that run.
 
-The Rust example now traces 64 strict-LO steps at starting levels 0--8 and
-asserts all 65 normalized active-subterm spine readings are identical for
-levels 2--8. For levels 0--1, checked subtraction is undefined at early
-states, then the decoder remains defined from step 7 onward. The common
-offset is nonmonotone, reaching 16 at step 63 and 15 at step 64. The Nix run
-and `rustfmt --check` passed. The six-page paper rebuilt twice without
-warnings. This is bounded evidence for an apparent translation law and a
-rising envelope, not an all-level recurrence or unbounded-growth proof. Next
-prove or refute translation invariance for later strict-LO phase states, then
-check if term structure beyond the spine scalar distinguishes zero from
-positive levels.
+The direct Rust checker constructs `zZeroActiveResidual (A A) B n []` for
+levels 0--8, matches the transcribed step-12 and step-13 endpoints, then
+traces 64 strict-LO steps. It asserts all 65 normalized active-subterm spine
+readings are identical for levels 2--8. For levels 0--1, checked subtraction is
+undefined at early states, then the decoder remains defined from step 7
+onward. The common offset is nonmonotone, reaching 16 at step 63 and 15 at
+step 64. The separate archive example uses code `(A A)B`. The pinned Nix Rust
+run and `rustfmt --check` passed. The seven-page paper rebuilt twice without
+warnings; the final page was rendered and checked after fixing its paragraph
+break.
+These are bounded results, not an all-level recurrence or unbounded-growth
+proof. Next prove or refute translation invariance for later strict-LO phase
+states, then check if term structure beyond the spine scalar distinguishes
+zero from positive levels.
 
 ## Checkpoint detail — B02 twelve-step fixed-body phase — 2026-12-03 UTC
 
 The seven-step endpoint for `A A` admits five more strict-LO contractions.
 `zZeroActiveResidual_twelve_lo_steps` retains the full history suffix, and
 `zZeroActiveResidual_twelve_lo_steps_index` proves the fixed-base spine decoder
-is `n+3` for all `n`, arguments, and initial suffixes. Rust checks this
-reading after 12 steps for levels 0--3; the sampled redex-argument spine
-profiles at offsets 0 and 12 agree. This repeated local shape is a hypothesis
-for the next recurrence proof, not evidence of orbit periodicity or a
-counter-machine instruction.
+is `n+3` for all `n`, arguments, and initial suffixes. The direct Rust
+checker matches the transcribed endpoint for code `A A`, argument `B`, and
+empty original suffix at levels 0--8. The archive-macro example uses code
+`(A A)B`, a distinct family. This finite result is not evidence of orbit
+periodicity or a counter-machine instruction.
+
+## Checkpoint detail — B02 thirteenth strict-LO step — 2026-12-03 UTC
+
+`zZeroActiveResidual_thirteen_lo_steps` contracts the leftmost `A (B A)`
+redex inside `u=(A(B A))B` after the twelve-step endpoint. The complete
+argument/history suffix is retained, and the decoder remains `n+3`.
+`zZeroActiveResidual_thirteen_lo_steps_index` audits to
+`propext, Classical.choice, Quot.sound`; the path theorem uses
+`propext, Quot.sound`. Direct Rust matches the manually transcribed endpoints
+at steps 12 and 13 for levels 0--8. This is one further transition, not a
+repeatable macro.
 
 ## Checkpoint detail — B02 64-step normalized spine scan — 2026-12-03 UTC
 
-Pinned Rust traced all 64 requested contractions for each level 0--8. For
-levels 2--8, the code compares the complete vectors of 65 spine offsets and
-asserts exact equality. For levels 0--1 it asserts that decoding is defined
-from observation 7 onward. The peak normalized offset is 16 at observation
-63 and falls to 15 at observation 64. The complete sampled offset sequence
-is in `B02_COUNTER_ENCODINGS.md`; the paper includes the observation and its
-limits. The run is an exact finite trace under strict LO, not a recurrence
-proof, an unboundedness result, or a zero-test construction.
+Pinned Rust traces `zZeroActiveResidual (A A) B n []` for levels 0--8. For
+levels 2--8, it compares the complete vectors of 65 spine offsets and asserts
+exact equality. For levels 0--1 it asserts decoding is defined from
+observation 7 onward. The peak normalized offset is 16 at observation 63 and
+falls to 15 at observation 64. The complete sampled offset sequence is in
+`B02_COUNTER_ENCODINGS.md`; the paper includes the observation and its limits.
+The run is an exact finite trace under strict LO, not a recurrence proof, an
+unboundedness result, or a zero-test construction.
 
 ## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
 
@@ -59,8 +75,9 @@ new declarations audit to standard Lean axioms (`propext`, `Quot.sound`, and
 for reduction-path composition `Classical.choice`) with no `sorryAx` or
 `trustCompiler`.
 
-Rust continued four zero-activation residuals for 16 strict-LO steps. All 64
-selected paths began `LR` and remained left-only thereafter. This does not
+The archive-macro Rust example continued four zero-activation residuals at
+code `(A A)B` for 16 strict-LO steps. All 64 selected paths began `LR` and
+remained left-only thereafter. This does not
 show that the endpoint decoder persists after the macro, that the history is
 traversed, or that the orbit computes. Next test the decoder against later
 strict-LO states; if it fails, record the exact obstruction and move to a
@@ -79,10 +96,10 @@ order. Declarations `zZeroActiveResidual_two_lo_steps[_index]`,
 `Quot.sound`, and for the final index theorem `Classical.choice`; no
 `sorryAx`/`trustCompiler` occurs.
 
-Rust `b02_zero_wait_base` now checks exact residual equality at the ten-step
+Rust `b02_zero_wait_base` checks exact residual equality at the ten-step
 archive prefix and every iterator/zero macro layer, then follows 16 additional
-strict-LO steps for levels 0--3. With empty outer frame list (fixed `A A`
-body), it asserts the endpoint index, the two-step `n-1` value (checked
+strict-LO steps for levels 0--3. With empty outer frame list, its code is
+`(A A)B`; it asserts the endpoint index, the two-step `n-1` value (checked
 underflow at `n=0`), the three-step return to `n`, and the seven-step `n+1`
 value. With a single zero frame it records a contrasting bounded trace; the
 fixed-body phase is not generalized to it. Pinned local Rust compilation/run
