@@ -1,4 +1,45 @@
-# State — 2026-12-03 UTC — B04 active-cursor theorem verified locally
+# State — 2026-12-03 UTC — B05 Rule 110 route restricted; intrinsic campaign active
+
+The active goal explicitly resumes the replacement universality portfolio.
+B04 remains an unresolved scope candidate; no public acceptance, prize result,
+or submission is claimed. Independent intrinsic research continues under B05.
+No Frontier15 census or remote CI was run.
+
+## B05 Rule 110 gate audit — 2026-12-03
+
+At pinned Forage409 source commit
+`fd31dfb0f018e41fef08f6d5ddef6344a10d29b1`, the reported 11-leaf Rule 110
+polynomial computes the Boolean truth table in the four-state `D_NAND`
+algebra. Its outputs retain spine-one normal forms, so the row update is a
+quotient/algebra fold rather than an S-reduction. Local Rust replay of all
+eight neighborhoods produced the expected d1/d2 states and Rule 110 outputs,
+with zero leftmost-outermost contractions; output sizes were 17, 21, 23, 27,
+19, 23, 25, 29 leaves for 000 through 111.
+
+Lemora's standalone `B05SpineObstruction.lean` kernel-checks the general
+invariant that S reduction preserves left-spine arity at least two, the
+impossibility of reducing `G x y z` to the polynomial's `S w` shape, and the
+fact that this particular `D_NAND` algebra has no d2 representative with
+spine arity at least two. Axiom audits are `[propext, Classical.choice,
+Quot.sound]` for the reduction obstruction and `[propext, Quot.sound]` for
+the algebraic spine lemma; no `sorryAx` appears. The pinned external Lean
+source's relevant theorem audits were also rerun locally. This rules out only
+the exact polynomial/encoding, not a different dynamic encoding or the
+universality conjecture. Full `Foundation.lean` compilation was not completed;
+the standalone formalization is the verified artifact.
+
+Evidence and reproduction are in `problems/wolfram-s-combinator/B05_RULE110_GATE.md`,
+`B05SpineObstruction.lean`, and
+`search/examples/b05_rule110_gate_probe.rs`. A one-page LaTeX note was built
+twice in the pinned Nix paper shell, rendered, and visually inspected; source
+is `paper/b05-rule110-spine.tex` (PDF retained under the ignored local `/tmp`
+build directory). Any renewed Rule 110 attempt needs a structure-based,
+multi-component decoder for spine-at-least-two configurations, then exact
+native contractions for all eight neighborhoods and a uniform repeated row
+update. Finite S-algebra values are reduction invariants, not dynamic state
+values. Do not infer operational computation from an algebra fold.
+
+# Historical State — 2026-12-03 UTC — B04 active-cursor theorem verified locally
 
 Literature watch refreshed 2026-12-03: a focused search found no third
 independent pure-S universality construction and no public challenge

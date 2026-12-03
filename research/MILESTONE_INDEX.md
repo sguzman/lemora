@@ -2,6 +2,8 @@
 
 2026-11-28 UTC. Initial ten-candidate queue and bounded reassessment complete. Eight parked, two eligibility-deferred. No full prize solution or award. Drafts are internal AI-assisted notes, not peer-reviewed publications. All eight LaTeX sources compiled in [manuscript CI 46094408968](https://github.com/sguzman/lemora/actions/runs/46094408968).
 
+Wolfram B05 (2026-12-03): [Rule 110 gate route audit](../problems/wolfram-s-combinator/B05_RULE110_GATE.md). The published `D_NAND` polynomial matches all eight Rule 110 neighborhoods in its finite algebra but produces zero native LO contractions. A standalone Lean proof shows `spine >= 2` is preserved by S reduction and excludes reaching the polynomial's `S w` output from `G x y z`; it also excludes a spine-2-or-higher representative of `d2` in that algebra. Local Nix Rust and Lean checks passed; one-page LaTeX note built twice and was visually inspected. Exact polynomial route only; alternate encodings remain open.
+
 | Problem | Retained milestone / manuscript | Evidence and scope |
 |---|---|---|
 | #647 | [Constructive audit](../problems/erdos-647/CONSTRUCTIVE_AUDIT.md) | Prime-cofactor window; no full-tail guarantee |
