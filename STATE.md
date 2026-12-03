@@ -1,5 +1,32 @@
 # State — 2026-12-03 UTC — B04 active-cursor theorem verified locally
 
+## Breakthrough scope checkpoint — 2026-12-03
+
+Compared B04 with the competing Forage409 v2 cyclic-tag construction and
+locally compiled its complete program-free CTS Lean module plus imports
+from pinned commit `fd31dfb0f018e41fef08f6d5ddef6344a10d29b1`. The source's
+`program_free_cts_halting_iff` theorem proves exact halting equivalence for
+every CTS program/input along the iterates of one fixed selector, and
+`pfSelect_step_sound` proves each selected transition is a native contextual
+S contraction. Local Lean 4.33.1 compilation exited 0. Axiom audits:
+`program_free_cts_halting_iff` `[propext, Quot.sound]`,
+`cts_step_simulated_by_pfTrace` `[propext, Quot.sound]`, and
+`pfSelect_step_sound` `[propext]`; the build log contains no `sorryAx`,
+`trustCompiler`, or `Classical.choice`. Exact hashes, commands, theorem scope,
+and interpretation limits are in
+`problems/wolfram-s-combinator/FORAGE409_V2_LOCAL_REPLAY.md`.
+
+This is a credible solution candidate for the sponsor's weaker selected-path
+interpretation, but the selector scans the encoded program/queue, computes a
+data-dependent write action, and chooses the redex address. The sponsor also
+requires that auxiliary computation not itself supply universality; the same
+source suite's trivial-rule separation result makes this a substantive scope
+question. The forum's `L_i(X) -> S X (v_i X)` live-cell macro belongs to the
+separate cstrawberry construction, not Forage409; the attribution is corrected
+in the literature watch. Per the repository breakthrough checkpoint, campaign
+work stops here for owner review. No committee acceptance, prize result, or
+public submission is claimed.
+
 ## B04 carried-handler experiment and literature check — 2026-12-03
 
 In the pinned `.#search` Nix shell, compiled and ran
@@ -11,15 +38,9 @@ hit the leaf cap. Exact cached result:
 `B04_TAGGED_END_HANDLER_SCREEN.json`. This parks only that bounded handler
 grammar and is not an impossibility result.
 
-The 2026-11-28 public v2 update by Wen reports a fixed root-restarted
-tree-walking selector / two-pass tree transducer for a program-free CTS
-simulator, with S contractions performing queue and appendant operations.
-This is a significant competing architecture and is not tested by our
-`E r d` grammar. Claims remain author-reported pending source-pinned
-independent replay; public challenge page showed no adjudication in this
-check. See `LITERATURE_WATCH_2026-12-03.md` for sources and scope limits.
-Next: compare its reported active-cell/append interface against our exact
-suffix macros, then choose a minimal native-step analogue to test.
+The exact source comparison and replay now appear in the scope checkpoint
+above and `FORAGE409_V2_LOCAL_REPLAY.md`. The B04 `E r d` grammar does not test
+that selector architecture.
 
 ## B04 finite active-cursor consumption — 2026-12-03
 
