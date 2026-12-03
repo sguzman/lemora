@@ -1,13 +1,18 @@
-# State — 2026-12-03 UTC — B06 archived increment and shared-continuation macro checked
+# State — 2026-12-03 UTC — B06 residual decoder and passive suffix checked
 
 `B06NativeCopy.lean` and `B06ArchiveDispatch.lean` now kernel-check the
 archived tower increment and its composition with the A02 zero/nonzero
 selector. Both cases reach the same continuation marker with distinct
-payloads; the zero residual carries an explicit suffix. Exact LO paths are
-Lean-checked and independently matched by bounded Rust traces. The macro is
-still selected-path evidence: no closed machine grammar, frozen second
-register, or exclusion of later spurious reductions has been established.
-The new one-page LaTeX note was built and visually inspected. See
+payloads; the zero residual carries an explicit suffix. Lean now proves the
+positive and zero-callback residuals are syntactically disjoint by relative
+spine arity (two versus three arguments over the same continuation), and
+arbitrary finite argument suffixes survive the selected LO paths. A Rust
+trace checks a distinct passive-register marker remains exactly once for
+levels zero through eight. The result does not show closure of a machine
+grammar, protection under arbitrary reduction, or exclusion of spurious
+observations after continuing beyond the callback. The updated LaTeX note
+builds as a single page without overfull boxes and was visually inspected.
+See
 `problems/wolfram-s-combinator/B06_ARCHIVE_DISPATCH.md` and the B06 ledger row.
 
 Focused online monitoring found a detailed public comparison of recent
@@ -16,9 +21,10 @@ and controller-boundary audit, but adds no result for unrestricted intrinsic
 S reduction. Claims and implications are logged in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 
-Next: define a structural decoder for the two residual families, then test
-whether a second register survives another dispatch and whether the zero
-suffix creates spurious observations. Do not expand the leaf frontier.
+Next: compose another dispatch and test whether the structural decoder and
+passive-register invariant persist. Probe arbitrary-reduction divergences and
+whether the zero suffix can create spurious observations. Do not expand the
+leaf frontier.
 
 # Historical State — 2026-12-03 UTC — B06 native tail-copy interface kernel-checked
 
