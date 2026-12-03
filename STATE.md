@@ -1,22 +1,28 @@
-# State — 2026-12-03 UTC — B02 twelve-step fixed-body phase verified
+# State — 2026-12-03 UTC — B02 bounded translation scan recorded
 
-Current branch: `research/frontier14-proof-resume`, latest research commit
-`9438261c749449cc234be309be24c8cf7fbad250`, pushed with state commit
-`e284a6848d17e478aa500654b42d1f7a50144a1a`; `git ls-remote` confirmed the
-branch ref at the state commit.
-Frontier14 remains closed; no Frontier15. For fixed body `A A`,
-Lean now proves a 12-step strict-LO path under arbitrary arguments and suffix,
-with endpoint spine index `n+3` for every iterator level. The path theorem
-audits to `propext, Quot.sound`; the index theorem additionally uses
-`Classical.choice`. The final focused pinned-Nix source-prefix check passed
-without warnings, `sorryAx`, or `trustCompiler`. The Rust example asserted the
-new index for levels 0--3 and passed at horizon 64; `rustfmt --check` passed.
-The updated six-page paper compiled twice without warnings. A full-file Lean
-run was started but stopped after several minutes without a returned status;
-only the focused prefix is claimed as verified. The 12-step endpoint remains
-a finite local phase: no family closure, dispatcher, machine step, or
-universality result is established. Next derive a uniform recurrence for
-later phases with the full carried suffix explicit.
+Current branch: `research/frontier14-proof-resume`, last known pushed commit
+`dbb215da8d9ca9786e9ba6f1bc16f66d7299552b`. Local GitHub DNS resolution
+failed on this resume, so remote verification could not be refreshed. The
+local branch was clean and tracking that commit before this scan. Frontier14
+remains closed; no Frontier15.
+
+Lean proves the fixed-body `A A` 12-step strict-LO path under arbitrary
+arguments and suffix, with endpoint spine index `n+3`. The focused pinned-Nix
+source-prefix check passed without warnings, `sorryAx`, or `trustCompiler`;
+the path theorem audits to `propext, Quot.sound`, and the index theorem adds
+`Classical.choice`. The full Foundation file was not verified in that run.
+
+The Rust example now traces 64 strict-LO steps at starting levels 0--8 and
+asserts all 65 normalized active-subterm spine readings are identical for
+levels 2--8. For levels 0--1, checked subtraction is undefined at early
+states, then the decoder remains defined from step 7 onward. The common
+offset is nonmonotone, reaching 16 at step 63 and 15 at step 64. The Nix run
+and `rustfmt --check` passed. The six-page paper rebuilt twice without
+warnings. This is bounded evidence for an apparent translation law and a
+rising envelope, not an all-level recurrence or unbounded-growth proof. Next
+prove or refute translation invariance for later strict-LO phase states, then
+check if term structure beyond the spine scalar distinguishes zero from
+positive levels.
 
 ## Checkpoint detail — B02 twelve-step fixed-body phase — 2026-12-03 UTC
 
@@ -28,6 +34,17 @@ reading after 12 steps for levels 0--3; the sampled redex-argument spine
 profiles at offsets 0 and 12 agree. This repeated local shape is a hypothesis
 for the next recurrence proof, not evidence of orbit periodicity or a
 counter-machine instruction.
+
+## Checkpoint detail — B02 64-step normalized spine scan — 2026-12-03 UTC
+
+Pinned Rust traced all 64 requested contractions for each level 0--8. For
+levels 2--8, the code compares the complete vectors of 65 spine offsets and
+asserts exact equality. For levels 0--1 it asserts that decoding is defined
+from observation 7 onward. The peak normalized offset is 16 at observation
+63 and falls to 15 at observation 64. The complete sampled offset sequence
+is in `B02_COUNTER_ENCODINGS.md`; the paper includes the observation and its
+limits. The run is an exact finite trace under strict LO, not a recurrence
+proof, an unboundedness result, or a zero-test construction.
 
 ## Checkpoint detail — B02 finite endpoint spine decoder — 2026-12-03 UTC
 
