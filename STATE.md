@@ -78,16 +78,18 @@ does not yet give a finite transition table. For payload levels 0--3, the
 while their complete redex-size traces differ. No closed grammar or universal
 simulation follows.
 
-A bounded closure probe now tests the canonical dispatcher inputs
-`D(q,c)=S S (B q) (T_1(B q)) c` for `q,c` in `{S,B,T_0,T_1}`. From each
-input it first replays the six-step generic prefix, then checks exact syntax
-after each of the next 64 strict-LO contractions against all 16 canonical
-inputs. None re-enters that finite family (0/16). This rules out closure of
-this particular small encoding under the sampled paths; it does not test
-larger encodings, another readout, or non-LO reductions. The reproducible
+A bounded closure probe starts from the 16 dispatcher inputs
+`D(q,c)=S S (B q) (T_1(B q)) c` with `q,c` in `{S,B,T_0,T_1}`. After the
+six-step generic prefix it checks each of the next 64 strict-LO states for
+the same dispatcher spine with arbitrary `q`, arbitrary cell, and arbitrary
+trailing suffix, using an exact structural parser for the `D` prefix. None
+re-enters that grammar (0/16). This rules out closure of this particular
+dispatcher spine along the sampled paths; it does not test other
+configuration grammars, readouts, or non-LO reductions. The reproducible
 probe is `bounded_dispatch_closure_probe` in
 `search/examples/b06_archive_dispatch.rs`; pinned `.#search` release build
-and execution passed, as did file-scoped `rustfmt --check`.
+and execution passed, including positive recognizer controls with arbitrary
+suffixes, as did file-scoped `rustfmt --check`.
 
 A fresh literature search found no independent new construction beyond the
 already tracked Forage409 v2 announcement. Its additional reported four-state
