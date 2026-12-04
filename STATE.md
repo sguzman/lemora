@@ -1,3 +1,19 @@
+# State — 2026-12-04 UTC — exact S-spine application transition proved
+
+Added `archiveQueue_s_spine_lo_step_explicit` and
+`archiveQueue_s_control_application_exact_lo`. Given an S-headed control and
+an explicit decomposition of its stored plus incoming spine arguments into
+the first three arguments and a retained suffix, Lean proves the exact next
+LO reduct. Both axiom audits are `[propext, Quot.sound]`; neither uses
+`Classical.choice` or `sorryAx`. This sharpens the prior existential
+decomposition and supplies an exact parametric transition rule, but it does
+not establish a repeated dispatcher macro. The pinned Nix Lean module compile
+passed.
+
+Next instantiate the explicit rule at the arbitrary-control 15-step endpoint
+for control spine arities 0, 1, and 2, then compare those exact residuals with
+the larger-arity case and test for a repeatable transition. No Frontier15.
+
 # State — 2026-12-04 UTC — arbitrary-control S-spine continuation proved
 
 Added `archiveQueue_control_post_handoff_fifteen_next_spine_lo`. For every
