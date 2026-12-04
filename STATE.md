@@ -1,4 +1,29 @@
-# State — 2026-12-04 UTC — B06 exact cycle cost formalized
+# State — 2026-12-04 UTC — B06 retained-history reductions tested
+
+Resumed at remote checkpoint `0aeadc3ca4b29d78b2e0827521387314684feb5a`;
+the remote branch matched before edits. In the level-zero 24-step zero-endpoint
+state, the focused Rust probe enumerated every redex inside the explicit
+eight-item retained-history suffix, excluding the active spine and final
+passive marker. Of 75 redexes, all 75 forced one-step alternatives admitted a
+full 32-step LO continuation under the 250,000-leaf cap. All preserve the
+baseline's first resumed LO redex `L^13`. Two redexes in history item 0
+(addresses `LLLLLLLLRL` and `LLLLLLLLRRR`) change active-spine component 6
+after that contraction (44 leaves on baseline versus 56 in both variants).
+The passive marker
+was not the root head on the baseline or any scanned continuation. An initial
+probe version included part of the active spine; its provisional 106-count
+result was discarded. This corrected result is a finite non-interference
+counterexample for this B06 state, not a spurious-marker witness or a general
+obstruction. The probe compiles and passes in the pinned `.#search` shell;
+pre-existing library warnings are unrelated (`n` unused and `frontier_side`
+dead code).
+
+Next formalize the two exact contextual forks and their first resumed LO
+outputs in Lean, then broaden the event question to a fixed regular detector
+on explicitly defined closed terms. The current probe uses a passive marker
+hole, so it does not establish a pure-closed-term event. No Frontier15.
+
+# Previous checkpoint — B06 exact cycle cost formalized
 
 Formalized exact leftmost-outermost contraction counts for the repeatable
 B06 tower-pair cycle. `archiveQueue_tower_pair_cycle_lo_exact` proves one
@@ -11,10 +36,9 @@ compile exited 0. Audits for the exact cycle, iterated path, closed form, and
 depth-three corollary contain only `[propext, Quot.sound]`; none uses
 `sorryAx`.
 
-The paper source now states the exact count. Its PDF still needs a final build
-and visual inspection in this checkpoint. Next investigate relayed-payload
-dispatch and reductions of retained zero history. No Frontier15 and no
-universality claim.
+The paper source now states the exact count; the pinned `.#paper` build passed
+twice and its three-page PDF was visually reviewed. The result is a finite
+selected-path growth orbit, not a gate, machine, or universality result.
 
 # Historical state — 2026-12-04 UTC — A00/A01 recheck and B06 contextual rewrite
 
