@@ -1,32 +1,45 @@
-# State — 2026-12-04 UTC — terminal-stage history invariant identified
+# State — 2026-12-04 UTC — parameter-indexed snapshot schema; temporal recurrence open
 
-Built a targeted canonical-stage probe after the prior `8i+10` extension.
+Built a targeted canonical-snapshot probe after the prior `8i+10` extension.
 The naive invariant “same state after abstracting only control/cell terms”
 fails at `i=1`. A richer canonicalization that also tracks adjacent tower
-levels shows a stable spine shape for stages `i=2..8`: seven fixed arguments,
-then a history segment, then six fixed arguments. Each sampled layer appends
-three terms to that history, without changing the prefix or suffix. At
-transition `i -> i+1`, the asserted triple is
+levels shows a stable spine shape for parameter-indexed snapshots `i=2..8`:
+seven fixed arguments, then a middle segment, then six fixed arguments.
+Comparing samples at parameter `i` and `i+1` adds three terms to that middle
+segment without changing the prefix or suffix. The asserted parameter delta is
 `C_i=T_i a (T_1 a)`, `z_i=T_0 a C_i`, `w_i=x C_i z_i`,
-`v_i=x (T_1 a) C_i`; it passes for `i=2..8`. The full stage has been sampled
-at `6+8i` contractions for `i=0..8`. This is a finite Rust structural
-invariant, not yet a Lean reduction theorem, and no all-index conclusion is
-claimed. Exact formula, canonicalization and reproduction command are in
+`v_i=x (T_1 a) C_i`; it passes for `i=2..8`. Each snapshot is computed from a
+separately seeded initial term at tower level `i`, then sampled after `6+8i`
+contractions. The parameter difference is not a runtime transition. Exact
+formula, canonicalization and reproduction command are in
 `B06_ARCHIVE_DISPATCH.md` and the targeted Rust example. Existing full
 terminal return checks through `i=32` remain unchanged.
 
-Next define the exact stage skeleton and history sequence in Lean, then prove
-the one-layer strict-LO path that inserts `[z_i,w_i,v_i]` while retaining an
-arbitrary suffix. The failed fixed-state hypothesis shows why that history
-parameter is necessary. No Frontier15.
+The exact named seven-prefix/record-list/six-suffix schema and its parameter-growth
+and spine-argument lemmas are now formalized in `B06ArchiveDispatch.lean` and
+pass pinned local Lean compilation. The four new theorem audits use only
+`propext` and `Quot.sound`; none uses `sorryAx` or `Classical.choice`. This is
+still only a Lean formalization of candidate snapshot syntax, not a reduction
+theorem. The Rust test also confirms that adjacent parameter snapshots are not
+related by eight LO steps; they come from different seeds. With seed level 2
+held fixed and elapsed stages sampled 0--8, spine arities are
+`[5,10,13,15,18,21,24,27,32]`. Seeds 1--5 show nearby but nonuniform profiles,
+so the earlier three-term parameter delta is not yet a temporal invariant.
 
-Checkpoint before stopping for the night: the pinned local Nix command
-`CARGO_TARGET_DIR=.workspace/b06-rust-target nix develop .#search -c bash -c 'rustfmt --edition 2021 problems/wolfram-s-combinator/search/examples/b06_archive_dispatch.rs && rustfmt --edition 2021 --check problems/wolfram-s-combinator/search/examples/b06_archive_dispatch.rs && cargo run --locked --release --example b06_archive_dispatch --manifest-path problems/wolfram-s-combinator/search/Cargo.toml -- --terminal-stage-only'`
-completed successfully. It reproduced the `i=2..8` history-shape checks and
-printed the exact canonical head/prefix/suffix as Lean-style diagnostic terms.
-Two pre-existing warnings remain in `search/src/symbolic.rs`; no Lean stage
-theorem was attempted, and the next step remains the Lean one-layer history
-insertion theorem above.
+Next build a two-parameter raw trace family (fixed initial seed, variable
+elapsed stage) and derive its actual within-run LO recurrence. The targeted
+Rust probe has checked the bounded seed/time matrix for seed levels 1--5 and
+elapsed stages 0--8; no uniform temporal history formula is established yet.
+Only after deriving that formula should the Lean LO induction and
+arbitrary-suffix proof be attempted. No Frontier15.
+
+Pinned local checks passed: the targeted `--terminal-stage-only` Rust probe
+reproduced exact parameter-snapshot schema equality and bounded shape checks
+for parameters 2--8, confirmed the inert-marker transition failure, and
+sampled fixed-seed runtime profiles;
+the B06 Lean module compiled with the new schema lemmas. Two pre-existing Rust
+warnings remain in `search/src/symbolic.rs`, and Lean reports an existing
+unused-variable linter warning in `B06ArchiveDispatch.lean`.
 
 # State — 2026-12-04 UTC — B06 terminal trace extended through index 32
 
