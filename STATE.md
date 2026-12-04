@@ -10,14 +10,16 @@ decomposition and supplies an exact parametric transition rule, but it does
 not establish a repeated dispatcher macro. The pinned Nix Lean module compile
 passed.
 
-Added exact specializations for zero, one, and two stored S-spine arguments:
-the selected redex consumes respectively three incoming arguments, one stored
-plus two incoming arguments, or two stored plus one incoming argument. All
-three audits are `[propext, Quot.sound]`, with no `Classical.choice` or
-`sorryAx`; pinned Lean compilation passed. These are local application
-equations, not yet a recurrence at the B06 endpoint. Next compose them with
-the 15-step endpoint and track the resulting control/history shape. No
-Frontier15.
+Composed the explicit rule with the B06 prefix in
+`archiveQueue_control_post_handoff_fifteen_exact_next_lo`. For any S-headed
+control, when its stored arguments plus generated incoming arguments are
+given as an explicit first-three-arguments/rest split, Lean proves the exact
+16-step path and residual. Its audit is `[propext, Quot.sound]`, without
+`Classical.choice` or `sorryAx`; pinned Nix compilation passed. The separate
+zero/one/two stored-argument application cases also audit to
+`[propext, Quot.sound]`, but have not yet been instantiated into this B06
+endpoint. Next derive those three exact endpoint residuals and inspect
+whether any class recurs. No Frontier15.
 
 # State — 2026-12-04 UTC — arbitrary-control S-spine continuation proved
 
