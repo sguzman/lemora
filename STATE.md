@@ -1,3 +1,25 @@
+# State — 2026-12-04 UTC — B06 fixed q=B post-handoff trace formalized
+
+Formalized the fixed `q=B` path through the observed split. The new theorem
+`archiveQueue_B_control_post_handoff_fifteen_lo` proves 15 strict-LO steps
+from the post-handoff term, for arbitrary trailing suffix, to the exact
+`B (B A) Y` redex with all generated history and suffix arguments retained.
+Pinned Nix Lean compilation of `A01Selector.lean` and
+`B06ArchiveDispatch.lean` succeeded. The explicit axiom audit reports
+`[propext, Quot.sound]` for this theorem (no `sorryAx`); do not describe it as
+axiom-free. The pinned `.#search` release replay for
+`b06_archive_dispatch` also exited successfully, including the per-step
+component trace added to the Rust probe; only the existing warnings in
+`search/src/symbolic.rs` appeared. The first sandbox Nix attempt could not
+reach the Lix socket; the outside-sandbox retry succeeded without service
+changes.
+
+This closes the fixed `q=B` formalization target but is not the arbitrary-`q`
+macro, a decoded transition, or a universality result. Next derive the first
+divergent global address from the arbitrary-control residual (or formalize a
+uniform prefix up to its first control-dependent contraction), then resume the
+arbitrary-`q` post-handoff work. No Frontier15 enumeration.
+
 # State — 2026-12-04 UTC — B06 q=B split ancestry traced
 
 The B06 Rust probe now runs a parallel leaf-origin tree for the fixed `q=B`
