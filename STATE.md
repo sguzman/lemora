@@ -1,4 +1,35 @@
-# State — 2026-12-04 UTC — B06 zero-boundary eight-step continuation
+# State — 2026-12-04 UTC — B06 repeated tower-pair cycle
+
+## Current checkpoint — repeatable B-depth increase with full history
+
+Composed the arbitrary-base B-cell countdown with the all-index terminal
+return. `archiveQueue_tower_pair_cycle_lo` proves that for every tower index
+`i`, B-depth `m`, and caller suffix, a canonical dispatcher at control
+`B^m (S T_i T_1)` returns to the same dispatcher shape at depth `m+1`.
+Every countdown record, terminal history term, dispatch record, and caller
+suffix is retained in explicit order. Induction gives
+`archiveQueue_tower_pair_iterated_cycle_lo` for any finite number of cycles.
+Lean also proves that each cycle adds exactly two S leaves to the control.
+All four new audits are `[propext, Quot.sound]`, with no `sorryAx` or
+`Classical.choice`; the pinned local compile exited 0.
+
+The focused Rust probe continued from the terminal return for `i=0..8`,
+scanning 512 additional LO steps per index. It found 46 subsequent canonical
+returns in total. Each observed return advances `q` to `Bq` and rebuilds the
+entire canonical cell. Return times fit `4n^2 + (38+8i)n` for the observed
+events (7, 6, 6, 5, 5, 5, 4, 4, 4 returns respectively); the polynomial is
+empirical, and no Lean step-count theorem yet proves it. Maximum sampled state
+size was 48,549 leaves. This establishes a repeatable unbounded family of
+finite LO paths with growing control and retained history, not a gate,
+machine, or universality result.
+
+The updated three-page B06 paper compiled twice in the pinned `.#paper`
+environment with no TeX warnings and all pages were visually reviewed. Next
+formalize the exact cycle-length recurrence, then analyze further dispatch
+from the relayed payload family and test alternate reductions of retained
+zero history. No Frontier15.
+
+## Previous checkpoint — B06 zero-boundary eight-step continuation
 
 ## End-of-day checkpoint — all-index tower-pair terminal return
 
