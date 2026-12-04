@@ -20,6 +20,14 @@ the one-layer strict-LO path that inserts `[z_i,w_i,v_i]` while retaining an
 arbitrary suffix. The failed fixed-state hypothesis shows why that history
 parameter is necessary. No Frontier15.
 
+Checkpoint before stopping for the night: the pinned local Nix command
+`CARGO_TARGET_DIR=.workspace/b06-rust-target nix develop .#search -c bash -c 'rustfmt --edition 2021 problems/wolfram-s-combinator/search/examples/b06_archive_dispatch.rs && rustfmt --edition 2021 --check problems/wolfram-s-combinator/search/examples/b06_archive_dispatch.rs && cargo run --locked --release --example b06_archive_dispatch --manifest-path problems/wolfram-s-combinator/search/Cargo.toml -- --terminal-stage-only'`
+completed successfully. It reproduced the `i=2..8` history-shape checks and
+printed the exact canonical head/prefix/suffix as Lean-style diagnostic terms.
+Two pre-existing warnings remain in `search/src/symbolic.rs`; no Lean stage
+theorem was attempted, and the next step remains the Lean one-layer history
+insertion theorem above.
+
 # State — 2026-12-04 UTC — B06 terminal trace extended through index 32
 
 Extended the bounded Rust terminal-cell probe from `i≤8` to `i≤32` for
