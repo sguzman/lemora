@@ -1,16 +1,17 @@
-# State — 2026-12-04 UTC — B06 resumed fork trace reaches step 14
+# State — 2026-12-04 UTC — B06 resumed fork trace reaches step 16
 
-Extended the two exact Lean LO traces from six to fourteen resumed contractions
+Extended the two exact Lean LO traces from six to sixteen resumed contractions
 for the two retained-history forks. The generic lemmas
-`b06Probe_seventh_resumed_lo` through `b06Probe_fourteenth_resumed_lo` preserve
+`b06Probe_seventh_resumed_lo` through `b06Probe_sixteenth_resumed_lo` preserve
 an arbitrary history argument and caller suffix; fork-specific wrappers cover
 both measured history-item-0 contractions. At resumed step 9 the payload
 becomes active, step 10 forms the call to `archiveFrame 0`, and step 11
 contracts that stored frame; step 12 then contracts the `T₀ n` prefix of the
 frame call, producing `(B n)(B n)(T₁ n)` before its retained arguments. Steps
-13 and 14 contract the next two active S prefixes. The two fork outputs remain
-syntactically distinct through step 14. The pinned local Lean module compile
-exited 0; resumed-step audits
+13 and 14 contract the next two active S prefixes; steps 15 and 16 continue
+the opened tower-prefix computation. The two fork outputs remain syntactically
+distinct through step 16. The pinned local Lean module compile exited 0;
+resumed-step audits
 are `[propext, Quot.sound]`, and the distinctness theorem is axiom-free, with
 no `sorryAx` reported. This formalizes only the two selected finite paths in a
 term containing a passive marker; it is not a closed machine, event detector,
@@ -22,7 +23,7 @@ fixed-controller selected paths and two-pass tree transducers from intrinsic
 ordinary LO, and the official challenge page still lists submissions as open.
 No competing suite was freshly rebuilt in this check. See
 `LITERATURE_WATCH_2026-12-03.md` for sources and scope. Next extend the exact
-trace after step 14 and test its regular observations independently of the
+trace after step 16 and test its regular observations independently of the
 passive marker before moving the detector question to closed instances. No
 event or computation claim follows from this finite trace.
 
