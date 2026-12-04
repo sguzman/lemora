@@ -7,8 +7,8 @@ an arbitrary history argument and caller suffix; fork-specific wrappers cover
 both measured history-item-0 contractions. At resumed step 9 the payload
 becomes active, step 10 forms the call to `archiveFrame 0`, and step 11
 contracts that stored frame; step 12 then contracts the `T₀ n` prefix of the
-frame call, producing `(B n)(B n)(T₁ n)` before its retained arguments. The two
-eleventh-step outputs remain syntactically distinct. The pinned local Lean
+frame call, producing `(B n)(B n)(T₁ n)` before its retained arguments. The
+two fork outputs remain syntactically distinct through step 12. The pinned local Lean
 module compile exited 0; resumed-step audits
 are `[propext, Quot.sound]`, and the distinctness theorem is axiom-free, with
 no `sorryAx` reported. This formalizes only the two selected finite paths in a
