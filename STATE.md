@@ -18,10 +18,16 @@ obstruction. The probe compiles and passes in the pinned `.#search` shell;
 pre-existing library warnings are unrelated (`n` unused and `frontier_side`
 dead code).
 
-Next formalize the two exact contextual forks and their first resumed LO
-outputs in Lean, then broaden the event question to a fixed regular detector
-on explicitly defined closed terms. The current probe uses a passive marker
-hole, so it does not establish a pure-closed-term event. No Frontier15.
+Lean now defines the level-zero endpoint's history fork and kernel-checks both
+one-step contextual contractions plus their distinctness; the targeted
+`#print axioms` reports no axioms for these three declarations. The pinned
+local Lean compile exited 0. Direct Lean glue from this explicit endpoint to
+the previously proved selected LO path remains pending.
+
+Next formalize the first resumed LO outputs from the two forks, then broaden
+the event question to a fixed regular detector on explicitly defined closed
+terms. The current probe uses a passive marker hole, so it does not establish
+a pure-closed-term event. No Frontier15.
 
 # Previous checkpoint — B06 exact cycle cost formalized
 
