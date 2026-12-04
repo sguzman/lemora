@@ -2,8 +2,9 @@
 \usepackage{amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
 \title{Regular-event reachability and finite-algebra certificates for the pure S combinator}
-\author{Lemora research draft}
-\date{November 28, 2026}
+\author{Salvador Guzman}
+\date{December 3, 2026\\Editorial preprint --- not independently reviewed}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -292,6 +293,20 @@ All fourteen original divergent-origin residuals now have kernel-checked permane
 
 \section{Independent implementation}
 The Rust model uses bounded exact tree rewriting and finite relation saturation. Lean formalizes state-pair correspondence, regular invariants, the head-observation characterization, and the positive $F_3$ protection proof. The normalization table remains an attributed input; the head-kernel maximality theorem concerns abstract state predicates, not maximal concrete safety. See \texttt{problems/wolfram-s-combinator/} for sources and exact finite diagnostics. All algorithms distinguish unknown from certified non-reachability.
+\paragraph{AI assistance and license.}
+This manuscript was developed with substantial AI assistance in mathematical
+exploration, drafting, implementation and verification support under human
+direction. Salvador Guzman is responsible for the content. AI-assisted
+checks are not independent mathematical review or peer review.
+Original owner-controlled manuscript text is intended for release under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/);
+third-party material and existing software retain their applicable licenses.
+
+\paragraph{Archive scope.}
+This version retains the thirteen-leaf frontier and general regular-event
+framework. The separate fourteen-leaf classification is published as a
+companion computational report; no new fourteen-leaf result is claimed here.
+
 \begin{thebibliography}{9}
 \bibitem{waldmann} J. Waldmann, The Combinator S, Information and Computation 159 (2000), 2--21. DOI: 10.1006/inco.2000.2874.
 \bibitem{genet} T. Genet, Completeness of Tree Automata Completion, FSCD 2018, article 16. DOI: 10.4230/LIPIcs.FSCD.2018.16.
