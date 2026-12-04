@@ -1,28 +1,39 @@
-# State — 2026-12-04 UTC — B06 zero-boundary re-entry probe
+# State — 2026-12-04 UTC — B06 zero-boundary eight-step continuation
 
-## Current B06 checkpoint — exact boundary, bounded no-reentry trace
+## Current B06 checkpoint — zero-boundary continuation, suffix law
 
 The local Lean theorem `terminalZeroMacro_boundary_lo` proves that the
 zero-level terminal macro takes exactly six strict-LO contractions to the
 zero-iterator residual, with its three history terms and caller suffix
-retained. Its arity theorem gives `suffix.length + 8`; the active macro core
+retained. `terminalZeroMacro_eight_step_lo` composes that boundary with the
+next two positive-iterator contractions into one exact eight-step result.
+Its arity theorem gives `suffix.length + 8`; the active macro core
 has `suffix.length + 4`. Both are syntactic spine signatures, not a decoder.
 The boundary theorem audit is `[propext, Quot.sound]`, with no `sorryAx` or
 `Classical.choice`; it compiled in the pinned local Lean environment in the
 preceding checkpoint.
 
-The isolated pinned `.#search` release probe (flag
-`--zero-boundary-only`; see `b06_archive_dispatch.rs`) now asserts exact tree
-equality with the Lean endpoint, then follows 128 more strict-LO contractions.
-For `a=B x`, `x=v45`, and the retained level-1 history suffix, the sampled
-spine arity stays 14 after the first eight post-boundary contractions; leaves
-grow from 267 to 1,062. No exact whole-state repeat and no exact positive
-macro prefix at levels 0--32 with the same payload occurs in this finite
-window. The trace is bounded evidence only: it proves neither divergence nor
-absence of another decoder or later macro return. Next extract a recurrence
-from the repeated arity-14 right-side redex path and attempt a suffix-quantified
-Lean step lemma; compare at least one distinct payload/suffix before treating
-the profile as stable. No Frontier15.
+Lean additionally proves `terminalZeroMacro_boundary_positive_iterator_lo`:
+the first positive-tower call in that residual takes two further LO steps to
+`(a tail) ((T_0 a) tail)`, retaining the right-hand active argument, history,
+and arbitrary caller suffix. Its axiom audit is `[propext, Quot.sound]`, with
+no `sorryAx` or `Classical.choice`; local pinned compilation passed.
+
+The isolated pinned `.#search` Rust probe (flag `--zero-boundary-only`)
+asserts both the six-step boundary and this two-step continuation, then traces
+four cases for 128 more strict-LO contractions. For inert `x`, the same exact
+128 leaf-growth deltas occur with an empty suffix, one inert suffix argument,
+and the retained three-term history suffix. Their redex paths are related
+exactly by prefixing `L` once per extra suffix argument. In all four traces
+there is no exact state repeat, normal form, or active-macro prefix at levels
+0--32. The S-headed payload case has a different spine/delta profile, so the
+inert-payload pattern is conditional evidence, not a general recurrence.
+For the baseline history suffix, spine arity reaches 14 and leaves grow
+267→1,062; across the 128 deltas no period at most 32 fits. None of this proves
+divergence, global non-reentry, or a computation gate. Next derive a structural
+recurrence for the inert-payload orbit and test a changing S-headed payload;
+formalize a step family only if the control arguments and history update can
+be stated exactly. No Frontier15.
 
 A focused web check found no third independent intrinsic-S construction or
 public challenge adjudication. The latest Forage409 and cstrawberry material
