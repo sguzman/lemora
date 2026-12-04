@@ -1,5 +1,28 @@
 # State — 2026-12-04 UTC — B06 zero-boundary eight-step continuation
 
+## End-of-day checkpoint — all-index tower-pair terminal return
+
+Extended the B06 selected-path result to an arbitrary-index terminal return
+path. `archiveQueue_tower_pair_terminal_return_lo` composes a seven-step
+dispatch/exposure prefix, `i` positive layers of eight steps each, and the
+three-step zero-cell re-arm. It retains the exact generated history, earlier
+dispatch records, and arbitrary caller suffix. Supporting Lean lemmas prove
+the positive-layer countdown and history order. All five new theorem audits
+are `[propext, Quot.sound]`; the updated module compiled locally in the pinned
+Lean 4.33.1 environment. The independent Rust probe checked the complete
+endpoint, exact first-return delay `8i+10`, rebuilt cell and control, for
+`i=0..32` at outer B-depth 2 and depths 3--4 for `i<=8` (51 cases; maximum
+sampled state 43,257 leaves).
+
+This is a deterministic queue orbit with retained garbage, not a contrasting
+zero/nonzero branch, machine, or universality result. The paper and dossier
+record the theorem and scope. Next derive a repeatable increment/drain orbit
+from the returned cell and generic B-cell countdown, or identify the exact
+obstacle; then test whether the orbit provides a usable native control
+primitive. No Frontier15. Local Rust and Lean checks passed; manuscript build
+and rendered-page review remain pending, so this checkpoint does not claim
+the paper PDF was rebuilt.
+
 ## End-of-day checkpoint — ten-step zero-boundary continuation
 
 Extended the exact zero-boundary route by one `bIter` peel. The Lean proof is
