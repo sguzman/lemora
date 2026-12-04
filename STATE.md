@@ -1,5 +1,8 @@
 # State — 2026-12-04 UTC — B06 split redex structurally localized
 
+The source, replay evidence, and refreshed manuscript are in checkpoint
+`4f1f122` on `research/frontier14-proof-resume`.
+
 Extended the cached `zero_cell_control_tree_probe` with exact-subtree labels
 for the first divergent redex in the `q=S` baseline and `q=B` case. The
 `q=B` selected redex at `L^14` has argument leaf counts `(1,8,11)` and is not
