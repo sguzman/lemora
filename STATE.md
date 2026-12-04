@@ -1,4 +1,22 @@
-# State — 2026-12-04 UTC — A00/A01 recheck and B06 contextual rewrite
+# State — 2026-12-04 UTC — B06 exact cycle cost formalized
+
+Formalized exact leftmost-outermost contraction counts for the repeatable
+B06 tower-pair cycle. `archiveQueue_tower_pair_cycle_lo_exact` proves one
+cycle from B-depth `m` costs `8m+8i+18`; the recurrence theorem gives
+`4n^2+(8m+8i+14)n` for `n` cycles, retaining the complete history and caller
+suffix. At the Rust probe's starting depth `m=3`, this specializes to the
+previously observed `4n^2+(38+8i)n`; the 46 cached observed returns agree.
+The additional depth-three corollary is kernel checked. The final local Lean
+compile exited 0. Audits for the exact cycle, iterated path, closed form, and
+depth-three corollary contain only `[propext, Quot.sound]`; none uses
+`sorryAx`.
+
+The paper source now states the exact count. Its PDF still needs a final build
+and visual inspection in this checkpoint. Next investigate relayed-payload
+dispatch and reductions of retained zero history. No Frontier15 and no
+universality claim.
+
+# Historical state — 2026-12-04 UTC — A00/A01 recheck and B06 contextual rewrite
 
 Resumed from `c9de41d8a85aad499d9b338aafd0ff47238f3aaf` on the current
 `research/frontier14-proof-resume` remote head. The lightweight A00 review is
