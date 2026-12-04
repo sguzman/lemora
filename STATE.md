@@ -1,3 +1,29 @@
+# State — 2026-12-04 UTC — simple regular B06 observers screened
+
+Defined and kernel checked two explicit two-state bottom-up regular
+observers: odd leaf count and odd root-spine application depth. On the closed
+1,878-leaf baseline both are false. At both exact 16-step fork outputs, odd
+leaf count is true and odd root-spine depth is false; the simple observers do
+not distinguish the two outputs. Rust enumerated all 109 redexes in the whole
+closed baseline and forced each one, then ran up to 32 LO steps. All 109
+completed the horizon without normal forms or leaf-cap hits. Odd leaf count
+was true at the forced fork for 31 branches and after the first resumed LO
+step for the remaining 78. Odd root-spine depth was true at the fork for one
+branch and after the first resumed LO step for the other 108. The largest
+sampled term had 4,149 leaves. The first resumed LO address matched the
+baseline's address for all 109 cases, comparing against its second address
+when the forced contraction was already the baseline's first LO step. These
+109 traces hit the exact left and right 16-step outputs only on their matching
+fork paths at resumed step 16. These fixed regular predicates are too coarse
+to serve as useful event detectors for this probe; there is no source-machine
+halting semantics here, so this is not a general false-positive theorem.
+Lean's `b06Probe_closed_regular_observer_values` is axiom-free. The full
+module compile exited 0; the pinned release Rust scan and targeted formatter
+check passed. Next search for a less trivial bounded tree automaton that
+separates the fork endpoints while tracking acceptance over this redex cone,
+then state what encoded event it would represent before treating it as a
+detector. No Frontier15.
+
 # State — 2026-12-04 UTC — closed B06 history forks stay distinct
 
 Replaced the final passive hole in the level-zero probe suffix by the closed
