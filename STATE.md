@@ -1,3 +1,35 @@
+# State — 2026-12-04 UTC — A00/A01 recheck and B06 contextual rewrite
+
+Resumed from `c9de41d8a85aad499d9b338aafd0ff47238f3aaf` on the current
+`research/frontier14-proof-resume` remote head. The lightweight A00 review is
+reconciled: `git ls-remote` still returns the recorded Forage409 and
+cstrawberry commits, and a fresh public search found no newer claim that
+changes the boundary between selected-controller universality and intrinsic
+fixed-reduction behavior. No competing proof was independently replayed. A01
+was compiled locally in the pinned Nix/Mathlib environment: exit 0, with
+`tower_positive_iterator_lo`, `tower_zero_iterator_lo`,
+`tower_positive_s_dispatch_lo`, and `tower_zero_s_dispatch_residual_lo`
+audited to `[propext]`. Suffix-lifting declarations retain their recorded
+`Classical.choice`/`Quot.sound` dependencies. The `lemora lean` wrapper could
+not run in this linked worktree because its `lemora prepare` catalog metadata
+is absent; the already-present pinned Formal Conjectures checkout and Mathlib
+cache were reused directly, with no dependency fetch or install.
+
+For B06, `archiveQueue_canonical_config_alternate_step` proves that a legal
+contextual S-contraction at address `RL` rewrites the active canonical cell
+while preserving the outer dispatcher prefix. The changed cell has spine
+arity 3 and therefore differs from every canonical cell in the proposed
+family, whose spine arity is 4. Local Lean compilation exited 0; its axiom
+audit is `[propext, Quot.sound]`, with no `sorryAx`. This refutes closure of
+that strict canonical-cell grammar under unrestricted contextual reduction;
+it does not refute U1 fixed-LO, U2 reachability, alternative encodings, or
+universality. A focused pinned Rust replay passes 24 control/suffix cases
+(six controls and suffix lengths 0--3), verifies exact preservation and
+spine arities 4 to 3, and observes the expected redex address `L^r RL` for
+suffix length `r`. Next formalize the exact LO cycle-length recurrence, then
+investigate the relayed payload under further dispatch and other reductions
+of the retained zero history. No Frontier15.
+
 # State — 2026-12-04 UTC — B06 repeated tower-pair cycle
 
 ## Current checkpoint — repeatable B-depth increase with full history
