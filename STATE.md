@@ -1,3 +1,64 @@
+# State — 2026-12-04 UTC — arbitrary-base countdown and terminal increment probe
+
+Formalized generic B-iterator cell mechanics in Lean. `bIter_positive_iterator_suffix_lo`
+proves a positive layer peels in two strict-LO contractions for any base and
+retained suffix. `archiveQueue_base_cell_decrement_lo` composes that with the
+six-step queue prefix into an exact eight-contraction countdown transition;
+`archiveQueue_base_cell_countdown_lo` iterates it for every base, index, and
+suffix. `archiveQueue_tower_pair_cell_countdown_lo` specializes this to the
+first-return family `q₀=S T_i T_1`: while outer control `B(B q₀)` remains
+fixed, its three-level cell `B³q₀ A Y` reaches `q₀ A Y` and retains each
+history record. All four new Lean declarations audit to
+`[propext, Quot.sound]`, with no `Classical.choice` or `sorryAx`; pinned local
+compilation passed.
+
+The pinned cached Rust replay now separately tests the terminal state. For
+`q₀=S T_i T_1`, outer controls `B^m q₀` with `m=2,3,4`, and `i=0..8`, the
+first parsed return from cell `q₀ A Y` occurs at `8i+10`; exact assertions
+check the new control `Bq` and rebuilt cell `X A Y`. This confirms the timing
+and tree formulas only on those 27 cases. Together with the Lean countdown,
+this is a candidate nested B-prefix counter/grower; no all-index terminal
+theorem or conditional instruction is proved.
+
+Next expose the internal terminal trace and prove the `8i+10` terminal macro
+by induction on `i`, including the generated suffix. Then compose it with the
+32-step Lean starting endpoint and investigate whether another fixed cell
+choice yields a zero branch. No Frontier15.
+
+# State — 2026-12-04 UTC — exact re-entry trees and bounded q/cell growth
+
+Strengthened the B06 Rust re-entry scan with exact tree assertions. For
+`q_i = S T_i T_1`, the first parsed queue-dispatch return has control
+`q' = B (B q_i)` and cell `X' A' Y'`, where `X'=B q'`, `A'=B X'`,
+`Y'=T_1 X'`. Exact equality checks pass for every `i=0..8` and sampled
+indices 16, 32, 40, 48, 56, and 64. The first-return delay is `8i+3` for all
+`i=0..32` in the combined probes and at 40, 48, 56, 64. At later parsed
+returns in sampled `i=0,1,8,16,32` traces, every q-changing return wraps
+the prior q in one `B` and rebuilds the same exact cell tree; the Rust probe
+asserts these identities. For `i=0,1,8,16`, q-changing return indices after
+the initial return are 4, 9, 15, 22 in the 25-return window. At `i=32` the
+trace reaches the 250,000-leaf cap after 23 returns, before the next expected
+observation. This is a bounded selected-LO q/cell growth pattern; no
+mathematical recurrence, zero test, instruction set, or universal simulation
+is proved.
+
+Added Lean theorem `archiveQueue_zero_cell_two_argument_control_endpoint_32_lo`,
+composing the zero-cell 15-step handoff, its exact next contraction, and the
+16-step two-stored-argument control specialization into one exact 32-step
+path, uniformly in both stored control terms and the caller suffix. The pinned
+Lean compile passed; the theorem audits to `[propext, Quot.sound]`. When
+`c=T_i` and `d=T_1`, its endpoint is the exact input used by the Rust
+first-return experiment. This formalizes the search starting point, not the
+later re-entry or timing formula.
+
+A targeted negative screen checked 15 controls `S T_i T_j` for `i=0..4`,
+`j=2..4`: none returned to the parsed queue-dispatch grammar in 512 further
+LO steps after the 32-step prefix; states ranged from 35,165 to 45,199 leaves
+and stayed below the 250,000 cap. This does not exclude later returns or
+other state grammars. The next task is to derive the internal macro explaining
+the q-preserving cell changes and triangular q-update spacing, then formalize
+the positive first-return theorem if the induction closes. No Frontier15.
+
 # State — 2026-12-04 UTC — small-arity endpoint specializations and bounded re-entry scan
 
 Specialized the exact arbitrary-control 16-step B06 endpoint theorem for
