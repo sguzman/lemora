@@ -1,3 +1,23 @@
+# State — 2026-12-04 UTC — positive macro LO address law checked
+
+Strengthened the prior positive terminal macro probe with exact selected
+redex-address assertions. The 40 tested transitions still match their target
+terms across remaining levels 1–5, two payloads with `a=B x`, and four suffix
+lists. Their eight redex addresses obey one precise suffix law: appending a
+suffix of length `m` prefixes each address of the empty-suffix trace by `m`
+left turns. The base trace is `[L, LLLL, LLL, LLLL, LLL, LLLLL, LLLL,
+LLLLL]`. The Rust regression now checks this formula case by case rather than
+merely printing observed addresses. The earlier observed address variation
+was exactly this suffix-depth shift, not a payload-dependent trace change.
+
+This gives the Lean attempt a sharper shape: establish the eight-step core
+path for empty suffix under `a=B x`, then prove a suitable multi-step LO
+context-lifting lemma for the measured left-prefix schedule. The existing
+single-step suffix lift alone does not yet establish that theorem. The positive
+path and zero-boundary rule remain unformalized; all universality claims
+remain open. Pinned local `.#search` release execution and targeted
+`rustfmt --check` passed. No Lean code changed in this checkpoint.
+
 # State — 2026-12-04 UTC — fixed-seed positive terminal macro observed
 
 Corrected the distinction between the earlier parameter-indexed snapshots and
