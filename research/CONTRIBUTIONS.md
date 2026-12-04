@@ -2,6 +2,23 @@
 
 2026-11-28 UTC — initialized at campaign resume under AGENTS.md delivery policy.
 
+## 2026-12-04 UTC — B06 positive macro milestone reconciliation
+
+Lemora commit `3d6e39a21b6ded2878cdc979ed7928a94ff3811c` adds
+`terminalPositiveMacro_step_lo`, which proves an eight-step positive-index
+strict-LO decrement with a retained three-term history block under the exact
+calling convention `a=B x`; local
+axiom audit is `[propext, Quot.sound]`. This is a restricted intermediate
+lemma, not a complete S-universality solution. No matching registered
+Left-to-Solve problem/step ID or desk lease was identified in the local
+contribution audit, and the public catalogue/profile/pending endpoints could
+not be read through the available web retrieval on 2026-12-04. No upstream
+submission was attempted. Accepted count, points, pending verdicts, PR URL and
+credit change remain unknown; do not treat this Lemora result as submitted or
+eligible by default. Next: recheck the live catalog with the official client
+when available and dispatch only if an exact target or faithful formalize
+lease matches the theorem.
+
 - Account: sguzman (owner-designated; official author/credential status not verified this turn).
 - Live join.txt read: https://lefttosolve.com/join.txt . Full accepted proofs require exact target, kernel check and permitted axioms; reductions have separate official rules. No lease or submission attempted.
 - https://lefttosolve.com/a/sguzman and https://lefttosolve.com/api/pending?handle=sguzman were not accessible through the available web retrieval. Confirmed accepted contribution count, leaderboard points and outstanding verdicts: unknown, not zero by assumption.
