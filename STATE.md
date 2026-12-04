@@ -1,3 +1,27 @@
+# State — 2026-12-04 UTC — B06 arbitrary-control 15-step endpoint proved
+
+Extended the universally quantified post-handoff LO prefix from six to
+fifteen contractions for arbitrary control `q` and arbitrary retained
+suffix. New checkpoints at 5, 6, 7, 10, and 15 steps are explicit Lean
+theorems; all five audit to `[propext, Quot.sound]`, with no `sorryAx`. The
+15-step endpoint is headed by `q (B A) Y`, followed by `v2` and
+`(q (B A) Y) v2`, then the intermediate history and original suffix. For
+`q=B` this specializes to the previously verified `B (B A) Y` split. The
+theorem now upgrades the bounded common-address observations to a fully
+quantified exact selected-path prefix, while still proving no machine
+transition, fixed readout, or universality.
+
+Pinned Nix Lean compilation of `B06ArchiveDispatch.lean` passed. The PDF and
+Rust source were not changed in this checkpoint. A fresh public-source check
+found no new independent intrinsic-S construction; the Forage409 v2 claims
+remain controller-based and unaudited here, and the official challenge page
+still accepts submissions.
+
+Next characterize the next LO contraction from the q-headed endpoint using
+`spineArgs q`, and seek a repeatable transition under explicit control-shape
+hypotheses. Do not infer a machine or observer from the 15-step prefix. No
+Frontier15 enumeration.
+
 # State — 2026-12-04 UTC — B06 control dependence isolated at step six
 
 Generalized the post-handoff prefix from fixed `q=B` to arbitrary `q` and
