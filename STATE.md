@@ -7,8 +7,9 @@ eight-item retained-history suffix, excluding the active spine and final
 passive marker. Of 75 redexes, all 75 forced one-step alternatives admitted a
 full 32-step LO continuation under the 250,000-leaf cap. All preserve the
 baseline's first resumed LO redex `L^13`. Two redexes in history item 0
-(addresses `LLLLLLLLRL` and `LLLLLLLLRRR`) change active-spine component 6
-after that contraction (44 leaves on baseline versus 56 in both variants).
+(addresses `LLLLLLLLRL` and `LLLLLLLLRRR`) change zero-based component 6 of
+the pre-history root-spine prefix after that resumed step (44 leaves in the
+baseline versus 56 in both variants).
 The passive marker
 was not the root head on the baseline or any scanned continuation. An initial
 probe version included part of the active spine; its provisional 106-count
@@ -24,8 +25,13 @@ one-step contextual contractions plus their distinctness; the targeted
 composes the two ten-step endpoint shifts with the four-step zero-boundary
 expansion and identifies their exact endpoint with this probe state. Its audit
 is `[propext, Quot.sound]`; the pinned local Lean compile exited 0.
+Lean now also proves the exact first resumed LO contraction for each of the
+two fork states. The two outputs are syntactically distinct, and the formal
+root-spine component-6 size theorem verifies 44 leaves for baseline and 56
+for each altered history; these audits use only standard axioms and the size
+theorem uses `propext` alone. The module compiled locally with exit 0.
 
-Next formalize the first resumed LO outputs from the two forks, then broaden
+Next extend the exact fork traces beyond the first resumed LO step and broaden
 the event question to a fixed regular detector on explicitly defined closed
 terms. The current probe uses a passive marker hole, so it does not establish
 a pure-closed-term event. A fresh online check found the Forage409 and
