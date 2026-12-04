@@ -1,3 +1,30 @@
+# State — 2026-12-03 UTC — B06 zero-cell first contraction proved
+
+The latest `origin/research/frontier14-proof-resume` SHA is still
+`61ebf8fc05b422e99c46afb6ff4630884ec65e9a`; the local worktree already held
+the uncommitted Lean countdown, Rust probes, dossier, ledger, and paper update.
+After the formal `C_0` countdown endpoint, a new pinned Rust trace follows the
+`n=0`, `q=B T_0`, suffix `[v8,T_0]` instance for 16 strict-LO contractions.
+It records every residual at bounded display depth, redex address, spine
+arity, and leaf count. The trace grows from 261 to 664 leaves, with arity
+between 8 and 15, and all 16 contractions are on the left spine. No finite
+readout appears in that sample; this is not a nontermination or general
+zero-decoder result. The `.#search` release example completed successfully
+using the existing ignored `.workspace/b06-rust-target` cache. The first
+attempt caught and fixed a Rust moved-value error in the new probe; unrelated
+warnings remain in `search/src/symbolic.rs`.
+
+Lean now proves `archiveQueue_zero_cell_unfold_lo`: for every dispatcher
+control and suffix, seven LO steps from the zero-cell dispatcher expose
+`(B A)(B A) Y Z W V σ`, where `Z=T_0 X C_0`, `W=q C_0 Z`, and `V=X Y C_0`.
+The full theorem audit is `[propext, Quot.sound]`. Rust asserts this exact
+seven-step endpoint before the 16-step continuation trace. The one-page LaTeX
+note was rebuilt twice in pinned `.#paper` and visually inspected; no layout
+warnings were emitted. Next test whether the later continuation admits a
+stable zero/readout decoder or whether the countdown can be called/reset with
+history retained. Do not start Frontier15. This checkpoint remains
+uncommitted and unpushed.
+
 # State — 2026-12-03 UTC — B06 zero-branch two-frame relay checked
 
 Proved the payload-zero handoff for a positive outer level when its seed is an
@@ -91,6 +118,25 @@ probe is `bounded_dispatch_closure_probe` in
 and execution passed, including positive recognizer controls with arbitrary
 suffixes, as did file-scoped `rustfmt --check`.
 
+The data-derived family led to a counter transition that does close. For
+`X=B q`, `Y=T_1 X`, `A=B X`, and `C_j=T_j A Y`, Lean proves
+`archiveQueue_tower_cell_decrement_lo`: for every `k`,
+`S S X Y C_(k+1) σ` returns to `S S X Y C_k` and prepends three explicit
+history terms before any arbitrary suffix. The proof composes the generic
+six-step cell dispatch with the two-step tower iterator, and audits to
+`[propext, Quot.sound]`. Induction in
+`archiveQueue_tower_countdown_lo` composes this transition down to `C_0`,
+retaining the full generated history and suffix. Rust exactly matched 54
+single-step cases (`q` from six controls, `k=0..8`, a reducible three-term
+suffix) and 45 successive counter transitions for `q=B T_n`, `n=0..8`, with
+an additional two-term suffix. The traces take eight contractions per
+transition and reach `C_0` after `n+1` transitions. In those nine cases,
+`C_0` did not re-enter the dispatcher prefix within 64 further LO steps or
+the 250,000-leaf cap. That endpoint is only bounded empirical separation;
+no Lean zero-branch non-reentry theorem, complete machine, or universality
+claim follows. The previous broken Rust target-cache symlink was left
+untouched; verification used ignored `.workspace/b06-rust-target`.
+
 A fresh literature search found no independent new construction beyond the
 already tracked Forage409 v2 announcement. Its additional reported four-state
 finite S-algebra interprets an 11-leaf polynomial as Rule 110 with zero native
@@ -99,10 +145,11 @@ not a reduction-level gate. The selected CTS simulation still relies on a
 fixed selector. Logged in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 
-Next: identify output cell encodings and a readout for the `S`/`B` transitions,
-then test whether repeated transitions close into a cyclic tag or
-register-machine grammar. Probe alternate reductions of retained history.
-The Rust probe compiles in pinned `.#search`.
+Next: formalize the `C_0` exit/readout and prove whether it is separated from
+the dispatcher grammar; then test whether this tower countdown can be called,
+reset, or combined with a second counter while history is retained. Probe
+alternate reductions of the generated history. The Rust probe compiles in
+pinned `.#search`.
 A source-pinned literature
 audit of Aky-lab's public repository at `0debee81a7604a98968bd104beec38fafab16a5d`
 confirmed that its stated theorem is fixed-root-reset-controller event
