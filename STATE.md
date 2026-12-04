@@ -1,5 +1,25 @@
 # State — 2026-12-04 UTC — B06 zero-boundary eight-step continuation
 
+## End-of-day checkpoint — ten-step zero-boundary continuation
+
+Extended the exact zero-boundary route by one `bIter` peel. The Lean proof is
+`terminalZeroMacro_ten_step_lo`: six boundary steps, two positive-iterator
+steps, and two `bIter` steps, retaining the right-hand active argument, all
+history entries, and any caller suffix. Its axiom audit is
+`[propext, Quot.sound]`; the proof body was locally compiled in the pinned
+Lean environment under its prior name `terminalZeroMacro_twelve_step_lo`.
+The rename reflects the corrected contraction count, not a proof change.
+
+The isolated `--zero-boundary-only` Rust probe now asserts the exact ten-step
+endpoint and passes. It also reran the four cached 128-step trace cases: the
+three inert-payload suffix variants still have identical leaf-delta vectors
+and the expected left-prefix shifts; the S-headed payload remains a distinct
+bounded profile. The initial twelve-step endpoint assertion was incorrect by
+two contractions and was replaced. This remains a finite trace result, not a
+universality or non-universality proof. Next derive a precise recurrence for
+the inert-payload orbit, then test whether it extends to a changing payload.
+No Frontier15.
+
 ## Current B06 checkpoint — zero-boundary continuation, suffix law
 
 The local Lean theorem `terminalZeroMacro_boundary_lo` proves that the
