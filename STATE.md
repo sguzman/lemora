@@ -1,3 +1,37 @@
+# State — 2026-12-04 UTC — closed B06 history forks stay distinct
+
+Replaced the final passive hole in the level-zero probe suffix by the closed
+normal-form partial application `S S S`. Lean now proves the resulting
+baseline is closed; two distinct contextual history contractions from it lead
+to closed fork terms, each with an exact 16-step strict-LO continuation. The
+two outputs are closed and syntactically distinct. Pinned Lean compilation
+exited 0: path and fork distinctness audits use `[propext, Quot.sound]` or no
+axioms, and the closedness-preservation lemmas audit to standard axioms only;
+no `sorryAx` appears in the new declarations. A pinned Rust replay independently
+reconstructed the same level-zero state with `S S S`, contracted the two
+recorded history redexes, and ran 16 LO steps from each fork. Both outputs had
+2,603 leaves, were closed and distinct; the closed start had 1,878 leaves.
+A second pinned Rust run scanned all 75 redexes in the eight retained-history
+terms: every closed alternative completed 32 LO steps, none changed the first
+resumed redex or stopped early, and the maximum sampled term had 3,635 leaves.
+The same two alternatives changed spine component 6 after the first resumed
+step from 44 to 56 leaves. The Rust source passes targeted `rustfmt --check`;
+crate-wide formatting reports unrelated pre-existing differences. The updated
+three-page LaTeX note built in the pinned shell and was visually inspected.
+This is a finite closed-term divergence witness for these two selected
+fork-and-continue paths, not a fixed detector, false event, machine, or
+universality result. No Frontier15.
+
+A focused literature refresh found the November 26/28 Forage409 v2 discussion
+still distinguishes fixed root-restarted selection from its two-pass
+tree-transducer construction; the author acknowledged cstrawberry's separate
+selected-path and unrestricted set-valued results and clarified the controller
+models. These are author-reported claims, not newly independently replayed.
+No new source pin or adjudication was found. Details and exact source links are
+in `LITERATURE_WATCH_2026-12-03.md`. Next specify a fixed regular observation
+and test whether either closed path changes it; preserve the distinction
+between reachability and strategy-independent event semantics.
+
 # State — 2026-12-04 UTC — B06 resumed fork trace reaches step 16
 
 Extended the two exact Lean LO traces from six to sixteen resumed contractions
