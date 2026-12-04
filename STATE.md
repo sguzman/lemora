@@ -1,4 +1,45 @@
-# State — 2026-12-03 UTC — B06 shared post-handoff redex prefix found
+# State — 2026-12-04 UTC — B06 control-tree address split localized
+
+Continued B06 from `research/frontier14-proof-resume` at the pushed
+`913a8e2` checkpoint. A new bounded Rust probe tests every ordered binary
+application tree with 1--4 terminal grammar atoms from `{S,B,T_0,T_1,v}` as
+control `q` (5, 25, 250, and 3,125 cases; 3,405 total); `v` is an inert
+open-term marker, and the closed pure-S subfamily is included. Starting after
+the existing formal 16-step zero-cell prefix, all cases share the first 15
+strict-LO redex addresses with `q=S`; each grammar-size class has a minimum
+common prefix of 15. The first observed divergence is `q=B` at additional step 16: baseline
+address `L^13`, versus `L^14`. The largest sampled reduct has 2,299 actual
+syntax leaves, below the per-state 250,000 cap. This is bounded strategy
+metadata for a fixed dispatcher and control grammar, not a term-level
+observable or arbitrary-control theorem.
+
+Lean now proves `archiveQueue_B_control_call_root_lo` (no axioms) and the
+two-spine-argument / no-root-redex facts for `S E R`
+(`archiveQueue_S_control_call_spine_arity` and
+`archiveQueue_S_control_call_not_root_redex`, each `[propext]`). The modified
+`A01Selector.lean` and `B06ArchiveDispatch.lean` compile in the pinned local
+Nix/Lean environment; the complete printed audit has no `sorryAx` or
+`trustCompiler`. The Rust example is formatted and its release run passed
+using `.workspace/b06-rust-target`; only pre-existing warnings in
+`search/src/symbolic.rs` appeared. The sandbox could not reach the Lix socket;
+the same pinned Nix commands succeeded through the permitted outside-sandbox
+retry without changing services.
+
+A focused literature recheck found no new intrinsic/no-controller result.
+Forage409's current public v2 claims remain controller-selected; the
+cstrawberry overview has expanded its account to report 1,239 formal modules
+and event/halting correspondence, still under a fixed root-restarted
+controller. Neither is independently replayed at a fresh source pin here.
+Details are in `LITERATURE_WATCH_2026-12-03.md`.
+
+Next: formalize the exact criterion for the control call `q E R` to have a
+root S-redex in terms of `q`'s S-headed spine, then attempt a common
+post-handoff 15-step LO macro with arbitrary `q` and suffix. The present Lean
+lemmas explain the local `B`/`S` split but do not prove the sampled global
+address path. No closed machine, readout, arbitrary-reduction safety, or
+universality claim follows. Do not start Frontier15.
+
+# Historical state — 2026-12-03 UTC — B06 shared post-handoff redex prefix found
 
 The pre-checkpoint remote ref was read-only checked with `git ls-remote` at
 `51aac34007dcf0cc5f14fcef156d3d986a50cd57`. `git fetch` could not update the
