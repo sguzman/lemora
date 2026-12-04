@@ -13,14 +13,17 @@ syntax leaves, below the per-state 250,000 cap. This is bounded strategy
 metadata for a fixed dispatcher and control grammar, not a term-level
 observable or arbitrary-control theorem.
 
-Lean now proves `archiveQueue_B_control_call_root_lo` (no axioms) and the
-two-spine-argument / no-root-redex facts for `S E R`
-(`archiveQueue_S_control_call_spine_arity` and
-`archiveQueue_S_control_call_not_root_redex`, each `[propext]`). The modified
-`A01Selector.lean` and `B06ArchiveDispatch.lean` compile in the pinned local
-Nix/Lean environment; the complete printed audit has no `sorryAx` or
-`trustCompiler`. The Rust example is formatted and its release run passed
-using `.workspace/b06-rust-target`; only pre-existing warnings in
+Lean proves the general `archiveQueue_s_spine_lo_step` and
+`archiveQueue_control_call_s_spine_step`: whenever `q` has S-headed spine
+and at least one stored argument, the local call `q E R` has an LO contraction
+on that spine. Both audit to `[propext, Classical.choice, Quot.sound]`, with
+no `sorryAx` or `trustCompiler`. This locates the redex only inside `q E R`;
+it does not prove that the enclosing residual selects that call. The concrete
+`archiveQueue_B_control_call_root_lo` audit is empty; the under-applied S
+arity facts audit to `[propext]`. The modified `A01Selector.lean` and
+`B06ArchiveDispatch.lean` compile in the pinned local Nix/Lean environment.
+The Rust example is formatted and its release regression passes using
+`.workspace/b06-rust-target`; only pre-existing warnings in
 `search/src/symbolic.rs` appeared. The sandbox could not reach the Lix socket;
 the same pinned Nix commands succeeded through the permitted outside-sandbox
 retry without changing services.
@@ -32,12 +35,12 @@ and event/halting correspondence, still under a fixed root-restarted
 controller. Neither is independently replayed at a fresh source pin here.
 Details are in `LITERATURE_WATCH_2026-12-03.md`.
 
-Next: formalize the exact criterion for the control call `q E R` to have a
-root S-redex in terms of `q`'s S-headed spine, then attempt a common
-post-handoff 15-step LO macro with arbitrary `q` and suffix. The present Lean
-lemmas explain the local `B`/`S` split but do not prove the sampled global
-address path. No closed machine, readout, arbitrary-reduction safety, or
-universality claim follows. Do not start Frontier15.
+Next: connect the local spine theorem to the actual residual by formalizing
+the common post-handoff 15-step LO macro with arbitrary `q` and suffix, then
+derive the global redex address at its endpoint. The bounded address pattern
+and local Lean lemmas still do not prove that global path. No closed machine,
+readout, arbitrary-reduction safety, or universality claim follows. Do not
+start Frontier15.
 
 # Historical state — 2026-12-03 UTC — B06 shared post-handoff redex prefix found
 
