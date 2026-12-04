@@ -1,20 +1,28 @@
-# State — 2026-12-04 UTC — B06 resumed trace reaches archived-frame call
+# State — 2026-12-04 UTC — B06 resumed trace advances past archived-frame call
 
-Extended the two exact Lean LO traces from six to eleven resumed contractions
+Extended the two exact Lean LO traces from six to twelve resumed contractions
 for the two retained-history forks. The generic lemmas
 `b06Probe_seventh_resumed_lo` through `b06Probe_eleventh_resumed_lo` preserve
 an arbitrary history argument and caller suffix; fork-specific wrappers cover
 both measured history-item-0 contractions. At resumed step 9 the payload
 becomes active, step 10 forms the call to `archiveFrame 0`, and step 11
-contracts that stored frame. The two eleventh-step outputs remain syntactically
-distinct. The pinned local Lean module compile exited 0; resumed-step audits
+contracts that stored frame; step 12 then contracts the `T₀ n` prefix of the
+frame call, producing `(B n)(B n)(T₁ n)` before its retained arguments. The two
+eleventh-step outputs remain syntactically distinct. The pinned local Lean
+module compile exited 0; resumed-step audits
 are `[propext, Quot.sound]`, and the distinctness theorem is axiom-free, with
 no `sorryAx` reported. This formalizes only the two selected finite paths in a
 term containing a passive marker; it is not a closed machine, event detector,
 or universality result. No Frontier15.
 
-Next inspect the continuation after the stored-frame call and specify a
-closed-term observer before making any event or computation claim.
+The literature monitor rechecked the November 2026 Forage409/cstrawberry
+claims: source pins are unchanged, their reports continue to distinguish
+fixed-controller selected paths and two-pass tree transducers from intrinsic
+ordinary LO, and the official challenge page still lists submissions as open.
+No competing suite was freshly rebuilt in this check. See
+`LITERATURE_WATCH_2026-12-03.md` for sources and scope. Next extend the exact
+trace after this contraction and specify a closed-term observer before making
+any event or computation claim.
 
 # State — 2026-12-04 UTC — B06 retained-history reductions tested
 
