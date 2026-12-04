@@ -1,3 +1,31 @@
+# State — 2026-12-04 UTC — fixed-seed positive terminal macro observed
+
+Corrected the distinction between the earlier parameter-indexed snapshots and
+within-run evolution. The Rust probe now reconstructs fixed-seed terminal
+states for seed levels 1–5 and checks their exact runtime schema for every
+sampled stage where the positive level remains. For positive remaining levels
+1–3, eight selected leftmost-outermost contractions map the proposed state at
+level `k` to the proposed state at `k-1`, with the surrounding seed records and
+terminal suffix retained. A separate synthetic probe checked 40 cases across
+levels 1–5, two payloads satisfying `a=B x`, and four arbitrary suffix lists.
+For seed 5, exact middle-record assertions pass at elapsed stages 3–6; the
+level-1 record loses its leading `Z` at the zero boundary while the remaining
+record terms stay in the spine. Evidence is in the ignored cached log
+`.workspace/b06-fixed-seed-matrix.log`; the committed Rust example contains
+the reproducible assertions.
+
+This is bounded symbolic evidence, not yet a Lean theorem or a general
+arbitrary-payload law. The prior parameter-snapshot Lean lemmas remain
+syntactic schema results only. The promising next formalization target is the
+positive macro's exact eight-step LO path, quantified over `k>0`, suffix, and
+the experimentally required calling convention `a=B x`; then isolate and
+prove the zero-boundary transition. No dispatcher, conditional branch,
+universality result, or Frontier15 work is established.
+
+Pinned local `.#search` release probe and `rustfmt --check` passed. Earlier in
+the session, pinned Lean compilation of the parameter-schema module also
+passed; no new Lean proof was added in this checkpoint.
+
 # State — 2026-12-04 UTC — parameter-indexed snapshot schema; temporal recurrence open
 
 Built a targeted canonical-snapshot probe after the prior `8i+10` extension.
