@@ -25,16 +25,18 @@ one-step contextual contractions plus their distinctness; the targeted
 composes the two ten-step endpoint shifts with the four-step zero-boundary
 expansion and identifies their exact endpoint with this probe state. Its audit
 is `[propext, Quot.sound]`; the pinned local Lean compile exited 0.
-Lean now also proves the exact first resumed LO contraction for each of the
-two fork states. The two outputs are syntactically distinct, and the formal
-root-spine component-6 size theorem verifies 44 leaves for baseline and 56
-for each altered history; these audits use only standard axioms and the size
-theorem uses `propext` alone. The module compiled locally with exit 0.
+Lean proves the first two resumed LO contractions for each of the two fork
+states. The outputs after both steps are syntactically distinct. After the
+first resumed step, the formal root-spine component-6 size theorem verifies
+44 leaves for baseline and 56 for each altered history; these audits use only
+standard axioms, and the size theorem uses `propext` alone. The second-step
+LO declarations audit to `[propext, Quot.sound]`, and their output-distinctness
+proof is axiom-free. The module compiled locally with exit 0.
 
-Next extend the exact fork traces beyond the first resumed LO step and broaden
-the event question to a fixed regular detector on explicitly defined closed
-terms. The current probe uses a passive marker hole, so it does not establish
-a pure-closed-term event. A fresh online check found the Forage409 and
+Next extend the exact fork traces further or characterize their divergence
+under a fixed observer, then broaden the event question to a fixed regular
+detector on explicitly defined closed terms. The current probe uses a passive
+marker hole, so it does not establish a pure-closed-term event. A fresh online check found the Forage409 and
 cstrawberry source heads unchanged at their recorded pins; no new independent
 intrinsic fixed-reduction claim or sponsor adjudication surfaced. No Frontier15.
 
