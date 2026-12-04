@@ -54,6 +54,41 @@ This numerical resemblance does not establish the same tree-level macro or a
 recurrence. The result remains one bounded selected path, not a machine
 closure or universality result.
 
+The repeated-spine analysis also produced a general six-step queue-cell
+interface. Lean theorem `archiveQueue_cell_dispatch_prefix_lo` proves, for
+arbitrary `q`, cell `c`, and suffix `σ`, that `S S X Y c σ` reduces in six
+selected LO contractions to `c Z (q c Z) (X Y c) σ`, where `X=B q`,
+`Y=T_1 X`, and `Z=T_0 X c`. Its axiom audit is `[propext, Quot.sound]`.
+The suffix is preserved verbatim and `c` becomes the head of the residual;
+this is a dispatch interface, not a closed queue-machine transition.
+
+The interface now has Lean-checked `S` and `B` cases. For `c=S`, one further
+LO contraction yields `Z V ((q S Z) V)`; for `c=B`, two further contractions
+yield `W V ((Z W) V)`, where `W=(q B) Z` and `Z,V` are the corresponding
+cell-dependent terms. Both transition theorems allow arbitrary `q` and
+suffix and audit to `[propext, Quot.sound]`. This is a formal two-symbol
+dispatch primitive; no finite output decoder or closed machine follows.
+
+Rust exactly replayed the six-step formula for an inert variable and the
+closed pure-S cells `S`, `B`, `T_0`, `T_1`, and `archiveFrame 0`. Starting
+from the level-zero repeated-spine state, their 64-step traces have distinct
+redex paths and spine profiles. This suggests symbol-sensitive dispatch but
+does not yet give a finite transition table. For payload levels 0--3, the
+128-step host orbits share the same seven exact repeated-redex offset groups,
+while their complete redex-size traces differ. No closed grammar or universal
+simulation follows.
+
+A bounded closure probe now tests the canonical dispatcher inputs
+`D(q,c)=S S (B q) (T_1(B q)) c` for `q,c` in `{S,B,T_0,T_1}`. From each
+input it first replays the six-step generic prefix, then checks exact syntax
+after each of the next 64 strict-LO contractions against all 16 canonical
+inputs. None re-enters that finite family (0/16). This rules out closure of
+this particular small encoding under the sampled paths; it does not test
+larger encodings, another readout, or non-LO reductions. The reproducible
+probe is `bounded_dispatch_closure_probe` in
+`search/examples/b06_archive_dispatch.rs`; pinned `.#search` release build
+and execution passed, as did file-scoped `rustfmt --check`.
+
 A fresh literature search found no independent new construction beyond the
 already tracked Forage409 v2 announcement. Its additional reported four-state
 finite S-algebra interprets an 11-leaf polynomial as Rule 110 with zero native
@@ -62,11 +97,11 @@ not a reduction-level gate. The selected CTS simulation still relies on a
 fixed selector. Logged in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 
-Next: derive a symbolic macro for the recurring four-contraction shape and
-test whether its operands admit a stable decoder; check alternate reductions
-of the retained history. The Rust probe compiles directly in the pinned
-`.#search` Nix shell and reports exact residual spines at selected
-checkpoints. A source-pinned literature
+Next: identify output cell encodings and a readout for the `S`/`B` transitions,
+then test whether repeated transitions close into a cyclic tag or
+register-machine grammar. Probe alternate reductions of retained history.
+The Rust probe compiles in pinned `.#search`.
+A source-pinned literature
 audit of Aky-lab's public repository at `0debee81a7604a98968bd104beec38fafab16a5d`
 confirmed that its stated theorem is fixed-root-reset-controller event
 universality, not unrestricted S reduction. Its 38-phase CTS result reuses
