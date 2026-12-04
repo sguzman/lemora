@@ -34,16 +34,18 @@ result follows. Do not start Frontier15. The preceding theorem checkpoint
 `51aac34` was pushed with matching remote SHA; use the latest Git commit for
 the durable status of this continuation probe.
 
-After checkpoint `51aac34` was pushed and its remote SHA verified, a new
-bounded Rust probe continued 16 contractions beyond the proved handoff for
-six controls: `S`, `B`, `B T_0`, `B T_1`, a variable, and the redex `S S S S`.
-All six traces take the same first 15 redex addresses; their 16th addresses
-differ. All reach 16 steps under the 250,000-leaf cap; maximum size is 1,020
-leaves. This is only empirical address agreement, not equality of residuals,
-arbitrary-control uniformity, or a zero/readout decoder. The new Rust check is
-uncommitted. Next challenge the arbitrary-control version of this 15-step
-prefix with small, hypothesis-directed controls, then attempt an exact Lean
-macro and inspect the first divergent residual.
+The probe has now been extended to 13 controls: `S`, `B`, `B T_0`, `B T_1`,
+a variable, `S S S S`, `T_0`, `T_2`, `T_3`, `S S B S`, `S B S B`,
+`S B B T_1`, and `B (B T_2)`. Every trace continues 16 steps after the proved
+handoff; their first 15 redex addresses are all
+`L^8,L^9,L^8,L^10,L^9,L^10,L^9,L^12,L^11,L^12,L^11,L^13,L^12,L^13,L^12`,
+and each 16th address differs from the reference control. Maximum size is
+1,292 leaves under the 250,000-leaf cap. This is empirical address agreement,
+not equality of residuals, arbitrary-control uniformity, or a readout. The
+six-control probe is in pushed checkpoint `21b1e1b`; the current source extends
+it to 13 controls. Next, challenge arbitrary-control uniformity with additional
+structured controls, then attempt an exact Lean macro and inspect the first
+divergent residual.
 
 # State — 2026-12-03 UTC — B06 zero-branch two-frame relay checked
 
