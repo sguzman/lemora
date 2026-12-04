@@ -1,3 +1,22 @@
+# State — 2026-12-04 UTC — arbitrary-control S-spine continuation proved
+
+Added `archiveQueue_control_post_handoff_fifteen_next_spine_lo`. For every
+control `q` whose left-spine head is `S`, it connects the arbitrary-control
+15-step endpoint to the generic strict-LO spine rule and proves the next
+contraction in 16 total steps, retaining the generated history and caller
+suffix. The selected redex arguments remain existential and depend on
+`spineArgs q`; this does not give a uniform transition or universality.
+
+Pinned Nix Lean compilation of `B06ArchiveDispatch.lean` succeeded. The new
+theorem's `#print axioms` audit reports `[propext, Classical.choice,
+Quot.sound]`; there is no `sorryAx`. `git diff --check` passed. The sandbox
+could not connect to the Lix socket; the pinned check succeeded outside the
+sandbox without service changes.
+
+Next derive a repeatable transition under explicit control-shape hypotheses
+and determine whether the existential spine redex yields a useful macro. No
+Frontier15 enumeration.
+
 # State — 2026-12-04 UTC — B06 arbitrary-control 15-step endpoint proved
 
 Extended the universally quantified post-handoff LO prefix from six to
