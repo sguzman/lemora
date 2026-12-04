@@ -1,3 +1,62 @@
+# State — 2026-12-04 UTC — B06 q=B split ancestry traced
+
+The B06 Rust probe now runs a parallel leaf-origin tree for the fixed `q=B`
+case. At each of the 32 contractions from the initial dispatcher term (16 to
+the shared handoff, then 16 more), it checks that tagged and ordinary LO
+addresses match and that erasing the tags gives the exact ordinary reduct.
+At additional step 16 (address `L^14`) the selected redex is exactly
+`B (B A) Y`, with `A=B X`, `Y=T_1 X`, and argument sizes `(1,8,11)`.
+Its 21 leaves have 19 distinct input origins: 18 leaves from nine initial
+occurrences of `q=B`, plus the `Y` constructor leaf at `LLRRLRLL`. The
+occurrence at `LLRLRRR` is duplicated, repeating its two source leaves
+`LLRLRRRL` and `LLRLRRRR`; hence 20 of the selected leaf occurrences descend
+from `q` subterms. The regression asserts the exact redex, nine contributing
+`q` occurrences, both repeated paths, and the sole non-`q` origin. This is
+finite selected-path provenance evidence, not a Lean theorem or a general
+machine transition.
+
+`rustfmt --check` and the pinned `.#search` release replay pass using the
+existing `.workspace/b06-rust-target`. The first Nix call failed at the
+sandbox Lix socket; the outside-sandbox retry succeeded without service
+changes. Only existing warnings in `search/src/symbolic.rs` appeared. A
+focused literature recheck found no new independently verified intrinsic-S
+construction; see the appended watch entry.
+
+Next: formalize the fixed `q=B` 32-step segment and the exact redex identity
+in Lean; then resume the arbitrary-`q` post-handoff macro. Do not treat the
+finite path or ancestry tags as an observer or a universality result.
+
+# State — 2026-12-04 UTC — B06 q=B exact split redex and ancestry certificate
+
+Extended the cached Rust probe with a parallel input-leaf ancestry tree for
+the fixed `q=B` dispatcher. At all 32 steps, tagged and ordinary strict-LO
+redex addresses agree and tag erasure gives the exact ordinary term. At
+additional step 16 the selected redex at `L^14` is exactly `B (B A) Y`, with
+`A=B X`, `Y=T_1 X`, and redex-argument sizes `(1,8,11)`. The whole state has
+spine arity 17: after the selected redex's first arguments `S, B A, Y`, the
+14 retained arguments have leaf sizes
+`[30,53,38,32,57,40,34,61,42,31,55,37,5,1]`.
+
+The redex has 21 leaf occurrences with 19 unique input addresses. Nine
+distinct initial `q=B` subterms account for 18 unique `q` leaves; one subterm
+at `LLRLRRR` is copied, repeating leaves `LLRLRRRL` and `LLRLRRRR`. The sole
+non-`q` source is `S@LLRRLRLL`, in the `Y` constructor. Membership counts are
+20 under `q`, 10 under `X`, 8 under `A`, and 11 under `Y`, counting repeated
+leaves. Rust assertions lock the exact redex, suffix arity and sizes, all
+source counts, duplicated origin paths, and the unique non-`q` source. This is
+a finite strict-LO trace certificate in the Rust model, not a Lean theorem,
+uniform transition, or observer.
+
+Pinned `.#search` release replay and targeted formatting passed with the shared
+cache; warnings are pre-existing in `search/src/symbolic.rs`. Nix again needed
+the outside-sandbox retry to reach Lix. The literature recheck found no new
+independently replayed intrinsic-S result; see `LITERATURE_WATCH_2026-12-03.md`.
+
+Next: formalize the exact fixed `q=B` 32-step LO segment and `B (B A) Y`
+redex identity in Lean, using the extracted spine and retained-argument list;
+then return to the arbitrary-`q` 15-step macro. Do not infer a term-level
+observer or universality from this chosen path.
+
 # State — 2026-12-04 UTC — B06 split redex structurally localized
 
 The source, replay evidence, and refreshed manuscript are in checkpoint
