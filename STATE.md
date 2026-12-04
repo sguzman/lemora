@@ -8,10 +8,13 @@ open-term marker, and the closed pure-S subfamily is included. Starting after
 the existing formal 16-step zero-cell prefix, all cases share the first 15
 strict-LO redex addresses with `q=S`; each grammar-size class has a minimum
 common prefix of 15. The first observed divergence is `q=B` at additional step 16: baseline
-address `L^13`, versus `L^14`. The largest sampled reduct has 2,299 actual
-syntax leaves, below the per-state 250,000 cap. This is bounded strategy
-metadata for a fixed dispatcher and control grammar, not a term-level
-observable or arbitrary-control theorem.
+address `L^13`, versus `L^14`. At that split the selected redex arguments
+have leaf counts `(1,8,11)`; structural comparison shows it is not the
+original `B E R` call. The general local S-spine lemma therefore does not yet
+explain how the global trace reaches this redex. The largest sampled reduct
+has 2,299 actual syntax leaves, below the per-state 250,000 cap. This is
+bounded strategy metadata for a fixed dispatcher and control grammar, not a
+term-level observable or arbitrary-control theorem.
 
 Lean proves the general `archiveQueue_s_spine_lo_step` and
 `archiveQueue_control_call_s_spine_step`: whenever `q` has S-headed spine
