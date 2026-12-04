@@ -1,3 +1,24 @@
+# State — 2026-12-04 UTC — B06 control dependence isolated at step six
+
+Generalized the post-handoff prefix from fixed `q=B` to arbitrary `q` and
+suffix through six strict-LO contractions. Lean proves
+`archiveQueue_control_post_handoff_five_lo` and
+`archiveQueue_control_post_handoff_six_lo`; both explicit axiom audits report
+`[propext, Quot.sound]`, with no `sorryAx`. The sixth-step residual exposes
+`q` explicitly as `S u (q u) v1` with all history and caller suffix retained.
+This explains why the subsequent fixed-`B` reduction formulas cannot be
+generalized by merely replacing the name `B` with a variable. The separate
+15-step fixed-`B` endpoint theorem remains verified. Pinned local Lean
+compilation of `B06ArchiveDispatch.lean` succeeded; the previous targeted Rust
+replay and LaTeX build remain valid for their sources, which this change did
+not alter.
+
+Next derive the q-sensitive continuation from this residual and test its
+selected LO address for meaningful control classes; formulate a parametric
+continuation only under explicit hypotheses on `q`. Do not infer a finite-state
+dispatcher, decoded transition, or universality from shared addresses in a
+bounded suite. No Frontier15 enumeration.
+
 # State — 2026-12-04 UTC — B06 fixed q=B post-handoff trace formalized
 
 Formalized the fixed `q=B` path through the observed split. The new theorem
