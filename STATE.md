@@ -3744,3 +3744,16 @@ Evidence is in `.workspace/b06-lean-positive-cell.log` in this worktree. No
 Frontier15.
 
 # State — 2026-12-04 UTC — positive macro LO address law checked
+
+# State — 2026-12-04 UTC — generalized B06 suffix interface checkpoint
+
+Generalized the B06 resumed LO lemmas for steps 1–16 to accept an arbitrary
+caller suffix, retaining `b06ProbeRest` as each theorem's default so existing
+fork wrappers remain unchanged. Added a candidate closed suffix by replacing
+the final passive hole with the closed partial application `S S S`, together
+with syntactic closedness and normal-form helper proofs. The pinned local Lean
+compile exited 0; the first and sixteenth resumed-step audits report only
+`[propext, Quot.sound]`, and the existing sixteenth-output distinctness audit
+reports no axioms. `git diff --check` passed. This checkpoint does not yet state
+or prove a 16-step path instantiated with the closed suffix: that is the next
+step. No Frontier15. Stop here for the night.
