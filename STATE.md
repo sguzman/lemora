@@ -1,3 +1,17 @@
+# State — 2026-12-04 UTC — exact endpoint split replayed across 781 controls
+
+Extended the cached B06 Rust probe to reconstruct the exact arbitrary-control
+15-step endpoint spine, identify its first LO redex, and assert the exact
+contractum with all remaining spine arguments retained. The replay passed for
+781 controls of the form `S` with 0--4 stored spine arguments, each drawn from
+`{S, B, T0, T1, v}`. Maximum term size was 2,352 leaves under the 250,000
+cap; targeted `rustfmt --check` passed. Redex addresses agree within each
+arity class; the first split from `q=S` is at the 16th step for every
+positive arity, at depth `13 + arity`. This is bounded empirical evidence,
+not a recurrence or machine decoder. Next instantiate the exact Lean endpoint
+theorem for arities 0, 1, and 2, then determine whether any returned residual
+re-enters a usable dispatcher shape. No Frontier15.
+
 # State — 2026-12-04 UTC — exact S-spine application transition proved
 
 Added `archiveQueue_s_spine_lo_step_explicit` and
