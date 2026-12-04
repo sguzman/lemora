@@ -20,14 +20,17 @@ dead code).
 
 Lean now defines the level-zero endpoint's history fork and kernel-checks both
 one-step contextual contractions plus their distinctness; the targeted
-`#print axioms` reports no axioms for these three declarations. The pinned
-local Lean compile exited 0. Direct Lean glue from this explicit endpoint to
-the previously proved selected LO path remains pending.
+`#print axioms` reports no axioms for these three declarations. A new theorem
+composes the two ten-step endpoint shifts with the four-step zero-boundary
+expansion and identifies their exact endpoint with this probe state. Its audit
+is `[propext, Quot.sound]`; the pinned local Lean compile exited 0.
 
 Next formalize the first resumed LO outputs from the two forks, then broaden
 the event question to a fixed regular detector on explicitly defined closed
 terms. The current probe uses a passive marker hole, so it does not establish
-a pure-closed-term event. No Frontier15.
+a pure-closed-term event. A fresh online check found the Forage409 and
+cstrawberry source heads unchanged at their recorded pins; no new independent
+intrinsic fixed-reduction claim or sponsor adjudication surfaced. No Frontier15.
 
 # Previous checkpoint — B06 exact cycle cost formalized
 
