@@ -1,9 +1,9 @@
-# State — 2026-12-03 UTC — B06 zero-cell post-handoff step formalized
+# State — 2026-12-03 UTC — B06 shared post-handoff redex prefix found
 
-The latest remote ref was read-only checked with `git ls-remote`: it remains
-`318b843b9430930507b4c9053dcca4f568bb7b22`. `git fetch` could not update the
-linked-worktree `FETCH_HEAD` because `.git` is mounted read-only. Preserve the
-existing uncommitted B06 work; the changes below are not yet committed.
+The pre-checkpoint remote ref was read-only checked with `git ls-remote` at
+`51aac34007dcf0cc5f14fcef156d3d986a50cd57`. `git fetch` could not update the
+linked-worktree `FETCH_HEAD` because `.git` is mounted read-only. The B06
+follow-on result below records the current research status.
 
 After the 15-step zero-cell control handoff, Lean now proves the next exact
 strict-LO contraction. It reduces `B X (B A)` inside the leading continuation
@@ -16,8 +16,8 @@ Lean output. The documented pinned Lean source-prefix check compiled the full
 `A01Selector.lean` and `B06ArchiveDispatch.lean` modules.
 
 The pinned Rust example exactly matches both the 15-step handoff and this
-16th-step residual for five controls (`S`, `B`, `B T_0`, `B T_1`, and a
-variable), with a reducible two-term suffix. The release example passes using
+16th-step residual for six controls (`S`, `B`, `B T_0`, `B T_1`, a variable,
+and `S S S S`), with a reducible two-term suffix. The release example passes using
 the existing ignored `.workspace/b06-rust-target` cache; the repository's
 `search/target` link is broken, so verification explicitly set
 `CARGO_TARGET_DIR`. Unrelated warnings remain in `search/src/symbolic.rs`.
@@ -30,9 +30,20 @@ Next: determine whether further contractions turn the preserved `q E R` call
 into a finite zero/readout signal or merely continue the archive expansion;
 formalize only an exact reusable continuation if found. Test call/reset with
 history after that analysis. No decoder, closed machine, or universality
-result follows. Do not start Frontier15. The currently changed source and
-notes still need a scoped checkpoint commit/push; remote ref is confirmed at
-`318b843` and fetch remains unavailable due read-only Git metadata.
+result follows. Do not start Frontier15. The preceding theorem checkpoint
+`51aac34` was pushed with matching remote SHA; use the latest Git commit for
+the durable status of this continuation probe.
+
+After checkpoint `51aac34` was pushed and its remote SHA verified, a new
+bounded Rust probe continued 16 contractions beyond the proved handoff for
+six controls: `S`, `B`, `B T_0`, `B T_1`, a variable, and the redex `S S S S`.
+All six traces take the same first 15 redex addresses; their 16th addresses
+differ. All reach 16 steps under the 250,000-leaf cap; maximum size is 1,020
+leaves. This is only empirical address agreement, not equality of residuals,
+arbitrary-control uniformity, or a zero/readout decoder. The new Rust check is
+uncommitted. Next challenge the arbitrary-control version of this 15-step
+prefix with small, hypothesis-directed controls, then attempt an exact Lean
+macro and inspect the first divergent residual.
 
 # State — 2026-12-03 UTC — B06 zero-branch two-frame relay checked
 
