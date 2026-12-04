@@ -1,3 +1,28 @@
+# State — 2026-12-04 UTC — small-arity endpoint specializations and bounded re-entry scan
+
+Specialized the exact arbitrary-control 16-step B06 endpoint theorem for
+controls `S`, `S c`, and `S c d`:
+`archiveQueue_bare_S_control_post_handoff_sixteen_lo`,
+`archiveQueue_one_argument_S_control_post_handoff_sixteen_lo`, and
+`archiveQueue_two_argument_S_control_post_handoff_sixteen_lo`. The pinned
+Lean compile passed; explicit axiom audits for all three report
+`[propext, Quot.sound]`, with no `Classical.choice` or `sorryAx`.
+
+The pinned cached Rust release example completed successfully. The bounded
+probe checks queue-dispatch-shaped re-entries for 81 controls `S T_i T_j`
+with `0 <= i,j <= 8`; the initial hits were exactly the nine `j=1` cases,
+whose first return times followed `8i+3` on that finite range. A focused
+extension previously checked `i=9..32`; the final cached replay samples
+`i=0,1,8,16,32` and follows up to 24 returns, with a 250,000-leaf cap. These
+are selected-LO, grammar-dependent observations, not a verified recurrence,
+counter semantics, or machine transition. Existing warnings in
+`search/src/symbolic.rs` remain unrelated. The final local commands and limits
+are recorded in `B06_ARCHIVE_DISPATCH.md`.
+
+Next: compare exact re-entry trees, verify the candidate control/cell formulas
+across the sampled family, and formalize a first-return lemma only if those
+identities hold. No Frontier15 enumeration; universality remains open.
+
 # State — 2026-12-04 UTC — exact endpoint split replayed across 781 controls
 
 Extended the cached B06 Rust probe to reconstruct the exact arbitrary-control
