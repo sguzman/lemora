@@ -1,4 +1,29 @@
-# State — 2026-12-04 UTC — positive macro LO address law checked
+# State — 2026-12-04 UTC — positive terminal macro fully kernel-proved
+
+## Supporting checkpoint — positive macro LO address law
+
+Formalized `terminalPositiveMacro_step_lo`. With `B=S S`, `T_0=SBB`,
+`T_(n+1)=B T_n`, `a=B x`, and
+`C_k=T_k a (T_1 a)`, define the core
+`S C_k (x C_k) (T_0 a C_k) (x (T_1 a) C_k)` and history block
+`[T_0 a C_k, x C_k (T_0 a C_k), x (T_1 a) C_k]`. Lean proves uniformly
+for every `k≥0`, arbitrary `x`, and finite suffix `σ` that the core at level
+`k+1` takes exactly eight selected leftmost-outermost contractions to the
+level-`k` core with the new history block prepended to `σ`. The proof splits
+as one outer S contraction, four cell-expansion contractions, two tower
+iterator contractions, and one S contraction of `B x`.
+
+The pinned Lean compilation passed and `#print axioms` reports
+`[propext, Quot.sound]`, with no `sorryAx` or `Classical.choice`. The targeted
+Rust regression independently passes its 40 cases and observed suffix-length
+address law; it also asserts the exact state after the first five contractions
+for a representative level-1 input. The updated two-page B06 note compiled
+twice in pinned `.#paper` without overfull, underfull, or undefined-reference
+warnings and its theorem page was visually reviewed. This proves a positive
+counter-like macro with retained garbage, not a zero test, conditional branch,
+closed machine, or universality. Next derive and formalize the zero-boundary
+rule, then test repeatability of the positive-to-zero loop. The exact Lean
+audit is in ignored `.workspace/b06-lean-full-positive.log`. No Frontier15.
 
 Strengthened the prior positive terminal macro probe with exact selected
 redex-address assertions. The 40 tested transitions still match their target
@@ -7,18 +32,13 @@ lists. Their eight redex addresses obey one precise suffix law: appending a
 suffix of length `m` prefixes each address of the empty-suffix trace by `m`
 left turns. The base trace is `[L, LLLL, LLL, LLLL, LLL, LLLLL, LLLL,
 LLLLL]`. The Rust regression now checks this formula case by case rather than
-merely printing observed addresses. The earlier observed address variation
-was exactly this suffix-depth shift, not a payload-dependent trace change.
+merely printing observed addresses. The earlier address variation was exactly
+the suffix-depth shift, not a payload-dependent trace change. This evidence
+motivated the Lean factorization proved in the newer state entry above.
+Pinned local `.#search` release execution and targeted `rustfmt --check`
+passed. No Lean result was yet recorded at this historical checkpoint.
 
-This gives the Lean attempt a sharper shape: establish the eight-step core
-path for empty suffix under `a=B x`, then prove a suitable multi-step LO
-context-lifting lemma for the measured left-prefix schedule. The existing
-single-step suffix lift alone does not yet establish that theorem. The positive
-path and zero-boundary rule remain unformalized; all universality claims
-remain open. Pinned local `.#search` release execution and targeted
-`rustfmt --check` passed. No Lean code changed in this checkpoint.
-
-# State — 2026-12-04 UTC — fixed-seed positive terminal macro observed
+# Historical state — 2026-12-04 UTC — fixed-seed positive terminal macro observed
 
 Corrected the distinction between the earlier parameter-indexed snapshots and
 within-run evolution. The Rust probe now reconstructs fixed-seed terminal
@@ -3467,7 +3487,7 @@ access failed inside the sandbox, then the same local verification succeeded
 outside it; no service changes were made. Pending commit/push and remote SHA
 verification. Next investigate an injective decoder for the retained history
 under later strict-LO evolution, especially at the zero-labelled outer frame.
-# State — 2026-12-04 UTC — terminal-cell positive expansion formalized
+# Historical state — 2026-12-04 UTC — terminal-cell positive expansion formalized
 
 Added `terminalRuntimeCell_positive_expand_lo` to `B06ArchiveDispatch.lean`.
 For every `k`, `x`, and suffix, it proves the exact four-step strict-LO path
@@ -3478,10 +3498,10 @@ existing positive tower iterator and generic `B`-iterator lemmas. Pinned
 local Lean compilation succeeded, and `#print axioms` reports
 `[propext, Quot.sound]` with no `sorryAx` or `Classical.choice`.
 
-This formalizes the inner cell expansion, not the full terminal macro: the
-outer call and history-record construction still need four exact LO steps,
-and the zero boundary remains separate. The Rust address law supports the
-next proof attempt but is not itself a Lean result. Evidence is in
-`.workspace/b06-lean-positive-cell.log` in this worktree. No Frontier15.
+At this checkpoint only the inner cell expansion was formalized; the outer
+call and record construction were completed in the later positive-macro
+checkpoint at the top of this file. The zero boundary remains separate.
+Evidence is in `.workspace/b06-lean-positive-cell.log` in this worktree. No
+Frontier15.
 
 # State — 2026-12-04 UTC — positive macro LO address law checked
