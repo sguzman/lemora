@@ -1,3 +1,25 @@
+# State — 2026-12-04 UTC — terminal-stage history invariant identified
+
+Built a targeted canonical-stage probe after the prior `8i+10` extension.
+The naive invariant “same state after abstracting only control/cell terms”
+fails at `i=1`. A richer canonicalization that also tracks adjacent tower
+levels shows a stable spine shape for stages `i=2..8`: seven fixed arguments,
+then a history segment, then six fixed arguments. Each sampled layer appends
+three terms to that history, without changing the prefix or suffix. At
+transition `i -> i+1`, the asserted triple is
+`C_i=T_i a (T_1 a)`, `z_i=T_0 a C_i`, `w_i=x C_i z_i`,
+`v_i=x (T_1 a) C_i`; it passes for `i=2..8`. The full stage has been sampled
+at `6+8i` contractions for `i=0..8`. This is a finite Rust structural
+invariant, not yet a Lean reduction theorem, and no all-index conclusion is
+claimed. Exact formula, canonicalization and reproduction command are in
+`B06_ARCHIVE_DISPATCH.md` and the targeted Rust example. Existing full
+terminal return checks through `i=32` remain unchanged.
+
+Next define the exact stage skeleton and history sequence in Lean, then prove
+the one-layer strict-LO path that inserts `[z_i,w_i,v_i]` while retaining an
+arbitrary suffix. The failed fixed-state hypothesis shows why that history
+parameter is necessary. No Frontier15.
+
 # State — 2026-12-04 UTC — B06 terminal trace extended through index 32
 
 Extended the bounded Rust terminal-cell probe from `i≤8` to `i≤32` for
