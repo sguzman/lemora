@@ -3467,3 +3467,21 @@ access failed inside the sandbox, then the same local verification succeeded
 outside it; no service changes were made. Pending commit/push and remote SHA
 verification. Next investigate an injective decoder for the retained history
 under later strict-LO evolution, especially at the zero-labelled outer frame.
+# State — 2026-12-04 UTC — terminal-cell positive expansion formalized
+
+Added `terminalRuntimeCell_positive_expand_lo` to `B06ArchiveDispatch.lean`.
+For every `k`, `x`, and suffix, it proves the exact four-step strict-LO path
+from `T_(k+1) (B x) (T_1 (B x))` to
+`(T_1 (B x) C_k) ((x (T_1 (B x))) C_k)`, where
+`C_k=T_k (B x) (T_1 (B x))`; the suffix is preserved. The proof composes the
+existing positive tower iterator and generic `B`-iterator lemmas. Pinned
+local Lean compilation succeeded, and `#print axioms` reports
+`[propext, Quot.sound]` with no `sorryAx` or `Classical.choice`.
+
+This formalizes the inner cell expansion, not the full terminal macro: the
+outer call and history-record construction still need four exact LO steps,
+and the zero boundary remains separate. The Rust address law supports the
+next proof attempt but is not itself a Lean result. Evidence is in
+`.workspace/b06-lean-positive-cell.log` in this worktree. No Frontier15.
+
+# State — 2026-12-04 UTC — positive macro LO address law checked
