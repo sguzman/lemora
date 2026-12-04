@@ -47,6 +47,30 @@ it to 13 controls. Next, challenge arbitrary-control uniformity with additional
 structured controls, then attempt an exact Lean macro and inspect the first
 divergent residual.
 
+## B06 follow-on — bounded root-spine arity fingerprint — 2026-12-03
+
+Extended the cached Rust probe to compare 781 controls `q=S x_1 ... x_k`
+with `k=0..4` and each argument chosen from `{S,B,T_0,T_1,v}` (1, 5, 25,
+125, 625 by arity). Starting after the already formalized 16-step zero-cell
+prefix, each arity class has a common 16-address strict-LO trace. Compared
+with `q=S`, the classes share the first 15 redex addresses; their 16th redex
+depths are `13+k`, from 13 through 17. Largest sampled term: 2,352 leaves,
+below the 250,000 cap. The
+mixed 18-control suite still shares only the first 15 addresses. The Rust
+example was formatted with pinned `.#search` and rerun successfully using
+`.workspace/b06-rust-target`; unrelated warnings in `search/src/symbolic.rs`
+remain. The updated two-page B06 note compiled twice in pinned `.#paper`, its
+tracked PDF was replaced, and page two was visually inspected. A focused
+public-source search surfaced no new intrinsic-S result
+beyond the controlled constructions already in the literature watch.
+
+Interpretation limit: this is a bounded redex-position fingerprint under one
+fixed strategy. Address depth is not carried in the residual term, so this is
+not yet a computation/readout. Next challenge non-`S`-rooted and deeper
+controls, then formalize the common post-handoff macro and indexed redex
+address in Lean. Preserve the distinction between term-level observables and
+strategy metadata; no closed grammar or universality claim follows.
+
 # State — 2026-12-03 UTC — B06 zero-branch two-frame relay checked
 
 Proved the payload-zero handoff for a positive outer level when its seed is an
