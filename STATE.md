@@ -22,6 +22,10 @@ This is a finite closed-term divergence witness for these two selected
 fork-and-continue paths, not a fixed detector, false event, machine, or
 universality result. No Frontier15.
 
+Verified checkpoint: commit `21d8b51480b84e4cb2de34f04f18cd2fb564b8b9` was
+pushed to `origin/research/frontier14-proof-resume`; local and remote SHAs
+matched after the push.
+
 A focused literature refresh found the November 26/28 Forage409 v2 discussion
 still distinguishes fixed root-restarted selection from its two-pass
 tree-transducer construction; the author acknowledged cstrawberry's separate
