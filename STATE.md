@@ -1,29 +1,38 @@
-# State — 2026-12-03 UTC — B06 zero-cell first contraction proved
+# State — 2026-12-03 UTC — B06 zero-cell post-handoff step formalized
 
-The latest `origin/research/frontier14-proof-resume` SHA is still
-`61ebf8fc05b422e99c46afb6ff4630884ec65e9a`; the local worktree already held
-the uncommitted Lean countdown, Rust probes, dossier, ledger, and paper update.
-After the formal `C_0` countdown endpoint, a new pinned Rust trace follows the
-`n=0`, `q=B T_0`, suffix `[v8,T_0]` instance for 16 strict-LO contractions.
-It records every residual at bounded display depth, redex address, spine
-arity, and leaf count. The trace grows from 261 to 664 leaves, with arity
-between 8 and 15, and all 16 contractions are on the left spine. No finite
-readout appears in that sample; this is not a nontermination or general
-zero-decoder result. The `.#search` release example completed successfully
-using the existing ignored `.workspace/b06-rust-target` cache. The first
-attempt caught and fixed a Rust moved-value error in the new probe; unrelated
-warnings remain in `search/src/symbolic.rs`.
+The latest remote ref was read-only checked with `git ls-remote`: it remains
+`318b843b9430930507b4c9053dcca4f568bb7b22`. `git fetch` could not update the
+linked-worktree `FETCH_HEAD` because `.git` is mounted read-only. Preserve the
+existing uncommitted B06 work; the changes below are not yet committed.
 
-Lean now proves `archiveQueue_zero_cell_unfold_lo`: for every dispatcher
-control and suffix, seven LO steps from the zero-cell dispatcher expose
-`(B A)(B A) Y Z W V σ`, where `Z=T_0 X C_0`, `W=q C_0 Z`, and `V=X Y C_0`.
-The full theorem audit is `[propext, Quot.sound]`. Rust asserts this exact
-seven-step endpoint before the 16-step continuation trace. The one-page LaTeX
-note was rebuilt twice in pinned `.#paper` and visually inspected; no layout
-warnings were emitted. Next test whether the later continuation admits a
-stable zero/readout decoder or whether the countdown can be called/reset with
-history retained. Do not start Frontier15. This checkpoint remains
-uncommitted and unpushed.
+After the 15-step zero-cell control handoff, Lean now proves the next exact
+strict-LO contraction. It reduces `B X (B A)` inside the leading continuation
+to `S (B A) (X (B A))`, while carrying the rest of the frame, the `q E R`
+control call, history, and arbitrary suffix unchanged. The theorem
+`archiveQueue_zero_cell_control_handoff_next_lo` audits to
+`[propext, Quot.sound]`; a failed initial attempt used a malformed `LOStep`
+constructor application and was corrected. No `sorryAx` appears in the final
+Lean output. The documented pinned Lean source-prefix check compiled the full
+`A01Selector.lean` and `B06ArchiveDispatch.lean` modules.
+
+The pinned Rust example exactly matches both the 15-step handoff and this
+16th-step residual for five controls (`S`, `B`, `B T_0`, `B T_1`, and a
+variable), with a reducible two-term suffix. The release example passes using
+the existing ignored `.workspace/b06-rust-target` cache; the repository's
+`search/target` link is broken, so verification explicitly set
+`CARGO_TARGET_DIR`. Unrelated warnings remain in `search/src/symbolic.rs`.
+The separate `q=B T_0` 16-step trace grows from 261 to 664 leaves and remains
+bounded evidence only. The one-page LaTeX note was rebuilt and visually
+inspected after the theorem addition; the pinned `.#paper` build produced one
+page with no layout warnings.
+
+Next: determine whether further contractions turn the preserved `q E R` call
+into a finite zero/readout signal or merely continue the archive expansion;
+formalize only an exact reusable continuation if found. Test call/reset with
+history after that analysis. No decoder, closed machine, or universality
+result follows. Do not start Frontier15. The currently changed source and
+notes still need a scoped checkpoint commit/push; remote ref is confirmed at
+`318b843` and fetch remains unavailable due read-only Git metadata.
 
 # State — 2026-12-03 UTC — B06 zero-branch two-frame relay checked
 
