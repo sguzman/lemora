@@ -10,9 +10,14 @@ decomposition and supplies an exact parametric transition rule, but it does
 not establish a repeated dispatcher macro. The pinned Nix Lean module compile
 passed.
 
-Next instantiate the explicit rule at the arbitrary-control 15-step endpoint
-for control spine arities 0, 1, and 2, then compare those exact residuals with
-the larger-arity case and test for a repeatable transition. No Frontier15.
+Added exact specializations for zero, one, and two stored S-spine arguments:
+the selected redex consumes respectively three incoming arguments, one stored
+plus two incoming arguments, or two stored plus one incoming argument. All
+three audits are `[propext, Quot.sound]`, with no `Classical.choice` or
+`sorryAx`; pinned Lean compilation passed. These are local application
+equations, not yet a recurrence at the B06 endpoint. Next compose them with
+the 15-step endpoint and track the resulting control/history shape. No
+Frontier15.
 
 # State — 2026-12-04 UTC — arbitrary-control S-spine continuation proved
 
