@@ -28,6 +28,9 @@ finite path or ancestry tags as an observer or a universality result.
 
 # State — 2026-12-04 UTC — B06 q=B exact split redex and ancestry certificate
 
+The Rust trace, evidence, and refreshed note are in checkpoint `8de9a8d` on
+`research/frontier14-proof-resume`.
+
 Extended the cached Rust probe with a parallel input-leaf ancestry tree for
 the fixed `q=B` dispatcher. At all 32 steps, tagged and ordinary strict-LO
 redex addresses agree and tag erasure gives the exact ordinary term. At
