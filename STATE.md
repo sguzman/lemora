@@ -1,3 +1,24 @@
+# State — 2026-12-04 UTC — B06 terminal trace extended through index 32
+
+Extended the bounded Rust terminal-cell probe from `i≤8` to `i≤32` for
+`q₀=S T_i T_1`, outer control `B²q₀`, and cell `q₀ A Y`. All 33 cases return
+at `8i+10` selected LO steps, with exact assertions for `q'=Bq` and the
+rebuilt cell; the largest state is 43,257 leaves. The earlier depth matrix
+also checks outer controls `B³q₀` and `B⁴q₀` for `i≤8`, for 51 passing cases
+total below the 250,000-leaf cap. Rust now asserts the exact 10-step and
+18-step selected-address traces for `i=0,1`; both use only left-spine
+addresses. Pinned `rustfmt --check` and the full local Rust example passed.
+
+This strengthens a finite trace pattern only; there is still no Lean proof of
+the terminal increment or of the eight-step per-level recurrence. The focused
+online recheck found no new independently verified construction or challenge
+adjudication; the two public fixed-controller claims remain unaudited in full.
+A00's source HEAD pins are unchanged, and A01 remains proved at all indices in
+`A01Selector.lean`. Next express the internal terminal states as a parameterized
+family and attempt a Lean one-layer recurrence; if the states do not close,
+record the exact missing invariant and choose the next B06 experiment. No
+Frontier15.
+
 # State — 2026-12-04 UTC — arbitrary-base countdown and terminal increment probe
 
 Formalized generic B-iterator cell mechanics in Lean. `bIter_positive_iterator_suffix_lo`
