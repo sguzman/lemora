@@ -1,3 +1,30 @@
+# State — 2026-12-04 UTC — B06 split redex structurally localized
+
+Extended the cached `zero_cell_control_tree_probe` with exact-subtree labels
+for the first divergent redex in the `q=S` baseline and `q=B` case. The
+`q=B` selected redex at `L^14` has argument leaf counts `(1,8,11)` and is not
+the original `B E R` call. It contains 10 exact occurrences of the input
+control subterm, one occurrence each of input components `A` and `Y`, and no
+occurrences of `E` or `R`; the readable component-labeled shape is
+`((q (q A)) Y)`. For `q=S`, the baseline selected redex has 44 exact `q`
+subterm occurrences, two each of `A` and `Y`, and no `E` or `R`. Counts can
+overlap and identify syntactic matches only: they do not trace ancestry through
+duplication or prove that a component caused the selected redex. This narrows
+the target from the original control call to the control/payload side of the
+residual. The pinned `.#search` Rust release replay and targeted `rustfmt`
+passed using `.workspace/b06-rust-target`; only existing warnings in
+`search/src/symbolic.rs` appeared. The first sandbox Nix call could not reach
+the Lix socket; the authorized outside-sandbox retry succeeded without
+touching services. The updated two-page LaTeX note built in the pinned
+`.#paper` shell; `pdfinfo` confirms letter-size pages, the log has no layout
+warnings, and page 2 was visually inspected. The refreshed PDF is tracked.
+
+Next: add occurrence-sensitive leaf ancestry through S-reduction and explain
+which duplicated input leaves make up the `q=B` split redex. Only after that
+bounded witness is stable, consider a Lean theorem for its exact finite trace;
+the arbitrary-`q` 15-step residual remains unproved. No computation,
+readout, machine closure, or universality follows.
+
 # State — 2026-12-04 UTC — B06 control-tree address split localized
 
 Continued B06 from `research/frontier14-proof-resume` at the pushed
