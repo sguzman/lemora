@@ -1,4 +1,35 @@
-# State — 2026-12-04 UTC — positive terminal macro fully kernel-proved
+# State — 2026-12-04 UTC — B06 zero-boundary re-entry probe
+
+## Current B06 checkpoint — exact boundary, bounded no-reentry trace
+
+The local Lean theorem `terminalZeroMacro_boundary_lo` proves that the
+zero-level terminal macro takes exactly six strict-LO contractions to the
+zero-iterator residual, with its three history terms and caller suffix
+retained. Its arity theorem gives `suffix.length + 8`; the active macro core
+has `suffix.length + 4`. Both are syntactic spine signatures, not a decoder.
+The boundary theorem audit is `[propext, Quot.sound]`, with no `sorryAx` or
+`Classical.choice`; it compiled in the pinned local Lean environment in the
+preceding checkpoint.
+
+The isolated pinned `.#search` release probe (flag
+`--zero-boundary-only`; see `b06_archive_dispatch.rs`) now asserts exact tree
+equality with the Lean endpoint, then follows 128 more strict-LO contractions.
+For `a=B x`, `x=v45`, and the retained level-1 history suffix, the sampled
+spine arity stays 14 after the first eight post-boundary contractions; leaves
+grow from 267 to 1,062. No exact whole-state repeat and no exact positive
+macro prefix at levels 0--32 with the same payload occurs in this finite
+window. The trace is bounded evidence only: it proves neither divergence nor
+absence of another decoder or later macro return. Next extract a recurrence
+from the repeated arity-14 right-side redex path and attempt a suffix-quantified
+Lean step lemma; compare at least one distinct payload/suffix before treating
+the profile as stable. No Frontier15.
+
+A focused web check found no third independent intrinsic-S construction or
+public challenge adjudication. The latest Forage409 and cstrawberry material
+continues to distinguish controlled selected-path claims from the intrinsic
+fixed-LO target; record details in `LITERATURE_WATCH_2026-12-03.md`.
+
+## Supporting checkpoint — positive terminal macro fully kernel-proved
 
 ## Supporting checkpoint — positive macro LO address law
 
