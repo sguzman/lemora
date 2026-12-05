@@ -1,25 +1,29 @@
-## Current checkpoint — B06 continuation through contraction 58 — 2026-12-05
+## Current checkpoint — B06 continuation through contraction 60 — 2026-12-05
 
 The concrete `q=B(BS)`, seed `BAq` route is formally extended from the
-46-contraction state through contraction 58. Theorems
+46-contraction state through contraction 60. Theorems
 `b06NestedTaggedDispatch_archived_seed_ten_contractions` and
-`b06NestedTaggedDispatch_archived_seed_twelve_contractions` compose the
-eight-step corridor with the exact step-56 spine and Bq-tag dispatch,
-including the complete retained suffix. The new declarations audit to
+`b06NestedTaggedDispatch_archived_seed_twelve_contractions` and
+`b06NestedTaggedDispatch_archived_seed_fourteen_contractions` compose the
+eight-step corridor with the exact step-56 spine, Bq-tag dispatch, and
+S(Bq)a-tag dispatch, including the complete retained suffix. The new
+declarations audit to
 `[propext, Quot.sound]`. The full pinned Lean module compiles with exit code 0;
 the audit log contains no `sorryAx` or `trustCompiler`. This compile also fixed
 three pre-existing out-of-scope `continuation`/`p` simp references in B06
 readback proofs that had made the full module fail.
 
-The Rust replay asserts exact fields and history at steps 56 and 58. The
+The Rust replay asserts exact fields and history at steps 56, 58, and 60. The
 step-58 decoded tuple is `(q b, seed b, a (u b); H56)`, where the suffix is
-exactly the full step-56 suffix and has 33 entries. The Bq tag itself performs
-the dispatch that produces this readback. Evidence and commands are in
-`problems/wolfram-s-combinator/search/results/b06-58-step-continuation-2026-12-05.txt`.
+exactly the full step-56 suffix and has 33 entries. Step 60 decodes to
+`(q, seed b, a(seed b); (q b)(seed b) :: a(u b) :: H56)`. The Bq tag and then
+the stored `S(Bq)a` tag each dispatch to produce these states. Evidence and
+commands are in
+`problems/wolfram-s-combinator/search/results/b06-60-step-continuation-2026-12-05.txt`.
 
 This remains a finite route-specific trace. No repeated macro, infinite orbit,
 conditional reader, machine simulation, or universality theorem is proved.
-Next analyze the step-58 continuation and suffix for a reusable successor
+Next analyze the step-60 continuation and suffix for a reusable successor
 rule; test the actual rule before proposing a repeated macro. No Frontier15.
 
 The preceding 32-step seed return was committed and pushed as
