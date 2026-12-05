@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'problems/oeis-a000166/PrimeWindow.lean'
+      - 'problems/oeis-a000166/CharacterWindow.lean'
       - '.github/workflows/a000166-lean.yml'
   workflow_dispatch:
 permissions:
@@ -29,7 +30,9 @@ jobs:
         run: |
           set -euo pipefail
           nix develop -c lemora lean problems/oeis-a000166/PrimeWindow.lean | tee prime-window-axioms.txt
+          nix develop -c lemora lean problems/oeis-a000166/CharacterWindow.lean | tee -a prime-window-axioms.txt
           grep -F 'Lemora.A000166.offset_iff_windows' prime-window-axioms.txt
+          grep -F 'Lemora.A000166.prime_witness_iff_window' prime-window-axioms.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler|uses .sorry.' prime-window-axioms.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
