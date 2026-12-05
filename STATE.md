@@ -29,7 +29,10 @@ universality result. Literature refresh recorded in
 `LITERATURE_WATCH_2026-12-03.md`; it surfaced a related author-reported
 obstruction for a different outer-clock architecture. Next test whether the
 three-state readout transfers to a data-bearing B06 dispatcher transition and
-specify its event semantics before calling it a detector. No Frontier15.
+specify its event semantics before calling it a detector. Verified checkpoint
+`d21718a7b73696221d59303243dec9069a56fc65` is pushed to
+`origin/research/frontier14-proof-resume`; local and remote SHAs matched after
+push. No Frontier15.
 
 # State — 2026-12-04 UTC — closed B06 history forks stay distinct
 
