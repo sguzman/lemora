@@ -1,22 +1,22 @@
-## Current checkpoint — A00/A01 refreshed; B06 through contraction 106 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 114 — 2026-12-05
 
-Continued the concrete S-seed B06 route. The exact 58-contraction route from
-the step-46 input through step 104 is committed and pushed as
-`4e14378a36ed7d10abec0a8399781f22979524c7`. A new uniform Lean lemma proves
-the exact two-contraction readback from any tagged state with continuation
-`(tower 1 q)c`: the output is tagged `(S,A,q,c)` and prepends both the carried
-argument and computed application to history. Composing it with the prior route
-gives a named 60-contraction Lean theorem from step 46 through step 106. Rust
-checks the raw term, fields, and full history (56 entries). Both new Lean
-declarations audit `[propext, Quot.sound]`; the full pinned module compiles
-without errors, `sorryAx`, or `trustCompiler`. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-104-106-stored-seed-readback-2026-12-05.txt`.
+The exact 60-contraction Lean route from step 46 through step 106 is proved,
+with Rust confirming its raw endpoint and 56-entry history. From step 106,
+Lean proves a uniform two-step spine readback to step 108. A second uniform
+six-contraction macro composes the stored `S(Bq)b` exposure, Bq dispatch, and
+`((Aq)c)` tag-spine rule to reach step 114. Rust checks exact raw terms and
+readbacks at steps 108, 110, 112, and 114; the history remains 56 through 112
+and grows to 59 at 114. The new Lean declarations audit `[propext, Quot.sound]`;
+the full pinned module compiles without errors, `sorryAx`, or `trustCompiler`.
+The updated manuscript passes pinned draft-mode LaTeX. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-106-114-spine-continuation-2026-12-05.txt`.
 
-The local transition is uniform, but the specific seed route remains finite. No
-general orbit, descent invariant, termination result, or computational
-universality has been proved. Next derive or refute a
-symbolic continuation rule from the new `(A,q,c)` state while preserving both
-new history entries. Frontier15 remains closed.
+The step-106 checkpoint is pushed as `ae972b4d291f0f6c71b782527fa1ae7d9cd9ed68`.
+The local macros are uniform under their stated spine hypotheses, but the
+specific seed path is still finite. No machine semantics, general orbit, or
+computational universality follows. Next analyze the step-114 continuation and
+history grammar symbolically; do not launch an unrestricted search. Frontier15
+remains closed.
 
 
 The user-requested opening gate was completed first. A00's direct remote-head
