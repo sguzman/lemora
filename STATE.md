@@ -33,6 +33,10 @@ proved repeating cycle. Next analyze its S-tagged transition and determine
 whether the resulting spine/history updates close in a parameterized family.
 No Frontier15.
 
+Checkpoint `11860cfd533937f1f89019ef234df70276e461c2` was pushed to
+`origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the ref at
+that SHA and the worktree was clean at verification.
+
 The updated B06 manuscript passed the pinned `.#paper` draft-mode LaTeX build
 with `-halt-on-error`; it emitted no LaTeX errors (only the expected
 draft-mode PDF notice). The literature watch records the Dec. 5 public
