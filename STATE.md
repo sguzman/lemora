@@ -1,37 +1,32 @@
-## Current checkpoint — concrete 32-contraction B06 seed return — 2026-12-05
+## Current checkpoint — B06 continuation through contraction 54 — 2026-12-05
 
-Continued the seventh-state S-seed recurrence through the continuation spine.
-The earlier twelve-step theorem supplies a route-specific S-tagged state;
-the 22-step theorem then reaches
-`C(S,q,seed argument,u argument;H22)` for arbitrary seed, where
-`q=B(B S)` and `argument=S(Bq)u`. For the concrete seed `B A q`, a new
-two-step readback exposes the `A,q` prefix. Four additional two-step
-recurrences return after 32 strict-LO contractions to
-`C(S,q,Bq,nextSeed;H32)`, with `nextSeed=S(Bq)u`. The exact history blocks
-`H22`, `H24`, and `H32` are recorded in
-`problems/wolfram-s-combinator/search/results/b06-32-step-seed-return-2026-12-05.txt`.
-Checkpoint `8f50f0fdc123584780851b69441e9b6af35bd872` is pushed to
-`origin/research/frontier14-proof-resume`; the remote SHA was confirmed.
+From the concrete 32-step return, the general twelve-step S-seed theorem
+reaches a state at contraction 44 whose continuation is
+`((B S)(B q))a`. Its exact spine `[S,S,Bq,a]` gives a decoded state at 46.
+Four further two-step recurrences give a uniform eight-step rule from that
+state, reaching contraction 54 with exact retained history. The 46-/54-step
+formulas and pinned commands are in
+`problems/wolfram-s-combinator/search/results/b06-54-step-continuation-2026-12-05.txt`.
 
-Lean declarations
-`b06NestedTaggedDispatch_tower_seed_next_spine`,
-`b06NestedTaggedDispatch_S_control_seed_recurrence`,
-`b06NestedTaggedDispatch_A_q_eight_contractions`, and the 24-/32-step
-compositions audit to `[propext, Quot.sound]`. The full pinned B06 module
-compiled successfully; the captured log has no errors, `sorryAx`, or
-`trustCompiler`. The focused Rust replay asserts the concrete 24-step
-`A,q` state and exact 32-step decoded tuple/history; both pass
-(`s_seed_twenty_two_step=true`, `s_seed_thirty_two_step=true`). Its only
-warnings are pre-existing unused items in `src/symbolic.rs`. The updated B06
-manuscript compiled with pinned `.#paper` and `-halt-on-error`.
+Lean declarations `b06NestedTaggedDispatch_archive_spine_two_contractions`,
+`b06NestedTaggedDispatch_S_Bq_seed_forty_six_contractions`, and
+`b06NestedTaggedDispatch_archived_seed_eight_contractions` audit to
+`[propext, Quot.sound]`. The full pinned B06 module compiled successfully;
+the captured log has no errors, `sorryAx`, or `trustCompiler`. The focused
+Rust replay matches complete tuples and histories at 44, 46, and 54
+(`s_seed_forty_six_step=true`, `s_seed_fifty_four_step=true`). Only existing
+unused-item warnings remain in `src/symbolic.rs`.
 
-This is a first finite return to the `S,q,Bq` parser shape for the specific
-seed `B A q`. It does not establish that the same 32-step segment repeats
-from updated seed `u`, an infinite orbit, a conditional reader, or universal
-computation. The next mathematical task is to derive/refute a parameterized
-successor segment from the updated-seed state and track its exact history;
-then test whether any stable zero/nonzero signal survives that transition.
-Do not start Frontier15.
+This is a finite route-specific continuation plus a generic local eight-step
+rule. It does not prove that a macro repeats from the step-54 payload and
+continuation, an infinite orbit, a conditional reader, or universal
+computation. Next analyze the step-54 continuation spine and its history for
+a successor rule or a counterexample to closure. No Frontier15.
+
+The preceding 32-step seed return was committed and pushed as
+`8f50f0fdc123584780851b69441e9b6af35bd872`; the remote SHA was confirmed.
+The 54-step extension, evidence note, and paper update are locally verified;
+the focused LaTeX build completed and the final page was visually reviewed.
 
 The focused literature refresh found no new independent work identity since
 the Forage409/cstrawberry reports already recorded. cstrawberry's public
