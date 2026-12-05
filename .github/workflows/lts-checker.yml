@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      UPSTREAM_SHA: ${{ inputs.upstream_sha || '5b24e0fee78de2f9e5ec1b27358edb895471d0da' }}
+      UPSTREAM_SHA: ${{ inputs.upstream_sha || 'd42473bb9fefd18f84fceeeb992107c3a10aae25' }}
       TARGET: ${{ inputs.target || 'oeis-a000166.R1.H2.R4.H1' }}
       MODE: ${{ inputs.mode || 'shorter-kernel' }}
     steps:
@@ -78,6 +78,18 @@ jobs:
             [[ -f "$src" && ! -L "$src" ]]
             cp -- "$src" "$path"
           elif [[ "$MODE" == shorter-kernel ]]; then
+            # Public submission state, not a desk claim or external write.
+            curl --fail --silent --show-error --max-time 30 \
+              --get --data-urlencode 'handle=sguzman' --data-urlencode 'view=open-rejections' \
+              https://lefttosolve.com/api/pending -o "$RUNNER_TEMP/lts-evidence/pending.json"
+            jq -e '.handle == "sguzman" and .next == null and (.submissions | type == "array") and .total == (.submissions | length) and .total == 0' "$RUNNER_TEMP/lts-evidence/pending.json" >/dev/null
+            echo 'Zero outstanding rejected submissions.'
+            GH_TOKEN="${{ github.token }}" gh api --method GET search/issues \
+              -f "q=repo:lefttosolve2/open-math-agents is:pr is:open base:main in:title \"$TARGET\"" \
+              -F per_page=100 -F advanced_search=true > "$RUNNER_TEMP/lts-evidence/prs.json"
+            jq -e '.incomplete_results == false and .total_count == 0 and (.items | length) == 0' "$RUNNER_TEMP/lts-evidence/prs.json" >/dev/null
+            echo 'No matching open PR titles (best effort).'
+            test -s reductions/oeis-a000166.R1.H2.R4.lean
             [[ "$TARGET" == oeis-a000166.R1.H2.R4.H1 ]]
             [[ "$(git rev-parse "HEAD:$path")" == ca127bb85dbf68bbd889b48797c016a1c6391e7d ]]
             git show "HEAD:$path" > "$RUNNER_TEMP/lts-evidence/baseline.lean"
