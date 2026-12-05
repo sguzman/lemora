@@ -1,3 +1,56 @@
+## Current checkpoint — Lean-proved B06 depth-raising orbit schema — 2026-12-05
+
+The B06 step-234 frame is now a parameterized depth-raising family. Let
+`N_n` be the `n`-fold `S(Bq)` cell nest over the fixed seed and let `F_n(H)`
+be the step-234 call frame with three additional cells and retained history
+`H`. Lean proves a one-pass exact path
+`F_n(H) ->LO^(12*n+94) F_(n+2)(H')` for some updated history `H'`, then
+inductively proves from the single closed term `F_0([])` exact prefixes of
+length `12*k^2+82*k` ending at depth `2*k`, for every `k`. Both the macro and
+iteration theorem audit `[propext, Quot.sound]`. Pinned Lean 4.33.1 compiled
+the full module with exit 0, no `sorryAx`, and no `trustCompiler`. The history
+is exact too: each depth-`n` pass adds `6*n+41` entries, and after `k` passes
+the history length has increased by `6*k^2+35*k`. Both ladder definitions
+have kernel-checked three-entries-per-cell and append-only suffix lemmas.
+
+Rust independently replays three passes: depth `0→2→4→6`, pass lengths
+94/118/142, history lengths 41/94/159, and maximum size 29,362 leaves; the
+runner asserts the closed history formula. The updated B06 paper built twice
+to ten pages in the pinned shell; its final page was rendered and reviewed,
+with no overfull/underfull box warnings. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-step234-depth-raising-orbit-2026-12-05.txt`.
+
+This gives a fixed term with arbitrarily long strict-LO prefixes and an
+unbounded active spine, a known general kind of behavior in pure S. It is not
+a program simulation or a universality result, and no novelty claim is made
+for nontermination itself. Next test whether the growing spine can carry a
+finite-state branch or register update while preserving the depth invariant;
+if not, formalize the exact limits of this frame family. Frontier15 remains
+closed.
+
+## Current checkpoint — arbitrary-depth B06 composition from step 278 to step 364 — 2026-12-05
+
+After fetching `origin/research/frontier14-proof-resume`, the live remote SHA
+matched local `70073db22ae5d5ee0200448aa7a0f38e79d3ca95`; A00's literature
+reconciliation and A01's tower-selector theorem/evidence were inspected and
+remain at their recorded verified-restricted status. No source identity or
+scope change was found, so those checks were not needlessly rerun.
+
+Added `b06NestedTaggedDispatch_step278_then_cell_ladder_n_to_step234`. It
+composes the exact 32-contraction step-278-to-310 route with the arbitrary
+depth S-cell ladder, proving an exact `6*n+56` path for the explicitly
+matched stored-cell/tag family. The returned state is the step-234 frame with
+the full ordered history carried through. For depth five this is 86
+contractions, matching the concrete step-278-to-364 trace. The theorem audit
+is `[propext, Quot.sound]`; the pinned Lean 4.33.1 full-module compile exits 0
+and reports no `sorryAx` or `trustCompiler`.
+
+Updated the B06 LaTeX note to state this composition. It remains a uniform
+finite path: it proves no inductive orbit, machine semantics, or universality.
+Next derive and verify how the returned step-234 family maps into the next
+step-278 input family, including depth and history, or record a precise
+failure of closure. Frontier15 remains closed.
+
 ## Current checkpoint — arbitrary-depth Bq ladder and bounded continuation to step 452 — 2026-12-05
 
 Added `b06NestedTaggedDispatch_bq_cell_ladder_n_six_contractions`, proving
