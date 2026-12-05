@@ -4153,3 +4153,32 @@ compile exited 0; the first and sixteenth resumed-step audits report only
 reports no axioms. `git diff --check` passed. This checkpoint does not yet state
 or prove a 16-step path instantiated with the closed suffix: that is the next
 step. No Frontier15. Stop here for the night.
+
+# State — 2026-12-04 UTC — widened B06 grammar and 1,024 LO windows
+
+Added `b06TaggedCallInput_first_step_lo`. For arbitrary tag, payload,
+continuation, argument, and finite history, it proves the exact first
+leftmost-outermost contraction from the widened `S tag payload continuation
+argument ++ history` frame. Its audit is `[propext, Quot.sound]`; the pinned
+Lean module compile completed successfully. This theorem does not describe
+the second contraction for application-shaped tags. The strict `B`-tagged
+two-step macro and the previously proved S-headed continuation closure remain
+the only general two-step results here.
+
+The focused Rust probe replayed 1,024 two-contraction LO windows for each of
+three seeds (`S`, `B`, and `T₀`) under the widened parser. All 3,072 windows
+remained decodable, all first redexes occurred at the expected left-spine
+prefix, all selected first and second redex addresses were left-only, and the
+continuation shape condition held in every decoded state. Tag transitions
+between `S` and applications were observed. Maximum leaf counts were 358,890,
+216,880, and 94,474, respectively; one marker remained in each final term.
+These are bounded parser/LO observations. The second contraction is not shown
+to instantiate the Lean strict B-call macro when the tag is an application,
+and these traces do not establish an unbounded invariant, a machine, or
+universality. Full transition matrices and address-depth measurements are in
+`RESEARCH_CAMPAIGN_LEDGER.md` and the focused Rust probe output from this
+checkpoint.
+
+Next: derive and prove the second LO contraction by tag shape, then establish
+or refute closure of the widened grammar. Frontier14 is closed; do not start
+Frontier15.
