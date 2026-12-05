@@ -1,23 +1,26 @@
-## Current checkpoint — B06 stored-cell ladder through contraction 268 — 2026-12-05
+## Current checkpoint — B06 exact readback through contraction 278 — 2026-12-05
 
 From the exact step-244 state, `b06NestedTaggedDispatch_step244_to_step250`
-proves a uniform six-contraction stored-cell peel. It composes the Bq-tag
-recurrence, the S(Bq)-cell tag readback, and a three-argument continuation
-split, for arbitrary control, tail base, stored cell, caller argument, and
-history. Four applications compose as
-`b06NestedTaggedDispatch_step244_to_step268`, a uniform 24-contraction
-theorem that peels the concrete `c94 -> b_term -> arg16 -> u -> seed` chain.
-Both new declarations audit `[propext, Quot.sound]`; the full pinned Lean
-4.33.1 module compiled with no errors, `sorryAx`, or `trustCompiler`.
+proves a uniform six-contraction stored-cell peel. Four applications compose
+as the uniform 24-step theorem `b06NestedTaggedDispatch_step244_to_step268`,
+peeling `c94 -> b_term -> arg16 -> u -> seed` for arbitrary control, tail
+base, caller argument, and history. The seed then passes through the Bq-tag
+and stored-cell rules to step 272, and its exact tower-one continuation is
+read back at step 274. The local continuation rules expose the next stored
+cell at step 278. The 10-step composition
+`b06NestedTaggedDispatch_step268_to_step278` audits
+`[propext, Quot.sound]`; the full pinned Lean 4.33.1 module compiled without
+errors, `sorryAx`, or `trustCompiler`.
 
-The focused Rust replay asserts exact raw terms, all decoded fields, and full
-history at steps 242, 244, 250, 256, 262, and 268. History lengths at the new
-ladder checkpoints are 115, 118, 121, 124, and 127. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-244-268-cell-peel-2026-12-05.txt`.
-The new theorem and its fourfold composition establish another finite selected
-route, not general closure, machine semantics, or universality.
+Rust asserts exact raw terms, complete decoded tuples, and full history at
+steps 242, 244, 250, 256, 262, 268, 270, 272, 274, 276, and 278. History is
+127 entries at 268 and 131 at 278. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-268-278-seed-return-2026-12-05.txt`.
+The focused literature refresh found no new independent result. This remains
+a finite selected route, not an inductive orbit, machine semantics, or
+universality proof.
 
-Next inspect the exact step-268 continuation for a local successor or an
+Next inspect the exact step-278 continuation for a local successor or an
 explicit obstruction. Frontier15 remains closed.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
