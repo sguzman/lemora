@@ -10,6 +10,8 @@ recurrences return after 32 strict-LO contractions to
 `C(S,q,Bq,nextSeed;H32)`, with `nextSeed=S(Bq)u`. The exact history blocks
 `H22`, `H24`, and `H32` are recorded in
 `problems/wolfram-s-combinator/search/results/b06-32-step-seed-return-2026-12-05.txt`.
+Checkpoint `8f50f0fdc123584780851b69441e9b6af35bd872` is pushed to
+`origin/research/frontier14-proof-resume`; the remote SHA was confirmed.
 
 Lean declarations
 `b06NestedTaggedDispatch_tower_seed_next_spine`,
