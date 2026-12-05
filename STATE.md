@@ -1,4 +1,43 @@
-# State — 2026-12-04 UTC — B06 decoded three-state retained-history re-entry
+# State — 2026-12-04 UTC — B06 arbitrary-tag grammar, 256-step bounded replay
+
+## B06 arbitrary-tag call grammar — 2026-12-04 UTC
+
+Added an experimental grammar `S tag payload continuation argument ++
+history`, where the first spine argument is arbitrary. Lean proves exact
+round-trip decoding and `b06CallInput_two_step_tagged_closure`: the general
+two-step macro returns to this grammar whenever the continuation is S-headed
+and has at least two spine arguments. The round-trip and closure audits are
+`[propext]`. This is a local syntactic closure condition, not yet an invariant
+of the active fields on the actual orbit.
+
+The strict parser's wrapped-payload B trace fails after 8 decoded transitions.
+Its returned term has root `S`, spine arity 16, and the first four arguments
+are applications; Lean proves the general rejection rule for this signature
+class, but the exact trace has not been linked to Lean. The widened Rust probe
+completed 256 two-contraction transitions for each seed `S`, `B`, and `T₀`
+without a decode failure. Maximum leaves were 40,344, 27,509, and 17,290;
+each trace retained its inert marker once. This is bounded candidate evidence,
+not a proved persistent decoder invariant, machine simulation, or universality
+result. Next prove or refute an active-field invariant that keeps the
+continuation S-headed with at least two spine arguments, then formalize the
+execution and observation semantics. No Frontier15.
+
+The B06 LaTeX source now describes the widened grammar and evidence. Pinned
+`pdflatex -draftmode -halt-on-error` compilation passed with no overfull or
+underfull box warnings from the added section. The tracked PDF was not
+regenerated or visually checked: the PDF skill's required
+`mark_artifact_operation_started.mjs` helper is not installed in this
+environment. The existing PDF therefore predates this section.
+
+Reproduce with:
+
+```sh
+nix develop .#search -c cargo run --locked --manifest-path problems/wolfram-s-combinator/search/Cargo.toml --example b06_archive_dispatch -- --archive-wrapped-payload-reentry-only
+```
+
+---
+
+## Prior B06 arbitrary-continuation call macro checkpoint
 
 ## B06 arbitrary-continuation call macro — 2026-12-04 UTC
 
@@ -17,10 +56,8 @@ captured audit contains no `sorryAx` or `trustCompiler`. The targeted Rust
 replay also passed unchanged: for wrapped payload seeds `S`, `B`, and `T₀`,
 the parser recognizes 5, 8, and 5 two-contraction transitions respectively;
 the `B` trace reaches 619 leaves and keeps its inert marker once. The `B`
-seed's exact state after its eighth transition still needs a symbolic
-Lean-level decoder-failure theorem. This parser-specific boundary is not a
-universality obstruction. Next derive that exact failure formula for the
-`B` seed and use it to refine the state grammar. No Frontier15.
+seed's exact state after its eighth transition is not yet linked to Lean. The
+later arbitrary-tag checkpoint above records a bounded wider-grammar replay.
 
 The Lix daemon was reachable for the successful local checks. The first
 sandboxed retry could not reach its socket; the same pinned commands were
