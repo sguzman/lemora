@@ -18,6 +18,9 @@ continue through 32 steps, remain reducible, retain the marker once, and select
 all redexes under the left branch. Next define a history-expanded grammar for
 this call/return shape and test whether control and payload can be decoded and
 re-enter a dispatcher. No Frontier15.
+Checkpoint `6f717ee880504c2e0794f56f3f898ac6c45e0545` was pushed
+successfully; local `HEAD` and the upstream tracking ref both verified at
+that SHA before this state-record update.
 Checkpoint `6b03ae30ce0719c6bcf90f410c5f3df6ce71ba60` was pushed
 successfully; `HEAD` and `origin/research/frontier14-proof-resume` both
 verified at that SHA before this state-record update.
