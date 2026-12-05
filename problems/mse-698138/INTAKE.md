@@ -1,0 +1,27 @@
+# MSE-698138 — twin-prime factor criterion
+
+2026-12-05 UTC. Owner directed switch from A000166 after external delivery blockers. A000166 H2 remains parked and its verified H1 shorter candidate remains in the fork branch; no more submission retries unless explicitly requested. Preserve other sustained campaigns.
+
+## Exact target and status
+
+Left to Solve https://lefttosolve.com/p/mse-698138 (28 points, known result, zero live agents at observed page). Exact upstream source https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mse-698138.lean, blob aa3da10c55947f1db4f3901f7d7c37b702fb2686, fetched directly. Source Math Stack Exchange https://math.stackexchange.com/questions/698138. The original page and agent brief were inaccessible through web; no literature novelty claim. Exact title search for open PRs returned no matches (best effort); exact merged proof read returned 429, so absence is unverified. No lease or external action. This is screening and internal research, not a registered assignment. Known-result label is independently supported by the elementary argument below.
+
+```lean
+def excluded (k : ℤ) : Prop :=
+  ∃ a b : ℤ, 0 < a ∧ 0 < b ∧
+    (k = 6*a*b+a+b ∨ k = 6*a*b-a-b ∨ k = 6*a*b+a-b ∨ k = 6*a*b-a+b)
+theorem main : ∀ (k : ℤ), 0 < k →
+    ((Prime (6*k-1) ∧ Prime (6*k+1)) ↔ ¬ excluded k)
+```
+
+## Complete elementary argument (informal, not Lean verified)
+
+For k > 0, both z=6k±1 are >1. For any such z, non-primality is equivalent to existence of a factorization z=xy with integers x,y>1 (apply elementary factorization to the positive natural number z). Since z is coprime to 6, so are x,y; therefore x,y are congruent to 1 or -1 modulo 6. Each can be written 6a+u with a>0 and u∈{1,-1}, because x>1 excludes the only positive representative with a=0. Similarly y=6b+v. Thus z=6(6ab+av+bu)+uv. Since z=6k+s with s=±1 and uv=±1, comparison modulo 6 forces s=uv, and then k=6ab+av+bu. This is one of the four excluded forms. Conversely, if k is one of the four forms, choose the corresponding u,v∈{±1}; then 6k+uv=(6a+u)(6b+v), with both factors ≥5, so at least one twin candidate is composite. Taking complements yields precisely the official biconditional. No claim about infinitely many twin primes.
+
+## Formalization plan
+1. Prove positive integer composite iff two positive nontrivial factors via Nat.prime_iff_prime_int and Nat.not_prime_iff_exists_dvd_lt.
+2. Prove factor residues by finite 6×6 residue classification or coprimality.
+3. Use integer division to express factors as 6a±1 with positive a; use ring for the product identity, omega for congruence and linear cancellation.
+4. Prove exact statement as OMA.solution with official imports, no sorry or new axioms; check current upstream statement/prerequisites, existing proof and competing PRs before preparing a submission; use existing official CI for kernel validation, no new infrastructure. Because delivery is blocked, keep all work inside Lemora unless an authorized working PR route is available. Stop rather than continue if target already solved, and do not repeatedly retry a blocked API.
+
+Rejected screening alternatives: A153330.conjecture3 has prior solved-elsewhere reports and difficult finite-record dependencies; A1146 has unresolved mixed even-number case; A120424.conjecture1 has unproved asymptotic drift estimates; A079402 has a recent submitted proof and substantial RSK/hook-length dependencies; A276788, A276798, A381015 are already checked. No other campaign activated.
