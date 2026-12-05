@@ -1,32 +1,31 @@
-## Current checkpoint — B06 continuation through contraction 54 — 2026-12-05
+## Current checkpoint — B06 continuation through contraction 58 — 2026-12-05
 
-From the concrete 32-step return, the general twelve-step S-seed theorem
-reaches a state at contraction 44 whose continuation is
-`((B S)(B q))a`. Its exact spine `[S,S,Bq,a]` gives a decoded state at 46.
-Four further two-step recurrences give a uniform eight-step rule from that
-state, reaching contraction 54 with exact retained history. The 46-/54-step
-formulas and pinned commands are in
-`problems/wolfram-s-combinator/search/results/b06-54-step-continuation-2026-12-05.txt`.
+The concrete `q=B(BS)`, seed `BAq` route is formally extended from the
+46-contraction state through contraction 58. Theorems
+`b06NestedTaggedDispatch_archived_seed_ten_contractions` and
+`b06NestedTaggedDispatch_archived_seed_twelve_contractions` compose the
+eight-step corridor with the exact step-56 spine and Bq-tag dispatch,
+including the complete retained suffix. The new declarations audit to
+`[propext, Quot.sound]`. The full pinned Lean module compiles with exit code 0;
+the audit log contains no `sorryAx` or `trustCompiler`. This compile also fixed
+three pre-existing out-of-scope `continuation`/`p` simp references in B06
+readback proofs that had made the full module fail.
 
-Lean declarations `b06NestedTaggedDispatch_archive_spine_two_contractions`,
-`b06NestedTaggedDispatch_S_Bq_seed_forty_six_contractions`, and
-`b06NestedTaggedDispatch_archived_seed_eight_contractions` audit to
-`[propext, Quot.sound]`. The full pinned B06 module compiled successfully;
-the captured log has no errors, `sorryAx`, or `trustCompiler`. The focused
-Rust replay matches complete tuples and histories at 44, 46, and 54
-(`s_seed_forty_six_step=true`, `s_seed_fifty_four_step=true`). Only existing
-unused-item warnings remain in `src/symbolic.rs`.
+The Rust replay asserts exact fields and history at steps 56 and 58. The
+step-58 decoded tuple is `(q b, seed b, a (u b); H56)`, where the suffix is
+exactly the full step-56 suffix and has 33 entries. The Bq tag itself performs
+the dispatch that produces this readback. Evidence and commands are in
+`problems/wolfram-s-combinator/search/results/b06-58-step-continuation-2026-12-05.txt`.
 
-This is a finite route-specific continuation plus a generic local eight-step
-rule. It does not prove that a macro repeats from the step-54 payload and
-continuation, an infinite orbit, a conditional reader, or universal
-computation. Next analyze the step-54 continuation spine and its history for
-a successor rule or a counterexample to closure. No Frontier15.
+This remains a finite route-specific trace. No repeated macro, infinite orbit,
+conditional reader, machine simulation, or universality theorem is proved.
+Next analyze the step-58 continuation and suffix for a reusable successor
+rule; test the actual rule before proposing a repeated macro. No Frontier15.
 
 The preceding 32-step seed return was committed and pushed as
 `8f50f0fdc123584780851b69441e9b6af35bd872`; the remote SHA was confirmed.
-The 54-step extension, evidence note, and paper update are locally verified;
-the focused LaTeX build completed and the final page was visually reviewed.
+The earlier 54-step extension and paper update are committed; the new 56/58
+extension is being recorded in this checkpoint.
 Checkpoint `c2abe64f196f33f8b4c4032547bc1ce57ccb7a19` is pushed to
 `origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the SHA.
 
@@ -42,11 +41,12 @@ Checkpoint `11860cfd533937f1f89019ef234df70276e461c2` was pushed to
 `origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the ref at
 that SHA and the worktree was clean at verification.
 
-The updated B06 manuscript passed the pinned `.#paper` draft-mode LaTeX build
-with `-halt-on-error`; it emitted no LaTeX errors (only the expected
-draft-mode PDF notice). The literature watch records the Dec. 5 public
-spot-check: no new independent construction or adjudication, and the existing
-selected-controller scope remains distinct from this fixed-LO orbit question.
+The updated B06 manuscript passed the pinned `.#paper` full LaTeX build with
+`-halt-on-error`; the six-page PDF was generated under `/tmp` and the revised
+final page rendered and visually reviewed. The literature watch records the
+Dec. 5 public spot-check: no new independent construction or adjudication, and
+the existing selected-controller scope remains distinct from this fixed-LO
+orbit question.
 
 ## Prior checkpoint — seventh B06 dispatch and orbit extensions — 2026-12-05
 
