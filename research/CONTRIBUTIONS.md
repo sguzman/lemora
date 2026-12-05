@@ -1,5 +1,21 @@
 # Left to Solve contribution ledger
 
+## 2026-12-05 UTC — B06 depth/archive recurrence reconciliation
+
+Lemora commit `6780b6c16f0a3438cfc6ce1fc0a3801677f3a5b6` adds the exact
+depth-raising strict-LO macro and append-only ladder-history results described
+in `problems/wolfram-s-combinator/RESEARCH_CAMPAIGN_LEDGER.md`. This is a
+restricted orbit theorem, not a complete universality proof. Re-read the live
+`join.txt`; its exact registered-target/lease and one-file submission rules
+remain in force. No matching Left to Solve Wolfram/S-combinator target or
+lease was identified in the existing local reconciliation, and no official
+submission was attempted. The profile and pending API endpoints were
+unavailable through live web retrieval in this check; confirmed accepted
+count, points, open verdicts, and any credit change remain unknown. No PR or
+official checker result is associated with this checkpoint. Next: only
+reopen dispatch if an exact registered target or faithful formalize lease is
+identified; continue intrinsic B06 research independently.
+
 2026-11-28 UTC — initialized at campaign resume under AGENTS.md delivery policy.
 
 ## 2026-12-04 UTC — B06 positive macro milestone reconciliation
