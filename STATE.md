@@ -1,4 +1,57 @@
-## Current checkpoint — B06 seed-spine readback through contraction 186 — 2026-12-05
+## Current checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
+
+From the step-210 tower-one continuation, existing local rules now compose
+into the single uniform 24-contraction theorem
+`b06NestedTaggedDispatch_step210_to_step234`. It is uniform in the tail
+cell, caller argument, and history. The route factors as eight contractions
+to step 218 and sixteen more to the S-headed step-234 state. The exact
+history list is carried through both segments; on the concrete route its
+length grows from 101 at step 210 to 112 at 234. The theorem audits
+`[propext, Quot.sound]`; full pinned Lean 4.33.1 compilation succeeds with no
+errors, `sorryAx`, or `trustCompiler`.
+
+The updated B06 manuscript compiled in the pinned `.#paper` shell; the PDF is
+eight pages and was generated under `/tmp/lemora-b06-paper`.
+
+The bounded Rust trace prints widened-parser fields at every intermediate
+contraction 211–234. That parser accepts any S-headed spine with at least
+four arguments, so intermediate prints are diagnostics, not a state grammar
+or inductive orbit. The theorem certifies the generic route and exact
+endpoint; it proves no machine semantics or universality. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-210-234-second-ladder-2026-12-05.txt`.
+
+The six-step cell ladder stops at its seed because the next continuation is
+`T_1(q)c178`, not another `S(Bq)`-wrapped stored cell. The new 24-step rule
+resolves the next finite segment. Next derive a symbolic successor from the
+exact step-234 state. Frontier15 remains closed.
+
+## Prior checkpoint — B06 second readback ladder through contraction 218 — 2026-12-05
+
+## Prior checkpoint — B06 cell ladder replay through contraction 210 — 2026-12-05
+
+From the exact step-186 S-seed state, the new uniform Lean theorem
+`b06NestedTaggedDispatch_S_Bq_cell_ladder_six_contractions` proves a six-step
+readback for arbitrary payload, history, and successive stored cells. It
+replaces a continuation `((S(Bq))cell)((S(Bq))tailCell)` by
+`cell((S(Bq))tailCell)`, updates the argument, and prepends exactly three
+history entries. It audits `[propext, Quot.sound]`; the full B06 Lean module
+compiled locally in pinned Lean 4.33.1 with no errors, `sorryAx`, or
+`trustCompiler`.
+
+The focused Rust replay applies this rule's concrete shape four times, with
+cells `c94 -> b_term -> arg16 -> u -> seed` and fixed tail `c178`. It checks
+the exact raw term and decoded fields after each six-contraction return:
+186 -> 192 -> 198 -> 204 -> 210. History lengths are 89, 92, 95, 98, and
+101. This is empirical composition of four uses of the local theorem; there
+is no single Lean 24-step composition theorem yet. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-186-210-cell-ladder-2026-12-05.txt`.
+
+The result is still a finite route plus one uniform local macro. It proves no
+inductive orbit closure, machine semantics, or universality. Next inspect the
+step-210 continuation and cell for another successor macro or a precise
+closure obstruction. Frontier15 remains closed.
+
+## Prior checkpoint — B06 seed-spine readback through contraction 186 — 2026-12-05
 
 Continued the concrete B06 route through step 186. From the step-170 tag
 `a166=(q(Bq))t`, a two-contraction spine readback, the Bq recurrence, the
