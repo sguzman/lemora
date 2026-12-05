@@ -16,6 +16,9 @@ The theorem also proves the exact fifth spine:
 Thus widened-decoder success does not identify a fixed control/payload tuple;
 its decoded slots depend on the existing spine length of `x`. The focused
 Rust artifact records distinct decoded-field leaf counts for S, B, and T₀.
+Added `b06CallInput_two_step_tagged_decode_exact`, which formalizes exact
+decoder readback from any explicit four-field spine split; it audits to
+`[propext]` and compiled with the full module.
 
 The focused pinned Rust run
 `--b06-reentry-through-fifth-only` matched all five Lean formulas for payload
@@ -23,10 +26,10 @@ seeds S, B, and T₀ and confirmed the fifth term passes the widened decoder for
 each. All endpoints retain the inert marker once. Output is in
 `problems/wolfram-s-combinator/search/results/b06-fifth-reentry-2026-12-05.txt`.
 This remains a route-specific finite macro result, not recursive machine
-semantics or universality. Next formalize the exact decoded tuples for seeds
-S, B, and T₀ as special cases of the spine equation, then seek a stable
-observer or repeated control invariant under retained suffixes. Frontier14
-remains closed; no Frontier15 enumeration.
+semantics or universality. Next use the exact readback lemma to formalize the
+decoded tuples for seeds S, B, and T₀, then seek a stable observer or repeated
+control invariant under retained suffixes. Frontier14 remains closed; no
+Frontier15 enumeration.
 
 The updated B06 paper source passed the pinned `.#paper` `pdflatex
 -draftmode -halt-on-error` check after the final wording edit. The captured log
