@@ -17,6 +17,9 @@ This still gives no decoder, recurrence theorem, or dispatcher closure. Next
 derive the fifth successor and analyze whether the retained arguments admit
 a history grammar that decodes back to a control/payload configuration. No
 Frontier15.
+Checkpoint `6b03ae30ce0719c6bcf90f410c5f3df6ce71ba60` was pushed
+successfully; `HEAD` and `origin/research/frontier14-proof-resume` both
+verified at that SHA before this state-record update.
 
 # State — 2026-12-04 UTC — zero-history endpoint follow-on probe
 
