@@ -1,3 +1,30 @@
+# State — 2026-12-05 UTC — portfolio A00/A01 gate refresh and B06 readback
+
+Executed the attachment's initial A00/A01 portfolio gate against the current
+worktree. `git ls-remote` reconfirmed Forage409 HEAD
+`fd31dfb0f018e41fef08f6d5ddef6344a10d29b1` and cstrawberry HEAD
+`47edfaa400209dee85837e032dec0620915004e5`, matching the audited pins. The
+official challenge page still says submissions are open and announces no
+winner. This is source/scope reconciliation only; the competing formalizations
+were not rebuilt. A01's complete `A01Selector.lean` module recompiled in the
+pinned local Nix environment; the four principal tower trace theorems audit to
+`[propext]`, and the log contains no `sorryAx`, `trustCompiler`, or errors.
+A00/A01 remain verified-restricted; A02 is closed at its scoped calling
+convention, A03's exact route is parked, and the active mathematical campaign
+therefore remains B06 as recorded in the portfolio ledger.
+
+For B06, added the three seed-specific exact readback theorems
+`b06NestedTaggedReadback_seed_S`, `_seed_B`, and `_seed_T0`. Each audits to
+`[propext]`. The focused Rust replay now asserts exact tuple equality for the
+fifth states of seeds S/B/T₀ and passes. The full Lean module compiles with no
+`sorryAx`, `trustCompiler`, or errors. The parser reads different slots as the
+seed spine length changes, so there is still no fixed instruction decoder.
+The B06 paper now records the exact three decoded tuples; its pinned local
+draft-mode LaTeX build passed without errors or warnings (no PDF emitted).
+Next test whether this exact seed-indexed decoder can be extended by an
+inductive grammar or a stable observer; do not infer an unbounded controller
+from the three cases.
+
 # State — 2026-12-05 UTC — fifth B06 data-bearing re-entry
 
 Formalized `b06CallInput_nested_control_two_step_tagged_closure`: if payload
