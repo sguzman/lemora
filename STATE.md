@@ -1,3 +1,26 @@
+# State — 2026-12-05 UTC — fifth B06 data-bearing re-entry
+
+Formalized `b06CallInput_nested_control_two_step_tagged_closure`: if payload
+seed `x` is S-headed, the continuation `x (B q) seed` has two spine arguments,
+so the general two-step B06 macro returns to the widened tagged decoder. This
+composes with the fourth re-entry theorem into
+`archiveActive_zero_endpoint_BP_wrapped_payload_fifth_reentry_tagged`, an
+exact ten-contraction path to a fifth decoded state, uniform in the passive
+suffix and conditional on that S-head hypothesis. Both new Lean declarations
+audit to `[propext, Classical.choice, Quot.sound]`. The full pinned B06 module
+compiled locally; the captured audit has no Lean errors, `sorryAx`, or
+`trustCompiler`.
+
+The focused pinned Rust run
+`--b06-reentry-through-fifth-only` matched all five Lean formulas for payload
+seeds S, B, and T₀ and confirmed the fifth term passes the widened decoder for
+each. All endpoints retain the inert marker once. Output is in
+`problems/wolfram-s-combinator/search/results/b06-fifth-reentry-2026-12-05.txt`.
+This remains a route-specific finite macro result, not recursive machine
+semantics or universality. Next derive the fifth decoded fields symbolically
+and seek a stable observer or repeated control invariant under retained
+suffixes. Frontier14 remains closed; no Frontier15 enumeration.
+
 # State — 2026-12-04 UTC — B06 arbitrary-tag grammar, 256-step bounded replay
 
 ## B06 arbitrary-tag call grammar — 2026-12-04 UTC
@@ -4248,3 +4271,61 @@ abstraction lead rather than a finite-state machine proof. The run also
 reproduced 3,072 accepted windows and the bounded continuation-shape check.
 Next refine the abstraction with payload and exact spine operands, then
 attempt an inductive invariant for the specific fixed-seed orbits.
+
+# State — 2026-12-05 UTC — spine-operand refinement remains nondeterministic
+
+Refined the Rust signature diagnostic to include every stored tag and
+continuation spine operand's first-argument signature. Over the same 1,024
+windows per seed, this yielded 24/22/16 refined state signatures and
+37/34/21 distinct signature transitions for S/B/T₀. The edge count exceeds
+the state count for each seed, so the empirical transition graph has at least
+one state with multiple successors in every run. This is evidence that the
+coarse active-spine shape is insufficient to predict the next signature; it
+does not refute a payload-aware invariant or determine universality. Filtered
+outputs are saved at
+`problems/wolfram-s-combinator/search/results/b06-tag-operands-2026-12-05.txt`.
+
+Next include payload-role signatures in the abstraction and test whether
+they predict the successor pair. If not, stop enriching a finite shape table
+and switch to a symbolic orbit invariant or a fresh data-bearing relay
+architecture.
+
+The updated B06 LaTeX source compiled successfully with the pinned `.#paper`
+environment to `/tmp/lemora-b06-paper-check/b06-archive-dispatch.pdf` (5
+pages, 227,028 bytes). The tracked PDF was not regenerated; the source and
+reproduction command are the durable artifact.
+
+# State — 2026-12-05 UTC — fourth data-bearing B06 re-entry
+
+Added `archiveActive_zero_endpoint_BP_wrapped_payload_fourth_reentry`. It
+extends the existing six-step retained-history route by two more LO
+contractions: the third state has continuation `q = B (B x)`, and the
+generic B-continuation lemma yields the fourth decoded call state with
+payload `B x`, continuation `secondArg`, and argument `T₀ q secondArg`.
+Every older history item remains in the exact suffix. The theorem is uniform
+in `x` and the caller suffix, audits to `[propext, Quot.sound]`, and the
+complete pinned Lean module compile exited 0.
+
+The focused Rust option `--b06-fourth-reentry-only` compared the first four
+decoded states against Lean's formulas for payload seeds S, B, and T₀; all
+assertions passed. The filtered strict-parser traces are in
+`search/results/b06-fourth-reentry-2026-12-05.txt`. This is an eight-step
+data-bearing macro path, not an unbounded machine invariant or universality
+result.
+
+The payload-aware shape diagnostic, with bounded spine signatures for
+payload and argument as well as tag and continuation, still had 52/44/27
+states and 56/58/29 edges for the three seeds. The extra features did not
+make the observed relation deterministic. The descriptor experiment is
+classified bounded-inconclusive in
+`dead-ends/B06-bounded-spine-signature-state.md`; stop expanding that table
+until a symbolic orbit invariant identifies which payload roles matter.
+
+Next: analyze `secondArg` in the fourth state and test whether its active
+continuation carries a branch-distinguishing datum across another exact
+dispatch while preserving arbitrary suffixes. Then check the retained-zero
+suffix under unrestricted reduction for spurious observer events.
+
+The latest B06 manuscript, including the eight-step result and bounded
+refinement limits, compiled under `.#paper` to a temporary 5-page PDF
+(237,541 bytes). The tracked PDF remains unchanged.
