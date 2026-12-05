@@ -22,8 +22,16 @@ no LaTeX errors or layout warnings (only the expected draft-mode notice).
 
 The next target is a symbolic grammar indexed by the seed-spine decomposition
 that predicts both the decoded fields and the history update, then a Lean
-closure theorem for its transition. Avoid enlarging the prior nondeterministic
-finite signature table without a structural invariant. No Frontier15.
+closure theorem for its transition. Added the general theorem
+`b06NestedTaggedReadback_spine_split`: for any S-headed seed `x`, if
+`spineArgs x` followed by the four appended fields has an explicit decoder
+split, Lean returns exactly those three fields and the residual history. It
+audits to `[propext]` and is proved from the generic exact readback lemma;
+there is no seed enumeration restriction. The updated manuscript passed a
+second pinned `.#paper` draft-mode build after this addition, with no LaTeX
+errors or layout warnings. Next prove a recurrence for how this split changes
+under dispatch. Avoid enlarging the prior nondeterministic finite signature
+table without a structural invariant. No Frontier15.
 
 ## Prior checkpoint — A00/A01 gate refresh and fifth B06 readback
 
