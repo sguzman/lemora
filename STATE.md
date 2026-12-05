@@ -1,5 +1,36 @@
 # State — 2026-12-04 UTC — B06 decoded three-state retained-history re-entry
 
+## B06 arbitrary-continuation call macro — 2026-12-04 UTC
+
+Added `b06CallInput_two_step`: from any decoded frame
+`B payload continuation argument ++ history`, two exact leftmost-outermost
+contractions produce
+`continuation argument (payload continuation argument) ++ history`. The
+formula holds for arbitrary terms in all three fields and preserves every
+history item. It isolates the remaining closure requirement: the updated
+continuation must itself provide the parser's exact `S S` spine prefix. The
+existing one-layer-`B` and `T₁` re-entry theorems now derive from this general
+formula. The new theorem audits to `[propext, Quot.sound]`.
+
+Pinned local Lean 4.33.1 compilation of the full B06 module succeeded; the
+captured audit contains no `sorryAx` or `trustCompiler`. The targeted Rust
+replay also passed unchanged: for wrapped payload seeds `S`, `B`, and `T₀`,
+the parser recognizes 5, 8, and 5 two-contraction transitions respectively;
+the `B` trace reaches 619 leaves and keeps its inert marker once. The `B`
+seed's exact state after its eighth transition still needs a symbolic
+Lean-level decoder-failure theorem. This parser-specific boundary is not a
+universality obstruction. Next derive that exact failure formula for the
+`B` seed and use it to refine the state grammar. No Frontier15.
+
+The Lix daemon was reachable for the successful local checks. The first
+sandboxed retry could not reach its socket; the same pinned commands were
+rerun through the permitted host execution path. No GitHub Actions run was
+used or needed.
+
+---
+
+## Prior B06 decoded three-state retained-history re-entry checkpoint
+
 Defined `b06CallInput` and a spine decoder for `B payload continuation
 argument ++ history`; the round-trip theorem recovers every field and the full
 arbitrary suffix. For payloads of the form `B x`, the retained zero-endpoint
