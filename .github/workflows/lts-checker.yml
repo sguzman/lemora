@@ -37,7 +37,8 @@ jobs:
     env:
       UPSTREAM_SHA: ${{ inputs.upstream_sha || '5b24e0fee78de2f9e5ec1b27358edb895471d0da' }}
       TARGET: ${{ inputs.target || 'oeis-a000166.R1.H2.R4.H1' }}
-      MODE: ${{ inputs.mode || 'control-lint' }}
+      # Explicit integration checkpoint: one full kernel control on this workflow edit.
+      MODE: ${{ inputs.mode || 'control-kernel' }}
     steps:
       - uses: actions/checkout@v4
         with:
