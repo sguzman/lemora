@@ -21,6 +21,10 @@ semantics or universality. Next derive the fifth decoded fields symbolically
 and seek a stable observer or repeated control invariant under retained
 suffixes. Frontier14 remains closed; no Frontier15 enumeration.
 
+The updated B06 paper source passed the pinned `.#paper` `pdflatex
+-draftmode -halt-on-error` check after the final wording edit. The captured log
+contains no LaTeX warnings or errors; draft mode produced no PDF.
+
 # State — 2026-12-04 UTC — B06 arbitrary-tag grammar, 256-step bounded replay
 
 ## B06 arbitrary-tag call grammar — 2026-12-04 UTC
