@@ -1,24 +1,31 @@
-## Current checkpoint — B06 exact readback through contraction 288 — 2026-12-05
+## Current checkpoint — B06 exact readback through contraction 292 — 2026-12-05
 
-The uniform stored-cell peel from step 244 reaches step 268, and the concrete
-tower-one seed readbacks compose into a uniform ten-contraction theorem from
-268 to 278. From that state, `b06NestedTaggedDispatch_T0_tag_two_contractions`
-proves an exact split of the `(T₀ q) tailCell` tag. Composing this with the
-Bq-tag recurrence and existing Bq-cell return rule gives
-`b06NestedTaggedDispatch_step278_to_step288`, a uniform ten-contraction
-theorem for arbitrary stored cell, caller argument, and history. The new
-declarations audit `[propext, Quot.sound]`; the pinned Lean 4.33.1 full-module
-compile has no errors, `sorryAx`, or `trustCompiler`.
+From the exact step-288 call, `b06NestedTaggedDispatch_step288_to_step292`
+proves four additional strict-LO contractions uniformly for every stored
+cell and history. Two explicit tag-spine splits expose the stored tail cell,
+prepend the completed payload/caller argument at step 290, and rotate the
+tail cell into the tag at step 292. Composing with
+`b06NestedTaggedDispatch_step278_to_step288` gives the uniform
+`b06NestedTaggedDispatch_step278_to_step292` (14 contractions). Both new
+theorems audit `[propext, Quot.sound]`; the pinned Lean 4.33.1 full-module
+compile completed without errors, `sorryAx`, or `trustCompiler`.
 
 Rust asserts exact raw terms, full decoded tuples, and complete histories at
 steps 242, 244, 250, 256, 262, 268, 270, 272, 274, 276, 278, 280, 282, and
-288. History is 131 entries at 278/280 and 134 at 282/288. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-278-288-t0-tag-readback-2026-12-05.txt`.
-This is a finite selected route, not an inductive orbit, machine semantics, or
-universality proof.
+288, 290, and 292. History lengths are 131 at 278/280, 134 at 282/288, and
+136 at 290/292. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-288-292-tag-rotation-2026-12-05.txt`.
+This remains a finite selected route, not an inductive orbit, machine
+semantics, or universality proof.
 
-Next inspect the exact step-288 continuation for a local successor or an
-explicit obstruction. Frontier15 remains closed.
+Next inspect the exact step-292 continuation for a local successor or a
+closure obstruction. Frontier15 remains closed. A literature refresh also
+read the external cstrawberry raw repository README and headline Lean type;
+it confirms their author claim is explicitly a fixed root-restarted selector
+with read-only readers, so it is relevant to the challenge's selected-path
+scope but does not decide B06's predetermined strict-LO route. Independent
+replay and sponsor adjudication remain unknown; details are recorded in
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
