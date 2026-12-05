@@ -1,23 +1,25 @@
-## Current checkpoint — B06 seed-spine readback through contraction 158 — 2026-12-05
+## Current checkpoint — B06 seed-spine readback through contraction 170 — 2026-12-05
 
-Continued from pushed checkpoint `2b1b999` through an exact 18-contraction
-Lean composition from step 140 to step 158. Three new uniform local readbacks
-handle a stored `S(Bq)seed` continuation, the `T₁q` spine, and the concrete
-`B(BS)` control. Together with existing Bq-tag and S(Bq)-cell rules, the
-composition yields `C(S,BS,c,(T₀q)c;H158)` and records the exact history order.
-The new declarations audit `[propext, Quot.sound]`; the full pinned Lean
-4.33.1 module compiled locally with no errors, `sorryAx`, or `trustCompiler`.
-Rust asserts exact raw terms and decoder fields at steps 142, 146, 148, 150,
-152, 154, 156, and 158; history lengths are 70, 71, 73, 74, 74, 76, 78, and
-78. The manuscript passes the pinned `.#paper` draft-mode build (eight pages;
-no PDF emitted in draft mode). Evidence:
-`problems/wolfram-s-combinator/search/results/b06-140-158-seed-spine-return-2026-12-05.txt`.
+Extended the pushed step-158 route with an exact six-contraction return to
+step 164, then proved a uniform six-contraction rule from any
+`C(S,q,Bq,S(Bq)c;H)` to the next decoded frame. In the concrete route this
+reaches step 170. The new rules are
+`b06NestedTaggedDispatch_step158_to_step164` and
+`b06NestedTaggedDispatch_Bq_cell_return_six_contractions`; both audit
+`[propext, Quot.sound]`. The full B06 module compiled with pinned Lean 4.33.1,
+exit 0, and no errors, `sorryAx`, or `trustCompiler`.
 
-This remains a finite segment under an explicit nested-continuation shape and
-fixed `B(BS)` control. It proves no general orbit, machine semantics,
-conditional instruction, halting observer, or universality theorem. Next
-inspect the exact step-158 `BS`-tagged readback for a symbolic successor or
-obstruction. Frontier15 remains closed.
+Focused Rust replay asserts raw-term equality and full decoded tuples at every
+even step 158 through 170. History lengths are 78 at steps 158, 160, and 162,
+then 81 at 164 and remain 81 through 170. The updated B06 paper passed the
+pinned `.#paper` draft build. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-140-170-seed-spine-return-2026-12-05.txt`.
+
+This extends a finite route with one uniform local macro; it proves no
+inductive recurrence, machine semantics, conditional instruction, halting
+observer, or universality theorem. Next analyze the step-170 argument tag
+`(q(Bq))c` for an inductive successor family or a precise closure obstruction.
+Frontier15 remains closed.
 
 
 The user-requested opening gate was completed first. A00's direct remote-head
