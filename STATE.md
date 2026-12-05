@@ -26,6 +26,12 @@ conditional reader, machine simulation, or universality theorem is proved.
 Next analyze the step-60 continuation and suffix for a reusable successor
 rule; test the actual rule before proposing a repeated macro. No Frontier15.
 
+The step-60 proof, Rust replay, result note, and manuscript source are
+committed as `0b6108102e5f8aa578f79367b597c07e9b4c36d9` and pushed to
+`origin/research/frontier14-proof-resume`; the push completed successfully.
+The seven-page pinned LaTeX build passed, but final-page visual review remains
+pending for the next work session.
+
 The preceding 32-step seed return was committed and pushed as
 `8f50f0fdc123584780851b69441e9b6af35bd872`; the remote SHA was confirmed.
 The 56/58-step Lean, Rust, ledger, and paper update is committed and pushed as
