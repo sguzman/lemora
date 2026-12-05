@@ -1,24 +1,24 @@
-## Current checkpoint — B06 successor readback through contraction 242 — 2026-12-05
+## Current checkpoint — B06 stored-cell ladder through contraction 268 — 2026-12-05
 
-From the exact step-234 state, `b06NestedTaggedDispatch_step234_to_step242`
-proves a uniform eight-contraction transition for arbitrary control, tail
-cell, and history. It composes an explicit S-spine readback and three
-existing stored-seed/tag/cell rules. The theorem audits `[propext, Quot.sound]`;
-the pinned Lean 4.33.1 full-module compilation succeeds with no errors,
-`sorryAx`, or `trustCompiler`.
+From the exact step-244 state, `b06NestedTaggedDispatch_step244_to_step250`
+proves a uniform six-contraction stored-cell peel. It composes the Bq-tag
+recurrence, the S(Bq)-cell tag readback, and a three-argument continuation
+split, for arbitrary control, tail base, stored cell, caller argument, and
+history. Four applications compose as
+`b06NestedTaggedDispatch_step244_to_step268`, a uniform 24-contraction
+theorem that peels the concrete `c94 -> b_term -> arg16 -> u -> seed` chain.
+Both new declarations audit `[propext, Quot.sound]`; the full pinned Lean
+4.33.1 module compiled with no errors, `sorryAx`, or `trustCompiler`.
 
-On the concrete route, it takes 112 history entries at 234 to 114 at 242.
-Rust asserts the full output tuple and exact raw term at step 242; its wider
-per-contraction parser trace is diagnostic. Together with the two Lean
-compositions through step 234, this gives composable formal readbacks from
-210 through 242, but no inductive orbit theorem. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-234-242-successor-2026-12-05.txt`.
-The updated LaTeX note also compiles in the pinned paper shell to nine pages
-under `/tmp/lemora-b06-paper`.
+The focused Rust replay asserts exact raw terms, all decoded fields, and full
+history at steps 242, 244, 250, 256, 262, and 268. History lengths at the new
+ladder checkpoints are 115, 118, 121, 124, and 127. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-244-268-cell-peel-2026-12-05.txt`.
+The new theorem and its fourfold composition establish another finite selected
+route, not general closure, machine semantics, or universality.
 
-Next analyze the exact step-242 continuation for another local rule. The work
-remains finite and does not prove machine semantics or universality.
-Frontier15 remains closed.
+Next inspect the exact step-268 continuation for a local successor or an
+explicit obstruction. Frontier15 remains closed.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
