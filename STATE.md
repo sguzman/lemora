@@ -4206,3 +4206,45 @@ Next: prove a complete second-step case split for all widened decoded tags,
 or find a counterexample to S-headedness/grammar closure beyond the sampled
 windows. Then continue B06 machine-semantic work only if that invariant
 survives.
+
+# State — 2026-12-05 UTC — closed-term widened-parser counterexample
+
+Formalized `b06TaggedCallInput_s_head_grammar_counterexample`. The closed
+configuration `S B S S S` (`B = S S`) takes exactly two leftmost-outermost
+steps to `S B (S B) S`. The result has only three spine arguments, so the
+four-field widened call decoder rejects it. The Lean theorem proves both the
+exact two-step path and parser rejection; its audit is `[propext, Quot.sound]`
+and the complete pinned module compile exited 0. This refutes uniform closure
+of the widened grammar even for closed pure-S terms. It does not refute the
+three wrapped-payload seed orbits or universality.
+
+Focused literature refresh found no new public update beyond the already
+recorded Nov. 26/28 Forage409 v2 and cstrawberry comparison; these are
+author-reported results, not independently replayed by this check. See
+`LITERATURE_WATCH_2026-12-03.md`.
+
+Next: analyze the next dispatched state in the fixed S/B/T₀ payload orbits.
+Extract a stronger orbit-specific invariant over tag arity and continuation
+shape; do not rely on arbitrary-tag grammar closure. Keep Frontier14 closed
+and do not start Frontier15.
+
+# State — 2026-12-05 UTC — exact widened transition and shape-pair audit
+
+Added `b06TaggedCallInput_two_step_explicit`. For an S-headed tag, when its
+stored spine plus the incoming continuation, `payload continuation`, and
+argument split into selected operands `x,y,z`, Lean proves the exact two-step
+output `(x z) (y z)` with all remaining tag arguments and the complete caller
+history preserved. Its axiom audit is `[propext, Quot.sound]`; the pinned
+local module compile exited 0.
+
+Added first-argument spine-signature diagnostics to the Rust probe and saved
+the filtered output at
+`problems/wolfram-s-combinator/search/results/b06-tag-shape-2026-12-05.txt`.
+The pinned run completed 1,024 windows for each S/B/T₀ seed. It found 14/13/12
+distinct `(tag signature, continuation signature)` pairs, respectively; all
+observed chains terminated within depth 3 of the depth-10 diagnostic. The
+coarse pair transition relation is not deterministic, so this is an
+abstraction lead rather than a finite-state machine proof. The run also
+reproduced 3,072 accepted windows and the bounded continuation-shape check.
+Next refine the abstraction with payload and exact spine operands, then
+attempt an inductive invariant for the specific fixed-seed orbits.
