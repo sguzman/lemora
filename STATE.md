@@ -33,6 +33,8 @@ not evidence for intrinsic universality or challenge acceptance.
 `rustfmt --check` reports three pre-existing formatting diffs at lines 4794,
 4805, and 4824 of the same Rust example, all before the new probe; the new
 probe's formatting was adjusted without reformatting unrelated code.
+Verified research checkpoint: `a2130f67e2b85a417a913f377a5d89e9f4836edc`
+on `research/frontier14-proof-resume`; push is pending.
 
 # Previous checkpoint — 2026-12-04 UTC — payload call exposed under retained zero history
 
