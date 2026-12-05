@@ -34,7 +34,9 @@ not evidence for intrinsic universality or challenge acceptance.
 4805, and 4824 of the same Rust example, all before the new probe; the new
 probe's formatting was adjusted without reformatting unrelated code.
 Verified research checkpoint: `a2130f67e2b85a417a913f377a5d89e9f4836edc`
-on `research/frontier14-proof-resume`; push is pending.
+on `research/frontier14-proof-resume`; pushed. State-record commit
+`973ad4897b69dfa915f27bfb297e5bff3f4d1816` was also pushed, and local HEAD
+matched the upstream tracking ref after the push.
 
 # Previous checkpoint — 2026-12-04 UTC — payload call exposed under retained zero history
 
