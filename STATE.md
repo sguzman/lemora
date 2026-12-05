@@ -1,4 +1,4 @@
-## Current checkpoint — B06 stored-spine readback through contraction 310 — 2026-12-05
+## Current checkpoint — B06 finite-depth cell ladder and trace through step 316 — 2026-12-05
 
 Inspected the exact step-304 continuation and identified its spine as
 `S (B q) b a298`, with `q=B(BS)`. Added the uniform theorem
@@ -21,9 +21,24 @@ spine, orbit closure, machine semantics, and universality remain open. The
 one-contraction windows at 305, 307, and 309 are diagnostics. Frontier15
 remains closed.
 
-Next inspect the exact step-310 continuation and stored tag for a reusable
-successor or a closure obstruction. Local Lean, Rust, and manuscript QA are
-complete for this checkpoint; push after the documentation consistency pass.
+Generalized the six-contraction stored-cell return to an arbitrary finite
+depth. `b06CellNest` iterates the `S(Bq)` cell constructor, and
+`b06CellLadderRunData` records exact argument/history updates. Lean proves
+`b06NestedTaggedDispatch_cell_ladder_n_six_contractions`: any nest of depth
+`n` peels in exactly `6*n` contractions, with audit `[propext, Quot.sound]`.
+This is a family of finite-depth starting terms, not one fixed term with an
+unbounded orbit. The Rust replay matches exact raw terms and decoder states
+at 312, 314, and 316 (history lengths 146, 146, 148) from the step-310
+continuation, consistent with the general ladder rule. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-finite-cell-ladder-n-and-step316-2026-12-05.txt`.
+
+Full pinned Lean compilation and Rust replay exit 0; neither reports
+`sorryAx` or `trustCompiler`. The revised nine-page manuscript is built and
+its final page visually reviewed. Next determine the finite base-case
+behavior after the cell nest is peeled, or derive a concrete machine
+instruction invariant. Frontier15 remains closed.
+
+## Prior checkpoint — B06 stored-spine readback through contraction 310 — 2026-12-05
 
 ## Prior checkpoint — B06 exact readback through contraction 304 — 2026-12-05
 
