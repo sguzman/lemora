@@ -1,4 +1,40 @@
-# State — 2026-12-04 UTC — payload call exposed under retained zero history
+# State — 2026-12-04 UTC — B06 decoded three-state retained-history re-entry
+
+Defined `b06CallInput` and a spine decoder for `B payload continuation
+argument ++ history`; the round-trip theorem recovers every field and the full
+arbitrary suffix. For payloads of the form `B x`, the retained zero-endpoint
+payload call returns to that grammar. A generic B-continuation lemma and a
+`T₁`-continuation lemma compose with the endpoint result to prove three
+successive decoded call states in six exact LO contractions, uniformly in
+`x` and in the passive history. New declarations audit to `[propext]` or
+`[propext, Quot.sound]`; the complete B06 module compiles with Lean 4.33.1 and
+the audit output contains no `sorryAx` or `trustCompiler`.
+
+The focused Rust replay checks exact tree equality with the first three Lean
+state formulas for payload seeds `S`, `B`, and `T₀`. It continues the same
+two-contraction call macro until the fixed spine decoder fails: respectively
+5, 8, and 5 decoded transitions; maxima are 405, 619, and 621 leaves, and the
+inert marker remains once. This is bounded evidence for the grammar, not a
+general transition invariant or a proof that no other decoder works. For the
+`B` seed the eighth returned term leaves this grammar; the next step is to
+formalize the full tagged-continuation closure/failure boundary and test a
+different grammar or a new control encoding. No Frontier15.
+
+Verification: pinned Nix search command
+`nix develop .#search -c cargo run --locked --manifest-path problems/wolfram-s-combinator/search/Cargo.toml --example b06_archive_dispatch -- --archive-wrapped-payload-reentry-only`
+passed. The pinned Lean 4.33.1 module compile passed with cached Mathlib; its
+explicit new-declaration audits are listed above. The default `nix develop -c
+lean` was not a valid command in this repo (no default Lean toolchain); the
+successful check selected `leanprover/lean4:v4.33.1` and set `LEAN_PATH` to the
+existing formal-conjectures package cache. Focused literature refresh found
+only the already-recorded Forage409/cstrawberry claims; no independent new
+result was verified. The claim scope remains controlled selected-path work,
+not evidence for intrinsic universality or challenge acceptance.
+`rustfmt --check` reports three pre-existing formatting diffs at lines 4794,
+4805, and 4824 of the same Rust example, all before the new probe; the new
+probe's formatting was adjusted without reformatting unrelated code.
+
+# Previous checkpoint — 2026-12-04 UTC — payload call exposed under retained zero history
 
 Added `archiveActive_zero_endpoint_BP_sixth_step_lo` and
 `archiveActive_zero_endpoint_BP_payload_call_exact` alongside the first five
