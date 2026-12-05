@@ -11,6 +11,10 @@ tail, preserving all other history and suffix arguments. The pinned Lean
 `[propext, Quot.sound]`. The initial compile from the dependency checkout root
 rejected the external input path; rerunning from the B06 module root succeeded.
 Proof drafting exposed and corrected a duplicate helper and malformed term.
+Checkpoint `ed0d53d7c7c36fb27471e00f7e498cc912bc0965` was pushed after an
+earlier fetch confirmed the branch and the remote update succeeded. The local
+`HEAD` and `origin/research/frontier14-proof-resume` both verified at that SHA;
+the worktree was clean before this state-record update.
 
 These exact steps complement the bounded 32-step Rust trace but do not give a
 longer recurrence, decoder, or closure under another dispatcher call. Next
