@@ -27,7 +27,7 @@ Next analyze the step-60 continuation and suffix for a reusable successor
 rule; test the actual rule before proposing a repeated macro. No Frontier15.
 
 The step-60 proof, Rust replay, result note, and manuscript source are
-committed as `0b6108102e5f8aa578f79367b597c07e9b4c36d9` and pushed to
+committed as `0b610811c476b8377ffca49ad1d3a9c61ba930f4` and pushed to
 `origin/research/frontier14-proof-resume`; the push completed successfully.
 The seven-page pinned LaTeX build passed, but final-page visual review remains
 pending for the next work session.
