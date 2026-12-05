@@ -1,23 +1,22 @@
-## Current checkpoint — A00/A01 refreshed; B06 through contraction 104 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 106 — 2026-12-05
 
-Continued the concrete S-seed B06 route. Lean proves the exact 58-contraction
-route from the step-46 input through step 104. After the step-94 state, a
-general four-contraction Bq/S(Bq)-cell macro reaches step 98, then a general
-six-contraction seeded-cell macro exposes the continuation from `u c` to
-`seed c` at step 104. Both macros and the composed endpoint audit
-`[propext, Quot.sound]`. Rust asserts exact tuples at steps 94, 96, 98, 100,
-102, and 104, including exact history updates (54 entries at step 104). The
-full pinned Lean module compiles without errors, `sorryAx`, or `trustCompiler`;
-the updated seven-page manuscript passes pinned LaTeX draft compilation. This
-is a finite sampled route and does not establish a general descent, termination,
-or computational universality. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-94-104-spine-ladder-2026-12-05.txt`.
+Continued the concrete S-seed B06 route. The exact 58-contraction route from
+the step-46 input through step 104 is committed and pushed as
+`4e14378a36ed7d10abec0a8399781f22979524c7`. A new uniform Lean lemma proves
+the exact two-contraction readback from any tagged state with continuation
+`(tower 1 q)c`: the output is tagged `(S,A,q,c)` and prepends both the carried
+argument and computed application to history. Composing it with the prior route
+gives a named 60-contraction Lean theorem from step 46 through step 106. Rust
+checks the raw term, fields, and full history (56 entries). Both new Lean
+declarations audit `[propext, Quot.sound]`; the full pinned module compiles
+without errors, `sorryAx`, or `trustCompiler`. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-104-106-stored-seed-readback-2026-12-05.txt`.
 
-The step-78 and step-82 evidence is in commits `1b65a79` and `70fbe69`; the
-last pushed STATE checkpoint is `2d1a1e856d6c4b4abafe646092daec76d5100378`.
-The step-94-to-104 evidence and documentation are being prepared for the next
-local checkpoint. Next inspect the exact continuation and successor after step
-104; Frontier15 remains closed.
+The local transition is uniform, but the specific seed route remains finite. No
+general orbit, descent invariant, termination result, or computational
+universality has been proved. Next derive or refute a
+symbolic continuation rule from the new `(A,q,c)` state while preserving both
+new history entries. Frontier15 remains closed.
 
 
 The user-requested opening gate was completed first. A00's direct remote-head
