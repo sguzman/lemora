@@ -26,6 +26,7 @@ with read-only readers, so it is relevant to the challenge's selected-path
 scope but does not decide B06's predetermined strict-LO route. Independent
 replay and sponsor adjudication remain unknown; details are recorded in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
+The Lean/Rust/evidence/documentation checkpoint is commit `4f1cc74`.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
