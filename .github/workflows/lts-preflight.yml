@@ -62,8 +62,25 @@ jobs:
             -F per_page=100 -F advanced_search=true > "$tmp/prs.json"
           jq -e '.incomplete_results == false and (.total_count | type == "number") and (.items | type == "array") and .total_count == (.items | length)' "$tmp/prs.json" >/dev/null
           jq -r '"Open title matches: \(.total_count)", (.items[] | "PR #\(.number): \(.html_url)")' "$tmp/prs.json"
-          if ! jq -e '.total_count == 0' "$tmp/prs.json" >/dev/null; then
-            echo 'Exact changed-file review required before choosing target.'
-            exit 1
-          fi
+          # Titles are only candidates. Check all changed paths against the exact target.
+          found=0
+          while IFS= read -r pr; do
+            [[ "$pr" =~ ^[0-9]+$ ]] || exit 1
+            gh api "repos/$UPSTREAM/pulls/$pr" > "$tmp/meta.json"
+            jq -e '.state == "open" and .base.ref == "main" and (.changed_files | type == "number")' "$tmp/meta.json" >/dev/null
+            gh api --paginate "repos/$UPSTREAM/pulls/$pr/files?per_page=100" --jq '.[] | {filename,status}' > "$tmp/files.jsonl"
+            expected=$(jq -r '.changed_files' "$tmp/meta.json")
+            actual=$(jq -s 'length' "$tmp/files.jsonl")
+            [[ "$expected" == "$actual" ]] || { echo "PR #$pr file list incomplete"; exit 1; }
+            if jq -se --arg path "proofs/$TARGET.lean" 'any(.[]; .filename == $path and .status != "removed")' "$tmp/files.jsonl" >/dev/null; then
+              echo "Competing exact proof PR: #$pr"
+              found=1
+            fi
+          done < <(jq -r '.items[].number' "$tmp/prs.json")
+          [[ "$found" == 0 ]] || exit 1
+          echo 'No exact competing proof among returned PRs (best effort).'
+          # The pending list is public, but print only counts, not raw response or credentials.
+          jq -e '.handle == "sguzman" and .next == null and (.submissions | type == "array") and .total == (.submissions | length)' "$tmp/pending.json" >/dev/null
+          jq -r '"Open rejected submissions: \(.total)"' "$tmp/pending.json"
+          jq -e '.total == 0' "$tmp/pending.json" >/dev/null || { echo 'Review existing rejections before claiming.'; exit 1; }
           echo 'Read-only preflight completed. This is not lease authorization or proof verification.'
