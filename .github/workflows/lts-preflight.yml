@@ -48,6 +48,15 @@ jobs:
           gh api "repos/$UPSTREAM/branches/main" --jq '.commit.sha' > "$tmp/head"
           grep -Eq '^[0-9a-f]{40}$' "$tmp/head"
           printf 'Upstream main: %s\n' "$(cat "$tmp/head")"
+          # Check upstream main directly: a stale desk can still list a merged proof as open.
+          status=$(curl --silent --show-error --max-time 30 -o "$tmp/proof.json" -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$UPSTREAM/contents/proofs/$TARGET.lean?ref=main")
+          case "$status" in
+            200) echo 'Exact proof file already exists on upstream main; do not duplicate.'; exit 1 ;;
+            404) echo 'No exact proof file found on upstream main.' ;;
+            *) echo "Merged-proof check inconclusive (HTTP $status)"; exit 1 ;;
+          esac
           gh api --method GET search/issues \
             -f "q=repo:$UPSTREAM is:pr is:open base:main in:title \"$TARGET\"" \
             -F per_page=100 -F advanced_search=true > "$tmp/prs.json"
