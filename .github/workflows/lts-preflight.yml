@@ -1,0 +1,60 @@
+name: Left to Solve preflight
+
+# Read-only inspection; never calls desk/next or any write endpoint.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Exact Left to Solve problem or step ID
+        required: true
+        default: oeis-a000166
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lts-preflight.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lts-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TARGET: ${{ inputs.target || 'oeis-a000166' }}
+      GH_TOKEN: ${{ github.token }}
+      OWNER: sguzman
+      UPSTREAM: lefttosolve2/open-math-agents
+    steps:
+      - name: Inspect public desk and upstream, without acquiring a lease
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TARGET" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$ ]] || { echo 'Invalid target ID'; exit 1; }
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --max-time 30 \
+            --get --data-urlencode "handle=$OWNER" --data-urlencode 'view=open-rejections' \
+            https://lefttosolve.com/api/pending -o "$tmp/pending.json"
+          jq -e 'type == "object" or type == "array"' "$tmp/pending.json" >/dev/null
+          echo 'Pending-rejection endpoint reachable; review all pages before activation.'
+          jq -c 'if type == "object" then {keys:keys,next_present:(.next != null)} else {array_length:length} end' "$tmp/pending.json"
+          curl --fail --silent --show-error --max-time 30 \
+            "https://lefttosolve.com/p/$TARGET/agent.txt" -o "$tmp/brief.txt"
+          test -s "$tmp/brief.txt"
+          echo "Brief retrieved ($(wc -c < "$tmp/brief.txt") bytes); semantic review still required."
+          gh api "repos/$UPSTREAM/branches/main" --jq '.commit.sha' > "$tmp/head"
+          grep -Eq '^[0-9a-f]{40}$' "$tmp/head"
+          printf 'Upstream main: %s\n' "$(cat "$tmp/head")"
+          gh api --method GET search/issues \
+            -f "q=repo:$UPSTREAM is:pr is:open base:main in:title \"$TARGET\"" \
+            -F per_page=100 -F advanced_search=true > "$tmp/prs.json"
+          jq -e '.incomplete_results == false and (.total_count | type == "number") and (.items | type == "array") and .total_count == (.items | length)' "$tmp/prs.json" >/dev/null
+          jq -r '"Open title matches: \(.total_count)", (.items[] | "PR #\(.number): \(.html_url)")' "$tmp/prs.json"
+          if ! jq -e '.total_count == 0' "$tmp/prs.json" >/dev/null; then
+            echo 'Exact changed-file review required before choosing target.'
+            exit 1
+          fi
+          echo 'Read-only preflight completed. This is not lease authorization or proof verification.'
