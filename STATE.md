@@ -1,21 +1,21 @@
-## Current checkpoint — A00/A01 refreshed; B06 through contraction 114 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 122 — 2026-12-05
 
-The exact 60-contraction Lean route from step 46 through step 106 is proved,
-with Rust confirming its raw endpoint and 56-entry history. From step 106,
-Lean proves a uniform two-step spine readback to step 108. A second uniform
-six-contraction macro composes the stored `S(Bq)b` exposure, Bq dispatch, and
-`((Aq)c)` tag-spine rule to reach step 114. Rust checks exact raw terms and
-readbacks at steps 108, 110, 112, and 114; the history remains 56 through 112
-and grows to 59 at 114. The new Lean declarations audit `[propext, Quot.sound]`;
-the full pinned module compiles without errors, `sorryAx`, or `trustCompiler`.
-The updated manuscript passes pinned draft-mode LaTeX. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-106-114-spine-continuation-2026-12-05.txt`.
+The exact 60-contraction Lean route from step 46 through step 106 is proved.
+Uniform Lean readback macros continue from step 106 through step 114, then a
+new nested-tag theorem composes with existing Bq and stored-cell rules to give
+an exact eight-contraction segment through step 122. Rust checks exact raw
+terms and readbacks at steps 116, 118, 120, and 122; history remains 59 through
+step 120 and reaches 61 at step 122. New Lean declarations audit
+`[propext, Quot.sound]`; the full pinned module compiles without errors,
+`sorryAx`, or `trustCompiler`. The updated manuscript passes pinned draft-mode
+LaTeX. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-114-122-nested-tag-2026-12-05.txt`.
 
-The step-106 checkpoint is pushed as `ae972b4d291f0f6c71b782527fa1ae7d9cd9ed68`.
-The local macros are uniform under their stated spine hypotheses, but the
-specific seed path is still finite. No machine semantics, general orbit, or
-computational universality follows. Next analyze the step-114 continuation and
-history grammar symbolically; do not launch an unrestricted search. Frontier15
+The step-114 checkpoint is pushed as `0652d4892439f9d00c75b519e20c0d3cc66d8b44`.
+The new eight-contraction rule is uniform under its explicit `q=B(BS)` and
+nested-spine shape; the total route remains finite and does not establish a
+machine, general orbit, or universality. Next analyze the successor of the
+step-122 Bq-tagged state and derive or refute a symbolic family. Frontier15
 remains closed.
 
 
