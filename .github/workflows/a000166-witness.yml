@@ -1,0 +1,24 @@
+name: A000166 witness diagnostics
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'problems/oeis-a000166/witness.rs'
+      - '.github/workflows/a000166-witness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v31
+      - name: Run bounded exact witness tests
+        run: |
+          set -euo pipefail
+          nix develop .#search -c rustc --edition=2021 --test -O problems/oeis-a000166/witness.rs -o "$RUNNER_TEMP/witness-tests"
+          "$RUNNER_TEMP/witness-tests"
