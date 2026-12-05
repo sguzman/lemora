@@ -1,0 +1,134 @@
+name: Left to Solve official checker
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: Reviewed exact upstream main commit SHA
+        required: true
+        default: '5b24e0fee78de2f9e5ec1b27358edb895471d0da'
+        type: string
+      target:
+        description: Exact proof ID (control uses known merged proof)
+        required: true
+        default: 'oeis-a000166.R1.H2.R4.H1'
+        type: string
+      mode:
+        description: Control lint, control kernel check, or candidate kernel check
+        required: true
+        default: control-lint
+        type: choice
+        options:
+          - control-lint
+          - control-kernel
+          - candidate-kernel
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lts-checker.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lts-checker
+  cancel-in-progress: false
+jobs:
+  official:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      UPSTREAM_SHA: ${{ inputs.upstream_sha || '5b24e0fee78de2f9e5ec1b27358edb895471d0da' }}
+      TARGET: ${{ inputs.target || 'oeis-a000166.R1.H2.R4.H1' }}
+      MODE: ${{ inputs.mode || 'control-lint' }}
+      ELAN_HOME: ${{ runner.temp }}/lts-elan
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v31
+      - name: Pin exact official checker and stage a single proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$UPSTREAM_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$TARGET" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$ ]]
+          case "$MODE" in control-lint|control-kernel|candidate-kernel) ;; *) exit 1 ;; esac
+          mkdir -p "$RUNNER_TEMP/lts-upstream" "$RUNNER_TEMP/lts-evidence"
+          cd "$RUNNER_TEMP/lts-upstream"
+          git init -q
+          git remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git fetch --depth=1 --filter=blob:none --no-tags origin "$UPSTREAM_SHA"
+          git sparse-checkout init --cone
+          git sparse-checkout set tools data reductions statements
+          git checkout --detach FETCH_HEAD
+          [[ "$(git rev-parse HEAD)" == "$UPSTREAM_SHA" ]]
+          test -s tools/check.sh
+          test -s tools/lint.py
+          test -s data/catalog.json
+          mkdir -p proofs
+          path="proofs/$TARGET.lean"
+          if [[ "$MODE" == candidate-kernel ]]; then
+            if git cat-file -e "HEAD:$path"; then
+              echo 'Exact proof already exists at the reviewed upstream pin; stop.'
+              exit 1
+            fi
+            src="$GITHUB_WORKSPACE/submissions/$path"
+            [[ -f "$src" && ! -L "$src" ]]
+            cp -- "$src" "$path"
+          else
+            git show "HEAD:$path" > "$path"
+          fi
+          test -s "$path"
+          fc=$(jq -er '.meta.upstreamCommit | select(test("^[0-9a-f]{40}$"))' data/catalog.json)
+          jq -n --arg upstream "$UPSTREAM_SHA" --arg fc "$fc" --arg target "$TARGET" --arg mode "$MODE" \
+            --arg proof "$(sha256sum "$path" | cut -d' ' -f1)" \
+            --arg lemora "$GITHUB_SHA" --arg checker "$(git rev-parse HEAD:tools/check.sh)" \
+            '{upstream:$upstream,formal_conjectures:$fc,target:$target,mode:$mode,proof_sha256:$proof,lemora:$lemora,checker_blob:$checker}' \
+            > "$RUNNER_TEMP/lts-evidence/inputs.json"
+          cat "$RUNNER_TEMP/lts-evidence/inputs.json"
+      - name: Run the pinned official lint control
+        if: env.MODE == 'control-lint'
+        run: |
+          set -euo pipefail
+          nix develop -c bash -c 'cd "$RUNNER_TEMP/lts-upstream"; bash tools/check.sh "proofs/$TARGET.lean" "$RUNNER_TEMP/lts-evidence/lint.json" --batch-lint-only'
+          jq -e '.errors | type == "array" and length == 0' "$RUNNER_TEMP/lts-evidence/lint.json"
+          echo 'Lint only; no Lean kernel or axiom verification.'
+      - name: Prepare the exact formal-conjectures checkout
+        if: env.MODE != 'control-lint'
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix develop -c bash -c '
+            set -euo pipefail
+            cd "$RUNNER_TEMP/lts-upstream"
+            fc=$(jq -er .meta.upstreamCommit data/catalog.json)
+            mkdir -p "$RUNNER_TEMP/lts-fc"
+            git -C "$RUNNER_TEMP/lts-fc" init -q
+            git -C "$RUNNER_TEMP/lts-fc" remote add origin https://github.com/google-deepmind/formal-conjectures.git
+            git -C "$RUNNER_TEMP/lts-fc" fetch --depth=1 --no-tags origin "$fc"
+            git -C "$RUNNER_TEMP/lts-fc" checkout --detach FETCH_HEAD
+            cd "$RUNNER_TEMP/lts-fc"
+            [[ "$(git rev-parse HEAD)" == "$fc" ]]
+            lake --version
+            lake exe cache get
+          '
+      - name: Exact official Lean checker and axiom audit
+        if: env.MODE != 'control-lint'
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix develop -c bash -c '
+            set -euo pipefail
+            cd "$RUNNER_TEMP/lts-upstream"
+            export OMA_FC="$RUNNER_TEMP/lts-fc"
+            bash tools/check.sh "proofs/$TARGET.lean" "$RUNNER_TEMP/lts-evidence/verdict.json"
+          '
+          jq -e --arg file "proofs/$TARGET.lean" \
+            '.file == $file and .verdict == "accepted" and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"' \
+            "$RUNNER_TEMP/lts-evidence/verdict.json"
+          echo 'Pinned checker accepted; live prerequisite, competition and attribution review still required before external submission.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lts-checker-evidence
+          path: ${{ runner.temp }}/lts-evidence/
+          retention-days: 7
+          if-no-files-found: ignore
