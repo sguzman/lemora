@@ -1,3 +1,30 @@
+# State — 2026-12-04 UTC — finite readout is not stable under resumed reduction
+
+Formalized the synthesized dispatch algebra in Lean as
+`b06DispatchObserver`, with table `[2,1,1,1,0,0,0,0,0]`. Finite-index case
+splitting verifies its exact outputs on `S` and `B` continuations and all
+`F₀..F₈` continuations, positive levels `0..32`, and bare/`F₀`/`F₁` suffixes.
+These theorems audit to standard axioms `[propext, Classical.choice,
+Quot.sound]`; there is no `sorryAx` or `trustCompiler`. They formalize a finite
+sample only.
+
+Extended the Rust check to frame levels `0..64` and payload levels `0..128`.
+Across all 195 continuation/suffix pairs, every positive sample remained
+separated from that pair's zero sample. This extends the empirical bounded
+pattern but does not prove it for arbitrary levels. A separate LO replay of
+the `F₀`-continuation, `F₀`-suffix pair shows the observer is not preserved by
+the resumed transition: zero starts in state 1 then moves to state 2 after
+one LO contraction; positive level 0 starts in state 2 then moves to state 1.
+Both Rust traces completed 32 contractions; observer states subsequently
+alternate between 1 and 2 and do not encode a stable branch label. No machine
+or universality claim follows.
+
+Pinned Lean compilation and Rust release probes passed locally; Rust emits
+only the same pre-existing unused/dead-code warnings. Next formalize the exact
+first resumed LO transition and its observer-state change in Lean, then decide
+whether any context-stable readout survives on the dispatcher orbit. No
+Frontier15.
+
 # State — 2026-12-04 UTC — synthesized dispatch readout transfers on a bounded domain
 
 Tested transfer of the three-state fork observer to archive zero/positive
