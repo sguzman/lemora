@@ -1,4 +1,31 @@
-# State — 2026-12-05 UTC — portfolio A00/A01 gate refresh and B06 readback
+# State — 2026-12-05 UTC — sixth B06 dispatch and seed-indexed readback
+
+Continued B06 from the exact fifth-state readbacks. Added three Lean theorems
+`b06NestedTaggedDispatch_seed_S`, `_seed_B`, and `_seed_T0`. Each proves the
+next two strict-LO contractions and exact decoder readback for arbitrary
+symbolic fields and retained history. All audit to `[propext, Quot.sound]`;
+the earlier fifth-state readback theorems audit to `[propext]`. The full
+pinned B06 module compiled successfully; the saved audit contains no Lean
+errors, `sorryAx`, or `trustCompiler`.
+
+The focused Rust replay matches each exact transition and decoded tuple for
+seeds S, B, and T₀. The sixth-state decoded tuples are respectively
+`(q c, seed c, w, H)`, `(A, q, argument, computed :: w :: H)`, and
+`((B q)(B(B q)), seed, c, w :: H)`. In every case parsing succeeds, but the
+control and history slots shift with the seed's spine shape. This extends the
+finite case table by one dispatch; it does not give a seed-independent
+instruction semantics or an unbounded machine invariant. Focused output is in
+`problems/wolfram-s-combinator/search/results/b06-fifth-reentry-2026-12-05.txt`.
+Updated `paper/b06-archive-dispatch.tex` with the three exact sixth-state
+tuples and their scope; the pinned `.#paper` draft-mode build completed with
+no LaTeX errors or layout warnings (only the expected draft-mode notice).
+
+The next target is a symbolic grammar indexed by the seed-spine decomposition
+that predicts both the decoded fields and the history update, then a Lean
+closure theorem for its transition. Avoid enlarging the prior nondeterministic
+finite signature table without a structural invariant. No Frontier15.
+
+## Prior checkpoint — A00/A01 gate refresh and fifth B06 readback
 
 Executed the attachment's initial A00/A01 portfolio gate against the current
 worktree. `git ls-remote` reconfirmed Forage409 HEAD
