@@ -1,3 +1,25 @@
+# State — 2026-12-04 UTC — formalized first two successors of retained zero history
+
+Added `archiveActive_zero_endpoint_BP_first_step_lo` and
+`archiveActive_zero_endpoint_BP_second_step_lo`, each proving one exact
+strict-LO contraction after `archiveActive_zero_endpoint_BP_four_lo` for every
+payload and caller suffix. The first contracts `S S payload (B q)` inside the
+retained tail; the second contracts the newly exposed `S (B q) (payload (B q))
+seed`. Both preserve the rest of the history and arbitrary suffix. The pinned
+Lean 4.33.1 module compile exits 0; both explicit axiom audits are
+`[propext, Quot.sound]`. The initial compile from the dependency checkout root
+rejected the external input path; rerunning from the B06 module root succeeded.
+Proof drafting exposed and corrected a duplicate helper and malformed term.
+Push status: this checkpoint is local-only. Two HTTPS pushes ended with
+`Recv failure: Connection reset by peer`; the HTTP/1.1 fallback produced no
+progress and was interrupted. The upstream tracking ref remains at `24f4464`;
+retry this same checkpoint when GitHub connectivity recovers.
+
+These exact steps complement the bounded 32-step Rust trace but do not give a
+longer recurrence, decoder, or closure under another dispatcher call. Next
+formalize the third LO successor, then characterize the resulting history
+grammar and test whether a decoded control/payload state recurs. No Frontier15.
+
 # State — 2026-12-04 UTC — zero-history endpoint follow-on probe
 
 Continued the B06 history-closure test from the four-step zero endpoint in
