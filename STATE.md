@@ -1,4 +1,4 @@
-## Current checkpoint — A00/A01 refreshed; B06 through contraction 80 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 82 — 2026-12-05
 
 Continued the S-seed B06 route from contraction 76. Lean now proves the exact
 32-contraction endpoint at step 78, with decoded fields
@@ -7,12 +7,16 @@ Continued the S-seed B06 route from contraction 76. Lean now proves the exact
 `[propext, Quot.sound]`. The full B06 module compiled locally with no errors,
 `sorryAx`, or `trustCompiler`. A focused pinned-Nix Rust replay also asserts
 the next two contractions at step 80: fields `(q c, p c, a d; H78)`, where
-`c=S(Bq)a`, `p=(BS)(Bq)`, and `d=q(Bq)c`; history remains length 42. Step 80
-matches the existing generic Bq-tag recurrence, but the route-specific
-34-contraction composition remains open. Details and commands are in
+`c=S(Bq)a`, `p=(BS)(Bq)`, and `d=q(Bq)c`; history remains length 42. The
+general `S(Bq)cell` lemma then composes with the preceding route into an exact
+36-contraction step-82 Lean theorem. Its tuple is `(q, p b, a(p b); H82)` with
+`H82=(q b)(p b)::argument76::H78`; both new declarations audit
+`[propext, Quot.sound]`. Rust matches the tuple and 44-entry history, and the
+full pinned Lean module compiles without errors, `sorryAx`, or `trustCompiler`.
+Details and commands are in
 `problems/wolfram-s-combinator/search/results/b06-78-step-continuation-2026-12-05.txt`.
-Next compose step 80, then test the stored `S(Bq)a` active tag against the
-existing spine transitions. Frontier15 remains closed.
+Next inspect the active `S` tag at step 82 using the continuation spine `p b`;
+derive its exact split before extending the route. Frontier15 remains closed.
 
 The user-requested opening gate was completed first. A00's direct remote-head
 checks still match the pinned Forage409 commit `fd31dfb0f018e41fef08f6d5ddef6344a10d29b1`
