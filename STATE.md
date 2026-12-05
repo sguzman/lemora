@@ -1,3 +1,21 @@
+# State — 2026-12-04 UTC — zero-history endpoint follow-on probe
+
+Continued the B06 history-closure test from the four-step zero endpoint in
+`archiveActive_zero_endpoint_BP_four_lo`. Added a focused strict-LO Rust probe
+that appends one inert marker and follows the next 32 reductions for payloads
+`S` and `B`. In both cases all 32 redexes lie strictly below the left child of
+the outer marker application, the marker remains exactly once, and the term is
+still reducible after the horizon. Spine arity rises from 8 to 18 (maximum
+19); leaf counts rise from 121 to 711 for `S` and 141 to 692 for `B`. This is
+bounded empirical evidence that retained history remains live and the selected
+trajectory continues; it does not establish a next-dispatch decoder, a
+configuration grammar, or unbounded growth/divergence. The probe compiles and
+runs in the pinned local Nix search shell. First sandbox attempt could not
+connect to the daemon; exact rerun outside the sandbox succeeded. Next derive
+and formalize the exact initial LO successor of this retained-history endpoint
+and test whether any reachable state matches a decoder-bearing dispatcher
+grammar. No Frontier15.
+
 # State — 2026-12-04 UTC — second dispatch preserves payload injectively
 
 Continued B06 after the observer subroute boundary. Named the exact
