@@ -1,4 +1,31 @@
-## Current checkpoint — B06 exact readback through contraction 304 — 2026-12-05
+## Current checkpoint — B06 stored-spine readback through contraction 310 — 2026-12-05
+
+Inspected the exact step-304 continuation and identified its spine as
+`S (B q) b a298`, with `q=B(BS)`. Added the uniform theorem
+`b06NestedTaggedDispatch_S_tag_stored_cell_tail_two_contractions`, which
+proves the next two strict-LO contractions and exact decoder/history update
+for any payload, `q`, stored cell `b`, tail `a298`, argument, and history.
+Composing it with the prior route proves
+`b06NestedTaggedDispatch_step278_to_step306` (28 contractions). Two existing
+tag rules then extend that endpoint to the new theorem
+`b06NestedTaggedDispatch_step278_to_step310` (32 contractions), uniformly
+in the stored-cell payload, caller argument, and initial history. The new
+composed theorems audit `[propext, Quot.sound]`. Full pinned Lean 4.33.1
+compilation exits 0, with no errors, `sorryAx`, or `trustCompiler`.
+
+Rust asserts the exact raw term and decoded fields/history at steps 306, 308,
+and 310. History lengths are 143, 143, and 145; step 304 has 142. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-304-310-stored-spine-dispatch-2026-12-05.txt`.
+This proves only a finite uniform selected route; recurrence of the required
+spine, orbit closure, machine semantics, and universality remain open. The
+one-contraction windows at 305, 307, and 309 are diagnostics. Frontier15
+remains closed.
+
+Next inspect the exact step-310 continuation and stored tag for a reusable
+successor or a closure obstruction. Local Lean, Rust, and manuscript QA are
+complete for this checkpoint; push after the documentation consistency pass.
+
+## Prior checkpoint — B06 exact readback through contraction 304 — 2026-12-05
 
 At step 300, the existing Bq-tag readback followed by the stored-cell tag
 readback gives four more strict-LO contractions. The new composition
@@ -15,17 +42,17 @@ History is 140 at 302 and 142 at 304. Evidence:
 This remains a finite selected route, not an inductive orbit, machine
 semantics, or universality proof.
 
-Next inspect the exact step-304 continuation for a local successor or a
-closure obstruction. Frontier15 remains closed. A literature refresh also
+The step-304 checkpoint is superseded by the verified step-310 result above.
+A literature refresh also
 read the external cstrawberry raw repository README and headline Lean type;
 it confirms their author claim is explicitly a fixed root-restarted selector
 with read-only readers, so it is relevant to the challenge's selected-path
 scope but does not decide B06's predetermined strict-LO route. Independent
 replay and sponsor adjudication remain unknown; details are recorded in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
-The prior step-300 checkpoint is pushed as `4af997b`; step-304 source,
-evidence, and manuscript are committed as `f1659cb`, pending push and remote
-SHA verification.
+The prior step-300 checkpoint is pushed as `4af997b`; the step-304 source,
+evidence, and manuscript checkpoint was subsequently pushed and is included
+in the ancestry of the current remote branch.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
