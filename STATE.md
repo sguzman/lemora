@@ -1,4 +1,45 @@
-## Current checkpoint — seventh B06 dispatch and orbit extensions — 2026-12-05
+## Current checkpoint — S-seed twelve-contraction spine recurrence — 2026-12-05
+
+Derived a parameterized S-seed corridor from the seventh state. Three Lean
+two-step recurrence lemmas compose into
+`b06NestedTaggedDispatch_S_Bq_seed_three_recurrences`: with
+`u = S (B q) seed`, `v = q (B q) u`, and `w = (q u) v`, the state
+`b06TaggedCallInput S q (B q) u H` reaches
+`b06TaggedCallInput v (q v) (seed v) w H` in six strict-LO contractions.
+Each supporting theorem and the composition audit to
+`[propext, Quot.sound]`; the full pinned B06 module compiled with no
+`sorryAx` or `trustCompiler`.
+
+The focused Rust replay matched the eighth-state formula and asserted the
+composed six-step endpoint exactly on the concrete S-seed wrapped-payload
+orbit (`s_seed_six_step=true`); its history was preserved. B and T₀ also
+remain decodable at their eighth states, but this recurrence composition does
+not cover them. Added a fourth transition for `q=B(B x)`, proving that the
+six-step endpoint's tag has spine `[S, B x, B q, u]`; the resulting exact
+two-step decoder is composed into
+`b06NestedTaggedDispatch_S_Bq_seed_eight_contractions` for arbitrary `x`,
+`seed`, and history. The Rust replay asserts this eight-step endpoint on the
+concrete S-seed wrapped-payload orbit (`s_seed_eight_step=true`). The new tag
+is `B q`; its subsequent behavior has not been closed inductively. Follow the
+`B q` tag transition and the subsequent `S(B q)seed` tag at the symbolic
+level. Lean proves that the `B q` tag exposes continuation `u`; the following
+`S(B q)seed` tag exposes its stored spine and returns to an S-tagged state.
+`b06NestedTaggedDispatch_S_Bq_seed_twelve_contractions` composes these with
+the eight-step theorem, yielding after twelve contractions the exact state
+`C(S,q,p u,seed(p u); (q u)(p u) :: seed v :: (q v)(seed v) :: w :: H)`.
+The concrete Rust S-seed trace matches this endpoint exactly
+(`s_seed_twelve_step=true`). The return is a new symbolic state, not yet a
+proved repeating cycle. Next analyze its S-tagged transition and determine
+whether the resulting spine/history updates close in a parameterized family.
+No Frontier15.
+
+The updated B06 manuscript passed the pinned `.#paper` draft-mode LaTeX build
+with `-halt-on-error`; it emitted no LaTeX errors (only the expected
+draft-mode PDF notice). The literature watch records the Dec. 5 public
+spot-check: no new independent construction or adjudication, and the existing
+selected-controller scope remains distinct from this fixed-LO orbit question.
+
+## Prior checkpoint — seventh B06 dispatch and orbit extensions — 2026-12-05
 
 Extended each S/B/T₀ wrapped-payload route by another two strict-LO
 contractions after its sixth decoded state. Lean proves exact seventh-state
@@ -19,12 +60,6 @@ of universality. The widened grammar still fails on the separate closed-term
 counterexample documented below. Next derive the branch-specific spine
 recurrence beyond these seventh states and test whether any paths share a
 stable instruction/history invariant. No Frontier15.
-
-The updated B06 manuscript passed the pinned `.#paper` draft-mode LaTeX build
-with `-halt-on-error`; it emitted no LaTeX errors (only the expected
-draft-mode PDF notice). The literature watch records the Dec. 5 public
-spot-check: no new independent construction or adjudication, and the existing
-selected-controller scope remains distinct from this fixed-LO orbit question.
 
 ## Prior checkpoint — sixth B06 dispatch and seed-indexed readback
 
