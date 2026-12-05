@@ -1,36 +1,36 @@
-## Current checkpoint — B06 continuation through contraction 60 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 74 — 2026-12-05
 
-The concrete `q=B(BS)`, seed `BAq` route is formally extended from the
-46-contraction state through contraction 60. Theorems
-`b06NestedTaggedDispatch_archived_seed_ten_contractions` and
-`b06NestedTaggedDispatch_archived_seed_twelve_contractions` and
-`b06NestedTaggedDispatch_archived_seed_fourteen_contractions` compose the
-eight-step corridor with the exact step-56 spine, Bq-tag dispatch, and
-S(Bq)a-tag dispatch, including the complete retained suffix. The new
-declarations audit to
-`[propext, Quot.sound]`. The full pinned Lean module compiles with exit code 0;
-the audit log contains no `sorryAx` or `trustCompiler`. This compile also fixed
-three pre-existing out-of-scope `continuation`/`p` simp references in B06
-readback proofs that had made the full module fail.
+The user-requested opening gate was completed first. A00's direct remote-head
+checks still match the pinned Forage409 commit `fd31dfb0f018e41fef08f6d5ddef6344a10d29b1`
+and cstrawberry commit `47edfaa400209dee85837e032dec0620915004e5`. The
+official challenge page continues to accept submissions until a satisfactory
+solution; it lists no adjudication. Competing universality claims remain
+author-reported and scoped to their specified controllers/paths. A01 was
+recompiled through the pinned Nix/Lean environment and the focused Rust example
+exited 0. The core zero/positive trace theorems are axiom-free; the recorded
+iterator/dispatcher theorems use `[propext]`. See the A00/A01 evidence notes
+and the literature watch. This does not establish an executable machine.
 
-The Rust replay asserts exact fields and history at steps 56, 58, and 60. The
-step-58 decoded tuple is `(q b, seed b, a (u b); H56)`, where the suffix is
-exactly the full step-56 suffix and has 33 entries. Step 60 decodes to
-`(q, seed b, a(seed b); (q b)(seed b) :: a(u b) :: H56)`. The Bq tag and then
-the stored `S(Bq)a` tag each dispatch to produce these states. Evidence and
-commands are in
-`problems/wolfram-s-combinator/search/results/b06-60-step-continuation-2026-12-05.txt`.
+For the active B06 route, the concrete `q=B(BS)`, `seed=BAq` path now extends
+from contraction 46 through contraction 74. The composed Lean theorems
+`b06NestedTaggedDispatch_archived_seed_twenty_six_contractions` and
+`b06NestedTaggedDispatch_archived_seed_twenty_eight_contractions` use the
+existing eight-step `A,q` corridor, then expose a stored `S(Bq)a` continuation.
+At step 72 the decoder fields are `(q,b,d; H70)`, where
+`b=S(Bq)a` and `d=(q(Bq))b`. Two further strict-LO contractions give
+`(a,d,(q b)d; H70)`: the Bq-tagged decoder state retains the complete
+40-entry history. The new continuation-spine helper and both composed results
+audit to `[propext, Quot.sound]`. Full pinned Lean compilation succeeds with no
+errors, `sorryAx`, or `trustCompiler`; the focused Rust replay asserts exact
+fields and history through step 74. See
+`problems/wolfram-s-combinator/search/results/b06-74-step-continuation-2026-12-05.txt`.
 
-This remains a finite route-specific trace. No repeated macro, infinite orbit,
-conditional reader, machine simulation, or universality theorem is proved.
-Next analyze the step-60 continuation and suffix for a reusable successor
-rule; test the actual rule before proposing a repeated macro. No Frontier15.
-
-The step-60 proof, Rust replay, result note, and manuscript source are
-committed as `0b610811c476b8377ffca49ad1d3a9c61ba930f4` and pushed to
-`origin/research/frontier14-proof-resume`; the push completed successfully.
-The seven-page pinned LaTeX build passed, but final-page visual review remains
-pending for the next work session.
+The updated paper builds in the pinned `.#paper` shell to seven Letter pages;
+the final page is readable but sparse and should receive typography cleanup
+before publication. This remains a finite, route-specific trace. It proves no
+repeated macro, infinite orbit, machine simulation, or universality theorem.
+Next analyze the step-74 continuation and suffix for a reusable successor
+rule. Frontier15 remains closed.
 
 The preceding 32-step seed return was committed and pushed as
 `8f50f0fdc123584780851b69441e9b6af35bd872`; the remote SHA was confirmed.
