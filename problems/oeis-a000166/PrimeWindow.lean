@@ -61,7 +61,7 @@ theorem odd_multiple_iff_windows (n q : ℕ) (hq : 0 < q) :
         have ht : 3 ≤ t := by dsimp [t]; omega
         exact Nat.mul_le_mul_right q ht
       have hlo : n < 2 * (t * q) := by omega
-      exact ⟨t, ⟨k, by dsimp [t]; omega⟩, hlo, hhi⟩
+      exact ⟨t, ⟨k, by dsimp [t]⟩, hlo, hhi⟩
     · exact ⟨1, by decide, by simpa using hlo, by simpa using hhi⟩
 
 theorem offset_iff_windows (n q : ℕ) (hn : Even n) (hq : Odd q)
