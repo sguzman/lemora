@@ -1,3 +1,31 @@
+# State — 2026-12-04 UTC — synthesized dispatch readout transfers on a bounded domain
+
+Tested transfer of the three-state fork observer to archive zero/positive
+residuals. The fork-selected table `[1,0,2,2,1,1,2,0,2]` fails immediately:
+for continuation `F0`, the zero callback and positive level 0 both have state
+2, and appending `F0` sends both to state 0. Lean theorem
+`b06Probe_three_state_observer_archive_dispatch_collision` proves this exact
+collision; the module compiled in the pinned local Nix/Mathlib environment,
+and its axiom audit is `[propext]` (no `sorryAx`).
+
+Exhaustive three-state synthesis over 59,049 tables on zero callbacks for
+`F0..F3`, positive levels `0..8`, and bare/`F0`-appended samples found 1,026
+tables separating zero from positive samples while keeping zero outputs
+consistent. The first table is `[2,1,1,1,0,0,0,0,0]` with S-state 0 and
+zero-state 1 on that training domain. Rust release replay then checked this
+table on continuations `S`, `B`, `F0..F8`, positive levels `0..32`, and bare,
+`F0`, or `F1` suffixes: all 33 continuation/suffix cases had no zero-positive
+collisions. Zero state varies across contexts/suffixes (states 0, 1, or 2),
+so this is only a finite context-specific separation result, not a uniform
+dispatcher, global readout, or universality result. Pinned release execution
+passed; the only emitted warnings are pre-existing unused/dead-code warnings
+in `src/symbolic.rs`. No CI was used.
+
+Next: formalize this new table's bounded finite separation in Lean, then test
+whether its output behavior has a structural rule on growing archive-frame
+levels and on one actual resumed dispatcher transition. Keep the claim scoped
+to the explicitly checked finite samples. No Frontier15.
+
 # State — 2026-12-04 UTC — finite B06 branch observer synthesized
 
 On the closed 1,878-leaf B06 baseline, Lean proves the two exact 16-step
