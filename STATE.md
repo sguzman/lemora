@@ -38,11 +38,16 @@ table without a structural invariant. No Frontier15.
 Added `b06TaggedCallInput_two_step_explicit_readback`, which combines the
 arbitrary-tag two-step S contraction with the exact next decoder tuple under
 an explicit S-headed output-spine split. It audits to `[propext, Quot.sound]`.
+Added `b06TaggedCallInput_two_step_spine_transition`: for selected redex
+operands `x,y,z`, it proves the exact successor spine
+`spineArgs x ++ [z, y z] ++ rest ++ history` and that the successor head is
+`spineHead x`; it has the same axiom audit. The decoder theorem now states
+its output split in this list form directly.
 Refactored all three seed-specific sixth-dispatch theorems to use this generic
 result; they still compile and retain their same exact formulas and audits.
-Thus the remaining closure obligation is explicit: establish the output
-spine split from the active orbit, rather than reproving the local reduction
-or parser calculation. The full pinned Lean module compiled after refactoring;
+Thus the remaining closure obligation is explicit: establish recursively how
+the orbit's selected operands produce the next list split, rather than
+reproving the local reduction or parser calculation. The full pinned Lean module compiled after refactoring;
 the generic theorem and all three applications have no `sorryAx` or
 `trustCompiler`. No change to the Rust trace was needed because the concrete
 transition formulas were unchanged and already matched by the focused replay.
