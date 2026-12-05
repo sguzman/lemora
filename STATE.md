@@ -1,25 +1,24 @@
-## Current checkpoint — A00/A01 refreshed; B06 through contraction 82 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 104 — 2026-12-05
 
-Continued the S-seed B06 route from contraction 76. Lean now proves the exact
-32-contraction endpoint at step 78, with decoded fields
-`(((S S) S)(Bq), S(Bq)a, a(q(Bq)(S(Bq)a)))` and history update
-`H78 = (q d)(a d) :: e :: H70`; both new declarations audit
-`[propext, Quot.sound]`. The full B06 module compiled locally with no errors,
-`sorryAx`, or `trustCompiler`. A focused pinned-Nix Rust replay also asserts
-the next two contractions at step 80: fields `(q c, p c, a d; H78)`, where
-`c=S(Bq)a`, `p=(BS)(Bq)`, and `d=q(Bq)c`; history remains length 42. The
-general `S(Bq)cell` lemma then composes with the preceding route into an exact
-36-contraction step-82 Lean theorem. Its tuple is `(q, p b, a(p b); H82)` with
-`H82=(q b)(p b)::argument76::H78`; both new declarations audit
-`[propext, Quot.sound]`. Rust matches the tuple and 44-entry history, and the
-full pinned Lean module compiles without errors, `sorryAx`, or `trustCompiler`.
-Details and commands are in
-`problems/wolfram-s-combinator/search/results/b06-78-step-continuation-2026-12-05.txt`.
-The step-78 portion is committed and pushed as `1b65a79`. The step-82
-extension is committed as `70fbe6920e231d35edddc4bd5aeb9d6146a4bbd9`; the
-remote branch was verified at that exact SHA and the worktree was clean.
-Next inspect the active `S` tag at step 82 using the continuation spine `p b`;
-derive its exact split before extending the route. Frontier15 remains closed.
+Continued the concrete S-seed B06 route. Lean proves the exact 58-contraction
+route from the step-46 input through step 104. After the step-94 state, a
+general four-contraction Bq/S(Bq)-cell macro reaches step 98, then a general
+six-contraction seeded-cell macro exposes the continuation from `u c` to
+`seed c` at step 104. Both macros and the composed endpoint audit
+`[propext, Quot.sound]`. Rust asserts exact tuples at steps 94, 96, 98, 100,
+102, and 104, including exact history updates (54 entries at step 104). The
+full pinned Lean module compiles without errors, `sorryAx`, or `trustCompiler`;
+the updated seven-page manuscript passes pinned LaTeX draft compilation. This
+is a finite sampled route and does not establish a general descent, termination,
+or computational universality. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-94-104-spine-ladder-2026-12-05.txt`.
+
+The step-78 and step-82 evidence is in commits `1b65a79` and `70fbe69`; the
+last pushed STATE checkpoint is `2d1a1e856d6c4b4abafe646092daec76d5100378`.
+The step-94-to-104 evidence and documentation are being prepared for the next
+local checkpoint. Next inspect the exact continuation and successor after step
+104; Frontier15 remains closed.
+
 
 The user-requested opening gate was completed first. A00's direct remote-head
 checks still match the pinned Forage409 commit `fd31dfb0f018e41fef08f6d5ddef6344a10d29b1`
