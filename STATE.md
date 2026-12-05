@@ -1,22 +1,21 @@
-## Current checkpoint — B06 exact readback through contraction 300 — 2026-12-05
+## Current checkpoint — B06 exact readback through contraction 304 — 2026-12-05
 
-The step-288 tag rotations reach step 292. From that endpoint,
-`b06NestedTaggedDispatch_step292_to_step296` proves a uniform four-step
-readback to `(S,S,Bq,tailCell)`, adding four retained history terms.
-`b06NestedTaggedDispatch_step296_to_step300` proves another four steps to a
-Bq-tagged call, leaving history unchanged. Composed with the prior route,
-`b06NestedTaggedDispatch_step278_to_step300` proves 22 exact contractions,
-uniform in stored cell, caller argument, and history. All new theorems audit
-`[propext, Quot.sound]`; the pinned Lean full-module compile completed with
-no errors, `sorryAx`, or `trustCompiler`.
+At step 300, the existing Bq-tag readback followed by the stored-cell tag
+readback gives four more strict-LO contractions. The new composition
+`b06NestedTaggedDispatch_step300_to_step304` is uniform in stored cell and
+history, adds exactly two history terms, and reaches an S-tagged call. Composed
+with the prior route, `b06NestedTaggedDispatch_step278_to_step304` proves 26
+exact contractions, uniform in stored cell, caller argument, and history. The
+new theorems audit `[propext, Quot.sound]`; the pinned Lean full-module compile
+completed with no errors, `sorryAx`, or `trustCompiler`.
 
-Rust asserts exact raw terms and decoded histories at steps 294, 296, 298,
-and 300. History lengths are 138 at 294 and 140 at 296/298/300. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-292-300-tag-return-2026-12-05.txt`.
+Rust asserts exact raw terms and decoded histories at steps 302 and 304.
+History is 140 at 302 and 142 at 304. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-300-304-bq-cell-return-2026-12-05.txt`.
 This remains a finite selected route, not an inductive orbit, machine
 semantics, or universality proof.
 
-Next inspect the exact step-300 continuation for a local successor or a
+Next inspect the exact step-304 continuation for a local successor or a
 closure obstruction. Frontier15 remains closed. A literature refresh also
 read the external cstrawberry raw repository README and headline Lean type;
 it confirms their author claim is explicitly a fixed root-restarted selector
@@ -24,10 +23,8 @@ with read-only readers, so it is relevant to the challenge's selected-path
 scope but does not decide B06's predetermined strict-LO route. Independent
 replay and sponsor adjudication remain unknown; details are recorded in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
-The previous step-292 checkpoint is pushed as `9468c27`; the updated nine-page
-paper now builds successfully in pinned `.#paper`. This step-300 checkpoint
-source, evidence, and manuscript are committed as `3e39661`; push and remote
-verification are pending.
+The prior step-300 checkpoint is pushed as `4af997b`; source, evidence, and
+manuscript for step 304 will be committed and pushed at this checkpoint.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
