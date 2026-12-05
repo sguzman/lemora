@@ -1,3 +1,31 @@
+## Current checkpoint — arbitrary-depth Bq ladder and bounded continuation to step 452 — 2026-12-05
+
+Added `b06NestedTaggedDispatch_bq_cell_ladder_n_six_contractions`, proving
+that any finite nest of Bq-tagged stored cells peels in exactly `6*n`
+strict-LO contractions, with an explicit argument/history update. Its
+composition `b06NestedTaggedDispatch_bq_cell_ladder_n_to_step278` reaches the
+known tower-one seed route in exactly `6*n+10` contractions. Both kernel
+theorem audits are `[propext, Quot.sound]`. The complete pinned Lean 4.33.1
+module compiled locally with exit 0; its output contains neither `sorryAx`
+nor `trustCompiler`.
+
+The cached Rust runner replayed the predetermined strict-LO trace from step
+364 through step 452 (88 contractions). It confirmed the step-364 raw term
+and decoded state, then exposed a readback sequence including `c178`, `t`,
+`c94`, `b_term`, and `arg16`, followed by the seed route and a nested
+continuation at step 452. History length increases from 171 to 210. The
+bounded trace is evidence about this finite orbit only. Reproduction and
+trace details are in
+`problems/wolfram-s-combinator/search/results/b06-step364-tail-to-452-2026-12-05.txt`.
+
+A proposed composition to a same-frame `12*n+82` cycle did not typecheck and
+was removed. The state alignment instead indicates a possible depth-raising
+spine macro, but no such global composition theorem has been proved yet. This
+checkpoint establishes no infinite orbit, machine semantics, or universality.
+Next formalize the concrete step-364-to-452 frame transition while tracking
+exact cell depth and history, then test whether the resulting family composes
+inductively. Frontier15 remains closed.
+
 ## Current checkpoint — B06 finite-depth ladder composed through step 234; trace to step 364 — 2026-12-05
 
 Inspected the exact step-304 continuation and identified its spine as
