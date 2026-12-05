@@ -1,0 +1,39 @@
+name: A000166 prime window Lean
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'problems/oeis-a000166/PrimeWindow.lean'
+      - '.github/workflows/a000166-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v31
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .workspace/formal-conjectures
+            .workspace/elan
+            .workspace/oma-lite
+          key: lemora-lean-${{ runner.os }}-${{ hashFiles('flake.lock', 'config/upstream.json', 'config/oma-lite.json') }}
+      - run: nix develop -c lemora setup
+      - name: Compile internal prime-window equivalence and audit axioms
+        run: |
+          set -euo pipefail
+          nix develop -c lemora lean problems/oeis-a000166/PrimeWindow.lean | tee prime-window-axioms.txt
+          grep -F 'Lemora.A000166.offset_iff_windows' prime-window-axioms.txt
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler|uses .sorry.' prime-window-axioms.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prime-window-axioms
+          path: prime-window-axioms.txt
+          if-no-files-found: ignore
