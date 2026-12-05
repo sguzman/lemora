@@ -11,15 +11,22 @@ audit to `[propext, Classical.choice, Quot.sound]`. The full pinned B06 module
 compiled locally; the captured audit has no Lean errors, `sorryAx`, or
 `trustCompiler`.
 
+The theorem also proves the exact fifth spine:
+`spineArgs x ++ [B q, seed, fourthArg, payloadResult] ++ callHistory`.
+Thus widened-decoder success does not identify a fixed control/payload tuple;
+its decoded slots depend on the existing spine length of `x`. The focused
+Rust artifact records distinct decoded-field leaf counts for S, B, and T₀.
+
 The focused pinned Rust run
 `--b06-reentry-through-fifth-only` matched all five Lean formulas for payload
 seeds S, B, and T₀ and confirmed the fifth term passes the widened decoder for
 each. All endpoints retain the inert marker once. Output is in
 `problems/wolfram-s-combinator/search/results/b06-fifth-reentry-2026-12-05.txt`.
 This remains a route-specific finite macro result, not recursive machine
-semantics or universality. Next derive the fifth decoded fields symbolically
-and seek a stable observer or repeated control invariant under retained
-suffixes. Frontier14 remains closed; no Frontier15 enumeration.
+semantics or universality. Next formalize the exact decoded tuples for seeds
+S, B, and T₀ as special cases of the spine equation, then seek a stable
+observer or repeated control invariant under retained suffixes. Frontier14
+remains closed; no Frontier15 enumeration.
 
 The updated B06 paper source passed the pinned `.#paper` `pdflatex
 -draftmode -halt-on-error` check after the final wording edit. The captured log
