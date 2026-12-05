@@ -24,8 +24,9 @@ rule; test the actual rule before proposing a repeated macro. No Frontier15.
 
 The preceding 32-step seed return was committed and pushed as
 `8f50f0fdc123584780851b69441e9b6af35bd872`; the remote SHA was confirmed.
-The earlier 54-step extension and paper update are committed; the new 56/58
-extension is being recorded in this checkpoint.
+The 56/58-step Lean, Rust, ledger, and paper update is committed and pushed as
+`406206c0747a9cbfac16ca1397b6cd912f8d0296` to
+`origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the SHA.
 Checkpoint `c2abe64f196f33f8b4c4032547bc1ce57ccb7a19` is pushed to
 `origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the SHA.
 
