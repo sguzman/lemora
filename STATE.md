@@ -15,6 +15,9 @@ general `S(Bq)cell` lemma then composes with the preceding route into an exact
 full pinned Lean module compiles without errors, `sorryAx`, or `trustCompiler`.
 Details and commands are in
 `problems/wolfram-s-combinator/search/results/b06-78-step-continuation-2026-12-05.txt`.
+The step-78 portion is committed and pushed as `1b65a79`. The step-82
+extension is committed as `70fbe6920e231d35edddc4bd5aeb9d6146a4bbd9`; the
+remote branch was verified at that exact SHA and the worktree was clean.
 Next inspect the active `S` tag at step 82 using the continuation spine `p b`;
 derive its exact split before extending the route. Frontier15 remains closed.
 
