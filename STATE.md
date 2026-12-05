@@ -1,25 +1,25 @@
-## Current checkpoint — B06 seed-spine readback through contraction 170 — 2026-12-05
+## Current checkpoint — B06 seed-spine readback through contraction 186 — 2026-12-05
 
-Extended the pushed step-158 route with an exact six-contraction return to
-step 164, then proved a uniform six-contraction rule from any
-`C(S,q,Bq,S(Bq)c;H)` to the next decoded frame. In the concrete route this
-reaches step 170. The new rules are
-`b06NestedTaggedDispatch_step158_to_step164` and
-`b06NestedTaggedDispatch_Bq_cell_return_six_contractions`; both audit
-`[propext, Quot.sound]`. The full B06 module compiled with pinned Lean 4.33.1,
-exit 0, and no errors, `sorryAx`, or `trustCompiler`.
+Continued the concrete B06 route through step 186. From the step-170 tag
+`a166=(q(Bq))t`, a two-contraction spine readback, the Bq recurrence, the
+S(Bq)-cell rule, and a four-argument continuation spine expose exactly the
+step-178 input of the existing eight-contraction stored-spine macro. The new
+composition is `b06NestedTaggedDispatch_step170_to_step186`; it carries
+arbitrary cell and history parameters with fixed `q=B(BS)` and audits
+`[propext, Quot.sound]`. The full B06 module compiled in pinned Lean 4.33.1
+with exit 0 and no errors, `sorryAx`, or `trustCompiler`.
 
-Focused Rust replay asserts raw-term equality and full decoded tuples at every
-even step 158 through 170. History lengths are 78 at steps 158, 160, and 162,
-then 81 at 164 and remain 81 through 170. The updated B06 paper passed the
-pinned `.#paper` draft build. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-140-170-seed-spine-return-2026-12-05.txt`.
+The focused Rust replay asserts exact raw terms and complete decoder tuples at
+every even step 158–178, plus the step-186 endpoint. History lengths are 78
+at 158–162, 81 at 164–170, 83 at 172–174, 85 at 176, 87 at 178, and 89 at
+186. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-140-186-seed-spine-return-2026-12-05.txt`.
 
-This extends a finite route with one uniform local macro; it proves no
-inductive recurrence, machine semantics, conditional instruction, halting
-observer, or universality theorem. Next analyze the step-170 argument tag
-`(q(Bq))c` for an inductive successor family or a precise closure obstruction.
-Frontier15 remains closed.
+This remains a finite route plus uniform local macros; the family has not yet
+been proved inductively closed and no machine semantics, conditional
+instruction, halting observer, or universality theorem follows. Next inspect
+the step-186 active continuation/cell shapes for another composable return or
+a precise closure obstruction. Frontier15 remains closed.
 
 
 The user-requested opening gate was completed first. A00's direct remote-head
