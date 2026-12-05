@@ -4182,3 +4182,27 @@ checkpoint.
 Next: derive and prove the second LO contraction by tag shape, then establish
 or refute closure of the widened grammar. Frontier14 is closed; do not start
 Frontier15.
+
+# State — 2026-12-04 UTC — S-headed arbitrary-tag second-step lemma
+
+Added `b06TaggedCallInput_second_step_s_head`. Assuming the decoded tag is
+S-headed, it proves the next LO step is the first saturated S redex along the
+extended spine `spineArgs tag ++ [continuation, payload continuation,
+argument]`; the remaining tag arguments and retained history stay in the
+returned suffix. The complete pinned Lean module compiled successfully, and
+the new theorem is included in the module's `#print axioms` audit. The result
+does not cover variable-headed tags or give a uniform application-tag case.
+
+Extended the Rust probe's diagnostics and replayed 1,024 windows for each of
+S, B, and T₀. All 3,072 decoded tags were S-headed, and the first and second
+redexes matched their predicted left-spine prefixes in every window. Tag
+spine-arity buckets (0, 1, 2, 3+) were S: [402,0,578,44], B:
+[493,10,68,443], and T₀: [494,10,260,260]. Maximum leaf counts were
+358,890, 216,880, and 94,474. These remain bounded empirical observations;
+they do not establish closure, a machine, or universality. Frontier14 is
+closed and Frontier15 remains prohibited.
+
+Next: prove a complete second-step case split for all widened decoded tags,
+or find a counterexample to S-headedness/grammar closure beyond the sampled
+windows. Then continue B06 machine-semantic work only if that invariant
+survives.
