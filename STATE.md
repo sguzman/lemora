@@ -1,4 +1,32 @@
-# State — 2026-12-05 UTC — sixth B06 dispatch and seed-indexed readback
+## Current checkpoint — seventh B06 dispatch and orbit extensions — 2026-12-05
+
+Extended each S/B/T₀ wrapped-payload route by another two strict-LO
+contractions after its sixth decoded state. Lean proves exact seventh-state
+readback for arbitrary symbolic fields in the three route shapes:
+
+- S: from tag `T₀ q u`, fields `(q c, seed c, w; H)`, decode
+  `(q, B q, u; seed c :: (q c)(seed c) :: w :: H)`.
+- B: when `q = B r`, from tag `S`, fields `(A, q, argument; d :: w :: H)`,
+  decode `(r, argument, (A q) argument; d :: w :: H)`.
+- T₀: from tag `B(B q)`, fields `((B q)(B(B q)), seed, c; w :: H)`,
+  decode `((B q) seed, ((B q)(B(B q))) seed, c; w :: H)`.
+
+All three declarations audit `[propext, Quot.sound]`. The focused Rust replay
+matched the exact readback tuples after executing the two additional LO steps;
+all three seventh terms pass the widened parser, with history lengths 11, 10,
+and 9. This is bounded route extension, not an unbounded controller or proof
+of universality. The widened grammar still fails on the separate closed-term
+counterexample documented below. Next derive the branch-specific spine
+recurrence beyond these seventh states and test whether any paths share a
+stable instruction/history invariant. No Frontier15.
+
+The updated B06 manuscript passed the pinned `.#paper` draft-mode LaTeX build
+with `-halt-on-error`; it emitted no LaTeX errors (only the expected
+draft-mode PDF notice). The literature watch records the Dec. 5 public
+spot-check: no new independent construction or adjudication, and the existing
+selected-controller scope remains distinct from this fixed-LO orbit question.
+
+## Prior checkpoint — sixth B06 dispatch and seed-indexed readback
 
 Continued B06 from the exact fifth-state readbacks. Added three Lean theorems
 `b06NestedTaggedDispatch_seed_S`, `_seed_B`, and `_seed_T0`. Each proves the
