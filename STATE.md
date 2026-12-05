@@ -1,29 +1,26 @@
-## Current checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
+## Current checkpoint — B06 successor readback through contraction 242 — 2026-12-05
 
-From the step-210 tower-one continuation, existing local rules now compose
-into the single uniform 24-contraction theorem
-`b06NestedTaggedDispatch_step210_to_step234`. It is uniform in the tail
-cell, caller argument, and history. The route factors as eight contractions
-to step 218 and sixteen more to the S-headed step-234 state. The exact
-history list is carried through both segments; on the concrete route its
-length grows from 101 at step 210 to 112 at 234. The theorem audits
-`[propext, Quot.sound]`; full pinned Lean 4.33.1 compilation succeeds with no
-errors, `sorryAx`, or `trustCompiler`.
+From the exact step-234 state, `b06NestedTaggedDispatch_step234_to_step242`
+proves a uniform eight-contraction transition for arbitrary control, tail
+cell, and history. It composes an explicit S-spine readback and three
+existing stored-seed/tag/cell rules. The theorem audits `[propext, Quot.sound]`;
+the pinned Lean 4.33.1 full-module compilation succeeds with no errors,
+`sorryAx`, or `trustCompiler`.
 
-The updated B06 manuscript compiled in the pinned `.#paper` shell; the PDF is
-eight pages and was generated under `/tmp/lemora-b06-paper`.
+On the concrete route, it takes 112 history entries at 234 to 114 at 242.
+Rust asserts the full output tuple and exact raw term at step 242; its wider
+per-contraction parser trace is diagnostic. Together with the two Lean
+compositions through step 234, this gives composable formal readbacks from
+210 through 242, but no inductive orbit theorem. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-234-242-successor-2026-12-05.txt`.
+The updated LaTeX note also compiles in the pinned paper shell to nine pages
+under `/tmp/lemora-b06-paper`.
 
-The bounded Rust trace prints widened-parser fields at every intermediate
-contraction 211–234. That parser accepts any S-headed spine with at least
-four arguments, so intermediate prints are diagnostics, not a state grammar
-or inductive orbit. The theorem certifies the generic route and exact
-endpoint; it proves no machine semantics or universality. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-210-234-second-ladder-2026-12-05.txt`.
+Next analyze the exact step-242 continuation for another local rule. The work
+remains finite and does not prove machine semantics or universality.
+Frontier15 remains closed.
 
-The six-step cell ladder stops at its seed because the next continuation is
-`T_1(q)c178`, not another `S(Bq)`-wrapped stored cell. The new 24-step rule
-resolves the next finite segment. Next derive a symbolic successor from the
-exact step-234 state. Frontier15 remains closed.
+## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
 ## Prior checkpoint — B06 second readback ladder through contraction 218 — 2026-12-05
 
