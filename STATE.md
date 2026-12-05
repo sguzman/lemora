@@ -33,6 +33,22 @@ errors or layout warnings. Next prove a recurrence for how this split changes
 under dispatch. Avoid enlarging the prior nondeterministic finite signature
 table without a structural invariant. No Frontier15.
 
+## General transition/readback composition — 2026-12-05
+
+Added `b06TaggedCallInput_two_step_explicit_readback`, which combines the
+arbitrary-tag two-step S contraction with the exact next decoder tuple under
+an explicit S-headed output-spine split. It audits to `[propext, Quot.sound]`.
+Refactored all three seed-specific sixth-dispatch theorems to use this generic
+result; they still compile and retain their same exact formulas and audits.
+Thus the remaining closure obligation is explicit: establish the output
+spine split from the active orbit, rather than reproving the local reduction
+or parser calculation. The full pinned Lean module compiled after refactoring;
+the generic theorem and all three applications have no `sorryAx` or
+`trustCompiler`. No change to the Rust trace was needed because the concrete
+transition formulas were unchanged and already matched by the focused replay.
+The manuscript now states the generic transition/readback boundary and passed
+the pinned `.#paper` draft-mode build without LaTeX errors or layout warnings.
+
 ## Prior checkpoint — A00/A01 gate refresh and fifth B06 readback
 
 Executed the attachment's initial A00/A01 portfolio gate against the current
