@@ -21,10 +21,12 @@ on:
           - control-lint
           - control-kernel
           - candidate-kernel
+          - research-window
   push:
     branches: [main]
     paths:
       - '.github/workflows/lts-checker.yml'
+      - 'problems/oeis-a000166/OfficialWindow.lean'
 permissions:
   contents: read
 concurrency:
@@ -37,7 +39,7 @@ jobs:
     env:
       UPSTREAM_SHA: ${{ inputs.upstream_sha || '5b24e0fee78de2f9e5ec1b27358edb895471d0da' }}
       TARGET: ${{ inputs.target || 'oeis-a000166.R1.H2.R4.H1' }}
-      MODE: ${{ inputs.mode || 'control-lint' }}
+      MODE: ${{ inputs.mode || 'research-window' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,7 +53,7 @@ jobs:
           set -euo pipefail
           [[ "$UPSTREAM_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$TARGET" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$ ]]
-          case "$MODE" in control-lint|control-kernel|candidate-kernel) ;; *) exit 1 ;; esac
+          case "$MODE" in control-lint|control-kernel|candidate-kernel|research-window) ;; *) exit 1 ;; esac
           mkdir -p "$RUNNER_TEMP/lts-upstream" "$RUNNER_TEMP/lts-evidence"
           cd "$RUNNER_TEMP/lts-upstream"
           git init -q
@@ -126,6 +128,22 @@ jobs:
             '.file == $file and .verdict == "accepted" and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"' \
             "$RUNNER_TEMP/lts-evidence/verdict.json"
           echo 'Pinned checker accepted; live prerequisite, competition and attribution review still required before external submission.'
+      - name: Internal exact H2 equivalence (not a submission)
+        if: env.MODE == 'research-window'
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/problems/oeis-a000166"
+          dest="$RUNNER_TEMP/lts-fc/LemoraWindowResearch.lean"
+          {
+            head -n 1 "$src/OfficialWindow.lean"
+            for file in PrimeWindow CharacterWindow OfficialWindow; do
+              tail -n +2 "$src/$file.lean"
+            done
+          } > "$dest"
+          nix develop -c bash -c 'cd "$RUNNER_TEMP/lts-fc"; lake env lean -DautoImplicit=false LemoraWindowResearch.lean' | tee "$RUNNER_TEMP/lts-evidence/window-axioms.txt"
+          grep -F "'Lemora.A000166.official_h2_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lts-evidence/window-axioms.txt"
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler|uses .sorry.' "$RUNNER_TEMP/lts-evidence/window-axioms.txt"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
