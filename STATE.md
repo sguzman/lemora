@@ -1,22 +1,20 @@
-## Current checkpoint — A00/A01 refreshed; B06 through contraction 122 — 2026-12-05
+## Current checkpoint — A00/A01 refreshed; B06 through contraction 128 — 2026-12-05
 
-The exact 60-contraction Lean route from step 46 through step 106 is proved.
-Uniform Lean readback macros continue from step 106 through step 114, then a
-new nested-tag theorem composes with existing Bq and stored-cell rules to give
-an exact eight-contraction segment through step 122. Rust checks exact raw
-terms and readbacks at steps 116, 118, 120, and 122; history remains 59 through
-step 120 and reaches 61 at step 122. New Lean declarations audit
-`[propext, Quot.sound]`; the full pinned module compiles without errors,
-`sorryAx`, or `trustCompiler`. The updated manuscript passes pinned draft-mode
-LaTeX. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-114-122-nested-tag-2026-12-05.txt`.
+The exact 60-contraction Lean route through step 106 is followed by uniform
+readback macros through step 114, an eight-contraction nested-tag segment
+through step 122, and a new six-contraction Bq/stored-cell continuation through
+step 128. The step-128 proof composes the four-contraction stored-cell rule
+with the existing `S S (Bq)c` continuation-spine theorem. Rust checks exact raw
+terms and decoded fields at steps 124, 126, and 128; history has 65 entries at
+128. The new declaration audits `[propext, Quot.sound]`; the full pinned Lean
+module compiles without errors, `sorryAx`, or `trustCompiler`. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-122-128-stored-cell-continuation-2026-12-05.txt`.
 
-The step-114 checkpoint is pushed as `0652d4892439f9d00c75b519e20c0d3cc66d8b44`.
-The new eight-contraction rule is uniform under its explicit `q=B(BS)` and
-nested-spine shape; the total route remains finite and does not establish a
-machine, general orbit, or universality. Next analyze the successor of the
-step-122 Bq-tagged state and derive or refute a symbolic family. Frontier15
-remains closed.
+The step-122 checkpoint is pushed as `9ef416bf6c3899a20866a733541fed3347ad21b9`.
+This is still a finite route assembled from uniform local rules; it proves no
+general orbit, machine semantics, or universality. Next inspect the exact
+step-128 readback for a symbolic successor/history rule or obstruction.
+Frontier15 remains closed.
 
 
 The user-requested opening gate was completed first. A00's direct remote-head
