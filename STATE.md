@@ -1,25 +1,23 @@
-## Current checkpoint — B06 stored continuation through contraction 140 — 2026-12-05
+## Current checkpoint — B06 seed-spine readback through contraction 158 — 2026-12-05
 
-Continued from pushed checkpoint `de0552237589d9ecbe1ba1e725a39e3446ea319b`
-through the exact step-136 composition and a new symbolic step-136-to-140
-readback. The eight-contraction step-128-to-136 theorem composes four existing
-two-step rules and prepends exactly two history entries. For a stored
-continuation `S(Bq)a`, two more contractions return a Bq-tagged readback; the
-following Bq recurrence makes a four-contraction step-136-to-140 theorem. All
-three declarations audit `[propext, Quot.sound]`. The full pinned Lean 4.33.1
-module compiled locally with no errors, `sorryAx`, or `trustCompiler`. The
-focused Rust strict-LO replay asserts exact raw terms and decoder fields at
-steps 130, 132, 134, 136, 138, and 140; history lengths are 65 at 130--134,
-67 at 136, and 68 at 138/140. The revised manuscript also passes the pinned
-`.#paper` LaTeX draft-mode build (eight pages; no PDF emitted in draft mode).
-Evidence:
-`problems/wolfram-s-combinator/search/results/b06-128-140-stored-continuation-2026-12-05.txt`.
+Continued from pushed checkpoint `2b1b999` through an exact 18-contraction
+Lean composition from step 140 to step 158. Three new uniform local readbacks
+handle a stored `S(Bq)seed` continuation, the `T₁q` spine, and the concrete
+`B(BS)` control. Together with existing Bq-tag and S(Bq)-cell rules, the
+composition yields `C(S,BS,c,(T₀q)c;H158)` and records the exact history order.
+The new declarations audit `[propext, Quot.sound]`; the full pinned Lean
+4.33.1 module compiled locally with no errors, `sorryAx`, or `trustCompiler`.
+Rust asserts exact raw terms and decoder fields at steps 142, 146, 148, 150,
+152, 154, 156, and 158; history lengths are 70, 71, 73, 74, 74, 76, 78, and
+78. The manuscript passes the pinned `.#paper` draft-mode build (eight pages;
+no PDF emitted in draft mode). Evidence:
+`problems/wolfram-s-combinator/search/results/b06-140-158-seed-spine-return-2026-12-05.txt`.
 
-The route is still finite and seed-specific. The 136-to-140 rule requires an
-explicit `S(Bq)a` continuation shape; no general orbit, machine semantics,
-conditional instruction, halting observer, or universality theorem is proved.
-Next inspect the step-140 continuation and history shape for a seed-indexed
-recurrence or an obstruction. Frontier15 remains closed.
+This remains a finite segment under an explicit nested-continuation shape and
+fixed `B(BS)` control. It proves no general orbit, machine semantics,
+conditional instruction, halting observer, or universality theorem. Next
+inspect the exact step-158 `BS`-tagged readback for a symbolic successor or
+obstruction. Frontier15 remains closed.
 
 
 The user-requested opening gate was completed first. A00's direct remote-head
