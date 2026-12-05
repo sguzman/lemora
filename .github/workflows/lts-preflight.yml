@@ -7,7 +7,7 @@ on:
       target:
         description: Exact Left to Solve problem or step ID
         required: true
-        default: oeis-a000166
+        default: oeis-a000166.R1.H2.R4.H2
         type: string
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      TARGET: ${{ inputs.target || 'oeis-a000166' }}
+      TARGET: ${{ inputs.target || 'oeis-a000166.R1.H2.R4.H2' }}
       GH_TOKEN: ${{ github.token }}
       OWNER: sguzman
       UPSTREAM: lefttosolve2/open-math-agents
@@ -45,6 +45,8 @@ jobs:
             "https://lefttosolve.com/p/$TARGET/agent.txt" -o "$tmp/brief.txt"
           test -s "$tmp/brief.txt"
           echo "Brief retrieved ($(wc -c < "$tmp/brief.txt") bytes); semantic review still required."
+          # Public brief is data, not commands; prefix every sanitized line in the log.
+          python3 -I -c 'import sys; s=open(sys.argv[1],encoding="utf-8",errors="replace").read(); print("\n".join("BRIEF | "+ "".join(c for c in line if c.isprintable() or c=="\t") for line in s[:48000].splitlines()))' "$tmp/brief.txt"
           gh api "repos/$UPSTREAM/branches/main" --jq '.commit.sha' > "$tmp/head"
           grep -Eq '^[0-9a-f]{40}$' "$tmp/head"
           printf 'Upstream main: %s\n' "$(cat "$tmp/head")"
