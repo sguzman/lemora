@@ -53,6 +53,9 @@ the generic theorem and all three applications have no `sorryAx` or
 transition formulas were unchanged and already matched by the focused replay.
 The manuscript now states the generic transition/readback boundary and passed
 the pinned `.#paper` draft-mode build without LaTeX errors or layout warnings.
+Checkpoint `0cd93a669a2ab7043df981d17333ee6764637dd7` was pushed to
+`origin/research/frontier14-proof-resume`; a follow-up `git ls-remote` verified
+the remote ref at that exact commit.
 
 ## Prior checkpoint — A00/A01 gate refresh and fifth B06 readback
 
