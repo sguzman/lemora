@@ -1,3 +1,28 @@
+## Current checkpoint — B06 full macro archive is append-only — 2026-12-05
+
+Strengthened `b06NestedTaggedDispatch_step278_then_cell_ladder_n_to_step234`
+to prove that the returned history is an exact generated prefix followed by
+the original history, with prefix length `3*n+25`. Composing this with the
+Bq ladder gives `b06Step234Frame_depth_raise`: each pass preserves the old
+history as a suffix and adds a prefix of length `6*n+41`. The iteration theorem
+now carries this suffix invariant through every pass: after `k` passes the
+original history is unchanged as a suffix and the generated prefix has length
+`6*k^2+35*k`.
+
+Pinned Lean 4.33.1 compiled the full B06 module locally with exit 0. The new
+composition, macro, and iterated theorem audit respectively to
+`[propext, Quot.sound]`, `[propext, Classical.choice, Quot.sound]`, and
+`[propext, Classical.choice, Quot.sound]`; the compile log reports no
+`sorryAx` or `trustCompiler`. Evidence is recorded in
+`problems/wolfram-s-combinator/search/results/b06-append-only-macro-2026-12-05.txt`.
+
+Interpretation: the archive can grow without modifying any prior archive
+entry, but these results do not show the macro reads prior entries to select
+an instruction. Next formalize/test whether this fixed family admits a
+returning branch based on a stored archive value; if no such read-and-return
+invariant closes, record the structural obstruction and move to a different
+payload family. Frontier15 remains closed.
+
 ## Current checkpoint — Lean-proved B06 depth-raising orbit schema — 2026-12-05
 
 The B06 step-234 frame is now a parameterized depth-raising family. Let

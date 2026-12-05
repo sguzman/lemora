@@ -1,5 +1,19 @@
 # Left to Solve contribution ledger
 
+## 2026-12-05 UTC — B06 full macro append-only archive invariant
+
+Lemora commit pending for this checkpoint extends the verified B06 route,
+macro, and iteration theorems with exact suffix witnesses: the original
+history remains unchanged, and generated prefixes have lengths `3*n+25`,
+`6*n+41`, and `6*k^2+35*k` at the respective levels. Local pinned Lean 4.33.1
+verification passed with audits `[propext, Quot.sound]` for the route and
+`[propext, Classical.choice, Quot.sound]` for the composed macro and
+iteration; no `sorryAx` or `trustCompiler`. This is an intrinsic restricted
+orbit result, not a machine simulation. No exact registered LTS target or
+lease has been identified; no external submission. Next: test whether any
+stored entry is read to select a returning branch. Dispatch owner: local
+Codex; artifact `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
+
 ## 2026-12-05 UTC — B06 depth/archive recurrence reconciliation
 
 Lemora commit `6780b6c16f0a3438cfc6ce1fc0a3801677f3a5b6` adds the exact
