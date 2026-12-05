@@ -1,4 +1,4 @@
-## Current checkpoint — B06 finite-depth cell ladder and trace through step 316 — 2026-12-05
+## Current checkpoint — B06 finite-depth ladder composed through step 234; trace to step 364 — 2026-12-05
 
 Inspected the exact step-304 continuation and identified its spine as
 `S (B q) b a298`, with `q=B(BS)`. Added the uniform theorem
@@ -25,18 +25,30 @@ Generalized the six-contraction stored-cell return to an arbitrary finite
 depth. `b06CellNest` iterates the `S(Bq)` cell constructor, and
 `b06CellLadderRunData` records exact argument/history updates. Lean proves
 `b06NestedTaggedDispatch_cell_ladder_n_six_contractions`: any nest of depth
-`n` peels in exactly `6*n` contractions, with audit `[propext, Quot.sound]`.
-This is a family of finite-depth starting terms, not one fixed term with an
-unbounded orbit. The Rust replay matches exact raw terms and decoder states
-at 312, 314, and 316 (history lengths 146, 146, 148) from the step-310
-continuation, consistent with the general ladder rule. Evidence:
+`n` peels in exactly `6*n` contractions. The composition
+`b06NestedTaggedDispatch_cell_ladder_n_then_seed_eight` gives the exact
+`6*n+8` route through step 218, while
+`b06NestedTaggedDispatch_cell_ladder_n_to_step234` gives `6*n+24` through
+step 234, uniform in depth, tail, caller argument, and history. All three
+theorem audits are `[propext, Quot.sound]`.
+
+Rust confirms the concrete step-310 continuation is a five-layer nest over
+the tower-one seed and matches exact raw terms and decoded states at 312,
+314, 316, 340, 348, and 364. History lengths are 146, 146, 148, 160, 162,
+and 171. This is the concrete `n=5` instantiation plus exact empirical trace;
+there is not yet one Lean composition from the original step-278 input
+through step 364. Evidence:
 `problems/wolfram-s-combinator/search/results/b06-finite-cell-ladder-n-and-step316-2026-12-05.txt`.
+The theorem allows arbitrarily large finite starting nests; it does not prove
+one fixed term regenerates an unbounded stack or computes.
 
 Full pinned Lean compilation and Rust replay exit 0; neither reports
-`sorryAx` or `trustCompiler`. The revised nine-page manuscript is built and
-its final page visually reviewed. Next determine the finite base-case
-behavior after the cell nest is peeled, or derive a concrete machine
-instruction invariant. Frontier15 remains closed.
+`sorryAx` or `trustCompiler`. The arbitrary-depth ladder now composes with the
+seed return in `6*n+8` contractions and with the full route to step 234 in
+`6*n+24`. The revised nine-page manuscript builds and its final page was
+visually reviewed at `/tmp/lemora-b06-paper/page9-ladder-final.png`. Next
+determine the finite base-case behavior after the cell nest is peeled, or
+derive a concrete machine-instruction invariant. Frontier15 remains closed.
 
 ## Prior checkpoint — B06 stored-spine readback through contraction 310 — 2026-12-05
 
