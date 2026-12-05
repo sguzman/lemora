@@ -1,21 +1,20 @@
-# State — 2026-12-04 UTC — four exact successors from retained zero history
+# State — 2026-12-04 UTC — five exact successors from retained zero history
 
 Added `archiveActive_zero_endpoint_BP_first_step_lo` through
-`archiveActive_zero_endpoint_BP_fourth_step_lo`, each proving one exact
+`archiveActive_zero_endpoint_BP_fifth_step_lo`, each proving one exact
 strict-LO contraction after `archiveActive_zero_endpoint_BP_four_lo` for every
-payload and caller suffix. They contract, in order, `S S payload (B q)`, the
-exposed `S (B q) (payload (B q)) seed`, `(B q) seed`, and the saturated
-`S seed (q seed) payloadCall`. Each preserves all other history and suffix
-arguments. The pinned Lean 4.33.1 module compile exits 0; all four explicit
-axiom audits are `[propext, Quot.sound]`.
+payload and caller suffix. The fifth contracts the embedded `T₁ q` seed to
+`S q (T₀ q)` inside the left call of `fourthTail`; the payload call and all
+older history are retained. The pinned Lean 4.33.1 module compile exits 0; all
+five explicit axiom audits are `[propext, Quot.sound]`.
 
-The focused Rust probe now asserts that the first four LO steps match the
-symbolic fourth residual for concrete payloads `S` and `B`; both assertions
-pass. It also extends each trace to 32 steps: both remain reducible, the
-caller marker occurs once, and all observed redexes lie below the left branch.
-This still gives no decoder, recurrence theorem, or dispatcher closure. Next
-derive the fifth successor and analyze whether the retained arguments admit
-a history grammar that decodes back to a control/payload configuration. No
+The focused Rust probe asserts that the fourth and fifth residuals agree with
+the symbolic formulas for concrete payloads `S` and `B`; all assertions pass.
+It also extends each trace to 32 steps: both remain reducible, the caller
+marker occurs once, and all observed redexes lie below the left branch. These
+steps still give no decoder, recurrence theorem, or dispatcher closure. Next
+formalize the sixth LO successor and check whether the resulting residual
+exposes any recursive/tower phase relation useful for a history decoder. No
 Frontier15.
 Checkpoint `6b03ae30ce0719c6bcf90f410c5f3df6ce71ba60` was pushed
 successfully; `HEAD` and `origin/research/frontier14-proof-resume` both
