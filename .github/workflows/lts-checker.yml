@@ -28,6 +28,7 @@ on:
     paths:
       - '.github/workflows/lts-checker.yml'
       - 'problems/oeis-a000166/OfficialWindow.lean'
+      - 'submissions/proofs/mse-698138.lean'
 permissions:
   contents: read
 concurrency:
@@ -38,9 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      UPSTREAM_SHA: ${{ inputs.upstream_sha || '5b24e0fee78de2f9e5ec1b27358edb895471d0da' }}
-      TARGET: ${{ inputs.target || 'oeis-a000166.R1.H2.R4.H1' }}
-      MODE: ${{ inputs.mode || 'control-lint' }}
+      UPSTREAM_SHA: ${{ inputs.upstream_sha || '59d40954bce334e5dab6607ac79ec70648461fb2' }}
+      TARGET: ${{ inputs.target || 'mse-698138' }}
+      MODE: ${{ inputs.mode || 'candidate-kernel' }}
     steps:
       - uses: actions/checkout@v4
         with:
