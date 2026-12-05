@@ -45,7 +45,8 @@ theorem odd_multiple_iff_windows (n q : ℕ) (hq : 0 < q) :
       let k := (n - 1 - q) / (2 * q)
       let t := 2 * k + 1
       have hpos : 0 < 2 * q := by omega
-      have hdiv := Nat.mod_add_div (n - 1 - q) (2 * q)
+      have hdiv : (n - 1 - q) % (2 * q) + (2 * q) * k = n - 1 - q :=
+        Nat.mod_add_div _ _
       have hrem := Nat.mod_lt (n - 1 - q) hpos
       have hmul : t * q = (2 * q) * k + q := by
         dsimp [t]
