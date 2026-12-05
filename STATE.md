@@ -27,7 +27,10 @@ fields and history through step 74. See
 
 The updated paper builds in the pinned `.#paper` shell to seven Letter pages;
 the final page is readable but sparse and should receive typography cleanup
-before publication. This remains a finite, route-specific trace. It proves no
+before publication. The A00/A01 refresh, step-74 Lean/Rust sources, ledger,
+and paper update are committed as `b9f225054d5676bf5c83e63d7f7f06d5e543163f`
+and pushed to `origin/research/frontier14-proof-resume`; `git ls-remote`
+confirmed that remote SHA. This remains a finite, route-specific trace. It proves no
 repeated macro, infinite orbit, machine simulation, or universality theorem.
 Next analyze the step-74 continuation and suffix for a reusable successor
 rule. Frontier15 remains closed.
