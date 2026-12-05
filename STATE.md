@@ -1,37 +1,43 @@
-## Current checkpoint — S-seed twelve-contraction spine recurrence — 2026-12-05
+## Current checkpoint — concrete 32-contraction B06 seed return — 2026-12-05
 
-Derived a parameterized S-seed corridor from the seventh state. Three Lean
-two-step recurrence lemmas compose into
-`b06NestedTaggedDispatch_S_Bq_seed_three_recurrences`: with
-`u = S (B q) seed`, `v = q (B q) u`, and `w = (q u) v`, the state
-`b06TaggedCallInput S q (B q) u H` reaches
-`b06TaggedCallInput v (q v) (seed v) w H` in six strict-LO contractions.
-Each supporting theorem and the composition audit to
-`[propext, Quot.sound]`; the full pinned B06 module compiled with no
-`sorryAx` or `trustCompiler`.
+Continued the seventh-state S-seed recurrence through the continuation spine.
+The earlier twelve-step theorem supplies a route-specific S-tagged state;
+the 22-step theorem then reaches
+`C(S,q,seed argument,u argument;H22)` for arbitrary seed, where
+`q=B(B S)` and `argument=S(Bq)u`. For the concrete seed `B A q`, a new
+two-step readback exposes the `A,q` prefix. Four additional two-step
+recurrences return after 32 strict-LO contractions to
+`C(S,q,Bq,nextSeed;H32)`, with `nextSeed=S(Bq)u`. The exact history blocks
+`H22`, `H24`, and `H32` are recorded in
+`problems/wolfram-s-combinator/search/results/b06-32-step-seed-return-2026-12-05.txt`.
 
-The focused Rust replay matched the eighth-state formula and asserted the
-composed six-step endpoint exactly on the concrete S-seed wrapped-payload
-orbit (`s_seed_six_step=true`); its history was preserved. B and T₀ also
-remain decodable at their eighth states, but this recurrence composition does
-not cover them. Added a fourth transition for `q=B(B x)`, proving that the
-six-step endpoint's tag has spine `[S, B x, B q, u]`; the resulting exact
-two-step decoder is composed into
-`b06NestedTaggedDispatch_S_Bq_seed_eight_contractions` for arbitrary `x`,
-`seed`, and history. The Rust replay asserts this eight-step endpoint on the
-concrete S-seed wrapped-payload orbit (`s_seed_eight_step=true`). The new tag
-is `B q`; its subsequent behavior has not been closed inductively. Follow the
-`B q` tag transition and the subsequent `S(B q)seed` tag at the symbolic
-level. Lean proves that the `B q` tag exposes continuation `u`; the following
-`S(B q)seed` tag exposes its stored spine and returns to an S-tagged state.
-`b06NestedTaggedDispatch_S_Bq_seed_twelve_contractions` composes these with
-the eight-step theorem, yielding after twelve contractions the exact state
-`C(S,q,p u,seed(p u); (q u)(p u) :: seed v :: (q v)(seed v) :: w :: H)`.
-The concrete Rust S-seed trace matches this endpoint exactly
-(`s_seed_twelve_step=true`). The return is a new symbolic state, not yet a
-proved repeating cycle. Next analyze its S-tagged transition and determine
-whether the resulting spine/history updates close in a parameterized family.
-No Frontier15.
+Lean declarations
+`b06NestedTaggedDispatch_tower_seed_next_spine`,
+`b06NestedTaggedDispatch_S_control_seed_recurrence`,
+`b06NestedTaggedDispatch_A_q_eight_contractions`, and the 24-/32-step
+compositions audit to `[propext, Quot.sound]`. The full pinned B06 module
+compiled successfully; the captured log has no errors, `sorryAx`, or
+`trustCompiler`. The focused Rust replay asserts the concrete 24-step
+`A,q` state and exact 32-step decoded tuple/history; both pass
+(`s_seed_twenty_two_step=true`, `s_seed_thirty_two_step=true`). Its only
+warnings are pre-existing unused items in `src/symbolic.rs`. The updated B06
+manuscript compiled with pinned `.#paper` and `-halt-on-error`.
+
+This is a first finite return to the `S,q,Bq` parser shape for the specific
+seed `B A q`. It does not establish that the same 32-step segment repeats
+from updated seed `u`, an infinite orbit, a conditional reader, or universal
+computation. The next mathematical task is to derive/refute a parameterized
+successor segment from the updated-seed state and track its exact history;
+then test whether any stable zero/nonzero signal survives that transition.
+Do not start Frontier15.
+
+The focused literature refresh found no new independent work identity since
+the Forage409/cstrawberry reports already recorded. cstrawberry's public
+article now states a full selected-path construction under a fixed
+root-restarted finite controller and claims a large Lean verification set.
+This remains author-reported and outside the B06 fixed-LO route; no fresh
+independent replay or challenge adjudication was performed today. B04's
+scope/owner-review status remains as recorded in the campaign ledger.
 
 Checkpoint `11860cfd533937f1f89019ef234df70276e461c2` was pushed to
 `origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the ref at
