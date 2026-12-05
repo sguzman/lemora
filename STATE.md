@@ -19,6 +19,9 @@ Frontier15.
 Checkpoint `6b03ae30ce0719c6bcf90f410c5f3df6ce71ba60` was pushed
 successfully; `HEAD` and `origin/research/frontier14-proof-resume` both
 verified at that SHA before this state-record update.
+Checkpoint `f4c902808883f5a7506f58fa743a912643360d97` was also pushed
+successfully; local `HEAD` and the upstream tracking ref both verified at
+that SHA before this state-record update.
 
 # State — 2026-12-04 UTC — zero-history endpoint follow-on probe
 
