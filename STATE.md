@@ -1,28 +1,35 @@
-# State — 2026-12-04 UTC — simple regular B06 observers screened
+# State — 2026-12-04 UTC — finite B06 branch observer synthesized
 
-Defined and kernel checked two explicit two-state bottom-up regular
-observers: odd leaf count and odd root-spine application depth. On the closed
-1,878-leaf baseline both are false. At both exact 16-step fork outputs, odd
-leaf count is true and odd root-spine depth is false; the simple observers do
-not distinguish the two outputs. Rust enumerated all 109 redexes in the whole
-closed baseline and forced each one, then ran up to 32 LO steps. All 109
-completed the horizon without normal forms or leaf-cap hits. Odd leaf count
-was true at the forced fork for 31 branches and after the first resumed LO
-step for the remaining 78. Odd root-spine depth was true at the fork for one
-branch and after the first resumed LO step for the other 108. The largest
-sampled term had 4,149 leaves. The first resumed LO address matched the
-baseline's address for all 109 cases, comparing against its second address
-when the forced contraction was already the baseline's first LO step. These
-109 traces hit the exact left and right 16-step outputs only on their matching
-fork paths at resumed step 16. These fixed regular predicates are too coarse
-to serve as useful event detectors for this probe; there is no source-machine
-halting semantics here, so this is not a general false-positive theorem.
-Lean's `b06Probe_closed_regular_observer_values` is axiom-free. The full
-module compile exited 0; the pinned release Rust scan and targeted formatter
-check passed. Next search for a less trivial bounded tree automaton that
-separates the fork endpoints while tracking acceptance over this redex cone,
-then state what encoded event it would represent before treating it as a
-detector. No Frontier15.
+On the closed 1,878-leaf B06 baseline, Lean proves the two exact 16-step
+history-fork outputs are distinct closed terms. Exhaustive Rust synthesis over
+all 32 deterministic two-state bottom-up tree observers on `{S, app}` found
+none separating the endpoints; Lean theorem
+`b06Probe_no_two_state_observer_separates_fork_outputs` verifies this finite
+classification (axioms `[propext]`). The complete three-state class has
+59,049 tables; 1,590 separate the endpoints. Ranking these by acceptance over
+each of the 109 contextual redex forks and its first resumed LO step found a
+table with a minimum of one accepting fork trace.
+
+The selected table starts `S` in state 0 and maps application child states,
+in row-major order `3*left+right`, by `[1,0,2,2,1,1,2,0,2]`. Lean proves the
+left 16-step output has state 1 and the right output state 2; this theorem
+also audits to `[propext]`. On the full Rust cone (all 109 fork states and up
+to 32 resumed LO steps), state 1 occurs on exactly one trace: fork address
+`LLLLLLLLRL`, already at resumed time 0. The other 108 traces never enter it
+within the horizon. All traces completed 32 LO steps without normal forms or
+leaf-cap hits; largest term 4,149 leaves; first resumed addresses matched the
+baseline sequence (with the expected one-step offset at its first LO redex).
+The pinned Lean 4.33.1 module compile exited 0, the two new axiom audits show
+only `[propext]`, the release Rust scan and targeted `rustfmt --check` exited
+0, and the three-page paper rebuilt and passed visual review. No remote CI was
+used.
+The observer identifies this one local branch in this finite cone; it is not
+a machine halting detector, a global no-false-positive theorem, or a
+universality result. Literature refresh recorded in
+`LITERATURE_WATCH_2026-12-03.md`; it surfaced a related author-reported
+obstruction for a different outer-clock architecture. Next test whether the
+three-state readout transfers to a data-bearing B06 dispatcher transition and
+specify its event semantics before calling it a detector. No Frontier15.
 
 # State — 2026-12-04 UTC — closed B06 history forks stay distinct
 
