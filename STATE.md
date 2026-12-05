@@ -23,8 +23,9 @@ with read-only readers, so it is relevant to the challenge's selected-path
 scope but does not decide B06's predetermined strict-LO route. Independent
 replay and sponsor adjudication remain unknown; details are recorded in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
-The prior step-300 checkpoint is pushed as `4af997b`; source, evidence, and
-manuscript for step 304 will be committed and pushed at this checkpoint.
+The prior step-300 checkpoint is pushed as `4af997b`; step-304 source,
+evidence, and manuscript are committed as `f1659cb`, pending push and remote
+SHA verification.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
