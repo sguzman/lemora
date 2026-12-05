@@ -62,25 +62,36 @@ jobs:
             -F per_page=100 -F advanced_search=true > "$tmp/prs.json"
           jq -e '.incomplete_results == false and (.total_count | type == "number") and (.items | type == "array") and .total_count == (.items | length)' "$tmp/prs.json" >/dev/null
           jq -r '"Open title matches: \(.total_count)", (.items[] | "PR #\(.number): \(.html_url)")' "$tmp/prs.json"
-          # Titles are only candidates. Check all changed paths against the exact target.
-          found=0
-          while IFS= read -r pr; do
-            [[ "$pr" =~ ^[0-9]+$ ]] || exit 1
-            gh api "repos/$UPSTREAM/pulls/$pr" > "$tmp/meta.json"
-            jq -e '.state == "open" and .base.ref == "main" and (.changed_files | type == "number")' "$tmp/meta.json" >/dev/null
-            gh api --paginate "repos/$UPSTREAM/pulls/$pr/files?per_page=100" --jq '.[] | {filename,status}' > "$tmp/files.jsonl"
-            expected=$(jq -r '.changed_files' "$tmp/meta.json")
-            actual=$(jq -s 'length' "$tmp/files.jsonl")
-            [[ "$expected" == "$actual" ]] || { echo "PR #$pr file list incomplete"; exit 1; }
-            if jq -se --arg path "proofs/$TARGET.lean" 'any(.[]; .filename == $path and .status != "removed")' "$tmp/files.jsonl" >/dev/null; then
-              echo "Competing exact proof PR: #$pr"
-              found=1
-            fi
-          done < <(jq -r '.items[].number' "$tmp/prs.json")
-          [[ "$found" == 0 ]] || exit 1
-          echo 'No exact competing proof among returned PRs (best effort).'
-          # The pending list is public, but print only counts, not raw response or credentials.
+          # Check the complete pending page before making more GitHub requests.
           jq -e '.handle == "sguzman" and .next == null and (.submissions | type == "array") and .total == (.submissions | length)' "$tmp/pending.json" >/dev/null
           jq -r '"Open rejected submissions: \(.total)"' "$tmp/pending.json"
           jq -e '.total == 0' "$tmp/pending.json" >/dev/null || { echo 'Review existing rejections before claiming.'; exit 1; }
+          # Titles are only candidates. Fetch each page as raw JSON, not gh's streaming --jq.
+          found=0
+          while IFS= read -r pr; do
+            [[ "$pr" =~ ^[0-9]+$ ]] || exit 1
+            echo "Inspecting PR #$pr"
+            gh api "repos/$UPSTREAM/pulls/$pr" > "$tmp/meta.json"
+            jq -e '.state == "open" and .base.ref == "main" and (.changed_files | type == "number")' "$tmp/meta.json" >/dev/null
+            expected=$(jq -r '.changed_files' "$tmp/meta.json")
+            (( expected <= 3000 )) || { echo "PR #$pr exceeds GitHub file list limit"; exit 1; }
+            actual=0
+            page=1
+            while (( actual < expected )); do
+              echo "  file page $page ($actual/$expected)"
+              # Request only 10 files at a time to bound large patch responses.
+              gh api --method GET "repos/$UPSTREAM/pulls/$pr/files" -F per_page=10 -F page="$page" > "$tmp/files.json"
+              jq -e 'type == "array" and length > 0 and all(.[]; (.filename | type == "string") and (.status | type == "string"))' "$tmp/files.json" >/dev/null
+              count=$(jq 'length' "$tmp/files.json")
+              actual=$((actual+count))
+              if jq -e --arg path "proofs/$TARGET.lean" 'any(.[]; .filename == $path and .status != "removed")' "$tmp/files.json" >/dev/null; then
+                echo "Competing exact proof PR: #$pr"
+                found=1
+              fi
+              page=$((page+1))
+            done
+            [[ "$expected" == "$actual" ]] || { echo "PR #$pr file list incomplete"; exit 1; }
+          done < <(jq -r '.items[].number' "$tmp/prs.json")
+          [[ "$found" == 0 ]] || exit 1
+          echo 'No exact competing proof among returned PRs (best effort).'
           echo 'Read-only preflight completed. This is not lease authorization or proof verification.'
