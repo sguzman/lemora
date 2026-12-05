@@ -1,25 +1,22 @@
-# State — 2026-12-04 UTC — formalized first three successors of retained zero history
+# State — 2026-12-04 UTC — four exact successors from retained zero history
 
-Added `archiveActive_zero_endpoint_BP_first_step_lo`,
-`archiveActive_zero_endpoint_BP_second_step_lo`, and
-`archiveActive_zero_endpoint_BP_third_step_lo`, each proving one exact
+Added `archiveActive_zero_endpoint_BP_first_step_lo` through
+`archiveActive_zero_endpoint_BP_fourth_step_lo`, each proving one exact
 strict-LO contraction after `archiveActive_zero_endpoint_BP_four_lo` for every
 payload and caller suffix. They contract, in order, `S S payload (B q)`, the
-exposed `S (B q) (payload (B q)) seed`, and `(B q) seed` inside the second
-tail, preserving all other history and suffix arguments. The pinned Lean
-4.33.1 module compile exits 0; all three explicit axiom audits are
-`[propext, Quot.sound]`. The initial compile from the dependency checkout root
-rejected the external input path; rerunning from the B06 module root succeeded.
-Proof drafting exposed and corrected a duplicate helper and malformed term.
-Checkpoint `ed0d53d7c7c36fb27471e00f7e498cc912bc0965` was pushed after an
-earlier fetch confirmed the branch and the remote update succeeded. The local
-`HEAD` and `origin/research/frontier14-proof-resume` both verified at that SHA;
-the worktree was clean before this state-record update.
+exposed `S (B q) (payload (B q)) seed`, `(B q) seed`, and the saturated
+`S seed (q seed) payloadCall`. Each preserves all other history and suffix
+arguments. The pinned Lean 4.33.1 module compile exits 0; all four explicit
+axiom audits are `[propext, Quot.sound]`.
 
-These exact steps complement the bounded 32-step Rust trace but do not give a
-longer recurrence, decoder, or closure under another dispatcher call. Next
-derive the fourth successor, then characterize the resulting history grammar
-and test whether a decoded control/payload state recurs. No Frontier15.
+The focused Rust probe now asserts that the first four LO steps match the
+symbolic fourth residual for concrete payloads `S` and `B`; both assertions
+pass. It also extends each trace to 32 steps: both remain reducible, the
+caller marker occurs once, and all observed redexes lie below the left branch.
+This still gives no decoder, recurrence theorem, or dispatcher closure. Next
+derive the fifth successor and analyze whether the retained arguments admit
+a history grammar that decodes back to a control/payload configuration. No
+Frontier15.
 
 # State — 2026-12-04 UTC — zero-history endpoint follow-on probe
 
