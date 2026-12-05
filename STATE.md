@@ -26,7 +26,8 @@ replay and sponsor adjudication remain unknown; details are recorded in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-03.md`.
 The previous step-292 checkpoint is pushed as `9468c27`; the updated nine-page
 paper now builds successfully in pinned `.#paper`. This step-300 checkpoint
-will be committed and pushed with the recorded evidence.
+source, evidence, and manuscript are committed as `3e39661`; push and remote
+verification are pending.
 
 ## Prior checkpoint — B06 second readback ladder through contraction 234 — 2026-12-05
 
