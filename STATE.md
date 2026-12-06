@@ -1,22 +1,31 @@
-# Current checkpoint — B06 nested-B exact prefix count — 2026-12-07 UTC
+# Current checkpoint — B06 nested-B exact base transition — 2026-12-07 UTC
 
-Tightened the generic B06 nested-payload prefix so its theorem type records
-the contraction count: `archiveActive_zero_BPower_nine_lo` now proves
-`LOStepsExact 9` uniformly for payloads `B (B^k (archiveFrame 0))`, retaining
-the event and arbitrary caller suffix. Added exact-length lemmas for the
-five-step zero iterator and two-step saturated-B expansion, and composed
-those with the existing exact two-step positive tower lemma. The extracted
-frame-zero theorem still has the prior `LOSteps` interface via conversion.
-The full pinned Lean 4.33.1 B06 module compiled with exit 0; the new generic
-theorem and iterator audit to `[propext, Quot.sound]`, with no compile errors,
+Strengthened the observed `n=1` nested-B return to an exact-length Lean
+theorem: `archiveActive_zero_BFrame_eighteen_lo_exact` proves
+`LOStepsExact 18` from active payload `B(frame0)` to `B^2(frame0)`, retaining
+the seven-entry history and any caller suffix. It composes the exact generic
+nine-step prefix, two saturated-B expansions, one positive tower pair, one
+more saturated-B expansion, and the one-step frame activation. The original
+`archiveActive_zero_BFrame_eighteen_lo` interface now follows by forgetting
+the count. The full pinned B06 module compiled with exit 0; both exact base
+transition and activation audit to `[propext, Quot.sound]`, with no `error`,
 `sorryAx`, or `Lean.trustCompiler`. Log:
-`/tmp/lemora-b06-exact-bpower-nine-2026-12-07.log`.
+`/tmp/lemora-b06-exact-transition-base-2026-12-07.log`.
 
-This makes the nine-step accounting formal but does not prove the indexed
-history-block transition. The Rust-checked `P_n` candidates and their length
-formula remain as previously recorded bounded evidence. Next derive an exact
-indexed LO transition emitting `P_n` (with cost `8n+10`) for `n>=2`, or
-identify the first counterexample. Frontier15 remains closed.
+The generic B06 nested-payload prefix also now records its contraction count:
+`archiveActive_zero_BPower_nine_lo` proves `LOStepsExact 9` uniformly for
+payloads `B (B^k (archiveFrame 0))`, retaining its event and arbitrary caller
+suffix. Exact five-step zero-iterator and two-step saturated-B lemmas compose
+with the existing exact two-step positive tower lemma; the frame-zero
+specialization follows by conversion. The full pinned module compiled with
+exit 0. The generic theorem and iterator audit to `[propext, Quot.sound]`;
+log: `/tmp/lemora-b06-exact-bpower-nine-2026-12-07.log`.
+
+These exact path counts still do not prove the indexed history-block
+transition. The Rust-checked `P_n` candidates and length formula remain bounded
+evidence. Next derive an exact indexed LO transition emitting `P_n` (cost
+`8n+10`) for `n>=2`, or identify the first counterexample. Frontier15 remains
+closed.
 
 ## Completed checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
 

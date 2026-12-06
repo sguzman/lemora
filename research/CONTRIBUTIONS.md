@@ -1,5 +1,16 @@
 # Left to Solve contribution ledger
 
+## 2026-12-07 UTC — B06 exact nested-B base transition (internal)
+
+`archiveActive_zero_BFrame_eighteen_lo_exact` proves the `B(frame0)` to
+`B^2(frame0)` return in exactly 18 strict-LO contractions, preserving the
+seven-entry history and arbitrary caller suffix. The full pinned B06 module
+compiled successfully, and the theorem audits to `[propext, Quot.sound]`.
+This is an internal base case; no matching official target or lease was found,
+and no external submission or credit is claimed. Dispatch owner: local Codex.
+Evidence: `problems/wolfram-s-combinator/B06ArchiveDispatch.lean` and
+`/tmp/lemora-b06-exact-transition-base-2026-12-07.log`.
+
 ## 2026-12-07 UTC — B06 generic nine-step prefix (internal)
 
 `archiveActive_zero_BPower_nine_lo` now states `LOStepsExact 9` for every
