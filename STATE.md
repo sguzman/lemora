@@ -29,7 +29,9 @@ Log: `/tmp/lemora-b06-indexed-depth11-2026-12-07.log`. This adds one bounded
 sample, not an induction. Next derive an exact indexed LO transition emitting
 `P_n` (cost `8n+10`) for `n>=2`, or identify the first counterexample.
 Frontier15 remains closed. The prior exact-base checkpoint is pushed at
-`de061742282694a469271e79bf2a7638a6b01557`.
+`de061742282694a469271e79bf2a7638a6b01557`. The `P_10` bounded check and
+live contribution reconciliation are committed as
+`fd4334b50ff8e25139ee7af5615889fefa793fbd`; origin was verified at that SHA.
 
 ## Completed checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
 
