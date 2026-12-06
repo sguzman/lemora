@@ -25,7 +25,9 @@ These exact path counts still do not prove the indexed history-block
 transition. The Rust-checked `P_n` candidates and length formula remain bounded
 evidence. Next derive an exact indexed LO transition emitting `P_n` (cost
 `8n+10`) for `n>=2`, or identify the first counterexample. Frontier15 remains
-closed.
+closed. The verified base-case and exact-prefix updates are committed as
+`47e6bb13ccd8b5e4baa5182e5f3dba504104d2e1` and pushed; local `HEAD` matches
+`origin/research/frontier14-proof-resume` at that SHA.
 
 ## Completed checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
 
