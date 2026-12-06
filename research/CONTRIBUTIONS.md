@@ -18,7 +18,8 @@ a depth-determined prefix. It does not establish that pure S is
 non-universal. Dispatch owner: local Codex. The current upstream reconciliation
 found no pending submissions, open rejections or `sguzman` PRs; no exact LTS
 target or lease matches this internal result, so no external submission was
-made. No points are claimed. Lemora checkpoint commit: pending.
+made. No points are claimed. Lemora checkpoint commit:
+`c8e95f368665fcf9ba15e0bfc6e3f062030f644a`.
 
 ## 2026-12-06 UTC — B06 canonical full-pass history map
 
