@@ -1,4 +1,4 @@
-## Current checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
+## Completed checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
 
 Resumed the clean remote-tracking `research/frontier14-proof-resume` branch at
 `ce485ea`. A00/A01 remain as documented in the checkpoint below. For B06,
@@ -38,9 +38,25 @@ residual sequence, not a closed grammar or machine transition. Next derive an
 indexed nested-B grammar or identify its exact closure failure. Paper rebuild
 and visual review after this follow-on are complete: the revised paper built
 twice without warnings, remains 10 Letter pages, and page 10 was rendered and
-reviewed. Follow-on commit and push are pending.
+reviewed. This follow-on was committed as `e760ec0`, followed by state commit
+`a90c62b`; origin was verified at `a90c62b` before the current step-33 work.
 Follow-on research is committed locally as `e760ec0` (`Formalize B06 nested
-zero-frame residual`); remote push verification is pending.
+zero-frame residual`); its state commit `a90c62b` is now verified on origin.
+
+## Follow-on — B06 relay residual through total step 33 — 2026-12-06 UTC
+
+`archiveActive_zero_BFrame_seventeen_lo` composes the step-29 state with two
+positive tower contractions and two B contractions. It reaches
+`relay nextGenerated ((frame relay) nextGenerated)` with the generated
+dispatch argument and all earlier history retained. Full pinned Lean log:
+`/tmp/lemora-b06-bframe-seventeen-2026-12-06.log`; audit
+`[propext, Quot.sound]`, no errors, `sorryAx`, or `Lean.trustCompiler`. The
+Rust assertion at total step 33 passed, and the trace continues to step 80.
+This remains a finite residual sequence; the nested-B family is not yet
+decoded or shown closed. Next characterize that family or prove a closure
+obstruction. The revised paper built twice without LaTeX warnings/errors,
+remains 10 Letter pages, and page 10 was rendered and reviewed. Commit and
+push of this follow-on are pending.
 
 ## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 

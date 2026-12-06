@@ -1,5 +1,15 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 positive-relay residual through step 33 (internal)
+
+`archiveActive_zero_BFrame_seventeen_lo` proves a 17-step exact
+selected-LO continuation from `archiveActive 0 (B (archiveFrame 0))`; it
+audits to `[propext, Quot.sound]`. Rust asserts the matching raw-orbit state
+at step 33. This is internal research without an exact official target or
+lease. Dispatch owner: local Codex; no external submission or credit claim.
+Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-06 UTC — B06 nested zero-frame residual through step 29 (internal)
 
 `archiveActive_zero_BFrame_thirteen_lo` composes two additional saturated-B
