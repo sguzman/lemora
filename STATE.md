@@ -1,5 +1,20 @@
 ## Current checkpoint — B06 full macro archive is append-only — 2026-12-05
 
+Added and verified the general cell-nest composition theorem `b06CellNest_add`
+and its two-layer specialization `b06CellNest_add_two`. They resolve the
+index conversion between a depth-`n+2` cell base and two explicit cells over
+the depth-`n` base. Full pinned Lean 4.33.1 compilation passed; audits are
+`[propext]` and `[propext, Quot.sound]`, respectively, with no `sorryAx` or
+`Lean.trustCompiler`. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-cellnest-composition-2026-12-06.txt`.
+
+The direct attempt to state the complete macro output as one named canonical
+prefix is not verified and was discarded; no such theorem is claimed. The
+remaining task is to use the cell-nest identity to align the depth-indexed
+route map with the Bq-ladder output and prove the complete one-pass map. The
+macro currently retains its verified append-only existential-prefix result.
+Frontier15 remains closed.
+
 Refined the step-278-to-step-234 composition so its generated history prefix
 is now explicitly canonical: it uses the cell ladder's empty-history output.
 The returned ladder argument is replaced by its empty-history value using

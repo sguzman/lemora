@@ -1,5 +1,17 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 cell-nest composition helper
+
+`b06CellNest_add` and `b06CellNest_add_two` prove the exact depth-addition
+law for nested `S(Bq)` cells and its two-cell specialization. The full pinned
+Lean 4.33.1 module compiled locally; audits are `[propext]` and
+`[propext, Quot.sound]`, with no `sorryAx` or `Lean.trustCompiler`. This is
+supporting infrastructure, not a machine result or an eligible full proof.
+No exact LTS target or lease is identified; no external submission was
+attempted. Next: use the identity to compose the canonical map through the
+whole depth-raising pass. Dispatch owner: local Codex; artifact
+`problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
+
 ## 2026-12-06 UTC — B06 canonical finite-route map
 
 The route theorem `b06NestedTaggedDispatch_step278_then_cell_ladder_n_to_step234`
