@@ -10,6 +10,9 @@ exit 0. The strengthened composition audits `[propext, Quot.sound]`; the
 macro and iterated theorem retain `[Classical.choice]` from existential path
 composition. No `sorryAx` or `Lean.trustCompiler` occurs in the log.
 Evidence: `problems/wolfram-s-combinator/search/results/b06-route-canonical-map-2026-12-06.txt`.
+Delivery: commit `4d62c3f6ce3742cd2d8d9add367e9810e6eebc93` was pushed to
+`origin/research/frontier14-proof-resume`; `git ls-remote` confirmed that
+exact remote SHA.
 
 Interpretation: the full finite step-278 route plus ladder now has an explicit
 append-only map for fixed caller argument and depth, independent of old
