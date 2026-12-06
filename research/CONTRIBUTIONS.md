@@ -19,13 +19,13 @@ returned no PRs authored by `sguzman` in any state. `gh auth status` confirmed
 the account `sguzman`. The live join protocol and current official
 `tools/oma.sh` identify `lefttosolve2/open-math-agents`; the older local
 reference client remains a historical pin. No matching exact target or lease
-exists for this internal theorem, so it is not dispatched. Lemora commit: to
-be recorded after checkpoint.
+exists for this internal theorem, so it is not dispatched. Lemora checkpoint
+commit: `812d80af4d5ca3acd55f8c655d5f4f83049042ed`.
 
 This is supporting internal research, not an eligible full solution. Dispatch
 owner: local Codex. No exact LTS target or lease is identified, so no external
-submission was made. Contribution points and pending upstream counts remain
-unknown/unreconciled in this milestone. Next: test for archive-dependent
+submission was made. No pending LTS submissions or open PRs were found; no
+points are claimed for this work. Next: test for archive-dependent
 control in the B06 family or record a family-specific obstruction and change
 payload architecture.
 
