@@ -1,3 +1,31 @@
+## Current checkpoint — B06 two-frame handoff state decoder — 2026-12-06 UTC
+
+Continued from the verified B06 aggregate-history-map result by formalizing a
+decoder for the separate two-frame active-payload route. Lean now names the
+six generated entries as `archiveTwoFrameCycleHistory`, proves
+`archiveActive_injective` and `archiveFrame_injective`, and derives
+`archiveTwoFrameCycleState_injective`: the two-frame zero-payload handoff's
+returned active configuration uniquely recovers both stored frame levels.
+The exact LO path is repackaged by
+`archiveActive_positive_zero_two_frame_cycle_reaches_decoded_state`, with
+arbitrary caller suffix preserved after the named history.
+
+Pinned Lean 4.33.1 full-module compilation exited 0. The injectivity lemmas
+and composed path audit `[propext, Quot.sound]`; there are no errors,
+`sorryAx`, or `Lean.trustCompiler`. Evidence is in
+`problems/wolfram-s-combinator/search/results/b06-two-frame-state-decoder-2026-12-06.txt`;
+full output: `/tmp/lemora-b06-two-frame-decoder-lean.log`. The updated
+10-page manuscript compiled twice in the pinned `.#paper` shell without LaTeX
+warnings, and extracted text confirms the scope statement. This establishes
+only an injective syntax decoder at one handoff endpoint, not closure under
+the next dispatch, a recurrent instruction, or universality.
+
+Next: test whether this decoded configuration is closed under a second
+dispatch while retaining its exact history and arbitrary caller suffix. Keep
+Frontier15 closed. A00/A01 remain verified-restricted with the previously
+recorded source pins, theorem boundaries, and Lean evidence. The prior B06
+aggregate-history-map checkpoint follows below.
+
 ## Current checkpoint — B06 explicit aggregate history map — 2026-12-06 UTC
 
 `b06Step234Frame_depth_raise` now names the complete one-pass generated
