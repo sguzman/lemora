@@ -1,5 +1,36 @@
 # Left to Solve contribution ledger
 
+## 2026-12-07 UTC — B06 zero-frame label decoder (internal)
+
+`archiveActiveZeroIteratorNext_frame_injective` proves that the immediate
+zero-iterator endpoint, even under an arbitrary common caller suffix,
+syntactically determines its archived frame label. The full pinned B06 Lean
+module compiled with exit 0; audit `[propext, Quot.sound]`. A bounded Rust
+probe then ran 75 more contractions from three frame labels after checking
+the five-step prefix against the Lean formula. This does not prove subsequent
+grammar closure or nontermination. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-self-trace-2026-12-07.txt`.
+
+This is an internal restricted result with no matching exact LTS target or
+lease; no external submission or credit claim was made. Official account and
+pending status remain unavailable from web retrieval as recorded below.
+
+## 2026-12-07 UTC — B06 positive-stack count decoder (internal)
+
+For a fixed initial positive stack and active index `n`, Lean proves the
+payload leaf count after `k` rounds is the initial count plus `k*(7+2*n)`.
+Equal active endpoints in this family therefore determine equal round counts.
+The active index stays fixed, so this establishes an encoded unary progress
+counter only; no decrement, zero test, or machine simulation follows.
+Verification is recorded in
+`problems/wolfram-s-combinator/search/results/b06-positive-stack-count-decoder-2026-12-07.txt`.
+
+The current live Left to Solve protocol was checked on resume; no exact target
+or lease matches this restricted internal result, so no external submission
+was made. The author-filtered upstream PR query and profile/pending endpoints
+were unavailable via web retrieval. Open PRs, pending verdicts, accepted count
+and points remain unknown. No credit is claimed.
+
 ## 2026-12-07 UTC — B06 positive stack iteration (internal)
 
 `archiveActive_positive_tower_stack_iterated_lo` now proves every finite

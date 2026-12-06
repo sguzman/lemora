@@ -1,4 +1,29 @@
-## Current checkpoint — B06 positive tower-stack closure — 2026-12-07 UTC
+## Current checkpoint — B06 zero-frame decoder and branch probe — 2026-12-07 UTC
+
+The positive tower-stack route now has an exact unary round decoder: payload
+leaf count grows by `7+2*n` each round, and equal states in the fixed initial
+family force equal round counts. Its active index remains fixed; no decrement
+or zero test has been found.
+
+For the zero branch, the Rust probe starts at `archiveActive 0
+(archiveFrame r)` for `r=0,1,2`. Its first five contractions match the Lean
+endpoint `archiveActiveZeroIteratorNext (archiveFrame r)`. Lean now proves
+`archiveActiveZeroIteratorNext_frame_injective`, so equal endpoint syntax
+after any common caller suffix decodes the same frame label. The full pinned
+Lean 4.33.1 module compiled with exit 0; the new decoder audits
+`[propext, Quot.sound]`, with no errors, `sorryAx`, or `Lean.trustCompiler`:
+`/tmp/lemora-b06-zero-frame-decoder-2026-12-07.log`.
+
+After that verified prefix, three bounded runs continued for 75 steps each.
+All retained the marker and grew from 39/47/55 to 3303/3605/4226 leaves, below
+the 500,000 guard. Exact results are in
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-self-trace-2026-12-07.txt`.
+This does not prove that the subsequent terms re-enter a closed grammar or
+have infinite orbits. Next determine whether the frame-zero post-iterator term
+belongs to a closed symbolic grammar, then test positive frame labels against
+the same candidate grammar. Frontier15 remains closed.
+
+## Previous checkpoint — B06 positive tower-stack closure — 2026-12-07 UTC
 
 Resumed the active portfolio at B06, preserving the closed Frontier15 stop.
 Generalized the two-frame positive re-entry route to any finite stack of
@@ -19,15 +44,17 @@ further strict-LO contractions. Both retained the marker, reached spine arity
 Added `archiveActive_positive_tower_stack_iterated_lo`: for every finite
 round count, the active index remains fixed, the level list gains one
 `n+1` entry per round, and history follows the exact newest-prefix recurrence
-`H_(k+1)=roundHistory(levels_k) ++ H_k`. The iterated theorem also audits
-`[propext, Quot.sound]` in the same full compile. The finite traces do not
-prove unbounded growth or computation.
+`H_(k+1)=roundHistory(levels_k) ++ H_k`. The new
+`archiveTowerStack_iterated_leaves` formula gives exact payload growth
+`k*(7+2*n)`, and `archiveActive_positive_tower_stack_rounds_injective`
+shows the payload syntactically decodes the round count within a fixed initial
+stack family. All five new declarations audit `[propext, Quot.sound]` in the
+same full compile. The finite Rust traces do not prove computation.
 
-This establishes one-step closure of a positive active/payload grammar and a
-candidate repeatable counter-like stack grower, not a machine instruction or
-universality. The zero branch and a reusable state/control encoding remain
-open. Next inspect whether any decoded control component changes across
-iterations and analyze the zero branch.
+This establishes a repeatable unary progress counter with fixed active index,
+not a decrement, zero test, machine instruction or universality. The zero
+branch and a reusable state/control encoding remain open. Next analyze the
+zero-level return family and test whether it couples to this counter grammar.
 Frontier15 remains closed.
 
 ## Current checkpoint — B06 two-frame handoff state decoder — 2026-12-06 UTC
