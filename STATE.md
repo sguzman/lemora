@@ -39,6 +39,8 @@ indexed nested-B grammar or identify its exact closure failure. Paper rebuild
 and visual review after this follow-on are complete: the revised paper built
 twice without warnings, remains 10 Letter pages, and page 10 was rendered and
 reviewed. Follow-on commit and push are pending.
+Follow-on research is committed locally as `e760ec0` (`Formalize B06 nested
+zero-frame residual`); remote push verification is pending.
 
 ## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
