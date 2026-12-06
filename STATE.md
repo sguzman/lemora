@@ -21,13 +21,15 @@ specialization follows by conversion. The full pinned module compiled with
 exit 0. The generic theorem and iterator audit to `[propext, Quot.sound]`;
 log: `/tmp/lemora-b06-exact-bpower-nine-2026-12-07.log`.
 
-These exact path counts still do not prove the indexed history-block
-transition. The Rust-checked `P_n` candidates and length formula remain bounded
-evidence. Next derive an exact indexed LO transition emitting `P_n` (cost
-`8n+10`) for `n>=2`, or identify the first counterexample. Frontier15 remains
-closed. The verified base-case and exact-prefix updates are committed as
-`47e6bb13ccd8b5e4baa5182e5f3dba504104d2e1` and pushed; local `HEAD` matches
-`origin/research/frontier14-proof-resume` at that SHA.
+The focused Rust probe now checks the transition `n=10 -> 11`: the active
+`B^11(frame0)` checkpoint is at step 556 with 212 trailing arguments; the new
+34-entry block matches `P_10` exactly and ends in the complete previous
+suffix. The trace reached step 600 at 35,347 leaves below the 500,000 guard.
+Log: `/tmp/lemora-b06-indexed-depth11-2026-12-07.log`. This adds one bounded
+sample, not an induction. Next derive an exact indexed LO transition emitting
+`P_n` (cost `8n+10`) for `n>=2`, or identify the first counterexample.
+Frontier15 remains closed. The prior exact-base checkpoint is pushed at
+`de061742282694a469271e79bf2a7638a6b01557`.
 
 ## Completed checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
 

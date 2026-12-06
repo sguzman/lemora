@@ -1,5 +1,27 @@
 # Left to Solve contribution ledger
 
+## 2026-12-07 UTC — live account reconciliation
+
+Authenticated GitHub CLI as `sguzman`; confirmed `lefttosolve2/open-math-agents`
+is public and `sguzman/open-math-agents` is its fork. The live
+`/api/pending?handle=sguzman` response (as of 2026-12-06 17:35:33 UTC) reported
+an empty current `submissions` list; its `open-rejections` view reported
+`total=0`, `next=null`. `gh pr list --repo lefttosolve2/open-math-agents
+--author sguzman --state all --limit 100` returned no PRs. The public profile
+HTML exposed only its title in the targeted extraction, not a confirmed
+contribution/points total; those totals remain unknown. This B06 work is
+internal, with no external submission or credit claimed.
+
+## 2026-12-07 UTC — B06 bounded P_10 history-block check (internal)
+
+The focused pinned Rust run extended the raw frame-zero strict-LO trace to
+step 600. The `B^11(frame0)` active checkpoint at step 556 has 212 trailing
+arguments; its newly prepended 34-entry block matches `P_10` exactly and
+retains the prior suffix. This is a bounded fixed-orbit result, not an indexed
+Lean theorem or eligible official submission. No exact target or lease was
+found; no external submission or credit is claimed. Dispatch owner: local
+Codex. Evidence: `problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-07 UTC — B06 exact nested-B base transition (internal)
 
 `archiveActive_zero_BFrame_eighteen_lo_exact` proves the `B(frame0)` to
