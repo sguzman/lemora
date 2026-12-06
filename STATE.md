@@ -19,8 +19,26 @@ residual, not a recurrent state family or machine instruction. The paper and
 result dossier now record this evidence. Next derive an exact decoder for the
 step-25 residual and test whether its next dispatch lies in a broader closed
 grammar. Frontier15 remains closed.
-Checkpoint committed locally as `2d43513` (`Formalize B06 zero-frame
-step-25 residual`); push verification is pending.
+The step-25 checkpoint was committed as `2d43513`, followed by state
+recording commit `04952d2`; remote `research/frontier14-proof-resume` was
+verified at `04952d2` and the worktree was clean before the follow-on below.
+
+## Follow-on — B06 nested residual through total step 29 — 2026-12-06 UTC
+
+Two further applications of `B_application_suffix_lo` extend the theorem to
+`archiveActive_zero_BFrame_thirteen_lo`: 13 steps from
+`archiveActive 0 (B (archiveFrame 0))` expose `u r ((payload u) r)` followed
+by the generated argument, callback, event, and earlier history. Full pinned
+Lean log `/tmp/lemora-b06-bframe-thirteen-2026-12-06.log`; audit
+`[propext, Quot.sound]`, no errors, `sorryAx`, or `Lean.trustCompiler`. The
+Rust probe asserts this exact state at total step 29 from the raw frame-zero
+input; it passes and continues to step 80, ending at 3303 leaves. Log:
+`/tmp/lemora-b06-bframe-thirteen-rust-2026-12-06.log`. This extends a finite
+residual sequence, not a closed grammar or machine transition. Next derive an
+indexed nested-B grammar or identify its exact closure failure. Paper rebuild
+and visual review after this follow-on are complete: the revised paper built
+twice without warnings, remains 10 Letter pages, and page 10 was rendered and
+reviewed. Follow-on commit and push are pending.
 
 ## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 

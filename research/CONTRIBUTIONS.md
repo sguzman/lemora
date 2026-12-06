@@ -1,5 +1,16 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 nested zero-frame residual through step 29 (internal)
+
+`archiveActive_zero_BFrame_thirteen_lo` composes two additional saturated-B
+expansions after the prior nine-step result. It proves a 13-step exact
+selected-LO path and audits to `[propext, Quot.sound]` in the full pinned B06
+module. Rust asserts the resulting raw-orbit state at step 29 and passes. This
+remains an internal finite transition; no exact official target or lease is
+established, and no external submission or credit is claimed. Dispatch owner:
+local Codex. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-06 UTC — B06 exact zero-frame step-25 residual (internal)
 
 Lean proves the generic `B_application_suffix_lo` and the exact nine-step
