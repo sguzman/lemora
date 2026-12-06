@@ -1,27 +1,34 @@
-## Current checkpoint — B06 positive re-entry after two-frame handoff — 2026-12-06 UTC
+## Current checkpoint — B06 positive tower-stack closure — 2026-12-07 UTC
 
-After the decoded two-frame handoff, the positive returned-frame branch now
-has a second exact selected-LO transition. Under `0 < frameLevel`, the
-configuration `archiveActive frameLevel (archiveFrame (nextLevel+1))` dispatches
-through the stored frame and re-enters `archiveActive` at `nextLevel+1` with
-payload `tower (frameLevel+1) (archiveFrame (nextLevel+1))`. The new generated
-argument is prepended ahead of the six-entry cycle history, which remains
-ahead of the arbitrary caller suffix. `archiveTwoFramePositiveReentryState_injective`
-shows the endpoint recovers both level parameters from its active index and
-nested tower payload.
+Resumed the active portfolio at B06, preserving the closed Frontier15 stop.
+Generalized the two-frame positive re-entry route to any finite stack of
+positive tower wrappers around the matching archived frame. The Lean theorem
+`archiveActive_positive_tower_stack_reentry_lo` shows that, for `0 < n`,
+`archiveActive n payload` returns to `archiveActive n (tower (n+1) payload)`.
+The stack predecessors are prepended in exact inner-to-outer order before the
+generated argument and caller suffix. The stack-unroll helper proves this by
+induction and both declarations audit to `[propext, Quot.sound]`.
 
-The complete B06 module compiled locally under pinned Lean 4.33.1 with exit 0.
-The transition and injectivity declarations audit to `[propext, Quot.sound]`;
-the captured log has no errors, `sorryAx`, or `Lean.trustCompiler`:
-`/tmp/lemora-b06-night-final-lean.log`. This is a verified second transition
-for the positive branch only. The zero returned-frame branch, a reusable
-instruction invariant, machine simulation, and universality remain open.
-The owner paused the campaign at this checkpoint; next on resume is to analyze
-the zero branch and whether nested payload growth admits a closed state grammar.
-Frontier15 remains closed. The first decoder checkpoint and evidence follow.
-The updated 10-page manuscript also compiled in the pinned `.#paper` shell;
-`pdfinfo` confirmed the page count and the LaTeX log contained no warnings or
-errors.
+The full B06 module compiled with pinned Lean 4.33.1 (exit 0), with no errors,
+`sorryAx`, or `Lean.trustCompiler`; output:
+`/tmp/lemora-b06-positive-stack-reentry-2026-12-07.log`. A bounded pinned Rust
+probe cross-checked the 15-step endpoint and then ran two sample traces for 96
+further strict-LO contractions. Both retained the marker, reached spine arity
+56, and stayed below the 500,000-leaf guard; exact rows and commands are in
+`problems/wolfram-s-combinator/search/results/b06-positive-stack-reentry-2026-12-07.txt`.
+Added `archiveActive_positive_tower_stack_iterated_lo`: for every finite
+round count, the active index remains fixed, the level list gains one
+`n+1` entry per round, and history follows the exact newest-prefix recurrence
+`H_(k+1)=roundHistory(levels_k) ++ H_k`. The iterated theorem also audits
+`[propext, Quot.sound]` in the same full compile. The finite traces do not
+prove unbounded growth or computation.
+
+This establishes one-step closure of a positive active/payload grammar and a
+candidate repeatable counter-like stack grower, not a machine instruction or
+universality. The zero branch and a reusable state/control encoding remain
+open. Next inspect whether any decoded control component changes across
+iterations and analyze the zero branch.
+Frontier15 remains closed.
 
 ## Current checkpoint — B06 two-frame handoff state decoder — 2026-12-06 UTC
 

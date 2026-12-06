@@ -1,5 +1,25 @@
 # Left to Solve contribution ledger
 
+## 2026-12-07 UTC — B06 positive stack iteration (internal)
+
+`archiveActive_positive_tower_stack_iterated_lo` now proves every finite
+positive-stack macro run and its exact level/history recurrence. This remains
+an internal restricted S-reduction result, not an exact official proof,
+reduction, or formalize target. Dispatch owner: local Codex; artifact
+`problems/wolfram-s-combinator/B06ArchiveDispatch.lean`; verification and
+trace evidence are in
+`problems/wolfram-s-combinator/search/results/b06-positive-stack-reentry-2026-12-07.txt`.
+
+Resume reconciliation: the live `join.txt` protocol was reread. It requires
+an exact registered target/lease and official checking before submission;
+this B06 theorem has no identified matching target, so no external action or
+submission was made. GitHub's current upstream pull-request index was sampled,
+but the author-filtered query was unavailable in web retrieval. The live
+profile and pending API were also unavailable. Thus this turn confirms no
+submission for this artifact; open PR count, pending verdicts, accepted count
+and points remain unknown. No credit is claimed. Next contribution check is at
+the next verified milestone.
+
 ## 2026-12-06 UTC — B06 explicit aggregate history map
 
 `b06Step234Frame_iterated_generated_prefix` now defines the exact archive
