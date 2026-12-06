@@ -19,6 +19,8 @@ residual, not a recurrent state family or machine instruction. The paper and
 result dossier now record this evidence. Next derive an exact decoder for the
 step-25 residual and test whether its next dispatch lies in a broader closed
 grammar. Frontier15 remains closed.
+Checkpoint committed locally as `2d43513` (`Formalize B06 zero-frame
+step-25 residual`); push verification is pending.
 
 ## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
