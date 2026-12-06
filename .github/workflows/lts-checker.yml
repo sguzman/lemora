@@ -145,7 +145,7 @@ jobs:
             set -euo pipefail
             cd "$RUNNER_TEMP/lts-upstream"
             export OMA_FC="$RUNNER_TEMP/lts-fc"
-            bash tools/check.sh "proofs/$TARGET.lean" "$RUNNER_TEMP/lts-evidence/verdict.json"
+            bash tools/check.sh "proofs/$TARGET.lean" "$RUNNER_TEMP/lts-evidence/verdict.json" || { rc=$?; cat "$RUNNER_TEMP/lts-evidence/verdict.json"; exit "$rc"; }
           '
           jq -e --arg file "proofs/$TARGET.lean" \
             '.file == $file and .verdict == "accepted" and .reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"' \
