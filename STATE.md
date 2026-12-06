@@ -23,6 +23,17 @@ returning branch based on a stored archive value; if no such read-and-return
 invariant closes, record the structural obstruction and move to a different
 payload family. Frontier15 remains closed.
 
+Follow-up: the two recursive ladder data functions now have Lean-proved
+history-parametricity. For fixed starting argument and depth, both runs
+produce one common generated prefix for any two caller histories; each output
+is that prefix followed by its own original history. The two new lemmas audit
+`[propext]`; the pinned full-module compile exits 0 with no forbidden axioms.
+This says the ladder updates ignore prior history; it does not extend that
+independence theorem to the finite routes surrounding each ladder in the full
+B06 macro. Next compose the same-prefix property through those routes, or
+identify the first route step whose generated term depends on history.
+Evidence: `problems/wolfram-s-combinator/search/results/b06-ladder-prefix-independent-2026-12-05.txt`.
+
 ## Current checkpoint — Lean-proved B06 depth-raising orbit schema — 2026-12-05
 
 The B06 step-234 frame is now a parameterized depth-raising family. Let

@@ -2,7 +2,8 @@
 
 ## 2026-12-05 UTC — B06 full macro append-only archive invariant
 
-Lemora commit pending for this checkpoint extends the verified B06 route,
+Lemora commit `6e9e21006932be9b264f675b131d0a4d39ff3431` (push acknowledged;
+follow-up remote hash verification was unavailable because DNS failed) extends the verified B06 route,
 macro, and iteration theorems with exact suffix witnesses: the original
 history remains unchanged, and generated prefixes have lengths `3*n+25`,
 `6*n+41`, and `6*k^2+35*k` at the respective levels. Local pinned Lean 4.33.1
@@ -13,6 +14,15 @@ orbit result, not a machine simulation. No exact registered LTS target or
 lease has been identified; no external submission. Next: test whether any
 stored entry is read to select a returning branch. Dispatch owner: local
 Codex; artifact `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
+
+Follow-up local result: `b06CellLadderRunData_prefix_independent` and
+`b06BqCellLadderRunData_prefix_independent` prove that, for fixed starting
+argument and depth, each ladder generates one common prefix across any two
+caller histories. Both audit `[propext]`; the complete pinned Lean module
+compiled with exit 0 and no `sorryAx`/`trustCompiler`. This applies only to
+the recursive ladder data functions. No external target/lease or submission
+is associated with this result. Next: compose the common-prefix property
+through the finite B06 routes. Dispatch owner: local Codex.
 
 ## 2026-12-05 UTC — B06 depth/archive recurrence reconciliation
 
