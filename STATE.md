@@ -1,5 +1,22 @@
 ## Current checkpoint — B06 zero-frame decoder and branch probe — 2026-12-07 UTC
 
+The zero branch now has an exact 8-contraction bridge from
+`archiveActive 0 (archiveFrame r)` back to `archiveActive r tail`, with the
+generated tower predecessor and zero-iterator event retained ahead of the
+caller suffix. `archiveActive_zero_archiveFrame_reentry_lo` composes the
+five-step zero iterator, two-step positive tower iterator and one frame
+activation. Full pinned Lean compilation exits 0 and the theorem audits to
+`[propext, Quot.sound]`. The Rust probe asserts this exact 8-step endpoint for
+`r=0,1,2`, then continues each trace through step 80; all assertions pass.
+
+For `r=0`, the return is to active index zero but the new payload is `tail`,
+not a payload shown to belong to the closed `archiveFrame` grammar. This is a
+bridge, not yet a repeatable zero macro or a zero test. Exact statements,
+commands and bounded traces are in
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-self-trace-2026-12-07.txt`;
+Lean output is `/tmp/lemora-b06-zero-frame-reentry-2026-12-07.log` and the
+Rust output is `/tmp/lemora-b06-zero-frame-reentry-rust-2026-12-07.log`.
+
 The positive tower-stack route now has an exact unary round decoder: payload
 leaf count grows by `7+2*n` each round, and equal states in the fixed initial
 family force equal round counts. Its active index remains fixed; no decrement
@@ -14,14 +31,14 @@ Lean 4.33.1 module compiled with exit 0; the new decoder audits
 `[propext, Quot.sound]`, with no errors, `sorryAx`, or `Lean.trustCompiler`:
 `/tmp/lemora-b06-zero-frame-decoder-2026-12-07.log`.
 
-After that verified prefix, three bounded runs continued for 75 steps each.
+After the verified 8-step bridge, three bounded runs continued to 80 steps.
 All retained the marker and grew from 39/47/55 to 3303/3605/4226 leaves, below
 the 500,000 guard. Exact results are in
 `problems/wolfram-s-combinator/search/results/b06-zero-frame-self-trace-2026-12-07.txt`.
-This does not prove that the subsequent terms re-enter a closed grammar or
-have infinite orbits. Next determine whether the frame-zero post-iterator term
-belongs to a closed symbolic grammar, then test positive frame labels against
-the same candidate grammar. Frontier15 remains closed.
+This does not prove that the returned payload belongs to a closed grammar or
+has an infinite orbit. Next derive the exact grammar of `tail` and determine
+whether a second active-zero dispatch lands in a related decoded family; retain
+positive frame labels as a comparison case. Frontier15 remains closed.
 
 ## Previous checkpoint — B06 positive tower-stack closure — 2026-12-07 UTC
 

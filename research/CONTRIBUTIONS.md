@@ -1,5 +1,20 @@
 # Left to Solve contribution ledger
 
+## 2026-12-07 UTC — B06 zero-frame active re-entry bridge (internal)
+
+`archiveActive_zero_archiveFrame_reentry_lo` proves an exact eight-step
+selected-LO bridge from a raw zero-active archived frame to the active state
+at that frame label, with the generated predecessor, event, and arbitrary
+suffix retained in order. The complete pinned Lean module exits 0 and the
+theorem audits `[propext, Quot.sound]`. Rust asserts the endpoint for labels
+0, 1 and 2, then continues to step 80. For label 0, the payload returns as
+`tail`; it is not shown to satisfy the positive stack grammar, and no repeated
+zero macro or machine instruction follows. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-self-trace-2026-12-07.txt`.
+
+This remains an internal restricted result with no matching exact LTS target
+or lease. No external submission or credit claim was made.
+
 ## 2026-12-07 UTC — B06 zero-frame label decoder (internal)
 
 `archiveActiveZeroIteratorNext_frame_injective` proves that the immediate
