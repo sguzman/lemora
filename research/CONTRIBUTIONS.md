@@ -1,5 +1,17 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 two-round zero-boundary path (internal)
+
+`archiveActive_zero_archiveTail_reentry_lo` proves the second eight-step
+transition from the first zero-frame return; the output is
+`archiveActive 0 (B (archiveFrame 0))` with exact history. The composed
+`archiveActive_zero_archiveFrame_two_rounds_lo` gives the full 16-step path.
+The complete pinned Lean module exits 0; the transition and leaf-count
+nonmembership declarations audit to `[propext, Quot.sound]`. Rust matches this endpoint at frame label 0 and
+matches the first bridge at labels 0–2. No repeated macro, official target or
+lease is established; there is no external submission or credit claim.
+Evidence: `problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-07 UTC — B06 zero-frame active re-entry bridge (internal)
 
 `archiveActive_zero_archiveFrame_reentry_lo` proves an exact eight-step

@@ -1,3 +1,41 @@
+## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
+
+The user-requested opening gate is complete. The local
+`research/frontier14-proof-resume` branch matched origin at `b5e0905` before
+work began. A00's two external repository HEADs still match their pinned audit
+commits (`fd31dfb0f018e41fef08f6d5ddef6344a10d29b1` and
+`47edfaa400209dee85837e032dec0620915004e5`); the official page remains open,
+and the public authors' controller-qualified claims remain unaudited here.
+A01's complete pinned Lean module recompiled with exit 0: the core zero and
+positive trace theorems have no axioms, while the tower iterator/dispatch
+theorems retain `[propext]`. Log:
+`/tmp/lemora-a01-resume-2026-12-06.log`. Details are appended to the A00/A01
+evidence and literature-watch records.
+
+B06 now has a Lean-proved two-round zero-boundary route. Starting from
+`archiveActive 0 (archiveFrame 0)`, the first 8 contractions return to active
+index zero with a generated tail. A second 8-contraction dispatch activates
+the frame stored in that tail and lands at `archiveActive 0 (B (archiveFrame
+0))`, retaining six generated history entries and arbitrary suffix. The
+composed theorem is `archiveActive_zero_archiveFrame_two_rounds_lo`.
+`archiveBFrame_not_tower_stack` proves this returned payload lies outside the
+existing grammar using `archiveTowerStack_leaves_mono`; all four declarations
+audit `[propext, Quot.sound]`. The full B06 module compiled with
+exit 0 and no `sorryAx` or `Lean.trustCompiler`. The focused Rust probe matches
+the 8-step cases `r=0,1,2` and the 16-step frame-zero endpoint, then reaches
+step 80 in all three traces. See
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
+`archiveBFrame_not_tower_stack` now proves that `B (archiveFrame 0)` is not
+any `archiveTowerStack` payload over `archiveFrame 0`: the base frame has 13
+leaves, this endpoint has 15, and every nonempty wrapper adds at least five.
+The active index also remains zero. A repeatable macro/counter update is still
+unproved. A bounded Rust probe recorded the next 11 redex depths and leaf
+counts but identified no named state. Next formalize the exact LO residual
+from `archiveActive 0 (B (archiveFrame 0))`, compare against that trace, and
+test a mixed grammar for recurrence or a precise closure failure. Frontier15
+remains closed.
+
 ## Current checkpoint — B06 zero-frame decoder and branch probe — 2026-12-07 UTC
 
 The zero branch now has an exact 8-contraction bridge from
