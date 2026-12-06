@@ -1,5 +1,25 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 explicit aggregate history map
+
+`b06Step234Frame_iterated_generated_prefix` now defines the exact archive
+prefix for every number of macro passes by `Q_0=[]` and
+`Q_(k+1)=P_(2k) ++ Q_k`, where `P_n` is the canonical one-pass prefix.
+Lean proves the exact history update `Q_k ++ H` and the length formula
+`6*k^2+35*k`. The iterated map, its length theorem and the orbit theorem audit
+to `[propext, Quot.sound]`; the complete pinned Lean 4.33.1 module compiles
+without errors, `sorryAx` or `Lean.trustCompiler`. The updated 10-page paper
+build also passes without LaTeX warnings. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-iterated-canonical-map-2026-12-06.txt`.
+
+This blocks the specific B06 design from updating a machine state encoded
+only in the old history: every macro boundary preserves that history and adds
+a depth-determined prefix. It does not establish that pure S is
+non-universal. Dispatch owner: local Codex. The current upstream reconciliation
+found no pending submissions, open rejections or `sguzman` PRs; no exact LTS
+target or lease matches this internal result, so no external submission was
+made. No points are claimed. Lemora checkpoint commit: pending.
+
 ## 2026-12-06 UTC — B06 canonical full-pass history map
 
 Verified internally that the complete B06 depth-raising pass appends the
@@ -22,12 +42,9 @@ reference client remains a historical pin. No matching exact target or lease
 exists for this internal theorem, so it is not dispatched. Lemora checkpoint
 commit: `812d80af4d5ca3acd55f8c655d5f4f83049042ed`.
 
-This is supporting internal research, not an eligible full solution. Dispatch
-owner: local Codex. No exact LTS target or lease is identified, so no external
-submission was made. No pending LTS submissions or open PRs were found; no
-points are claimed for this work. Next: test for archive-dependent
-control in the B06 family or record a family-specific obstruction and change
-payload architecture.
+This was supporting internal research, not an eligible full solution. The
+aggregate theorem above completes the explicit-map extension. No points are
+claimed for this work.
 
 ## 2026-12-06 UTC — B06 cell-nest composition helper
 

@@ -1,25 +1,26 @@
-## Current checkpoint — B06 canonical full-pass history map — 2026-12-06 UTC
+## Current checkpoint — B06 explicit aggregate history map — 2026-12-06 UTC
 
 `b06Step234Frame_depth_raise` now names the complete one-pass generated
 history prefix as `b06Step234Frame_depth_raise_generated_prefix depth` and
 proves that every input history is preserved as its suffix. The prefix length
 is `6*depth+41`. The step-278 route prefix is likewise canonical, with length
-`3*depth+25`. `b06Step234Frame_iterated_depth_raise` composes the per-pass
-canonical updates and retains aggregate prefix length `6*k^2+35*k`.
+`3*depth+25`. `b06Step234Frame_iterated_depth_raise` now uses the named
+aggregate map `b06Step234Frame_iterated_generated_prefix`: `Q_0=[]` and
+`Q_(k+1)=P_(2k)++Q_k`, where `P_n` is the one-pass prefix. It proves the exact
+history equation `historyNext=Q_k++history` and `|Q_k|=6*k^2+35*k`.
 
 The pinned local Lean 4.33.1 full-module compile completed with exit 0. The
-route, route-prefix length, one-pass macro, one-pass prefix length, and
-iterated macro now have explicit axiom audits; the macro and iteration audit
-`[propext, Quot.sound]`. The complete log is
-`/tmp/lemora-b06-canonical-macro-map-lean.log`, with no errors, `sorryAx`, or
+route, route-prefix length, one-pass macro, one-pass prefix length, iterated
+macro, and aggregate-prefix-length theorems have explicit axiom audits; the
+macro and iteration audit `[propext, Quot.sound]`. The complete log is
+`/tmp/lemora-b06-iterated-canonical-map-lean.log`, with no errors, `sorryAx`, or
 `Lean.trustCompiler`. The `nix develop` retry needed outside-sandbox access to
 the existing Lix daemon; no system services were modified. Evidence:
-`problems/wolfram-s-combinator/search/results/b06-canonical-macro-map-2026-12-06.txt`.
-Delivery: `812d80af4d5ca3acd55f8c655d5f4f83049042ed` contains the proof and
-research record; `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8` records the
-contribution reconciliation. Both commits are pushed to
-`origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the
-remote at `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8`.
+`problems/wolfram-s-combinator/search/results/b06-iterated-canonical-map-2026-12-06.txt`.
+The one-pass checkpoint commits `812d80af4d5ca3acd55f8c655d5f4f83049042ed`
+and `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8` remain pushed. The aggregate
+map extension is locally verified and documented; its checkpoint commit is
+pending.
 
 At 2026-12-06T01:03:26Z, Left to Solve reconciliation found zero pending
 submissions, zero open rejections, and no `sguzman` PRs on current upstream
@@ -28,13 +29,14 @@ or lease. A focused public literature refresh found no new independent
 adjudication and is recorded in
 `problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-06.md`.
 
-This proves one-pass archive append behavior independent of prior archive
-contents. It does not show any archive read, conditional branch, machine
-simulation, or universality. The aggregate multi-pass prefix is still stated
-existentially, though each constituent pass has a canonical named map. Next,
-test whether any fixed archive observation affects control in this B06 family;
-if not, record the family-specific obstruction and move to another payload
-family. Frontier15 remains closed.
+This proves the complete macro-boundary transition is independent of the
+contents of its old history: depth increases deterministically by two, the
+same exact prefix is prepended, and the old history is preserved. Therefore
+this B06 macro cannot update a machine state encoded solely in that history.
+It does not exclude computation encoded in other parts of a different family,
+or prove a global impossibility for pure S. Next, record this scoped
+state-update obstruction and pivot to a distinct payload family. Frontier15
+remains closed.
 
 ## Current checkpoint — B06 full macro archive is append-only — 2026-12-05
 
