@@ -1,5 +1,16 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 nested B-power checkpoints (internal)
+
+`archiveActive_zero_BFrame_eighteen_lo` proves the 18-step return from active
+payload `B(frame0)` to active payload `B^2(frame0)` and audits to
+`[propext, Quot.sound]`. The bounded Rust replay asserts exact active prefixes
+`B^n(frame0)` at n=1..6 and checks the observed step and suffix-length formulas.
+This is a candidate family, not an inductive simulation theorem or eligible
+official contribution. Dispatch owner: local Codex; no external submission or
+credit claimed. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-06 UTC — B06 positive-relay residual through step 33 (internal)
 
 `archiveActive_zero_BFrame_seventeen_lo` proves a 17-step exact

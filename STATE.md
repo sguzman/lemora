@@ -57,10 +57,31 @@ decoded or shown closed. Next characterize that family or prove a closure
 obstruction. The revised paper built twice without LaTeX warnings/errors,
 remains 10 Letter pages, and page 10 was rendered and reviewed.
 Research changes are committed locally as `7451647` (`Formalize B06
-zero-frame relay continuation`); a state-recording commit and push verification
-remain.
+zero-frame relay continuation`), followed by state commit `970f894`; origin
+was verified at `970f894` and the worktree was clean before the current
+nested B-power follow-on.
 
-## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
+## Follow-on — B06 nested B-power checkpoints — 2026-12-06 UTC
+
+`archiveActive_zero_BFrame_eighteen_lo` proves an 18-contraction return from
+active payload `B(frame0)` to active payload `B^2(frame0)`, retaining its
+generated history; its full-module audit is `[propext, Quot.sound]` with no
+forbidden axioms. I recompiled the complete pinned Lean 4.33.1 module locally
+with exit 0; the fresh log is
+`/tmp/lemora-b06-nested-power-lean-2026-12-06.log`. A bounded Rust run now asserts exact active-prefix and
+suffix-length formulas at six observed checkpoints: depth `n=1..6` occurs at
+steps `16,34,60,94,136,186`, with suffix lengths `7,14,24,37,53,72`. These
+match the candidate quadratics `4n^2+6n+6` and `(3n^2+5n+6)/2`; this is finite
+evidence, not an induction. Trace log:
+`/tmp/lemora-b06-nested-power-through-200-2026-12-06.log`; the refreshed
+focused Rust run passed and reached step 200 below the leaf cap. Next prove the depth-indexed
+transition and exact history recurrence or find a closure failure. This
+follow-on is ready for checkpointing. The updated paper built twice without LaTeX warnings
+or errors, remains 10 Letter pages, and page 10 was rendered and reviewed.
+Temporary output:
+`/tmp/lemora-b06-bpower-checkpoints-paper-2026-12-06/`.
+
+## Completed checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
 The user-requested opening gate is complete. The local
 `research/frontier14-proof-resume` branch matched origin at `b5e0905` before
