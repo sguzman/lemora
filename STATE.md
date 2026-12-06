@@ -1,3 +1,28 @@
+## Current checkpoint — B06 positive re-entry after two-frame handoff — 2026-12-06 UTC
+
+After the decoded two-frame handoff, the positive returned-frame branch now
+has a second exact selected-LO transition. Under `0 < frameLevel`, the
+configuration `archiveActive frameLevel (archiveFrame (nextLevel+1))` dispatches
+through the stored frame and re-enters `archiveActive` at `nextLevel+1` with
+payload `tower (frameLevel+1) (archiveFrame (nextLevel+1))`. The new generated
+argument is prepended ahead of the six-entry cycle history, which remains
+ahead of the arbitrary caller suffix. `archiveTwoFramePositiveReentryState_injective`
+shows the endpoint recovers both level parameters from its active index and
+nested tower payload.
+
+The complete B06 module compiled locally under pinned Lean 4.33.1 with exit 0.
+The transition and injectivity declarations audit to `[propext, Quot.sound]`;
+the captured log has no errors, `sorryAx`, or `Lean.trustCompiler`:
+`/tmp/lemora-b06-night-final-lean.log`. This is a verified second transition
+for the positive branch only. The zero returned-frame branch, a reusable
+instruction invariant, machine simulation, and universality remain open.
+The owner paused the campaign at this checkpoint; next on resume is to analyze
+the zero branch and whether nested payload growth admits a closed state grammar.
+Frontier15 remains closed. The first decoder checkpoint and evidence follow.
+The updated 10-page manuscript also compiled in the pinned `.#paper` shell;
+`pdfinfo` confirmed the page count and the LaTeX log contained no warnings or
+errors.
+
 ## Current checkpoint — B06 two-frame handoff state decoder — 2026-12-06 UTC
 
 Continued from the verified B06 aggregate-history-map result by formalizing a
