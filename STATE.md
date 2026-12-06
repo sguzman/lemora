@@ -82,6 +82,27 @@ or errors, remains 10 Letter pages, and page 10 was rendered and reviewed.
 Temporary output:
 `/tmp/lemora-b06-bpower-checkpoints-paper-2026-12-06/`.
 
+## Continuation — B06 bounded nested-state trace extended to depth 10 — 2026-12-06 UTC
+
+The focused Rust trace now checks through 500 contractions. The predicted
+active states at B-depths 7, 8, 9, and 10 appeared at steps 244, 310, 384,
+and 466, with suffix lengths 94, 119, 147, and 178. These extend the previous
+formula check from six to ten points; step 500 has 28,177 leaves, keeps the
+marker, and stays below the 500,000-leaf guard. Fresh pinned run:
+`/tmp/lemora-b06-nested-power-through-500-2026-12-06.log`.
+The updated LaTeX draft compiled twice without warnings/errors and remains 10
+Letter pages (`/tmp/lemora-b06-bpower-ten-paper-2026-12-06/`). A fresh web
+search found no distinct new result: the cstrawberry article reiterates its
+fixed root-restarted controller, fixed readers and large unmaterialized
+universal seed. The literature watch records this as an author claim, not an
+independent replay or adjudication.
+
+The exact general transition and history terms remain open. Formalization
+target: for `n >= 0`, derive
+`archiveActive 0 (B^(n+1) frame0) ->LO^(8n+18) archiveActive 0 (B^(n+2) frame0)`
+with the measured `3n+7` history-prefix-length increment. No next theorem is
+claimed yet. Frontier15 remains closed.
+
 ## Completed checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
 The user-requested opening gate is complete. The local

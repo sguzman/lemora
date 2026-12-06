@@ -1,5 +1,15 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 nested-state trace extension (internal)
+
+The focused local Rust trace extends the previously checked nested B-power
+active-prefix family through depth 10 and step 500. The newly reached states
+match the candidate step and retained-suffix formulas for depths 7–10. This
+adds bounded evidence only; no indexed Lean transition is available, so this
+is not an eligible external submission. Dispatch owner: local Codex; no
+external submission or credit claimed. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-06 UTC — B06 nested B-power checkpoints (internal)
 
 `archiveActive_zero_BFrame_eighteen_lo` proves the 18-step return from active
