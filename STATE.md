@@ -55,8 +55,10 @@ Rust assertion at total step 33 passed, and the trace continues to step 80.
 This remains a finite residual sequence; the nested-B family is not yet
 decoded or shown closed. Next characterize that family or prove a closure
 obstruction. The revised paper built twice without LaTeX warnings/errors,
-remains 10 Letter pages, and page 10 was rendered and reviewed. Commit and
-push of this follow-on are pending.
+remains 10 Letter pages, and page 10 was rendered and reviewed.
+Research changes are committed locally as `7451647` (`Formalize B06
+zero-frame relay continuation`); a state-recording commit and push verification
+remain.
 
 ## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
