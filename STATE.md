@@ -18,9 +18,10 @@ macro and iteration audit `[propext, Quot.sound]`. The complete log is
 the existing Lix daemon; no system services were modified. Evidence:
 `problems/wolfram-s-combinator/search/results/b06-iterated-canonical-map-2026-12-06.txt`.
 The one-pass checkpoint commits `812d80af4d5ca3acd55f8c655d5f4f83049042ed`
-and `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8` remain pushed. The aggregate
-map extension is locally verified and documented; its checkpoint commit is
-pending.
+and `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8` remain pushed. Aggregate-map
+proof/manuscript commit `c8e95f368665fcf9ba15e0bfc6e3f062030f644a` and
+contribution-ledger commit `fee545a0d29551d24c936e74112e4d2f506d3647` are
+also pushed; `git ls-remote` confirmed the latter at the branch head.
 
 At 2026-12-06T01:03:26Z, Left to Solve reconciliation found zero pending
 submissions, zero open rejections, and no `sguzman` PRs on current upstream
