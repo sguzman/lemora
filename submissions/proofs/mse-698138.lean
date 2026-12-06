@@ -26,8 +26,7 @@ private theorem prime_of_no_factors (z : ℤ) (hz : 1 < z)
       rw [← hc, hd]
       push_cast
       rfl
-  rw [← hc]
-  exact_mod_cast hp
+  exact Int.prime_iff_natAbs_prime.mpr hp
 
 private theorem not_prime_of_factors (z x y : ℤ) (hx : 1 < x)
     (hy : 1 < y) (hz : z = x*y) : ¬ Prime z := by
