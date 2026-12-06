@@ -1,5 +1,19 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 canonical finite-route map
+
+The route theorem `b06NestedTaggedDispatch_step278_then_cell_ladder_n_to_step234`
+now exhibits the exact generated prefix from the cell ladder's empty-history
+run, followed by the caller's original archive. Its returned argument is
+history-independent, and the prefix length is `3*n+25`. Pinned Lean 4.33.1
+compiled the complete module locally; route audit `[propext, Quot.sound]`,
+with no `sorryAx` or `Lean.trustCompiler`. This is an intrinsic restricted
+result, not a machine simulation. No exact LTS target or lease has been
+identified, so no external submission was made; accepted count/points and
+pending verdicts remain as previously recorded (unknown). Next: compose this
+canonical map through the complete depth-raising pass. Dispatch owner: local
+Codex; artifact `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
+
 ## 2026-12-05 UTC — B06 full macro append-only archive invariant
 
 Lemora commit `6e9e21006932be9b264f675b131d0a4d39ff3431` (push acknowledged;

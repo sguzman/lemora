@@ -1,5 +1,24 @@
 ## Current checkpoint — B06 full macro archive is append-only — 2026-12-05
 
+Refined the step-278-to-step-234 composition so its generated history prefix
+is now explicitly canonical: it uses the cell ladder's empty-history output.
+The returned ladder argument is replaced by its empty-history value using
+`b06CellLadderRunData_argument_independent`; the history equation uses
+`b06CellLadderRunData_eq_generated_prefix_append_history`. The witness still
+has length `3*n+25`. Pinned Lean 4.33.1 compiled the full module locally with
+exit 0. The strengthened composition audits `[propext, Quot.sound]`; the
+macro and iterated theorem retain `[Classical.choice]` from existential path
+composition. No `sorryAx` or `Lean.trustCompiler` occurs in the log.
+Evidence: `problems/wolfram-s-combinator/search/results/b06-route-canonical-map-2026-12-06.txt`.
+
+Interpretation: the full finite step-278 route plus ladder now has an explicit
+append-only map for fixed caller argument and depth, independent of old
+history. This sharpens the route theorem but does not prove the full macro's
+generated map is globally independent of history, nor any archive read,
+conditional branch, machine simulation, or universality. Next: compose a
+canonical map for the entire depth-raising pass and test whether any fixed
+archive observation can affect its control path. Frontier15 remains closed.
+
 Strengthened `b06NestedTaggedDispatch_step278_then_cell_ladder_n_to_step234`
 to prove that the returned history is an exact generated prefix followed by
 the original history, with prefix length `3*n+25`. Composing this with the
