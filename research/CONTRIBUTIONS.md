@@ -1,5 +1,36 @@
 # Left to Solve contribution ledger
 
+## 2026-12-07 UTC — B06 generic nine-step prefix (internal)
+
+`archiveActive_zero_BPower_nine_lo` now states `LOStepsExact 9` for every
+nested-B payload `B (B^k (archiveFrame 0))`, with the generated event and
+arbitrary caller suffix preserved. The exact iterator, saturated-B, and
+composed declarations audit to `[propext, Quot.sound]`; the complete pinned
+Lean module compiled successfully. This is an internal restricted result;
+no exact official target or lease was found, and no upstream submission or
+credit is claimed. Dispatch owner: local Codex. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
+## 2026-12-06 UTC — B06 candidate history-block formalization (internal)
+
+For transitions from B-depth `n` to `n+1`, the raw Rust orbit matches the
+explicit candidate `P_n` for `n=2..9`. Lean defines its relay and entry terms
+and verifies `length(P_n)=3n+4`; this does not prove the orbit transition or
+an eligible official contribution. The n=1 transition remains a separate
+proved base case. Dispatch owner: local Codex; no external submission or
+credit claimed. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
+## 2026-12-06 UTC — B06 nested history suffix-chain check (internal)
+
+The focused pinned Rust trace now asserts that each consecutive suffix through
+B-depth 10 retains the complete previous suffix and prepends a block of
+`3n+4` entries for transitions `n=1..9`. This strengthens the bounded
+one-orbit evidence but does not provide a Lean recurrence theorem or an
+eligible external contribution. Dispatch owner: local Codex; no external
+submission or credit claimed. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-06 UTC — B06 nested-state trace extension (internal)
 
 The focused local Rust trace extends the previously checked nested B-power

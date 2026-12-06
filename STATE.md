@@ -1,3 +1,23 @@
+# Current checkpoint — B06 nested-B exact prefix count — 2026-12-07 UTC
+
+Tightened the generic B06 nested-payload prefix so its theorem type records
+the contraction count: `archiveActive_zero_BPower_nine_lo` now proves
+`LOStepsExact 9` uniformly for payloads `B (B^k (archiveFrame 0))`, retaining
+the event and arbitrary caller suffix. Added exact-length lemmas for the
+five-step zero iterator and two-step saturated-B expansion, and composed
+those with the existing exact two-step positive tower lemma. The extracted
+frame-zero theorem still has the prior `LOSteps` interface via conversion.
+The full pinned Lean 4.33.1 B06 module compiled with exit 0; the new generic
+theorem and iterator audit to `[propext, Quot.sound]`, with no compile errors,
+`sorryAx`, or `Lean.trustCompiler`. Log:
+`/tmp/lemora-b06-exact-bpower-nine-2026-12-07.log`.
+
+This makes the nine-step accounting formal but does not prove the indexed
+history-block transition. The Rust-checked `P_n` candidates and their length
+formula remain as previously recorded bounded evidence. Next derive an exact
+indexed LO transition emitting `P_n` (with cost `8n+10`) for `n>=2`, or
+identify the first counterexample. Frontier15 remains closed.
+
 ## Completed checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
 
 Resumed the clean remote-tracking `research/frontier14-proof-resume` branch at
@@ -102,6 +122,35 @@ target: for `n >= 0`, derive
 `archiveActive 0 (B^(n+1) frame0) ->LO^(8n+18) archiveActive 0 (B^(n+2) frame0)`
 with the measured `3n+7` history-prefix-length increment. No next theorem is
 claimed yet. Frontier15 remains closed.
+
+## Continuation — B06 prior-history suffix recurrence checked through depth 10 — 2026-12-06 UTC
+
+The Rust probe now compares complete argument suffixes at consecutive
+`B^n(frame0)` active checkpoints. For each transition from depth `n` to
+`n+1`, `1 <= n <= 9`, the new suffix ends in the entire previous suffix, and
+the prepended block has exactly `3n+4` entries. All nine structural
+assertions passed in the pinned run:
+`/tmp/lemora-b06-nested-history-recurrence-2026-12-06.log`. This is bounded
+evidence on one raw strict-LO orbit.
+
+For `n>=2`, `B06ArchiveDispatch.lean` now defines candidate block `P_n` with
+`q=B^n(frame0)`, `q'=B^(n+1)(frame0)`, seed `s=T1 q`, and relays
+`r_0=frame0 q' s`, `r_j=(B^j frame0) q' s` for `1<=j<=n`. Each relay
+contributes `[T0 q r_j, (B^(n-1) frame0) r_j (T0 q r_j), q s r_j]` after
+the initial seed. The Rust probe checks this exact block against every
+observed transition `n=2..9`; all eight checks pass. Lean proves the block
+length is `3n+4`; its audit is `[propext, Quot.sound]`, and the entry-length
+lemma is axiom-free. Full pinned module compile log:
+`/tmp/lemora-b06-history-block-lean-2026-12-06.log`.
+The Rust run that checks the candidate block exits 0 with all eight exact
+comparisons for n=2..9:
+`/tmp/lemora-b06-indexed-history-blocks-2026-12-06.log`. The revised paper
+built twice cleanly; its 10th page was rendered and visually reviewed at
+`/tmp/lemora-b06-history-block-paper-2026-12-06/page10.png`.
+
+The semantic transition theorem `H_(n+1)=P_n ++ H_n` and step cost `8n+10`
+remain open for `n>=2`. The n=1 transition is separately proved by
+`archiveActive_zero_BFrame_eighteen_lo`. Frontier15 remains closed.
 
 ## Completed checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
