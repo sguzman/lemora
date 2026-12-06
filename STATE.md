@@ -1,3 +1,25 @@
+## Current checkpoint — B06 exact zero-frame step-25 residual — 2026-12-06 UTC
+
+Resumed the clean remote-tracking `research/frontier14-proof-resume` branch at
+`ce485ea`. A00/A01 remain as documented in the checkpoint below. For B06,
+added generic `B_application_suffix_lo` and the exact nine-step theorem
+`archiveActive_zero_BFrame_nine_lo`: from `archiveActive 0 (B (archiveFrame
+0))`, it exposes `tail generated ((archiveFrame 0 tail) generated)` with the
+new event and caller suffix retained. Both declarations audit to
+`[propext, Quot.sound]` in the complete pinned Lean 4.33.1 module; the log is
+`/tmp/lemora-b06-bframe-nine-2026-12-06.log` and has no compile errors,
+`sorryAx`, or `Lean.trustCompiler`.
+
+The pinned Rust `--archive-zero-frame-self-only` run now asserts the exact
+endpoint at total step 25 from the original frame-zero input, including all
+six earlier history terms and the marker. It passed and continued to step 80;
+the trace ends at 3303 leaves below the cap. Log:
+`/tmp/lemora-b06-bframe-nine-rust-2026-12-06.log`. This identifies one finite
+residual, not a recurrent state family or machine instruction. The paper and
+result dossier now record this evidence. Next derive an exact decoder for the
+step-25 residual and test whether its next dispatch lies in a broader closed
+grammar. Frontier15 remains closed.
+
 ## Current checkpoint — A00/A01 opening gate and B06 two-round zero return — 2026-12-06 UTC
 
 The user-requested opening gate is complete. The local

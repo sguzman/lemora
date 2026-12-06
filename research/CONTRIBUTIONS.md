@@ -1,5 +1,20 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 exact zero-frame step-25 residual (internal)
+
+Lean proves the generic `B_application_suffix_lo` and the exact nine-step
+`archiveActive_zero_BFrame_nine_lo` continuation from the two-round
+frame-zero endpoint. Both audit to `[propext, Quot.sound]` in the complete
+pinned B06 module. The Rust replay asserts the exact residual at step 25 and
+passes. This is a scoped internal transition, not an exact official proof,
+disproof, reduction, or formalization target. Dispatch owner: local Codex;
+artifact: `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
+
+No eligible official target or lease is established for this result; no
+external submission or credit claim was made. Upstream PR/verdict and credit
+counts are not refreshed in this update. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-zero-frame-two-rounds-2026-12-06.txt`.
+
 ## 2026-12-06 UTC — B06 two-round zero-boundary path (internal)
 
 `archiveActive_zero_archiveTail_reentry_lo` proves the second eight-step
