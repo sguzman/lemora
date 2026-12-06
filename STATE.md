@@ -15,6 +15,11 @@ iterated macro now have explicit axiom audits; the macro and iteration audit
 `Lean.trustCompiler`. The `nix develop` retry needed outside-sandbox access to
 the existing Lix daemon; no system services were modified. Evidence:
 `problems/wolfram-s-combinator/search/results/b06-canonical-macro-map-2026-12-06.txt`.
+Delivery: `812d80af4d5ca3acd55f8c655d5f4f83049042ed` contains the proof and
+research record; `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8` records the
+contribution reconciliation. Both commits are pushed to
+`origin/research/frontier14-proof-resume`; `git ls-remote` confirmed the
+remote at `59559561bed2fd6fa0f7d0fec7f40d99e0473cc8`.
 
 At 2026-12-06T01:03:26Z, Left to Solve reconciliation found zero pending
 submissions, zero open rejections, and no `sguzman` PRs on current upstream
