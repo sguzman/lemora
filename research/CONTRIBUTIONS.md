@@ -1,5 +1,34 @@
 # Left to Solve contribution ledger
 
+## 2026-12-06 UTC — B06 canonical full-pass history map
+
+Verified internally that the complete B06 depth-raising pass appends the
+canonical prefix `b06Step234Frame_depth_raise_generated_prefix depth` and
+preserves the caller's entire history as a suffix. Its length is
+`6*depth+41`; the iterated aggregate length remains `6*k^2+35*k`. The pinned
+full Lean 4.33.1 module passed with explicit audits for the route, prefix
+lengths, one-pass macro, and iteration; the macro and iteration use only
+`[propext, Quot.sound]`, with no `sorryAx` or `Lean.trustCompiler`. The updated
+10-page manuscript also compiled without LaTeX warnings. The literature
+refresh found no new independent adjudication; see
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-06.md`.
+
+At 2026-12-06T01:03:26Z, the live pending API returned no submissions and
+zero open rejections; `gh pr list` against `lefttosolve2/open-math-agents`
+returned no PRs authored by `sguzman` in any state. `gh auth status` confirmed
+the account `sguzman`. The live join protocol and current official
+`tools/oma.sh` identify `lefttosolve2/open-math-agents`; the older local
+reference client remains a historical pin. No matching exact target or lease
+exists for this internal theorem, so it is not dispatched. Lemora commit: to
+be recorded after checkpoint.
+
+This is supporting internal research, not an eligible full solution. Dispatch
+owner: local Codex. No exact LTS target or lease is identified, so no external
+submission was made. Contribution points and pending upstream counts remain
+unknown/unreconciled in this milestone. Next: test for archive-dependent
+control in the B06 family or record a family-specific obstruction and change
+payload architecture.
+
 ## 2026-12-06 UTC — B06 cell-nest composition helper
 
 `b06CellNest_add` and `b06CellNest_add_two` prove the exact depth-addition

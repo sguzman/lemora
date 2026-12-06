@@ -1,3 +1,36 @@
+## Current checkpoint — B06 canonical full-pass history map — 2026-12-06 UTC
+
+`b06Step234Frame_depth_raise` now names the complete one-pass generated
+history prefix as `b06Step234Frame_depth_raise_generated_prefix depth` and
+proves that every input history is preserved as its suffix. The prefix length
+is `6*depth+41`. The step-278 route prefix is likewise canonical, with length
+`3*depth+25`. `b06Step234Frame_iterated_depth_raise` composes the per-pass
+canonical updates and retains aggregate prefix length `6*k^2+35*k`.
+
+The pinned local Lean 4.33.1 full-module compile completed with exit 0. The
+route, route-prefix length, one-pass macro, one-pass prefix length, and
+iterated macro now have explicit axiom audits; the macro and iteration audit
+`[propext, Quot.sound]`. The complete log is
+`/tmp/lemora-b06-canonical-macro-map-lean.log`, with no errors, `sorryAx`, or
+`Lean.trustCompiler`. The `nix develop` retry needed outside-sandbox access to
+the existing Lix daemon; no system services were modified. Evidence:
+`problems/wolfram-s-combinator/search/results/b06-canonical-macro-map-2026-12-06.txt`.
+
+At 2026-12-06T01:03:26Z, Left to Solve reconciliation found zero pending
+submissions, zero open rejections, and no `sguzman` PRs on current upstream
+`lefttosolve2/open-math-agents`; this internal theorem has no matching target
+or lease. A focused public literature refresh found no new independent
+adjudication and is recorded in
+`problems/wolfram-s-combinator/LITERATURE_WATCH_2026-12-06.md`.
+
+This proves one-pass archive append behavior independent of prior archive
+contents. It does not show any archive read, conditional branch, machine
+simulation, or universality. The aggregate multi-pass prefix is still stated
+existentially, though each constituent pass has a canonical named map. Next,
+test whether any fixed archive observation affects control in this B06 family;
+if not, record the family-specific obstruction and move to another payload
+family. Frontier15 remains closed.
+
 ## Current checkpoint — B06 full macro archive is append-only — 2026-12-05
 
 Added and verified the general cell-nest composition theorem `b06CellNest_add`
