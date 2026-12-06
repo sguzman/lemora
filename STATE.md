@@ -45,6 +45,8 @@ these two argument lemmas are axiom-free. The four prefix lemmas audit only
 This makes the ladder map explicit enough for macro composition; the larger
 finite routes still need the same treatment. See
 `problems/wolfram-s-combinator/search/results/b06-canonical-ladder-map-2026-12-05.txt`.
+Delivery: `f00da966fd5c843fd463cdf808f14b626e2c0642` is pushed to the
+designated branch and verified by `git ls-remote`.
 
 ## Current checkpoint — Lean-proved B06 depth-raising orbit schema — 2026-12-05
 

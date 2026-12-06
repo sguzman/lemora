@@ -26,7 +26,7 @@ the recursive ladder data functions. No external target/lease or submission
 is associated with this result. Next: compose the common-prefix property
 through the finite B06 routes. Dispatch owner: local Codex.
 
-Next local result (commit pending): `b06CellLadderRunData_eq_generated_prefix_append_history` and its Bq counterpart identify the common prefix canonically as the output from empty history. Both ladder returned-argument maps are history-independent and audit with no axioms. Pinned Lean 4.33.1 full-module compilation exits 0 with no forbidden axioms. This remains intrinsic research with no exact LTS target or lease; no external submission. Next: compose the canonical maps through the finite B06 routes. Dispatch owner: local Codex; artifact `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
+Follow-up in Lemora commit `f00da966fd5c843fd463cdf808f14b626e2c0642` (pushed; remote SHA verified): `b06CellLadderRunData_eq_generated_prefix_append_history` and its Bq counterpart identify the common prefix canonically as the output from empty history. Both ladder returned-argument maps are history-independent and audit with no axioms. Pinned Lean 4.33.1 full-module compilation exits 0 with no forbidden axioms. This remains intrinsic research with no exact LTS target or lease; no external submission. Next: compose the canonical maps through the finite B06 routes. Dispatch owner: local Codex; artifact `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
 
 ## 2026-12-05 UTC — B06 depth/archive recurrence reconciliation
 
