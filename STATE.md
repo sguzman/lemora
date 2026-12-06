@@ -36,6 +36,16 @@ Evidence: `problems/wolfram-s-combinator/search/results/b06-ladder-prefix-indepe
 Delivery: commit `be3b893d309fb4fea64d9dcb0f711247a35dc891` is pushed, and
 `git ls-remote` confirmed the designated branch at that exact SHA.
 
+Latest formal refinement: each ladder's common history prefix is now a
+canonical function, defined as the ladder's generated history from empty
+input. Lean proves that every other caller history is returned after exactly
+that prefix. Both returned arguments are also independent of caller history;
+these two argument lemmas are axiom-free. The four prefix lemmas audit only
+`[propext]`. The pinned full-module compile exits 0 with no forbidden axioms.
+This makes the ladder map explicit enough for macro composition; the larger
+finite routes still need the same treatment. See
+`problems/wolfram-s-combinator/search/results/b06-canonical-ladder-map-2026-12-05.txt`.
+
 ## Current checkpoint — Lean-proved B06 depth-raising orbit schema — 2026-12-05
 
 The B06 step-234 frame is now a parameterized depth-raising family. Let
