@@ -7,6 +7,9 @@ the depth-`n` base. Full pinned Lean 4.33.1 compilation passed; audits are
 `[propext]` and `[propext, Quot.sound]`, respectively, with no `sorryAx` or
 `Lean.trustCompiler`. Evidence:
 `problems/wolfram-s-combinator/search/results/b06-cellnest-composition-2026-12-06.txt`.
+Delivery: commit `cc78719b848e143211de52a34de4f467336320a1` was accepted by
+`git push` to the designated branch. A follow-up `git ls-remote` could not
+resolve `github.com`, so independent remote-SHA confirmation is pending.
 
 The direct attempt to state the complete macro output as one named canonical
 prefix is not verified and was discarded; no such theorem is claimed. The
