@@ -76,7 +76,8 @@ evidence, not an induction. Trace log:
 `/tmp/lemora-b06-nested-power-through-200-2026-12-06.log`; the refreshed
 focused Rust run passed and reached step 200 below the leaf cap. Next prove the depth-indexed
 transition and exact history recurrence or find a closure failure. This
-follow-on is ready for checkpointing. The updated paper built twice without LaTeX warnings
+follow-on was committed as `4e0402f` (`Prove B06 nested zero-frame return`).
+The updated paper built twice without LaTeX warnings
 or errors, remains 10 Letter pages, and page 10 was rendered and reviewed.
 Temporary output:
 `/tmp/lemora-b06-bpower-checkpoints-paper-2026-12-06/`.
