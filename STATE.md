@@ -33,6 +33,8 @@ independence theorem to the finite routes surrounding each ladder in the full
 B06 macro. Next compose the same-prefix property through those routes, or
 identify the first route step whose generated term depends on history.
 Evidence: `problems/wolfram-s-combinator/search/results/b06-ladder-prefix-independent-2026-12-05.txt`.
+Delivery: commit `be3b893d309fb4fea64d9dcb0f711247a35dc891` is pushed, and
+`git ls-remote` confirmed the designated branch at that exact SHA.
 
 ## Current checkpoint — Lean-proved B06 depth-raising orbit schema — 2026-12-05
 

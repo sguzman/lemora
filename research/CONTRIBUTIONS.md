@@ -15,7 +15,9 @@ lease has been identified; no external submission. Next: test whether any
 stored entry is read to select a returning branch. Dispatch owner: local
 Codex; artifact `problems/wolfram-s-combinator/B06ArchiveDispatch.lean`.
 
-Follow-up local result: `b06CellLadderRunData_prefix_independent` and
+Follow-up result in Lemora commit `be3b893d309fb4fea64d9dcb0f711247a35dc891`
+(pushed; remote `git ls-remote` verified the branch at this exact SHA):
+`b06CellLadderRunData_prefix_independent` and
 `b06BqCellLadderRunData_prefix_independent` prove that, for fixed starting
 argument and depth, each ladder generates one common prefix across any two
 caller histories. Both audit `[propext]`; the complete pinned Lean module
